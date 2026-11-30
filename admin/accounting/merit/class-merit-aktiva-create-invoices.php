@@ -739,6 +739,11 @@ class My_Simple_Ajax_Plugin {
             $customer['County'] = $county;
         }
 
+        // Merit nõuab kliendi nime — tühja nimega arve kukuks Meritis segase veaga läbi
+        if ( $customer['Name'] === '' ) {
+            return $this->fail_build( $order, 'Kliendi nimi puudub — lisa tellimusele arve saaja ees- ja perekonnanimi või ettevõtte nimi.' );
+        }
+
         if ( $is_company ) {
             // Ettevõtte seob Merit registrikoodi järgi; registreeritud kasutajale luuakse kaart ka ette
             if ( ! $this->dry_run ) {
