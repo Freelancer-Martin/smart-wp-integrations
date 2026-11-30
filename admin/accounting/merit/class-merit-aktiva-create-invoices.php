@@ -1137,7 +1137,8 @@ class My_Simple_Ajax_Plugin {
 
             $row = [
                 'Item'           => [
-                    'Code'        => $sku ? substr( $sku, 0, 20 ) : null,
+                    // Merit nõuab kaubakoodi — SKU puudumisel püsiv kood toote ID järgi (sama toode = sama kaup Meritis)
+                    'Code'        => $sku ? substr( $sku, 0, 20 ) : ( $product ? 'WC-' . ( $product->get_parent_id() ?: $product->get_id() ) . ( $product->get_parent_id() ? '-' . $product->get_id() : '' ) : 'WC-ITEM' ),
                     'Description' => $item->get_name(),
                     'Type'        => (int) $this->arve_ridade_tyyp,
                     'UOMName'     => 'tk',
