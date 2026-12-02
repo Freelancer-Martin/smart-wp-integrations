@@ -20,9 +20,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
             add_action( 'woocommerce_admin_field_swi_payment_map',  [ $this, 'field_payment_map' ] );
             add_action( 'woocommerce_admin_field_swi_tax_map',      [ $this, 'field_tax_map' ] );
             add_action( 'woocommerce_admin_field_swi_shipping_map', [ $this, 'field_shipping_map' ] );
-            // Feature 5: Seadistuste eksport/import
-            add_action( 'wp_ajax_swi_export_settings', [ $this, 'handle_export_settings' ] );
-            add_action( 'wp_ajax_swi_import_settings', [ $this, 'handle_import_settings' ] );
+            // Seadistuste eksport/import: AJAX-käsitlejad registreeritakse faili lõpus (klassi ei looda admin-ajax päringus)
         }
 
         public function get_settings( $section = '' ): array {
@@ -3951,3 +3949,27 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
     $settings[] = new WC_Settings_Smart_WP_Integration();
     return $settings;
 });
+
+// Seadistuste eksport/import (Tööriistad). Seadete lehe klass luuakse ainult WooCommerce'i seadete lehel,
+// mitte admin-ajax päringus — seepärast registreeritakse käsitlejad siin ja klassi objekt küsitakse WooCommerce'ilt.
+function swi_settings_page_instance() {
+    if ( ! class_exists( 'WC_Admin_Settings' ) ) {
+        $file = WC_ABSPATH . 'includes/admin/class-wc-admin-settings.php';
+        if ( file_exists( $file ) ) include_once $file;
+    }
+    if ( class_exists( 'WC_Admin_Settings' ) ) {
+        foreach ( (array) WC_Admin_Settings::get_settings_pages() as $page ) {
+            if ( $page instanceof WC_Settings_Smart_WP_Integration ) return $page;
+        }
+    }
+    return null;
+}
+foreach ( [ 'swi_export_settings' => 'handle_export_settings', 'swi_import_settings' => 'handle_import_settings' ] as $swi_action => $swi_method ) {
+    add_action( 'wp_ajax_' . $swi_action, function () use ( $swi_method ) {
+        $page = swi_settings_page_instance();
+        if ( ! $page ) {
+            wp_send_json_error( [ 'error' => 'Seadete lehte ei leitud (WooCommerce puudub?).' ] );
+        }
+        $page->$swi_method();
+    } );
+}
