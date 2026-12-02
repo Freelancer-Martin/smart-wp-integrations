@@ -319,6 +319,42 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 .swi-toggle-track.on + .swi-toggle-label { color:var(--swi-brand); font-weight:600; }
                 /* WooCommerce default nav margin override */
                 body.woocommerce_page_wc-settings #mainform nav { margin: 0 !important; }
+
+                /* ── MOBIIL (WordPressi mobiilipiir 782px) ── */
+                @media (max-width: 782px) {
+                    .swi-frame { height: auto !important; margin-left: -10px; margin-right: -10px; }
+                    .swi-header { flex-wrap: wrap; height: auto; padding: 10px 12px; gap: 8px 12px; }
+                    .swi-header-right { flex-wrap: wrap; gap: 8px 12px; margin-left: auto; }
+                    .swi-tabs-row { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+                    .swi-body { flex-direction: column; overflow: visible; }
+                    .swi-tabview.active { flex-direction: column; height: auto; }
+                    .swi-sidebar {
+                        width: 100%; display: flex; overflow-x: auto; overflow-y: hidden;
+                        padding: 0; border-right: none; border-bottom: 1px solid #1f2937;
+                        -webkit-overflow-scrolling: touch;
+                    }
+                    .swi-sidebar-label { display: none; }
+                    .swi-nav-item {
+                        flex-shrink: 0; white-space: nowrap; padding: 12px 14px;
+                        border-left: none; border-bottom: 3px solid transparent;
+                    }
+                    .swi-nav-item.active { border-left: none; border-bottom-color: var(--swi-brand); }
+                    .swi-content { overflow: visible; padding: 16px 12px 32px; min-width: 0; }
+                    .swi-card { padding: 16px; overflow-x: auto; max-width: 100%; }
+                    .swi-card .form-table,
+                    .swi-card .form-table tbody,
+                    .swi-card .form-table tr,
+                    .swi-card .form-table th,
+                    .swi-card .form-table td { display: block; width: auto !important; }
+                    .swi-card .form-table th { padding: 10px 0 2px; }
+                    .swi-card .form-table input[type="text"],
+                    .swi-card .form-table input[type="url"],
+                    .swi-card .form-table input[type="number"],
+                    .swi-card .form-table input[type="password"],
+                    .swi-card .form-table select,
+                    .swi-card .form-table textarea { min-width: 0 !important; width: 100% !important; max-width: 100%; box-sizing: border-box; }
+                    .swi-card table.widefat { min-width: 520px; }
+                }
             </style>
 
             <div class="swi-frame">
@@ -2943,6 +2979,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                     var footer  = document.getElementById('wpfooter');
                     var footerH = footer ? footer.offsetHeight : 0;
                     document.documentElement.style.setProperty('--swi-footer-h', footerH + 'px');
+                    // Mobiilis kõrgus loomulik (CSS), sisu kerib koos lehega
+                    if (window.matchMedia('(max-width: 782px)').matches) { f.style.height = ''; return; }
                     var top = f.getBoundingClientRect().top + window.scrollY;
                     f.style.height = Math.max(400, window.innerHeight - top - footerH) + 'px';
                 }
