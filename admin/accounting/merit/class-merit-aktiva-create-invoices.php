@@ -1897,7 +1897,8 @@ class My_Simple_Ajax_Plugin {
             if ( ! array_key_exists( $code, $reports[ $loc ] ) ) continue;
             $checked++;
 
-            $qty = (int) floor( (float) $reports[ $loc ][ $code ] );
+            // Meriti negatiivne laoseis (müüdud ilma sissetulekuta) → e-poes 0, mitte miinus
+            $qty = max( 0, (int) floor( (float) $reports[ $loc ][ $code ] ) );
             if ( (int) $product->get_stock_quantity() !== $qty ) {
                 wc_update_product_stock( $product, $qty, 'set' );
                 $updated++;
