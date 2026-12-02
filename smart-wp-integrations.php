@@ -144,9 +144,15 @@ function swi_ensure_background_jobs(): void {
 			wp_schedule_event( time() + 60, $schedule, $hook );
 		}
 
-		// Action Scheduler varu
-		if ( $as && ! as_has_scheduled_action( 'swi_job_backup', [ $hook ], 'smart-wp-integrations' ) ) {
-			as_schedule_recurring_action( time() + $interval, $interval, 'swi_job_backup', [ $hook ], 'smart-wp-integrations' );
+		// Action Scheduler varu — sama isetervendus: liiga kaugel tulevikus (kella nihe) → ajasta ümber
+		if ( $as ) {
+			$as_next = function_exists( 'as_next_scheduled_action' ) ? as_next_scheduled_action( 'swi_job_backup', [ $hook ], 'smart-wp-integrations' ) : null;
+			if ( is_int( $as_next ) && $as_next > time() + 2 * $interval ) {
+				as_unschedule_all_actions( 'swi_job_backup', [ $hook ], 'smart-wp-integrations' );
+			}
+			if ( ! as_has_scheduled_action( 'swi_job_backup', [ $hook ], 'smart-wp-integrations' ) ) {
+				as_schedule_recurring_action( time() + $interval, $interval, 'swi_job_backup', [ $hook ], 'smart-wp-integrations' );
+			}
 		}
 	}
 }
