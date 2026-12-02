@@ -100,6 +100,12 @@ class My_Simple_Ajax_Plugin {
         // Admin-teade: tellimused, mida ei õnnestunud Meritisse saata (nagu Smart Accountsil)
         add_action( 'admin_notices', [ $this, 'show_failed_notice' ] );
 
+        // Merit välja/sisse: väljas olles tehtud tellimusi sisse lülitamisel automaatselt ei saadeta,
+        // admin-teade pakub need üle vaadata (poepidaja võis arved vahepeal käsitsi sisestada).
+        add_action( 'update_option_smart_wp_integtaion_enable', [ $this, 'on_enable_toggled' ], 10, 2 );
+        add_action( 'admin_notices', [ $this, 'show_paused_notice' ] );
+        add_action( 'admin_init', [ $this, 'dismiss_paused_notice' ] );
+
         // Laoseisu sünkroonimine Meritist (seade: Laod → Laoseisu sünkroonimine), iga tund
         add_action( 'wp_ajax_swi_merit_sync_stock', [ $this, 'handle_sync_stock' ] );
         add_action( 'swi_merit_stock_cron', [ $this, 'sync_stock_from_merit' ] );
@@ -1861,6 +1867,93 @@ class My_Simple_Ajax_Plugin {
             . count( $ids ) . ' tellimust ei saanud saata. Paranda põhjus ja saada uuesti (tellimuse Meriti kastist, massilise toiminguga või '
             . '<a href="' . esc_url( $url ) . '">Merit Aktiva → Üldseaded → Sünkroniseerimine</a>).</p>'
             . '<ul style="margin:0 0 8px 18px;list-style:disc;">' . implode( '', $items ) . $more . '</ul></div>';
+    }
+
+    /**
+     * Merit Aktiva lülitati välja või sisse.
+     * Välja: jätame meelde, millal. Sisse: saatmata tellimuste kontroll algab nüüdsest (vahepeal
+     * tehtud tellimusi automaatselt ei saadeta) ja vahemik salvestatakse admin-teate jaoks.
+     */
+    public function on_enable_toggled( $old, $new ): void {
+        $now = time();
+        if ( $old === 'yes' && $new !== 'yes' ) {
+            update_option( 'swi_merit_disabled_at', $now, false );
+            return;
+        }
+        if ( $old !== 'yes' && $new === 'yes' ) {
+            $from = (int) get_option( 'swi_merit_disabled_at', 0 );
+            update_option( 'swi_merit_sweep_since', $now, false );
+            delete_option( 'swi_merit_disabled_at' );
+            if ( $from ) {
+                $prev = get_option( 'swi_merit_paused_range' );
+                // Kui eelmine vahemik on veel üle vaatamata, laiendame seda
+                if ( is_array( $prev ) && ! empty( $prev[0] ) ) {
+                    $from = min( $from, (int) $prev[0] );
+                }
+                update_option( 'swi_merit_paused_range', [ $from, $now ], false );
+            }
+        }
+    }
+
+    /** Saatmata tellimused, mis loodi ajal, kui Merit Aktiva oli väljas. */
+    private function paused_order_ids(): array {
+        $range = get_option( 'swi_merit_paused_range' );
+        if ( ! is_array( $range ) || empty( $range[0] ) || empty( $range[1] ) ) {
+            return [];
+        }
+        return wc_get_orders( [ 'type' => 'shop_order',
+            'limit'        => 100,
+            'return'       => 'ids',
+            'status'       => array_keys( wc_get_order_statuses() ),
+            'date_created' => (int) $range[0] . '...' . (int) $range[1],
+            'meta_query'   => [
+                'relation' => 'AND',
+                [ 'key' => '_swi_sent_merit', 'compare' => 'NOT EXISTS' ],
+                [ 'key' => '_swi_merit_deleted', 'compare' => 'NOT EXISTS' ],
+            ],
+        ] );
+    }
+
+    public function show_paused_notice(): void {
+        if ( ! current_user_can( 'manage_woocommerce' ) || get_option( 'smart_wp_integtaion_enable' ) !== 'yes' ) {
+            return;
+        }
+        if ( ! get_option( 'swi_merit_paused_range' ) ) {
+            return;
+        }
+        $ids = $this->paused_order_ids();
+        if ( empty( $ids ) ) {
+            delete_option( 'swi_merit_paused_range' ); // kõik saadetud — teadet pole enam vaja
+            return;
+        }
+
+        $links = [];
+        foreach ( array_slice( $ids, 0, 10 ) as $id ) {
+            $order = wc_get_order( $id );
+            if ( $order ) {
+                $links[] = '<a href="' . esc_url( $order->get_edit_order_url() ) . '">#' . (int) $id . '</a>';
+            }
+        }
+        $more    = count( $ids ) > 10 ? ' … ja veel ' . ( count( $ids ) - 10 ) : '';
+        $sync    = admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' );
+        $dismiss = wp_nonce_url( add_query_arg( 'swi_merit_paused_dismiss', '1' ), 'swi_merit_paused_dismiss' );
+
+        echo '<div class="notice notice-warning"><p><strong>Merit Aktiva:</strong> '
+            . count( $ids ) . ' tellimust tehti ajal, kui Merit Aktiva oli välja lülitatud, ja neid automaatselt ei saadeta: '
+            . implode( ', ', $links ) . $more . '.</p><p>'
+            . 'Kui arveid pole Meritisse käsitsi sisestatud, saada need tellimuse Meriti kastist, massilise toiminguga või '
+            . '<a href="' . esc_url( $sync ) . '">Merit Aktiva → Üldseaded → Kontrolli sünkroniseerimist</a>. '
+            . '<a href="' . esc_url( $dismiss ) . '">Peida teade</a></p></div>';
+    }
+
+    public function dismiss_paused_notice(): void {
+        if ( empty( $_GET['swi_merit_paused_dismiss'] ) || ! current_user_can( 'manage_woocommerce' ) ) {
+            return;
+        }
+        check_admin_referer( 'swi_merit_paused_dismiss' );
+        delete_option( 'swi_merit_paused_range' );
+        wp_safe_redirect( remove_query_arg( [ 'swi_merit_paused_dismiss', '_wpnonce' ] ) );
+        exit;
     }
 
     public function show_bulk_action_notice(): void {
