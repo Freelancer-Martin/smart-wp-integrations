@@ -293,6 +293,10 @@ function swi_do_retry_failed_orders(): void {
 		$plugin_instance = new My_Simple_Ajax_Plugin();
 		$payload         = $plugin_instance->build_payload_for_order( $order );
 		if ( ! $payload ) {
+			// Koostamine ebaõnnestus (nt vaheserver ei vastanud kliendi otsingul) — loeme katseks,
+			// muidu prooviks korduskatse lõputult. Põhjus on juba tellimuse märkuses (fail_build).
+			$order->update_meta_data( '_swi_merit_retry_count', $count + 1 );
+			$order->save();
 			continue;
 		}
 

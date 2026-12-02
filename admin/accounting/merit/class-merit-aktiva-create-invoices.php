@@ -177,6 +177,22 @@ class My_Simple_Ajax_Plugin {
         return null;
     }
 
+    /**
+     * Kas viga on ajutine vaheserveri/võrgu viga (HTTP 5xx, ühendus puudub, timeout)?
+     * Tagastab lühikese inimloetava kokkuvõtte või null, kui tegu on andmeveaga.
+     */
+    private static function transient_error_summary( string $message ): ?string {
+        if ( preg_match( '/HTTP (5\d\d)/', $message, $m ) ) {
+            return 'Vaheserver ei vasta (HTTP ' . $m[1] . ')';
+        }
+        foreach ( [ 'cURL error', 'timed out', 'Connection refused', 'Could not resolve', 'Failed to connect', 'ERR_NGROK' ] as $needle ) {
+            if ( stripos( $message, $needle ) !== false ) {
+                return 'Vaheserveriga ei saa ühendust';
+            }
+        }
+        return null;
+    }
+
     /** Tellimuse lisaväli: uus võti '_billing_x', vana võti 'billing_x' (Standard Books jt). */
     private static function order_field( \WC_Order $order, string $key ): string {
         $v = $order->get_meta( '_billing_' . $key );
@@ -755,6 +771,15 @@ class My_Simple_Ajax_Plugin {
             try {
                 $customer_id = $this->resolve_private_customer_id( $order, $customer );
             } catch ( \Exception $e ) {
+                // Vaheserveri ühenduse viga on ajutine → korduskatse; andmeviga → tavaline viga
+                $transient = self::transient_error_summary( $e->getMessage() );
+                if ( $transient !== null ) {
+                    if ( ! $this->dry_run && ! $order->get_meta( '_swi_merit_retry' ) ) {
+                        $order->update_meta_data( '_swi_merit_retry', '1' );
+                        $order->save();
+                    }
+                    return $this->fail_build( $order, $transient . ' — proovitakse automaatselt uuesti.' );
+                }
                 return $this->fail_build( $order, 'Kliendi leidmine/loomine Meritis ebaõnnestus — ' . $e->getMessage() );
             }
             if ( $customer_id ) {
