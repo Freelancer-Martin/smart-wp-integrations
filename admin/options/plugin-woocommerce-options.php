@@ -1027,6 +1027,10 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 </table>
                             </div>
                             <div class="swi-card">
+                                <?php $this->render_toggle( 'swi_sb_new_inventory', 'Uued artiklid laoartiklitena', get_option( 'swi_sb_new_inventory' ) === 'yes' ); ?>
+                                <p style="margin:0;font-size:12px;color:#6b7280;">Kui SimplBooksis artiklit (toote SKU) veel pole, luuakse see laoarvestusega („Manage stock“) tootele <strong>laoartiklina</strong> valitud lattu; muud tooted, transport ja tasud teenusena. Vajab valitud ladu. ⚠ SimplBooks ei luba kasutusel oleva artikli tüüpi hiljem muuta — lülita sisse enne esimesi arveid.</p>
+                            </div>
+                            <div class="swi-card">
                                 <?php $this->render_toggle( 'swi_sb_stock_sync', 'Laoseisu sünkroonimine SimplBooksist', get_option( 'swi_sb_stock_sync' ) === 'yes' ); ?>
                                 <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Iga tunni järel uuendatakse laoarvestusega („Manage stock“) toodete laoseis valitud lao järgi. Toote SKU = SimplBooksi artikli kood; ainult SimplBooksi laoartiklid. Negatiivne laoseis → 0.</p>
                                 <p style="margin:0;">
@@ -3793,6 +3797,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_merit_stock_sync',
                 'swi_sb_pdf_email',
                 'swi_sb_stock_sync',
+                'swi_sb_new_inventory',
             ] as $field ) {
                 $val = sanitize_text_field( wp_unslash( $_POST[ $field ] ?? 'no' ) );
                 update_option( $field, $val === 'yes' ? 'yes' : 'no' );
@@ -3882,6 +3887,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_sb_pdf_email',
                 'swi_sb_warehouse_id',
                 'swi_sb_stock_sync',
+                'swi_sb_new_inventory',
                 'swi_smartaccounts_enable',
                 'swi_smartaccounts_license_key',
                 'swi_smartaccounts_crypto_key',

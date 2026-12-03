@@ -774,6 +774,7 @@ class SWI_Simplebooks_Create_Invoices {
             return $this->fail_build( $order, 'Kliendi nimi puudub — lisa tellimusele arve saaja nimi või ettevõtte nimi.', $dry );
         }
 
+        $new_as_inventory = get_option( 'swi_sb_new_inventory' ) === 'yes' && (int) get_option( 'swi_sb_warehouse_id', 0 ) > 0;
         $items = [];
         foreach ( $order->get_items() as $item ) {
             /** @var \WC_Order_Item_Product $item */
@@ -791,6 +792,8 @@ class SWI_Simplebooks_Create_Invoices {
                 'price_per_unit' => round( $net / $qty, 4 ),
                 'vat'            => self::line_vat_rate( $item, $net, $tax ),
                 'kind'           => 'goods',
+                // Uus artikkel luuakse laoartiklina, kui seade sees, ladu valitud ja tootel laoarvestus
+                'inventory'      => $new_as_inventory && $product && $product->managing_stock(),
                 '_net'           => $net,
                 '_tax'           => $tax,
             ];
