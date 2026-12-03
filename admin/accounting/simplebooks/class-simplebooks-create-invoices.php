@@ -59,6 +59,10 @@ class SWI_Simplebooks_Create_Invoices {
         add_action( 'wp_ajax_swi_sb_mark_paid',     [ $this, 'handle_mark_paid' ] );
         add_action( 'wp_ajax_swi_sb_create_credit', [ $this, 'handle_create_credit' ] );
         add_action( 'wp_ajax_swi_sb_get_pdf',       [ $this, 'handle_get_pdf' ] );
+        add_action( 'wp_ajax_swi_sb_load_warehouses', [ $this, 'handle_load_warehouses' ] );
+        add_action( 'wp_ajax_swi_sb_sync_stock',    [ $this, 'handle_sync_stock' ] );
+        // Laoseisu sünk iga tund (ajastus: swi_ensure_background_jobs() põhifailis)
+        add_action( 'swi_sb_stock_cron', [ $this, 'sync_stock' ] );
         // Arve PDF täidetud tellimuse e-kirjale (seade: Simplebooks → Üldseaded)
         add_filter( 'woocommerce_email_attachments', [ $this, 'attach_pdf' ], 10, 4 );
         add_filter( 'swi_sb_metabox_buttons',       [ $this, 'metabox_buttons' ], 10, 2 );
@@ -897,6 +901,7 @@ class SWI_Simplebooks_Create_Invoices {
         }
 
         return [
+            'warehouse_id' => (int) get_option( 'swi_sb_warehouse_id', 0 ) ?: null,
             'payment'    => $payment,
             'order_id'   => $order->get_id(),
             // Kord saadetud tellimus hoiab oma arve numbrit ka siis, kui eesliidet hiljem muudetakse
@@ -1179,6 +1184,68 @@ class SWI_Simplebooks_Create_Invoices {
         $attachments   = (array) $attachments;
         $attachments[] = $path;
         return $attachments;
+    }
+
+    /** AJAX: laadib SimplBooksi laod vahemällu (Laod paneel). */
+    public function handle_load_warehouses(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        }
+        $r = self::proxy( 'GET', 'warehouses' );
+        if ( ! $r['ok'] ) {
+            wp_send_json_error( [ 'error' => $r['error'] ] );
+        }
+        $list = [];
+        foreach ( (array) ( $r['data']['warehouses'] ?? [] ) as $w ) {
+            if ( ! empty( $w['id'] ) ) $list[ (int) $w['id'] ] = (string) $w['name'];
+        }
+        update_option( 'swi_sb_warehouses_cache', $list, false );
+        wp_send_json_success( [ 'count' => count( $list ) ] );
+    }
+
+    /** AJAX: "Sünkroniseeri laoseis kohe". */
+    public function handle_sync_stock(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        }
+        $res = $this->sync_stock();
+        if ( ! empty( $res['error'] ) ) {
+            wp_send_json_error( [ 'error' => $res['error'] ] );
+        }
+        wp_send_json_success( $res );
+    }
+
+    /**
+     * Uuendab WooCommerce'i laoseisu SimplBooksi valitud lao järgi: toote SKU = SimplBooksi artikli kood,
+     * ainult laoarvestusega ("Manage stock") tooted. Negatiivne laoseis → 0. Koodi, mida laos pole, ei puutu.
+     */
+    public function sync_stock(): array {
+        $wid = (int) get_option( 'swi_sb_warehouse_id', 0 );
+        if ( ! $wid ) {
+            return [ 'updated' => 0, 'checked' => 0, 'error' => 'Ladu valimata — Simplebooks → Laod.' ];
+        }
+        $r = self::proxy( 'GET', 'stock', [ 'warehouse_id' => $wid ], 60 );
+        if ( ! $r['ok'] ) {
+            update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . ' — viga: ' . $r['error'], false );
+            return [ 'updated' => 0, 'checked' => 0, 'error' => $r['error'] ];
+        }
+        $stock   = (array) ( $r['data']['stock'] ?? [] );
+        $updated = $checked = 0;
+        $products = wc_get_products( [ 'limit' => -1, 'type' => [ 'simple', 'variation' ], 'return' => 'objects' ] );
+        foreach ( $products as $product ) {
+            $sku = trim( (string) $product->get_sku() );
+            if ( ! $product->managing_stock() || $sku === '' || ! array_key_exists( $sku, $stock ) ) continue;
+            $checked++;
+            $qty = max( 0, (int) floor( (float) $stock[ $sku ] ) );
+            if ( (int) $product->get_stock_quantity() !== $qty ) {
+                wc_update_product_stock( $product, $qty, 'set' );
+                $updated++;
+            }
+        }
+        update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . " — laos " . count( $stock ) . " artiklit, kontrollitud {$checked}, uuendatud {$updated}", false );
+        return [ 'updated' => $updated, 'checked' => $checked, 'in_warehouse' => count( $stock ), 'error' => null ];
     }
 
     /** AJAX: "Loo kreeditarve" — viimasest krediteerimata refundist. */

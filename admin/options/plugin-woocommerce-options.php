@@ -911,6 +911,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         $sb_nav = [
                             ['key'=>'sb-general',  'icon'=>'⚙',  'label'=>'Üldseaded'],
                             ['key'=>'sb-payments', 'icon'=>'💳', 'label'=>'Maksed'],
+                            ['key'=>'sb-stock',    'icon'=>'📦', 'label'=>'Laod'],
                             ['key'=>'sb-history',  'icon'=>'📋', 'label'=>'Saatmise ajalugu'],
                             ['key'=>'sb-sync',     'icon'=>'🔄', 'label'=>'Sünkroniseerimine'],
                             ['key'=>'sb-tools',    'icon'=>'🔧', 'label'=>'Tööriistad'],
@@ -992,6 +993,48 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 </table>
                             </div>
                             <div class="swi-alert info">ℹ <div>Laekumine luuakse ainult tellimusele, millel on WooCommerce'is makse kuupäev (makstud). Sisse nõudmisega ja ülekandega tellimused jäävad tasumata, kuni märgid need käsitsi makstuks.</div></div>
+                        </div>
+
+                        <!-- ── Laod ── -->
+                        <?php
+                        $sb_wh      = (array) get_option( 'swi_sb_warehouses_cache', [] );
+                        $sb_wh_sel  = (string) get_option( 'swi_sb_warehouse_id', '' );
+                        $sb_last    = (string) get_option( 'swi_sb_stock_last_sync', '' );
+                        ?>
+                        <div class="swi-panel" id="swi-panel-sb-stock">
+                            <div class="swi-section-title">Simplebooks – Laod</div>
+                            <div class="swi-section-desc">Valitud ladu lisatakse laoartiklite arveridadele ja sealt loetakse e-poe laoseis.</div>
+                            <div class="swi-card">
+                                <p style="margin:0 0 12px;">
+                                    <button type="button" id="swi-sb-load-warehouses" class="button button-secondary">Lae SimplBooksi laod</button>
+                                    <span style="margin-left:8px;color:#6b7280;font-size:12px;"><?php echo $sb_wh ? count( $sb_wh ) . ' ladu laaditud' : 'Laod laadimata'; ?></span>
+                                </p>
+                                <table class="form-table">
+                                    <tr>
+                                        <th>Ladu</th>
+                                        <td>
+                                            <select name="swi_sb_warehouse_id" style="min-width:300px;">
+                                                <option value="">— ära kasuta ladu —</option>
+                                                <?php foreach ( $sb_wh as $wid => $wname ) : ?>
+                                                <option value="<?php echo esc_attr( $wid ); ?>" <?php selected( $sb_wh_sel, (string) $wid ); ?>><?php echo esc_html( $wname ); ?></option>
+                                                <?php endforeach; ?>
+                                                <?php if ( $sb_wh_sel !== '' && ! isset( $sb_wh[ $sb_wh_sel ] ) ) : ?>
+                                                <option value="<?php echo esc_attr( $sb_wh_sel ); ?>" selected>Ladu <?php echo esc_html( $sb_wh_sel ); ?></option>
+                                                <?php endif; ?>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="swi-card">
+                                <?php $this->render_toggle( 'swi_sb_stock_sync', 'Laoseisu sünkroonimine SimplBooksist', get_option( 'swi_sb_stock_sync' ) === 'yes' ); ?>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Iga tunni järel uuendatakse laoarvestusega („Manage stock“) toodete laoseis valitud lao järgi. Toote SKU = SimplBooksi artikli kood; ainult SimplBooksi laoartiklid. Negatiivne laoseis → 0.</p>
+                                <p style="margin:0;">
+                                    <button type="button" id="swi-sb-sync-stock" class="button button-secondary">Sünkroniseeri laoseis kohe</button>
+                                    <span id="swi-sb-stock-spinner" style="display:none;margin-left:8px;font-size:12px;color:#666;">Laen...</span>
+                                    <?php if ( $sb_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;">Viimati: <?php echo esc_html( $sb_last ); ?></span><?php endif; ?>
+                                </p>
+                            </div>
                         </div>
 
                         <!-- ── Saatmise ajalugu ── -->
@@ -3173,6 +3216,33 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                     });
                 }
 
+                // Simplebooks: ladude laadimine ja laoseisu sünk (Laod paneel)
+                var sbWhBtn = document.getElementById('swi-sb-load-warehouses');
+                if (sbWhBtn) {
+                    sbWhBtn.addEventListener('click', function() {
+                        sbWhBtn.disabled = true;
+                        jQuery.post(ajaxurl, { action: 'swi_sb_load_warehouses', security: MyAjax.nonce }, function(resp) {
+                            sbWhBtn.disabled = false;
+                            if (!resp.success) { swiNotify((resp.data && resp.data.error) || 'Ladude laadimine ebaõnnestus', 'error'); return; }
+                            swiNotify(resp.data.count + ' ladu laaditud.', 'ok');
+                            setTimeout(function() { window.location.reload(); }, 800);
+                        }).fail(function() { sbWhBtn.disabled = false; swiNotify('Serveri viga ladude laadimisel.', 'error'); });
+                    });
+                }
+                var sbStockBtn = document.getElementById('swi-sb-sync-stock');
+                if (sbStockBtn) {
+                    sbStockBtn.addEventListener('click', function() {
+                        var sp = document.getElementById('swi-sb-stock-spinner');
+                        sbStockBtn.disabled = true; if (sp) sp.style.display = 'inline';
+                        jQuery.post(ajaxurl, { action: 'swi_sb_sync_stock', security: MyAjax.nonce }, function(resp) {
+                            sbStockBtn.disabled = false; if (sp) sp.style.display = 'none';
+                            if (!resp.success) { swiNotify((resp.data && resp.data.error) || 'Laoseisu sünk ebaõnnestus', 'error'); return; }
+                            var d = resp.data;
+                            swiNotify('Laos ' + d.in_warehouse + ' artiklit, kontrollitud ' + d.checked + ', uuendatud ' + d.updated + '.', 'ok');
+                        }).fail(function() { sbStockBtn.disabled = false; if (sp) sp.style.display = 'none'; swiNotify('Serveri viga laoseisu sünkil.', 'error'); });
+                    });
+                }
+
                 // Feature 6: Arve eelvaade
                 var previewBtn = document.getElementById('swi-preview-btn');
                 if (previewBtn) {
@@ -3694,6 +3764,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_merit_tax_eu_reverse',
                 'swi_simplebooks_order_status',
                 'swi_sb_payment_account',
+                'swi_sb_warehouse_id',
                 'swi_smartaccounts_order_status',
                 'swi_erply_order_status',
             ] as $field ) {
@@ -3721,6 +3792,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_merit_pdf_email',
                 'swi_merit_stock_sync',
                 'swi_sb_pdf_email',
+                'swi_sb_stock_sync',
             ] as $field ) {
                 $val = sanitize_text_field( wp_unslash( $_POST[ $field ] ?? 'no' ) );
                 update_option( $field, $val === 'yes' ? 'yes' : 'no' );
@@ -3808,6 +3880,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_sb_payment_map',
                 'swi_sb_payment_account',
                 'swi_sb_pdf_email',
+                'swi_sb_warehouse_id',
+                'swi_sb_stock_sync',
                 'swi_smartaccounts_enable',
                 'swi_smartaccounts_license_key',
                 'swi_smartaccounts_crypto_key',
