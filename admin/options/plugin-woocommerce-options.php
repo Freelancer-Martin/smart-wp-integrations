@@ -3621,39 +3621,71 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 swiNotify('Kõik arved on Simplebooksiga sünkroniseeritud ✓', 'ok');
                                 return;
                             }
-                            var html = '<p style="margin:0 0 8px;"><span style="color:#b32d2e"><strong>' + missing.length + ' arvet</strong> puudub Simplebooksist</span></p>';
-                            html += '<table class="widefat striped" style="max-width:860px;"><thead><tr><th>Arve nr</th><th>Kuupäev</th><th>Summa</th><th>Saadetud</th><th></th></tr></thead><tbody>';
+                            var esc = function(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+                            var html = '<p style="margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;">'
+                                + '<span style="color:#b32d2e"><strong>' + missing.length + ' arvet</strong> puudub Simplebooksist</span>'
+                                + '<button type="button" class="button button-primary button-small" id="swi-sb-resend-all">Saada kõik puuduvad (' + missing.length + ')</button>'
+                                + '<span id="swi-sb-resend-progress" style="font-size:12px;color:#6b7280;"></span></p>';
+                            html += '<div style="overflow-x:auto;"><table class="widefat striped" style="max-width:860px;"><thead><tr><th>Arve nr</th><th>Kuupäev</th><th>Summa</th><th>Saadetud</th><th></th></tr></thead><tbody>';
                             missing.forEach(function(r) {
-                                html += '<tr><td><a href="post.php?post=' + r.order_id + '&action=edit" target="_blank">' + r.invoice_no + '</a></td>'
-                                    + '<td>' + r.date + '</td>'
+                                html += '<tr><td><a href="' + esc(r.edit_url) + '" target="_blank">' + esc(r.invoice_no) + '</a></td>'
+                                    + '<td>' + esc(r.date) + '</td>'
                                     + '<td>' + r.total + '</td>'
-                                    + '<td style="font-size:11px;color:#666">' + (r.meta_sent || '—') + '</td>'
-                                    + '<td><button type="button" class="button button-small swi-sb-resend-btn" data-id="' + r.order_id + '">Saada uuesti</button></td></tr>';
+                                    + '<td style="font-size:11px;color:#666">' + esc(r.meta_sent || '—') + '</td>'
+                                    + '<td><button type="button" class="button button-small swi-sb-resend-btn" data-id="' + esc(r.order_id) + '">Saada uuesti</button></td></tr>';
                             });
-                            html += '</tbody></table>';
+                            html += '</tbody></table></div>';
                             result.innerHTML = html;
-                            result.querySelectorAll('.swi-sb-resend-btn').forEach(function(b) {
-                                b.addEventListener('click', function() {
-                                    var orderId = this.getAttribute('data-id');
-                                    var row = this.closest('tr');
-                                    this.disabled = true; this.textContent = 'Saadan...';
-                                    var self = this;
-                                    jQuery.post(ajaxurl, {
-                                        action: 'swi_sb_sync_resend',
-                                        security: MyAjax.nonce,
-                                        order_id: orderId
-                                    }, function(r2) {
+
+                            // Ühe rea saatmine → Promise(true|false); tulemus/põhjus rea sees
+                            function sbResend(b) {
+                                return new Promise(function(done) {
+                                    var orderId = b.getAttribute('data-id');
+                                    var row = b.closest('tr');
+                                    b.disabled = true; b.textContent = 'Saadan...';
+                                    jQuery.post(ajaxurl, { action: 'swi_sb_sync_resend', security: MyAjax.nonce, order_id: orderId }, function(r2) {
                                         if (r2.success) {
                                             row.cells[3].innerHTML = '<span style="color:#0a6b23">✓ Saadetud</span>';
                                             row.cells[4].innerHTML = '';
-                                            swiNotify('Arve ' + orderId + ' edastatud Simplebooks\'i.', 'ok');
+                                            done(true);
                                         } else {
-                                            self.textContent = 'Saada uuesti'; self.disabled = false;
-                                            var msg = (r2.data && r2.data.error) ? r2.data.error : 'Tundmatu viga';
-                                            swiNotify('Viga: ' + msg, 'error');
+                                            b.textContent = 'Saada uuesti'; b.disabled = false;
+                                            row.cells[3].innerHTML = '<span style="color:#b32d2e">' + esc((r2.data && (r2.data.error || r2.data.message)) || 'Tundmatu viga') + '</span>';
+                                            done(false);
                                         }
+                                    }).fail(function() {
+                                        b.textContent = 'Saada uuesti'; b.disabled = false;
+                                        row.cells[3].innerHTML = '<span style="color:#b32d2e">Ühenduse viga</span>';
+                                        done(false);
                                     });
                                 });
+                            }
+                            result.querySelectorAll('.swi-sb-resend-btn').forEach(function(b) {
+                                b.addEventListener('click', function() {
+                                    sbResend(b).then(function(ok) {
+                                        swiNotify(ok ? 'Arve edastatud Simplebooks\'i.' : 'Saatmine ebaõnnestus — põhjus on tabelis.', ok ? 'ok' : 'error');
+                                    });
+                                });
+                            });
+                            // Saada kõik puuduvad: ükshaaval (SimplBooksi limiit 60/min), edenemine ja kokkuvõte
+                            var allBtn = document.getElementById('swi-sb-resend-all');
+                            allBtn.addEventListener('click', function() {
+                                var btns = Array.prototype.slice.call(result.querySelectorAll('.swi-sb-resend-btn:not([disabled])'));
+                                if (!btns.length) return;
+                                allBtn.disabled = true;
+                                var prog = document.getElementById('swi-sb-resend-progress');
+                                var ok = 0, fail = 0, i = 0;
+                                (function next() {
+                                    if (i >= btns.length) {
+                                        prog.textContent = 'Valmis: saadetud ' + ok + ', ebaõnnestus ' + fail + '.';
+                                        allBtn.disabled = fail === 0;
+                                        if (fail) allBtn.textContent = 'Proovi ebaõnnestunuid uuesti (' + fail + ')';
+                                        swiNotify('Simplebooks: saadetud ' + ok + ', ebaõnnestus ' + fail + '.', fail ? 'error' : 'ok');
+                                        return;
+                                    }
+                                    prog.textContent = 'Saadan ' + (i + 1) + ' / ' + btns.length + '…';
+                                    sbResend(btns[i++]).then(function(r) { r ? ok++ : fail++; setTimeout(next, 300); });
+                                })();
                             });
                         }).fail(function() {
                             sbSyncBtn.disabled = false;

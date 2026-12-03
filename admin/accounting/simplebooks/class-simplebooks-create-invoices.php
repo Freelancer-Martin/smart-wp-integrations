@@ -565,6 +565,7 @@ class SWI_Simplebooks_Create_Invoices {
             $inv_no = (string) ( $order->get_meta( '_swi_simplebooks_invoice_no' ) ?: $prefix . $order->get_id() );
             $rows[] = [
                 'order_id'   => $order->get_id(),
+                'edit_url'   => $order->get_edit_order_url(),
                 'invoice_no' => $inv_no,
                 'date'       => $order->get_date_created() ? $order->get_date_created()->date( 'd.m.Y' ) : '-',
                 'total'      => wc_price( $order->get_total() ),
