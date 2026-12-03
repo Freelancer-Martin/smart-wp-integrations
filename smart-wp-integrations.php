@@ -290,7 +290,7 @@ function swi_do_retry_failed_orders(): void {
 			continue;
 		}
 
-		$plugin_instance = new My_Simple_Ajax_Plugin();
+		$plugin_instance = My_Simple_Ajax_Plugin::instance();
 		$payload         = $plugin_instance->build_payload_for_order( $order );
 		if ( ! $payload ) {
 			// Koostamine ebaõnnestus (nt vaheserver ei vastanud kliendi otsingul) — loeme katseks,

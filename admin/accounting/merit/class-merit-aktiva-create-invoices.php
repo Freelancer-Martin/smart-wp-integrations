@@ -53,6 +53,16 @@ class My_Simple_Ajax_Plugin {
      * woocommerce_order_status_changed hook on see, mis käivitab automaatse saatmise
      * reaalajas, ilma et admin peaks midagi tegema.
      */
+    private static $instance = null;
+
+    /** Ühine objekt: hookid registreeritakse konstruktoris, seega teist objekti luua ei tohi (hookid topelt). */
+    public static function instance(): self {
+        if ( self::$instance === null ) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+
     public function __construct() {
         add_action( 'wp_enqueue_scripts',   [ $this, 'enqueue_scripts' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
@@ -2109,7 +2119,7 @@ class My_Simple_Ajax_Plugin {
 }
 
 // Instantseerib klassi kohe faili laadimisel — hookid registreeritakse konstruktoris
-$test = new My_Simple_Ajax_Plugin();
+My_Simple_Ajax_Plugin::instance();
 
 /**
  * Tõlgib tuntud Merit API veakoodid inimloetavaks eesti keelde.

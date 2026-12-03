@@ -3078,7 +3078,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             var guidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
                             var haveRates = {};
                             tbody.querySelectorAll('tr').forEach(function(tr) {
-                                var u = tr.querySelector('input[name$="[uuid]"]');
+                                var u = tr.querySelector('[name$="[uuid]"]');
                                 var r = tr.querySelector('input[name$="[rate]"]');
                                 if (!u || !u.value) return;
                                 if (!guidRe.test(u.value)) { tr.remove(); return; }
@@ -3086,8 +3086,21 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             });
                             // Üks rida määra kohta: ainult kohalikud aktiivsed maksud, eelistades standardkoodi ("24%")
                             var added = 0;
-                            vatcodes = vatcodes.filter(function(vc) { return vc.Id && !vc.NonActive && !vc.CountryId; })
-                                .sort(function(a, b) { return (b.Code === b.TaxPct + '%') - (a.Code === a.TaxPct + '%'); });
+                            var all = vatcodes.filter(function(vc) { return vc.Id && !vc.NonActive; });
+                            // Standardmaks eelistatud: kood "24%" ja nimi "24% käibemaks" (nt 0% puhul mitte "Kauba eksport…")
+                            var score = function(vc) { var p = vc.TaxPct + '%'; return (vc.Code === p ? 1 : 0) + ((vc.Name || '').toLowerCase().indexOf(p + ' käibemaks') === 0 ? 2 : 0); };
+                            vatcodes = all.filter(function(vc) { return !vc.CountryId; })
+                                .sort(function(a, b) { return score(b) - score(a); });
+                            var esc = function(t) { return String(t).replace(/[&<>"]/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+                            var optionsHtml = function(selId) {
+                                var h = '<option value="">— vali Meriti maks —</option>';
+                                all.slice().sort(function(a, b) { return (a.TaxPct - b.TaxPct) || String(a.Name).localeCompare(String(b.Name)); })
+                                    .forEach(function(vc) {
+                                        var label = (vc.Name || vc.Code || vc.Id) + ' — ' + parseFloat(vc.TaxPct) + '%';
+                                        h += '<option value="' + esc(vc.Id) + '" data-pct="' + esc(parseFloat(vc.TaxPct)) + '"' + (vc.Id === selId ? ' selected' : '') + '>' + esc(label) + '</option>';
+                                    });
+                                return h;
+                            };
                             vatcodes.forEach(function(vc) {
                                 var rate = parseFloat(vc.TaxPct);
                                 if (isNaN(rate) || haveRates[rate]) return;
@@ -3097,7 +3110,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 var tr = document.createElement('tr');
                                 tr.innerHTML =
                                     '<td><input type="number" name="'+taxKey+'['+uid+'][rate]" value="'+rate+'" style="width:70px" min="0" max="100"></td>'
-                                    + '<td><input type="text" name="'+taxKey+'['+uid+'][uuid]" value="'+uuid+'" style="width:100%" placeholder="Merit UUID"></td>'
+                                    + '<td><select name="'+taxKey+'['+uid+'][uuid]" class="swi-tax-uuid" style="width:100%">'+optionsHtml(uuid)+'</select></td>'
                                     + '<td><select name="'+taxKey+'['+uid+'][is_default]"><option value="">Ei</option><option value="yes">Jah</option></select></td>'
                                     + '<td><button type="button" onclick="this.closest(\'tr\').remove()" style="background:none;border:none;cursor:pointer;color:#b32d2e;font-size:16px" title="Kustuta">✕</button></td>';
                                 tbody.appendChild(tr);
@@ -3933,31 +3946,60 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'r9'  => [ 'rate' => '9',  'uuid' => '6b618baa-680b-4606-9ad9-eff0beb27344', 'is_default' => '' ],
                 'r0'  => [ 'rate' => '0',  'uuid' => '973a4395-665f-47a6-a5b6-5384dd24f8d0', 'is_default' => 'yes' ],
             ] );
-            echo '<p style="margin:0 0 8px;color:#666;font-size:12px;">Seo WooCommerce käibemaksumäär (%) Merit UUID-ga. Vaikimisi kasutatakse kui toote määr kaardistusest puudub.</p>';
-            echo '<table class="widefat" style="margin:0;"><thead><tr><th style="width:80px">Määr (%)</th><th>Merit VAT UUID</th><th style="width:90px">Vaikimisi?</th><th style="width:40px"></th></tr></thead><tbody>';
+            echo '<p style="margin:0 0 8px;color:#666;font-size:12px;">Seo WooCommerce käibemaksumäär (%) Meriti maksuga. Vaikimisi kasutatakse kui toote määr kaardistusest puudub. Maksude nimekiri tuleb Meritist ("Lae Merit maksumäärad").</p>';
+            echo '<table class="widefat" style="margin:0;"><thead><tr><th style="width:80px">Määr (%)</th><th>Meriti maks</th><th style="width:90px">Vaikimisi?</th><th style="width:40px"></th></tr></thead><tbody>';
             foreach ( $stored as $k => $row ) {
                 if ( str_starts_with( (string) $k, '_' ) ) continue;
                 $rk = esc_attr( $k );
                 printf(
-                    '<tr><td><input type="number" name="%1$s[%2$s][rate]" value="%3$s" style="width:70px" min="0" max="100"></td>'
-                    . '<td><input type="text" name="%1$s[%2$s][uuid]" value="%4$s" style="width:100%%" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></td>'
+                    '<tr><td><input type="number" name="%1$s[%2$s][rate]" value="%3$s" style="width:70px" min="0" max="100" step="0.1"></td>'
+                    . '<td><select name="%1$s[%2$s][uuid]" class="swi-tax-uuid" style="width:100%%">%4$s</select></td>'
                     . '<td><select name="%1$s[%2$s][is_default]"><option value="">Ei</option><option value="yes" %5$s>Jah</option></select></td>'
                     . '<td><button type="button" onclick="this.closest(\'tr\').remove()" style="background:none;border:none;cursor:pointer;color:#b32d2e;font-size:16px" title="Kustuta">✕</button></td></tr>',
                     esc_attr( $key ), $rk,
                     esc_attr( $row['rate'] ?? '' ),
-                    esc_attr( $row['uuid'] ?? '' ),
+                    $this->merit_tax_select_options( (string) ( $row['uuid'] ?? '' ) ),
                     selected( ( $row['is_default'] ?? '' ) === 'yes', true, false )
                 );
             }
             $new = uniqid( 'r_' );
             printf(
-                '<tr><td><input type="number" name="%1$s[%2$s][rate]" value="" style="width:70px" min="0" max="100" placeholder="nt 24"></td>'
-                . '<td><input type="text" name="%1$s[%2$s][uuid]" value="" style="width:100%%" placeholder="Merit UUID"></td>'
+                '<tr><td><input type="number" name="%1$s[%2$s][rate]" value="" style="width:70px" min="0" max="100" step="0.1" placeholder="nt 24"></td>'
+                . '<td><select name="%1$s[%2$s][uuid]" class="swi-tax-uuid" style="width:100%%">%3$s</select></td>'
                 . '<td><select name="%1$s[%2$s][is_default]"><option value="">Ei</option><option value="yes">Jah</option></select></td>'
                 . '<td></td></tr>',
-                esc_attr( $key ), esc_attr( $new )
+                esc_attr( $key ), esc_attr( $new ), $this->merit_tax_select_options( '' )
             );
             echo '</tbody></table>';
+            // Maksu valimisel täidetakse tühi määra lahter Meriti maksu protsendiga
+            echo '<script>document.addEventListener("change",function(e){var s=e.target;if(!s.classList||!s.classList.contains("swi-tax-uuid"))return;'
+                . 'var o=s.options[s.selectedIndex],r=s.closest("tr").querySelector("input[name$=\\"[rate]\\"]");'
+                . 'if(r&&r.value===""&&o&&o.dataset.pct!==undefined&&o.dataset.pct!=="")r.value=o.dataset.pct;});</script>';
+        }
+
+        /**
+         * Maksude kaardistuse rippmenüü valikud Meriti maksude vahemälust: "Nimi — 24%".
+         * Salvestatud UUID, mida nimekirjas pole, jääb alles märkega "(Meritist ei leitud)".
+         */
+        private function merit_tax_select_options( string $current ): string {
+            $html  = '<option value="">— vali Meriti maks —</option>';
+            $found = false;
+            $taxes = (array) get_option( 'swi_merit_taxes_cache', [] );
+            usort( $taxes, fn( $a, $b ) => [ (float) ( $a['TaxPct'] ?? 0 ), (string) ( $a['Name'] ?? '' ) ] <=> [ (float) ( $b['TaxPct'] ?? 0 ), (string) ( $b['Name'] ?? '' ) ] );
+            foreach ( $taxes as $t ) {
+                if ( empty( $t['Id'] ) ) continue;
+                $pct   = isset( $t['TaxPct'] ) ? rtrim( rtrim( number_format( (float) $t['TaxPct'], 2, '.', '' ), '0' ), '.' ) : '';
+                $label = ( $t['Name'] ?? '' ) !== '' ? $t['Name'] : ( $t['Code'] ?? $t['Id'] );
+                if ( ! empty( $t['CountryCode'] ) ) $label .= ' (' . $t['CountryCode'] . ')';
+                if ( $pct !== '' ) $label .= ' — ' . $pct . '%';
+                $sel    = strcasecmp( $t['Id'], $current ) === 0;
+                $found  = $found || $sel;
+                $html  .= '<option value="' . esc_attr( $t['Id'] ) . '" data-pct="' . esc_attr( $pct ) . '"' . ( $sel ? ' selected' : '' ) . '>' . esc_html( $label ) . '</option>';
+            }
+            if ( $current !== '' && ! $found ) {
+                $html .= '<option value="' . esc_attr( $current ) . '" selected>' . esc_html( $current ) . ' (Meritist ei leitud — vajuta "Lae Merit maksumäärad")</option>';
+            }
+            return $html;
         }
 
         public function field_shipping_map( $value ) {
