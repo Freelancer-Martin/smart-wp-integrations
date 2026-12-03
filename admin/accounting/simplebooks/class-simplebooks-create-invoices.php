@@ -60,6 +60,13 @@ class SWI_Simplebooks_Create_Invoices {
         add_action( 'wp_ajax_swi_sb_create_credit', [ $this, 'handle_create_credit' ] );
         add_action( 'wp_ajax_swi_sb_get_pdf',       [ $this, 'handle_get_pdf' ] );
         add_action( 'wp_ajax_swi_sb_load_warehouses', [ $this, 'handle_load_warehouses' ] );
+
+        // Massiline saatmine tellimuste nimekirjast (vana + HPOS), nagu Meritil
+        add_filter( 'bulk_actions-edit-shop_order', [ $this, 'add_bulk_action' ] );
+        add_filter( 'bulk_actions-woocommerce_page_wc-orders', [ $this, 'add_bulk_action' ] );
+        add_filter( 'handle_bulk_actions-edit-shop_order', [ $this, 'handle_list_bulk_action' ], 10, 3 );
+        add_filter( 'handle_bulk_actions-woocommerce_page_wc-orders', [ $this, 'handle_list_bulk_action' ], 10, 3 );
+        add_action( 'admin_notices', [ $this, 'show_list_bulk_notice' ] );
         add_action( 'wp_ajax_swi_sb_sync_stock',    [ $this, 'handle_sync_stock' ] );
         // Laoseisu sünk iga tund (ajastus: swi_ensure_background_jobs() põhifailis)
         add_action( 'swi_sb_stock_cron', [ $this, 'sync_stock' ] );
@@ -1187,6 +1194,56 @@ class SWI_Simplebooks_Create_Invoices {
         $attachments   = (array) $attachments;
         $attachments[] = $path;
         return $attachments;
+    }
+
+    public function add_bulk_action( $actions ) {
+        if ( get_option( 'swi_simplebooks_enable' ) === 'yes' ) {
+            $actions['swi_sb_send'] = 'Saada Simplebooksi';
+        }
+        return $actions;
+    }
+
+    /**
+     * Massiline saatmine tellimuste nimekirjast: juba saadetud jäetakse vahele (topeltkaitse),
+     * põhjused tellimuse märkustesse ja admin-teatesse (record_failure / fail_build).
+     */
+    public function handle_list_bulk_action( $redirect_url, $action, $ids ) {
+        if ( $action !== 'swi_sb_send' || ! current_user_can( 'manage_woocommerce' ) ) {
+            return $redirect_url;
+        }
+        $ok = $fail = $skip = 0;
+        foreach ( array_map( 'absint', (array) $ids ) as $order_id ) {
+            $order = wc_get_order( $order_id );
+            if ( ! $order ) continue;
+            if ( $order->get_meta( '_swi_sent_simplebooks' ) ) { $skip++; continue; }
+
+            $payload = $this->build_payload( $order );
+            if ( ! $payload ) { $fail++; continue; } // põhjus tellimuse märkuses (fail_build)
+
+            $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
+            if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
+                self::record_success( $order, $res, $payload, 'massiline saatmine' );
+                $ok++;
+            } else {
+                self::record_failure( $order, $res, 'massiline saatmine' );
+                $fail++;
+            }
+            usleep( 300000 ); // SimplBooksi limiit 60 päringut minutis
+        }
+        return add_query_arg( [ 'swi_sb_bulk' => $ok . '-' . $fail . '-' . $skip ], $redirect_url );
+    }
+
+    public function show_list_bulk_notice(): void {
+        if ( empty( $_GET['swi_sb_bulk'] ) ) {
+            return;
+        }
+        $parts = array_map( 'absint', explode( '-', sanitize_text_field( wp_unslash( $_GET['swi_sb_bulk'] ) ) ) );
+        [ $ok, $fail, $skip ] = array_pad( $parts, 3, 0 );
+        printf(
+            '<div class="notice %s is-dismissible"><p>Simplebooks: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s</p></div>',
+            esc_attr( $fail ? 'notice-warning' : 'notice-success' ), $ok, $fail, $skip,
+            $fail ? ' Põhjused leiad tellimuse märkustest.' : ''
+        );
     }
 
     /** AJAX: laadib SimplBooksi laod vahemällu (Laod paneel). */
