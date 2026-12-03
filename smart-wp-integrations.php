@@ -401,24 +401,10 @@ function swi_do_simplebooks_retry(): void {
 		$res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
 		if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-			$order->update_meta_data( '_swi_sent_simplebooks', current_time( 'mysql' ) );
-			$order->delete_meta_data( '_swi_simplebooks_send_error' );
-			$order->delete_meta_data( '_swi_simplebooks_retry' );
-			$order->delete_meta_data( '_swi_simplebooks_retry_count' );
-			$order->save();
-			$order->add_order_note( 'Simplebooks: arve edastatud automaatse uuesti saatmisega (katse ' . ( $count + 1 ) . ').' );
-			if ( function_exists( 'swi_sb_log_send_history' ) ) {
-				swi_sb_log_send_history( $order_id, 'ok', 'Automaatne uuesti saatmine õnnestus (katse ' . ( $count + 1 ) . ')' );
-			}
+			SWI_Simplebooks_Create_Invoices::record_success( $order, $res, $payload, 'korduskatse ' . ( $count + 1 ) );
 		} else {
-			$msg = $res['message'] ?? wp_json_encode( $res );
-			$order->update_meta_data( '_swi_simplebooks_retry_count', $count + 1 );
-			$order->update_meta_data( '_swi_simplebooks_send_error', mb_substr( (string) $msg, 0, 300 ) );
-			$order->save();
-			$order->add_order_note( 'Simplebooks: automaatne uuesti saatmine ebaõnnestus (katse ' . ( $count + 1 ) . ') — ' . $msg );
-			if ( function_exists( 'swi_sb_log_send_history' ) ) {
-				swi_sb_log_send_history( $order_id, 'error', 'Automaatne uuesti saatmine ebaõnnestus katse ' . ( $count + 1 ) . ': ' . $msg );
-			}
+			// Ajutine viga → järgmine katse; püsiv viga või 3. katse → veateade (admin-teade)
+			SWI_Simplebooks_Create_Invoices::record_failure( $order, $res, 'korduskatse' );
 		}
 	}
 }

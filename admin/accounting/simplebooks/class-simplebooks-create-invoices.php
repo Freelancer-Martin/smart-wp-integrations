@@ -64,6 +64,11 @@ class SWI_Simplebooks_Create_Invoices {
         // Admin notice kinni jäänud orderite kohta
         add_action( 'admin_notices', [ $this, 'show_stuck_notice' ] );
 
+        // Välja/sisse: väljas olles tehtud tellimusi sisse lülitamisel automaatselt ei saadeta (nagu Merit)
+        add_action( 'update_option_swi_simplebooks_enable', [ $this, 'on_enable_toggled' ], 10, 2 );
+        add_action( 'admin_notices', [ $this, 'show_paused_notice' ] );
+        add_action( 'admin_init', [ $this, 'dismiss_paused_notice' ] );
+
         // Cron: registreeri 10-minutiline intervall ja ajakava
         add_filter( 'cron_schedules', [ $this, 'add_cron_interval' ] );
         add_action( 'swi_sb_cron_send', [ $this, 'cron_send_orders' ] );
@@ -116,20 +121,9 @@ class SWI_Simplebooks_Create_Invoices {
 
             $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
             if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-                $order->update_meta_data( '_swi_sent_simplebooks', current_time( 'mysql' ) );
-            $order->delete_meta_data( '_swi_simplebooks_send_error' );
-                $order->delete_meta_data( '_swi_simplebooks_retry' );
-                $order->delete_meta_data( '_swi_simplebooks_retry_count' );
-                $order->save();
-                $order->add_order_note( 'Simplebooks: arve edastatud cron-iga.' );
-                swi_sb_log_send_history( $order->get_id(), 'ok', 'Cron: ' . ( $payload['number'] ?? '' ) );
+                self::record_success( $order, $res, $payload, 'cron' );
             } else {
-                $msg   = $this->humanize_error( $res );
-                $count = (int) $order->get_meta( '_swi_simplebooks_retry_count' ) + 1;
-                $order->update_meta_data( '_swi_simplebooks_retry', '1' );
-                $order->update_meta_data( '_swi_simplebooks_retry_count', $count );
-                $order->save();
-                swi_sb_log_send_history( $order->get_id(), 'error', 'Cron ebaõnnestus (katse ' . $count . '): ' . $msg );
+                self::record_failure( $order, $res, 'cron' );
             }
 
             usleep( 300000 );
@@ -282,6 +276,8 @@ class SWI_Simplebooks_Create_Invoices {
         $stuck = wc_get_orders( [
             'type'       => 'shop_order',
             'limit'      => 5,
+            // Tühistatud, ebaõnnestunud ja tagastatud tellimusi pole vaja saata
+            'status'     => array_diff( array_keys( wc_get_order_statuses() ), [ 'wc-cancelled', 'wc-failed', 'wc-refunded', 'wc-checkout-draft' ] ),
             'meta_query' => [
                 'relation' => 'AND',
                 [ 'key' => '_swi_sent_simplebooks', 'compare' => 'NOT EXISTS' ],
@@ -296,14 +292,79 @@ class SWI_Simplebooks_Create_Invoices {
 
         if ( empty( $stuck ) ) return;
 
-        $ids = implode( ', ', array_map( fn( $o ) => '#' . $o->get_id(), $stuck ) );
+        $items = [];
+        foreach ( $stuck as $o ) {
+            $why = (string) ( $o->get_meta( '_swi_simplebooks_build_error' ) ?: $o->get_meta( '_swi_simplebooks_send_error' ) ?: 'Automaatne uuesti saatmine ebaõnnestus 3 korda.' );
+            // Vanemad versioonid salvestasid vastuse toore JSON-ina
+            if ( str_starts_with( $why, '{' ) && is_array( $raw = json_decode( $why, true ) ) ) {
+                $why = self::humanize_error( $raw );
+            }
+            if ( mb_strlen( $why ) > 110 ) $why = mb_substr( $why, 0, 107 ) . '…';
+            $items[] = '<li><a href="' . esc_url( $o->get_edit_order_url() ) . '">#' . (int) $o->get_id() . '</a> — ' . esc_html( $why ) . '</li>';
+        }
         $url = admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' );
-        echo '<div class="notice notice-error is-dismissible"><p>'
-            . '<strong>Smart WP Integrations:</strong> '
-            . count( $stuck ) . ' Simplebooks arvet ei õnnestunud saata (3/3 katset läbi): '
-            . esc_html( $ids ) . '. '
-            . '<a href="' . esc_url( $url ) . '">Vaata Tööriistad paneeli →</a>'
-            . '</p></div>';
+        echo '<div class="notice notice-error"><p><strong>Simplebooks:</strong> '
+            . count( $stuck ) . ' tellimust ei saanud saata. Paranda põhjus ja saada uuesti (tellimuse kastist või '
+            . '<a href="' . esc_url( $url ) . '">Simplebooks → Tööriistad</a>).</p>'
+            . '<ul style="margin:0 0 8px 18px;list-style:disc;">' . implode( '', $items ) . '</ul></div>';
+    }
+
+    /** Simplebooks lülitati välja/sisse: sisse lülitamisel algab saatmata tellimuste kontroll nüüdsest. */
+    public function on_enable_toggled( $old, $new ): void {
+        $now = time();
+        if ( $old === 'yes' && $new !== 'yes' ) {
+            update_option( 'swi_sb_disabled_at', $now, false );
+            return;
+        }
+        if ( $old !== 'yes' && $new === 'yes' ) {
+            $from = (int) get_option( 'swi_sb_disabled_at', 0 );
+            update_option( 'swi_sb_sweep_since', $now, false );
+            delete_option( 'swi_sb_disabled_at' );
+            if ( $from ) {
+                $prev = get_option( 'swi_sb_paused_range' );
+                if ( is_array( $prev ) && ! empty( $prev[0] ) ) {
+                    $from = min( $from, (int) $prev[0] );
+                }
+                update_option( 'swi_sb_paused_range', [ $from, $now ], false );
+            }
+        }
+    }
+
+    public function show_paused_notice(): void {
+        if ( ! current_user_can( 'manage_woocommerce' ) || get_option( 'swi_simplebooks_enable' ) !== 'yes' ) return;
+        $range = get_option( 'swi_sb_paused_range' );
+        if ( ! is_array( $range ) || empty( $range[0] ) || empty( $range[1] ) ) return;
+
+        $ids = wc_get_orders( [ 'type' => 'shop_order',
+            'limit'        => 100,
+            'return'       => 'ids',
+            'status'       => array_diff( array_keys( wc_get_order_statuses() ), [ 'wc-cancelled', 'wc-failed', 'wc-refunded', 'wc-checkout-draft' ] ),
+            'date_created' => (int) $range[0] . '...' . (int) $range[1],
+            'meta_query'   => [ [ 'key' => '_swi_sent_simplebooks', 'compare' => 'NOT EXISTS' ] ],
+        ] );
+        if ( empty( $ids ) ) {
+            delete_option( 'swi_sb_paused_range' );
+            return;
+        }
+        $links = [];
+        foreach ( array_slice( $ids, 0, 10 ) as $id ) {
+            $o = wc_get_order( $id );
+            if ( $o ) $links[] = '<a href="' . esc_url( $o->get_edit_order_url() ) . '">#' . (int) $id . '</a>';
+        }
+        $more    = count( $ids ) > 10 ? ' … ja veel ' . ( count( $ids ) - 10 ) : '';
+        $dismiss = wp_nonce_url( add_query_arg( 'swi_sb_paused_dismiss', '1' ), 'swi_sb_paused_dismiss' );
+        echo '<div class="notice notice-warning"><p><strong>Simplebooks:</strong> '
+            . count( $ids ) . ' tellimust tehti ajal, kui Simplebooks oli välja lülitatud, ja neid automaatselt ei saadeta: '
+            . implode( ', ', $links ) . $more . '.</p><p>Kui arveid pole SimplBooksi käsitsi sisestatud, saada need tellimuse kastist või Simplebooks → Tööriistad. '
+            . '<a href="' . esc_url( $dismiss ) . '">Peida teade</a></p></div>';
+    }
+
+    public function dismiss_paused_notice(): void {
+        if ( empty( $_GET['swi_sb_paused_dismiss'] ) || ! current_user_can( 'manage_woocommerce' ) ) return;
+        check_admin_referer( 'swi_sb_paused_dismiss' );
+        delete_option( 'swi_sb_paused_range' );
+        wp_safe_redirect( remove_query_arg( [ 'swi_sb_paused_dismiss', '_wpnonce' ] ) );
+        exit;
     }
 
     /* ─── AJAX: meta-box order send ─── */
@@ -327,18 +388,10 @@ class SWI_Simplebooks_Create_Invoices {
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
         if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-            $order->update_meta_data( '_swi_sent_simplebooks', current_time( 'mysql' ) );
-            $order->delete_meta_data( '_swi_simplebooks_send_error' );
-            $order->delete_meta_data( '_swi_simplebooks_retry' );
-            $order->delete_meta_data( '_swi_simplebooks_retry_count' );
-            $order->save();
-            $order->add_order_note( 'Simplebooks: arve edastatud orderi lehelt.' );
-            swi_sb_log_send_history( $order_id, 'ok', 'Orderi leht: ' . $payload['number'] );
+            self::record_success( $order, $res, $payload, 'tellimuse lehelt' );
             wp_send_json_success( [ 'message' => $payload['number'] . ' edastatud.' ] );
         } else {
-            $msg = $this->humanize_error( $res );
-            swi_sb_log_send_history( $order_id, 'error', 'Orderi leht: ' . $msg );
-            wp_send_json_error( [ 'error' => $msg ] );
+            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, 'tellimuse lehelt' ) ] );
         }
     }
 
@@ -376,16 +429,10 @@ class SWI_Simplebooks_Create_Invoices {
             $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
             if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-                $order->update_meta_data( '_swi_sent_simplebooks', current_time( 'mysql' ) );
-            $order->delete_meta_data( '_swi_simplebooks_send_error' );
-                $order->save();
-                $order->add_order_note( 'Simplebooks: arve edastatud hulga sünkroniseerimisega.' );
-                swi_sb_log_send_history( $order->get_id(), 'ok', 'Hulga saatmine: ' . $payload['number'] );
+                self::record_success( $order, $res, $payload, 'hulga saatmine' );
                 $sent++;
             } else {
-                $msg = $this->humanize_error( $res );
-                swi_sb_log_send_history( $order->get_id(), 'error', 'Hulga saatmine ebaõnnestus: ' . $msg );
-                $errors[] = '#' . $order->get_id() . ': ' . $msg;
+                $errors[] = '#' . $order->get_id() . ': ' . self::record_failure( $order, $res, 'hulga saatmine' );
                 $failed++;
             }
         }
@@ -429,19 +476,10 @@ class SWI_Simplebooks_Create_Invoices {
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
         if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-            $order->update_meta_data( '_swi_sent_simplebooks', current_time( 'mysql' ) );
-            $order->delete_meta_data( '_swi_simplebooks_send_error' );
-            $order->save();
-            $order->add_order_note( 'Simplebooks: arve edastatud.' );
-            swi_sb_log_send_history( $order_id, 'ok', 'Arve edastatud: ' . ( $payload['number'] ?? '' ) );
+            self::record_success( $order, $res, $payload, 'automaatne' );
         } else {
-            $msg = $this->humanize_error( $res );
-            $order->add_order_note( 'Simplebooks: edastamine ebaõnnestus — ' . $msg );
             error_log( 'SWI Simplebooks auto-send failed order ' . $order_id . ': ' . wp_json_encode( $res ) );
-            $order->update_meta_data( '_swi_simplebooks_retry', '1' );
-            $order->update_meta_data( '_swi_simplebooks_retry_count', 0 );
-            $order->save();
-            swi_sb_log_send_history( $order_id, 'error', $msg );
+            self::record_failure( $order, $res, 'automaatne' );
         }
     }
 
@@ -497,7 +535,7 @@ class SWI_Simplebooks_Create_Invoices {
 
         $rows = [];
         foreach ( $orders as $order ) {
-            $inv_no = $prefix . $order->get_id();
+            $inv_no = (string) ( $order->get_meta( '_swi_simplebooks_invoice_no' ) ?: $prefix . $order->get_id() );
             $rows[] = [
                 'order_id'   => $order->get_id(),
                 'invoice_no' => $inv_no,
@@ -539,16 +577,10 @@ class SWI_Simplebooks_Create_Invoices {
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
         if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-            $order->update_meta_data( '_swi_sent_simplebooks', current_time( 'mysql' ) );
-            $order->delete_meta_data( '_swi_simplebooks_send_error' );
-            $order->save();
-            $order->add_order_note( 'Simplebooks: arve edastatud käsitsi (sync).' );
-            swi_sb_log_send_history( $order_id, 'ok', 'Käsitsi sünkroniseerimine: ' . $payload['number'] );
+            self::record_success( $order, $res, $payload, 'sünkroniseerimisest' );
             wp_send_json_success( [ 'message' => 'Arve ' . esc_html( $payload['number'] ) . ' edastatud.' ] );
         } else {
-            $msg = $this->humanize_error( $res );
-            swi_sb_log_send_history( $order_id, 'error', 'Sync uuesti saatmine ebaõnnestus: ' . $msg );
-            wp_send_json_error( [ 'error' => $msg ] );
+            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, 'sünkroniseerimisest' ) ] );
         }
     }
 
@@ -584,16 +616,10 @@ class SWI_Simplebooks_Create_Invoices {
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
         if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-            $order->update_meta_data( '_swi_sent_simplebooks', current_time( 'mysql' ) );
-            $order->delete_meta_data( '_swi_simplebooks_send_error' );
-            $order->save();
-            $order->add_order_note( 'Simplebooks: arve edastatud käsitsi tööriistad paneelist.' );
-            swi_sb_log_send_history( $order_id, 'ok', 'Käsitsi saatmine: ' . $payload['number'] );
+            self::record_success( $order, $res, $payload, 'Tööriistad' );
             wp_send_json_success( [ 'message' => 'Arve ' . esc_html( $payload['number'] ) . ' edastatud edukalt.' ] );
         } else {
-            $msg = $this->humanize_error( $res );
-            swi_sb_log_send_history( $order_id, 'error', 'Käsitsi saatmine ebaõnnestus: ' . $msg );
-            wp_send_json_error( [ 'error' => $msg ] );
+            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, 'Tööriistad' ) ] );
         }
     }
 
@@ -853,7 +879,8 @@ class SWI_Simplebooks_Create_Invoices {
 
         return [
             'order_id'   => $order->get_id(),
-            'number'     => $prefix . $order->get_id(),
+            // Kord saadetud tellimus hoiab oma arve numbrit ka siis, kui eesliidet hiljem muudetakse
+            'number'     => (string) ( $order->get_meta( '_swi_simplebooks_invoice_no' ) ?: $prefix . $order->get_id() ),
             'date'       => $date,
             'due'        => $due,
             'currency'   => $order->get_currency() ?: 'EUR',
@@ -870,36 +897,86 @@ class SWI_Simplebooks_Create_Invoices {
     /* ─── Private helpers ─── */
 
     /**
-     * Teisendab Simplebooks API veateate inimkeelseks eestikeelseks sõnumiks.
-     *
-     * @param array $res LocalApiClient vastus.
-     * @return string Inimkeelne veateade.
+     * Teisendab vaheserveri/SimplBooksi vastuse loetavaks veateateks. Vaheserver saadab juba
+     * eestikeelse teate (result.message); võrguvead ja ngroki HTML-vastused lühendatakse.
      */
-    private function humanize_error( array $res ): string {
-        $msg = $res['response']['result']['message']
-            ?? $res['response']['message']
-            ?? $res['message']
-            ?? '';
-
-        if ( ! $msg || $msg === 'Handler returned failure' ) {
-            $msg = $res['response']['result']['body'] ?? $msg;
+    public static function humanize_error( array $res ): string {
+        $msg = (string) ( $res['response']['result']['message'] ?? '' );
+        if ( $msg === '' ) {
+            $msg = (string) ( $res['response']['message'] ?? $res['message'] ?? '' );
         }
+        if ( $msg === 'Handler returned failure' ) {
+            $msg = '';
+        }
+        $transient = self::transient_summary( $res );
+        if ( $transient !== null && empty( $res['response']['result'] ) ) {
+            return $transient . ' — proovitakse automaatselt uuesti.';
+        }
+        if ( $msg === '' ) {
+            // Vanema vaheserveri vastus: ainult SimplBooksi HTTP staatus
+            $sb = (int) ( $res['response']['result']['status'] ?? 0 );
+            if ( $sb === 401 || $sb === 403 ) $msg = 'SimplBooksi API token on vale või aegunud, või API kasutajal pole õigusi.';
+            elseif ( $sb === 404 )            $msg = 'SimplBooksi konto ID (URL hash) on vale või konto/API kasutaja on kustutatud.';
+        }
+        return $msg !== '' ? $msg : 'Tundmatu viga SimplBooksi saatmisel (HTTP ' . ( $res['http_code'] ?? '?' ) . ').';
+    }
 
-        $map = [
-            'number already exists'   => 'Arve on Simplebooksis juba olemas (korduvnumber).',
-            'duplicate'               => 'Arve on Simplebooksis juba olemas (korduvnumber).',
-            'token'                   => 'Simplebooks API token on vigane või aegunud.',
-            'not found'               => 'Ressurssi ei leitud Simplebooksis.',
-            'Handler returned failure'=> 'Simplebooks keeldus arvet vastu võtmast.',
-            'missing'                 => 'Kohustuslik väli puudub Simplebooks payload-is.',
-        ];
-
-        foreach ( $map as $key => $friendly ) {
-            if ( stripos( (string) $msg, $key ) !== false ) {
-                return $friendly;
+    /** Ajutise vea lühikirjeldus (vaheserver maas, timeout, SimplBooksi 5xx/429) või null püsiva vea korral. */
+    public static function transient_summary( array $res ): ?string {
+        $result = $res['response']['result'] ?? null;
+        if ( is_array( $result ) ) {
+            return ! empty( $result['transient'] ) ? 'SimplBooks ajutiselt kättesaamatu' : null;
+        }
+        $code = (int) ( $res['http_code'] ?? 0 );
+        $text = (string) ( $res['message'] ?? '' ) . ' ' . (string) ( $res['raw'] ?? '' );
+        if ( $code >= 500 && empty( $res['response'] ) ) {
+            return 'Vaheserver ei vasta (HTTP ' . $code . ')';
+        }
+        foreach ( [ 'cURL error', 'timed out', 'Connection refused', 'Could not resolve', 'Failed to connect', 'ERR_NGROK', 'vigane JSON' ] as $needle ) {
+            if ( stripos( $text, $needle ) !== false ) {
+                return 'Vaheserveriga ei saa ühendust';
             }
         }
+        return null;
+    }
 
-        return $msg ?: 'Tundmatu viga Simplebooks API-lt.';
+    /** Saatmine õnnestus: märgid, arve number ja SimplBooksi arve ID tellimusele + märkus ja ajalugu. */
+    public static function record_success( \WC_Order $order, array $res, array $payload, string $how ): void {
+        $result = $res['response']['result'] ?? [];
+        $order->update_meta_data( '_swi_sent_simplebooks', current_time( 'mysql' ) );
+        $order->update_meta_data( '_swi_simplebooks_invoice_no', (string) ( $result['number'] ?? $payload['number'] ?? '' ) );
+        if ( ! empty( $result['invoice_id'] ) ) {
+            $order->update_meta_data( '_swi_simplebooks_invoice_id', (int) $result['invoice_id'] );
+        }
+        foreach ( [ '_swi_simplebooks_send_error', '_swi_simplebooks_build_error', '_swi_simplebooks_retry', '_swi_simplebooks_retry_count' ] as $k ) {
+            $order->delete_meta_data( $k );
+        }
+        $order->save();
+        $note = (string) ( $result['message'] ?? '' );
+        $order->add_order_note( 'Simplebooks: arve ' . ( $payload['number'] ?? '' ) . ' edastatud (' . $how . ')' . ( str_contains( $note, 'juba olemas' ) ? ' — oli SimplBooksis juba olemas' : '' ) . '.' );
+        swi_sb_log_send_history( $order->get_id(), 'ok', $how . ': ' . ( $payload['number'] ?? '' ) );
+    }
+
+    /**
+     * Saatmine ebaõnnestus: ajutine viga → korduskatse (kuni 3), püsiv viga → kohe veateade (admin-teade),
+     * sest sama andmetega uuesti proovimine ei aita. Tagastab loetava teate.
+     */
+    public static function record_failure( \WC_Order $order, array $res, string $how ): string {
+        $msg       = self::humanize_error( $res );
+        $transient = self::transient_summary( $res ) !== null;
+        $count     = (int) $order->get_meta( '_swi_simplebooks_retry_count' );
+        if ( $transient && $count < 3 ) {
+            $order->update_meta_data( '_swi_simplebooks_retry', '1' );
+            $order->update_meta_data( '_swi_simplebooks_retry_count', $count + 1 );
+            $order->delete_meta_data( '_swi_simplebooks_send_error' );
+        } else {
+            $order->delete_meta_data( '_swi_simplebooks_retry' );
+            $order->delete_meta_data( '_swi_simplebooks_retry_count' );
+            $order->update_meta_data( '_swi_simplebooks_send_error', mb_substr( $msg, 0, 300 ) );
+        }
+        $order->save();
+        $order->add_order_note( 'Simplebooks: edastamine ebaõnnestus (' . $how . ( $transient ? ', katse ' . ( $count + 1 ) : '' ) . ') — ' . $msg );
+        swi_sb_log_send_history( $order->get_id(), 'error', $how . ': ' . $msg );
+        return $msg;
     }
 }
