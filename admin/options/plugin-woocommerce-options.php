@@ -939,6 +939,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card">
                                 <?php $this->render_toggle('swi_simplebooks_enable', 'Luba Simplebooks', $sb_on); ?>
                                 <?php woocommerce_admin_fields($sb_s); ?>
+                                <?php $this->render_toggle('swi_sb_pdf_email', 'Arve PDF täidetud tellimuse e-kirjale', get_option('swi_sb_pdf_email') === 'yes'); ?>
                             </div>
                             <div class="swi-alert info">ℹ <div>Simplebooks ei vaja maksude kaardistust: iga rea KM määr tuleb WooCommerce'ist ja KM tüüp (nt „24% Sale of goods“, „0% EU sale“) valitakse SimplBooksi konto KM tüüpidest automaatselt.</div></div>
                         </div>
@@ -3719,6 +3720,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_merit_email_notify',
                 'swi_merit_pdf_email',
                 'swi_merit_stock_sync',
+                'swi_sb_pdf_email',
             ] as $field ) {
                 $val = sanitize_text_field( wp_unslash( $_POST[ $field ] ?? 'no' ) );
                 update_option( $field, $val === 'yes' ? 'yes' : 'no' );
@@ -3805,6 +3807,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_simplebooks_payment_days',
                 'swi_sb_payment_map',
                 'swi_sb_payment_account',
+                'swi_sb_pdf_email',
                 'swi_smartaccounts_enable',
                 'swi_smartaccounts_license_key',
                 'swi_smartaccounts_crypto_key',

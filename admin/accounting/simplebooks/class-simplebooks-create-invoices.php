@@ -58,6 +58,9 @@ class SWI_Simplebooks_Create_Invoices {
         add_action( 'wp_ajax_swi_sb_load_accounts', [ $this, 'handle_load_accounts' ] );
         add_action( 'wp_ajax_swi_sb_mark_paid',     [ $this, 'handle_mark_paid' ] );
         add_action( 'wp_ajax_swi_sb_create_credit', [ $this, 'handle_create_credit' ] );
+        add_action( 'wp_ajax_swi_sb_get_pdf',       [ $this, 'handle_get_pdf' ] );
+        // Arve PDF täidetud tellimuse e-kirjale (seade: Simplebooks → Üldseaded)
+        add_filter( 'woocommerce_email_attachments', [ $this, 'attach_pdf' ], 10, 4 );
         add_filter( 'swi_sb_metabox_buttons',       [ $this, 'metabox_buttons' ], 10, 2 );
 
         // Kolumn on kombineeritud — vt class-swi-order-column.php
@@ -1001,8 +1004,9 @@ class SWI_Simplebooks_Create_Invoices {
         wp_send_json_success( [ 'message' => $msg ] );
     }
 
-    /** Tellimuse kasti lisanupud: kreeditarve (kui on krediteerimata refund). */
+    /** Tellimuse kasti lisanupud: arve PDF, kreeditarve (kui on krediteerimata refund). */
     public function metabox_buttons( array $buttons, \WC_Order $order ): array {
+        $buttons[] = [ 'swi_sb_get_pdf', 'Laadi arve PDF', 'pdf' ];
         foreach ( $order->get_refunds() as $refund ) {
             if ( ! $refund->get_meta( '_swi_simplebooks_credit_sent' ) ) {
                 $buttons[] = [ 'swi_sb_create_credit', 'Loo kreeditarve (refund #' . $refund->get_id() . ')', 'confirm' ];
@@ -1103,6 +1107,78 @@ class SWI_Simplebooks_Create_Invoices {
             'items'      => $items,
             'payment'    => null,
         ] );
+    }
+
+    /** Arve PDF vaheserverist: ['content' => binaar, 'filename' => ...] või ['error' => ...]. */
+    private function fetch_pdf( \WC_Order $order ): array {
+        $prefix = get_option( 'swi_simplebooks_prefix', 'SB' );
+        $number = (string) ( $order->get_meta( '_swi_simplebooks_invoice_no' ) ?: $prefix . $order->get_id() );
+        $r = self::proxy( 'GET', 'invoice/pdf', array_filter( [
+            'invoice_id' => (int) $order->get_meta( '_swi_simplebooks_invoice_id' ) ?: null,
+            'number'     => $number,
+        ] ), 45 );
+        if ( ! $r['ok'] ) {
+            return [ 'error' => $r['error'] ];
+        }
+        $content = base64_decode( (string) ( $r['data']['pdf_base64'] ?? '' ), true );
+        if ( ! $content ) {
+            return [ 'error' => 'SimplBooks ei tagastanud PDF-i.' ];
+        }
+        return [ 'content' => $content, 'filename' => sanitize_file_name( (string) ( $r['data']['filename'] ?? '' ) ) ?: 'arve-' . $number . '.pdf' ];
+    }
+
+    /** AJAX: "Laadi arve PDF" tellimuse kastis. */
+    public function handle_get_pdf(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        }
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order || ! $order->get_meta( '_swi_sent_simplebooks' ) ) {
+            wp_send_json_error( [ 'error' => 'Arvet pole SimplBooksi saadetud.' ] );
+        }
+        $pdf = $this->fetch_pdf( $order );
+        if ( isset( $pdf['error'] ) ) {
+            wp_send_json_error( [ 'error' => $pdf['error'] ] );
+        }
+        wp_send_json_success( [ 'pdf_base64' => base64_encode( $pdf['content'] ), 'filename' => $pdf['filename'] ] );
+    }
+
+    /**
+     * Lisab SimplBooksi arve PDF-i kliendi "tellimus täidetud" e-kirjale (kui seade sees).
+     * Kui arvet pole veel saadetud, saadetakse see enne e-kirja.
+     */
+    public function attach_pdf( $attachments, $email_id, $order, $email = null ) {
+        if ( $email_id !== 'customer_completed_order' || ! ( $order instanceof \WC_Order ) ) {
+            return $attachments;
+        }
+        if ( get_option( 'swi_sb_pdf_email' ) !== 'yes' || get_option( 'swi_simplebooks_enable' ) !== 'yes' ) {
+            return $attachments;
+        }
+        if ( ! $order->get_meta( '_swi_sent_simplebooks' ) ) {
+            $this->auto_send_order( $order->get_id() );
+            $order = wc_get_order( $order->get_id() );
+            if ( ! $order || ! $order->get_meta( '_swi_sent_simplebooks' ) ) {
+                return $attachments;
+            }
+        }
+        $pdf = $this->fetch_pdf( $order );
+        if ( isset( $pdf['error'] ) ) {
+            $order->add_order_note( 'Simplebooks: arve PDF-i ei õnnestunud e-kirjale lisada — ' . $pdf['error'] );
+            return $attachments;
+        }
+        $dir = trailingslashit( get_temp_dir() ) . 'swi-sb-' . wp_generate_password( 12, false );
+        $path = $dir . '/' . $pdf['filename'];
+        if ( ! wp_mkdir_p( $dir ) || file_put_contents( $path, $pdf['content'] ) === false ) {
+            return $attachments;
+        }
+        register_shutdown_function( static function () use ( $path, $dir ) {
+            @unlink( $path );
+            @rmdir( $dir );
+        } );
+        $attachments   = (array) $attachments;
+        $attachments[] = $path;
+        return $attachments;
     }
 
     /** AJAX: "Loo kreeditarve" — viimasest krediteerimata refundist. */
