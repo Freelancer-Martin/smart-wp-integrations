@@ -1848,6 +1848,8 @@ class My_Simple_Ajax_Plugin {
         $ids = wc_get_orders( [ 'type' => 'shop_order',
             'limit'      => 50,
             'return'     => 'ids',
+            // Tühistatud, ebaõnnestunud ja tagastatud tellimusi pole vaja saata — nende pärast teadet ei näita
+            'status'     => array_diff( array_keys( wc_get_order_statuses() ), [ 'wc-cancelled', 'wc-failed', 'wc-refunded', 'wc-checkout-draft' ] ),
             'meta_query' => [
                 'relation' => 'AND',
                 [ 'key' => '_swi_sent_merit', 'compare' => 'NOT EXISTS' ],
