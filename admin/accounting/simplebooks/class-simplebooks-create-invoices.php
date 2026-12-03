@@ -83,7 +83,6 @@ class SWI_Simplebooks_Create_Invoices {
         add_action( 'admin_notices', [ $this, 'show_stuck_notice' ] );
 
         // Välja/sisse: väljas olles tehtud tellimusi sisse lülitamisel automaatselt ei saadeta (nagu Merit)
-        add_action( 'update_option_swi_simplebooks_enable', [ $this, 'on_enable_toggled' ], 10, 2 );
         add_action( 'admin_notices', [ $this, 'show_paused_notice' ] );
         add_action( 'admin_init', [ $this, 'dismiss_paused_notice' ] );
 
@@ -328,7 +327,7 @@ class SWI_Simplebooks_Create_Invoices {
     }
 
     /** Simplebooks lülitati välja/sisse: sisse lülitamisel algab saatmata tellimuste kontroll nüüdsest. */
-    public function on_enable_toggled( $old, $new ): void {
+    public static function on_enable_toggled( $old, $new ): void {
         $now = time();
         if ( $old === 'yes' && $new !== 'yes' ) {
             update_option( 'swi_sb_disabled_at', $now, false );
@@ -1439,3 +1438,7 @@ class SWI_Simplebooks_Create_Invoices {
         return $msg;
     }
 }
+
+// Välja/sisse lülitamise jälgija registreeritakse alati: klassi objekt luuakse ainult siis, kui Simplebooks
+// on lehe laadimisel sees — sisse lülitamise salvestusel poleks konstruktori hook'i veel olemas.
+add_action( 'update_option_swi_simplebooks_enable', [ 'SWI_Simplebooks_Create_Invoices', 'on_enable_toggled' ], 10, 2 );
