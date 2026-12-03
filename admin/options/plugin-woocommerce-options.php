@@ -44,7 +44,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
         private function s_server_url(): array {
             return [
                 [ 'type' => 'title', 'id' => 'swi_server' ],
-                [ 'name' => 'Vaheserveri URL', 'type' => 'text', 'id' => 'smart_wp_integration_server_url', 'default' => '', 'desc' => 'nt https://sinudomeen.ee — kehtib kõigile süsteemidele' ],
                 [ 'type' => 'sectionend', 'id' => 'swi_server' ],
             ];
         }
@@ -487,11 +486,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <span style="padding:4px 12px;border-radius:20px;font-size:12px;background:<?php echo $server_ok ? '#16a34a' : '#ef4444'; ?>;color:#fff;">● Server: <?php echo $server_ok ? 'OK' : 'Viga'; ?></span>
                                 <span style="padding:4px 12px;border-radius:20px;font-size:12px;background:#e5e7eb;color:#374151;">Viimane saatmine: <?php echo $last_send ? esc_html($last_send) : '—'; ?></span>
                             </div>
-                            <div class="swi-section-title">Vaheserveri ühendus</div>
-                            <div class="swi-section-desc">Kehtib kõigile süsteemidele. Kopeeri võtmed Laravel rakenduse litsentsi lehelt.</div>
-                            <div class="swi-card" style="margin-bottom:28px;">
-                                <?php woocommerce_admin_fields( $conn_s ); ?>
-                            </div>
                             <div class="swi-section-title">Merit Aktiva – Üldseaded</div>
                             <div class="swi-section-desc">Merit Aktiva API võtmed (API ID + API Key) seadista Laravel rakenduses jaotises <em>Litsentsid → Seadista → Merit Aktiva</em>.</div>
                             <div class="swi-card">
@@ -916,6 +910,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         <?php
                         $sb_nav = [
                             ['key'=>'sb-general',  'icon'=>'⚙',  'label'=>'Üldseaded'],
+                            ['key'=>'sb-payments', 'icon'=>'💳', 'label'=>'Maksed'],
                             ['key'=>'sb-history',  'icon'=>'📋', 'label'=>'Saatmise ajalugu'],
                             ['key'=>'sb-sync',     'icon'=>'🔄', 'label'=>'Sünkroniseerimine'],
                             ['key'=>'sb-tools',    'icon'=>'🔧', 'label'=>'Tööriistad'],
@@ -939,18 +934,63 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <?php if ($this->proxy_error) : ?>
                             <div class="swi-alert err">⚠ <div><strong>Vaheserver ei ole kättesaadav.</strong><br><?php echo esc_html($this->proxy_error); ?></div></div>
                             <?php endif; ?>
-                            <div class="swi-section-title">Vaheserveri ühendus</div>
-                            <div class="swi-section-desc">Kehtib kõigile süsteemidele. Kopeeri võtmed Laravel rakenduse litsentsi lehelt.</div>
-                            <div class="swi-card" style="margin-bottom:28px;">
-                                <?php woocommerce_admin_fields( $conn_s ); ?>
-                            </div>
                             <div class="swi-section-title">Simplebooks – Üldseaded</div>
                             <div class="swi-section-desc">Simplebooks API võti seadista Laravel rakenduses jaotises <em>Litsentsid → Seadista → Simplebooks</em>. Plugin edastab tellimused automaatselt vaheserveri kaudu.</div>
                             <div class="swi-card">
                                 <?php $this->render_toggle('swi_simplebooks_enable', 'Luba Simplebooks', $sb_on); ?>
                                 <?php woocommerce_admin_fields($sb_s); ?>
                             </div>
-                            <div class="swi-alert info">ℹ <div>Simplebooks ei vaja eraldi maksude kaardistust — käibemaks arvutatakse automaatselt iga toote rea pealt.</div></div>
+                            <div class="swi-alert info">ℹ <div>Simplebooks ei vaja maksude kaardistust: iga rea KM määr tuleb WooCommerce'ist ja KM tüüp (nt „24% Sale of goods“, „0% EU sale“) valitakse SimplBooksi konto KM tüüpidest automaatselt.</div></div>
+                        </div>
+
+                        <!-- ── Maksed ── -->
+                        <?php
+                        $sb_accounts = (array) get_option( 'swi_sb_accounts_cache', [] );
+                        $sb_pay_map  = (array) get_option( 'swi_sb_payment_map', [] );
+                        $sb_pay_def  = (string) get_option( 'swi_sb_payment_account', '' );
+                        $sb_gateways = function_exists( 'WC' ) && WC()->payment_gateways() ? WC()->payment_gateways()->payment_gateways() : [];
+                        $sb_acc_opts = function ( string $current, string $empty_label ) use ( $sb_accounts ) {
+                            $h = '<option value="">' . esc_html( $empty_label ) . '</option>';
+                            foreach ( $sb_accounts as $aid => $aname ) {
+                                $h .= '<option value="' . esc_attr( $aid ) . '"' . selected( (string) $current, (string) $aid, false ) . '>' . esc_html( $aname ) . '</option>';
+                            }
+                            if ( $current !== '' && ! isset( $sb_accounts[ $current ] ) ) {
+                                $h .= '<option value="' . esc_attr( $current ) . '" selected>Konto ' . esc_html( $current ) . ' (laadi kontod uuesti)</option>';
+                            }
+                            return $h;
+                        };
+                        ?>
+                        <div class="swi-panel" id="swi-panel-sb-payments">
+                            <div class="swi-section-title">Simplebooks – Maksed</div>
+                            <div class="swi-section-desc">Makstud tellimuse arvele registreeritakse SimplBooksis kohe laekumine (arve märgitakse tasutuks) — makseviisi järgi valitud pangakontole või kassasse.</div>
+                            <div class="swi-card">
+                                <p style="margin:0 0 12px;">
+                                    <button type="button" id="swi-sb-load-accounts" class="button button-secondary">Lae SimplBooksi pangakontod</button>
+                                    <span id="swi-sb-accounts-spinner" style="display:none;margin-left:8px;color:#6b7280;">Laen…</span>
+                                    <span style="margin-left:8px;color:#6b7280;font-size:12px;"><?php echo $sb_accounts ? count( $sb_accounts ) . ' kontot laaditud' : 'Kontod laadimata'; ?></span>
+                                </p>
+                                <table class="widefat" style="margin:0 0 16px;">
+                                    <thead><tr><th>WooCommerce makseviis</th><th>SimplBooksi konto</th></tr></thead>
+                                    <tbody>
+                                    <?php foreach ( $sb_gateways as $gw_id => $gw ) : ?>
+                                        <tr>
+                                            <td><?php echo esc_html( $gw->get_title() ?: $gw_id ); ?><br><code style="opacity:.55;font-size:.85em"><?php echo esc_html( $gw_id ); ?></code></td>
+                                            <td><select name="swi_sb_payment_map[<?php echo esc_attr( $gw_id ); ?>]" style="width:100%;"><?php echo $sb_acc_opts( (string) ( $sb_pay_map[ $gw_id ] ?? '' ), '— ära märgi makstuks —' ); ?></select></td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                                <table class="form-table">
+                                    <tr>
+                                        <th>„Märgi makstuks“ konto</th>
+                                        <td>
+                                            <select name="swi_sb_payment_account" style="min-width:300px;"><?php echo $sb_acc_opts( $sb_pay_def, '— vali konto —' ); ?></select>
+                                            <span class="description">Kasutatakse tellimuse kasti nupul „Märgi makstuks SimplBooksis“, kui makseviis pole ülal seotud.</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="swi-alert info">ℹ <div>Laekumine luuakse ainult tellimusele, millel on WooCommerce'is makse kuupäev (makstud). Sisse nõudmisega ja ülekandega tellimused jäävad tasumata, kuni märgid need käsitsi makstuks.</div></div>
                         </div>
 
                         <!-- ── Saatmise ajalugu ── -->
@@ -1070,11 +1110,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <?php if ($this->proxy_error) : ?>
                             <div class="swi-alert err">⚠ <div><strong>Vaheserver ei ole kättesaadav.</strong><br><?php echo esc_html($this->proxy_error); ?></div></div>
                             <?php endif; ?>
-                            <div class="swi-section-title">Vaheserveri ühendus</div>
-                            <div class="swi-section-desc">Kehtib kõigile süsteemidele. Kopeeri võtmed Laravel rakenduse litsentsi lehelt.</div>
-                            <div class="swi-card" style="margin-bottom:28px;">
-                                <?php woocommerce_admin_fields( $conn_s ); ?>
-                            </div>
                             <div class="swi-section-title">Smart Accounts – Üldseaded</div>
                             <div class="swi-section-desc">Smart Accounts API võtmed seadista Laravel rakenduses jaotises <em>Litsentsid → Seadista → Smart Accounts</em>. Plugin edastab tellimused automaatselt vaheserveri kaudu.</div>
                             <div class="swi-card">
@@ -1389,11 +1424,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <?php if ($this->proxy_error) : ?>
                             <div class="swi-alert err">⚠ <div><strong>Vaheserver ei ole kättesaadav.</strong><br><?php echo esc_html($this->proxy_error); ?></div></div>
                             <?php endif; ?>
-                            <div class="swi-section-title">Vaheserveri ühendus</div>
-                            <div class="swi-section-desc">Kehtib kõigile süsteemidele.</div>
-                            <div class="swi-card" style="margin-bottom:28px;">
-                                <?php woocommerce_admin_fields( $conn_s ); ?>
-                            </div>
                             <div class="swi-section-title">Erply – Üldseaded</div>
                             <div class="swi-section-desc">Erply API URL, kasutajanimi ja parool seadistatakse Laravel rakenduses jaotises <em>Litsentsid → Seadista → Erply</em>.</div>
                             <div class="swi-card">
@@ -3124,6 +3154,24 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                     });
                 }
 
+                // Simplebooks: pangakontode laadimine (Maksed paneel)
+                var sbAccBtn = document.getElementById('swi-sb-load-accounts');
+                if (sbAccBtn) {
+                    sbAccBtn.addEventListener('click', function() {
+                        var sp = document.getElementById('swi-sb-accounts-spinner');
+                        sbAccBtn.disabled = true; if (sp) sp.style.display = 'inline';
+                        jQuery.post(ajaxurl, { action: 'swi_sb_load_accounts', security: MyAjax.nonce }, function(resp) {
+                            sbAccBtn.disabled = false; if (sp) sp.style.display = 'none';
+                            if (!resp.success) { swiNotify((resp.data && resp.data.error) || 'Kontode laadimine ebaõnnestus', 'error'); return; }
+                            swiNotify(resp.data.count + ' kontot laaditud.', 'ok');
+                            setTimeout(function() { window.location.reload(); }, 800);
+                        }).fail(function() {
+                            sbAccBtn.disabled = false; if (sp) sp.style.display = 'none';
+                            swiNotify('Serveri viga kontode laadimisel.', 'error');
+                        });
+                    });
+                }
+
                 // Feature 6: Arve eelvaade
                 var previewBtn = document.getElementById('swi-preview-btn');
                 if (previewBtn) {
@@ -3445,7 +3493,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
         public function save() {
             // Text / URL fields
             foreach ( [
-                'smart_wp_integration_server_url',
                 'smart_wp_integtaion_license_text',
                 'smart_wp_integtaion_crypto_text',
                 'smart_wp_integtaion_arve_eesliides',
@@ -3453,6 +3500,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_simplebooks_license_key',
                 'swi_simplebooks_crypto_key',
                 'swi_simplebooks_prefix',
+                'swi_simplebooks_payment_days',
                 'swi_smartaccounts_license_key',
                 'swi_smartaccounts_crypto_key',
                 'swi_smartaccounts_prefix',
@@ -3644,6 +3692,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_merit_tax_zero',
                 'swi_merit_tax_eu_reverse',
                 'swi_simplebooks_order_status',
+                'swi_sb_payment_account',
                 'swi_smartaccounts_order_status',
                 'swi_erply_order_status',
             ] as $field ) {
@@ -3673,6 +3722,16 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
             ] as $field ) {
                 $val = sanitize_text_field( wp_unslash( $_POST[ $field ] ?? 'no' ) );
                 update_option( $field, $val === 'yes' ? 'yes' : 'no' );
+            }
+
+            // Simplebooks: makseviis → SimplBooksi pangakonto/kassa
+            if ( isset( $_POST['swi_sb_payment_map'] ) && is_array( $_POST['swi_sb_payment_map'] ) ) {
+                $sb_map = [];
+                foreach ( wp_unslash( $_POST['swi_sb_payment_map'] ) as $gw => $acc ) {
+                    $gw = sanitize_key( $gw );
+                    if ( $gw !== '' && (int) $acc > 0 ) $sb_map[ $gw ] = (int) $acc;
+                }
+                update_option( 'swi_sb_payment_map', $sb_map );
             }
 
             // Feature 9: Kategooria → osakond kaardistus
@@ -3743,6 +3802,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_simplebooks_crypto_key',
                 'swi_simplebooks_order_status',
                 'swi_simplebooks_prefix',
+                'swi_simplebooks_payment_days',
+                'swi_sb_payment_map',
+                'swi_sb_payment_account',
                 'swi_smartaccounts_enable',
                 'swi_smartaccounts_license_key',
                 'swi_smartaccounts_crypto_key',
@@ -3776,7 +3838,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_smartpost_label_email',
                 'swi_smartpost_mobile_classic',
                 'swi_smartpost_prices',
-                'smart_wp_integration_server_url',
                 'swi_merit_email_notify',
                 'swi_category_dept_map',
                 'swi_merit_location_code',

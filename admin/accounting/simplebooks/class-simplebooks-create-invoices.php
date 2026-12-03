@@ -55,6 +55,8 @@ class SWI_Simplebooks_Create_Invoices {
         add_action( 'wp_ajax_swi_sb_clear_history', [ $this, 'handle_clear_history' ] );
         add_action( 'wp_ajax_swi_sb_bulk_send',     [ $this, 'handle_bulk_send' ] );
         add_action( 'wp_ajax_swi_sb_order_send',    [ $this, 'handle_order_send' ] );
+        add_action( 'wp_ajax_swi_sb_load_accounts', [ $this, 'handle_load_accounts' ] );
+        add_action( 'wp_ajax_swi_sb_mark_paid',     [ $this, 'handle_mark_paid' ] );
 
         // Kolumn on kombineeritud — vt class-swi-order-column.php
 
@@ -877,7 +879,20 @@ class SWI_Simplebooks_Create_Invoices {
         $deadline   = (int) get_option( 'swi_simplebooks_payment_days', 14 );
         $due        = date( 'Y-m-d', strtotime( '+' . $deadline . ' days', strtotime( $date ) ) );
 
+        // Makstud tellimus + makseviis seotud SimplBooksi kontoga → vaheserver registreerib arvele kohe laekumise
+        $payment    = null;
+        $pay_map    = (array) get_option( 'swi_sb_payment_map', [] );
+        $account_id = (int) ( $pay_map[ $order->get_payment_method() ] ?? 0 );
+        if ( $account_id > 0 && $order->get_date_paid() ) {
+            $payment = [
+                'account_id' => $account_id,
+                'date'       => $order->get_date_paid()->date( 'Y-m-d' ),
+                'sum'        => (float) $order->get_total(),
+            ];
+        }
+
         return [
+            'payment'    => $payment,
             'order_id'   => $order->get_id(),
             // Kord saadetud tellimus hoiab oma arve numbrit ka siis, kui eesliidet hiljem muudetakse
             'number'     => (string) ( $order->get_meta( '_swi_simplebooks_invoice_no' ) ?: $prefix . $order->get_id() ),
@@ -895,6 +910,94 @@ class SWI_Simplebooks_Create_Invoices {
     }
 
     /* ─── Private helpers ─── */
+
+    /**
+     * Päring vaheserveri Simplebooksi endpointile (litsentsi tokeniga).
+     * @return array ['ok' => bool, 'code' => int, 'data' => array, 'error' => string]
+     */
+    public static function proxy( string $method, string $path, array $body = [], int $timeout = 30 ): array {
+        $url  = rtrim( LocalApiClient::get_base_url_public(), '/' ) . '/api/simplebooks/' . ltrim( $path, '/' );
+        $args = [
+            'method'  => $method,
+            'timeout' => $timeout,
+            'headers' => [
+                'X-License-Token' => (string) get_option( 'swi_simplebooks_license_key', '' ),
+                'Accept'          => 'application/json',
+                'Content-Type'    => 'application/json',
+            ],
+        ];
+        if ( $method === 'GET' ) {
+            $url = add_query_arg( $body, $url );
+        } else {
+            $args['body'] = wp_json_encode( $body );
+        }
+        $resp = wp_remote_request( $url, $args );
+        if ( is_wp_error( $resp ) ) {
+            return [ 'ok' => false, 'code' => 0, 'data' => [], 'error' => 'Vaheserveriga ei saa ühendust: ' . $resp->get_error_message() ];
+        }
+        $code = (int) wp_remote_retrieve_response_code( $resp );
+        $data = json_decode( wp_remote_retrieve_body( $resp ), true );
+        if ( ! is_array( $data ) ) {
+            return [ 'ok' => false, 'code' => $code, 'data' => [], 'error' => 'Vaheserver ei vasta (HTTP ' . $code . ').' ];
+        }
+        $ok = $code >= 200 && $code < 300 && ( $data['ok'] ?? true );
+        return [ 'ok' => (bool) $ok, 'code' => $code, 'data' => $data, 'error' => $ok ? '' : (string) ( $data['error'] ?? $data['message'] ?? 'HTTP ' . $code ) ];
+    }
+
+    /** AJAX: laadib SimplBooksi pangakontod/kassad vahemällu (Maksed paneel). */
+    public function handle_load_accounts(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        }
+        $r = self::proxy( 'GET', 'bank-accounts' );
+        if ( ! $r['ok'] ) {
+            wp_send_json_error( [ 'error' => $r['error'] ] );
+        }
+        $accounts = [];
+        foreach ( (array) ( $r['data']['accounts'] ?? [] ) as $a ) {
+            if ( ! empty( $a['id'] ) ) {
+                $accounts[ (int) $a['id'] ] = (string) $a['name'];
+            }
+        }
+        update_option( 'swi_sb_accounts_cache', $accounts, false );
+        wp_send_json_success( [ 'count' => count( $accounts ) ] );
+    }
+
+    /** AJAX: "Märgi makstuks SimplBooksis" — laekumine arvele (konto: makseviisi kaardistus või vaikimisi konto). */
+    public function handle_mark_paid(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        }
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        if ( ! $order->get_meta( '_swi_sent_simplebooks' ) ) {
+            wp_send_json_error( [ 'error' => 'Arvet pole veel SimplBooksi saadetud.' ] );
+        }
+        $map        = (array) get_option( 'swi_sb_payment_map', [] );
+        $account_id = (int) ( $map[ $order->get_payment_method() ] ?? 0 ) ?: (int) get_option( 'swi_sb_payment_account', 0 );
+        if ( ! $account_id ) {
+            wp_send_json_error( [ 'error' => 'Vali Simplebooks → Maksed → „Märgi makstuks“ konto.' ] );
+        }
+        $prefix = get_option( 'swi_simplebooks_prefix', 'SB' );
+        $r = self::proxy( 'POST', 'payment', [
+            'invoice_id' => (int) $order->get_meta( '_swi_simplebooks_invoice_id' ),
+            'number'     => (string) ( $order->get_meta( '_swi_simplebooks_invoice_no' ) ?: $prefix . $order->get_id() ),
+            'account_id' => $account_id,
+            'date'       => $order->get_date_paid() ? $order->get_date_paid()->date( 'Y-m-d' ) : current_time( 'Y-m-d' ),
+        ] );
+        if ( ! $r['ok'] ) {
+            wp_send_json_error( [ 'error' => $r['error'] ] );
+        }
+        $msg = (string) ( $r['data']['message'] ?? 'Makse registreeritud.' );
+        if ( empty( $r['data']['already_paid'] ) ) {
+            $order->update_meta_data( '_swi_simplebooks_payment_sent', current_time( 'mysql' ) );
+            $order->save();
+            $order->add_order_note( 'Simplebooks: ' . $msg );
+        }
+        wp_send_json_success( [ 'message' => $msg ] );
+    }
 
     /**
      * Teisendab vaheserveri/SimplBooksi vastuse loetavaks veateateks. Vaheserver saadab juba
@@ -955,6 +1058,17 @@ class SWI_Simplebooks_Create_Invoices {
         $note = (string) ( $result['message'] ?? '' );
         $order->add_order_note( 'Simplebooks: arve ' . ( $payload['number'] ?? '' ) . ' edastatud (' . $how . ')' . ( str_contains( $note, 'juba olemas' ) ? ' — oli SimplBooksis juba olemas' : '' ) . '.' );
         swi_sb_log_send_history( $order->get_id(), 'ok', $how . ': ' . ( $payload['number'] ?? '' ) );
+
+        // Laekumine (makstud tellimus) — arve on igal juhul loodud, makse viga ainult märkusesse
+        if ( ! empty( $result['payment'] ) ) {
+            if ( ! empty( $result['payment']['success'] ) ) {
+                $order->update_meta_data( '_swi_simplebooks_payment_sent', current_time( 'mysql' ) );
+                $order->save();
+                $order->add_order_note( 'Simplebooks: ' . ( $result['payment']['message'] ?? 'makse registreeritud.' ) );
+            } else {
+                $order->add_order_note( 'Simplebooks: arve loodi, aga makset ei õnnestunud registreerida — ' . ( $result['payment']['message'] ?? '' ) . ' Kasuta tellimuse kastis „Märgi makstuks SimplBooksis“.' );
+            }
+        }
     }
 
     /**

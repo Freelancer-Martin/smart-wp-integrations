@@ -152,6 +152,31 @@ class SWI_Order_Metabox {
             </div>
             <?php endif; ?>
 
+            <?php
+            $sb_sent = $order->get_meta( '_swi_sent_simplebooks' );
+            if ( $sb_sent && isset( $this->services['simplebooks'] ) ) :
+                $sb_paid  = $order->get_meta( '_swi_simplebooks_payment_sent' );
+                $sb_nonce = wp_create_nonce( 'my_nonce' );
+                $sb_btns  = [
+                    [ 'swi_sb_mark_paid', $sb_paid ? '✓ Makse registreeritud (' . date( 'd.m.y', strtotime( $sb_paid ) ) . ') — kontrolli uuesti' : 'Märgi makstuks SimplBooksis', '' ],
+                ];
+                $sb_btns = apply_filters( 'swi_sb_metabox_buttons', $sb_btns, $order );
+            ?>
+            <div id="swi-mb-sb-actions" style="margin-top:8px;padding-top:8px;border-top:1px solid #f0f0f0;">
+                <div style="font-size:11px;color:#9ca3af;margin-bottom:4px;">Simplebooks<?php echo $order->get_meta( '_swi_simplebooks_invoice_no' ) ? ' · ' . esc_html( $order->get_meta( '_swi_simplebooks_invoice_no' ) ) : ''; ?></div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                    <?php foreach ( $sb_btns as [ $action, $label, $kind ] ) : ?>
+                    <button type="button" class="button swi-mb-sb-btn" style="height:26px;font-size:11px;"
+                            data-action="<?php echo esc_attr( $action ); ?>" data-kind="<?php echo esc_attr( $kind ); ?>"
+                            data-label="<?php echo esc_attr( $label ); ?>"
+                            data-id="<?php echo esc_attr( $order_id ); ?>" data-nonce="<?php echo esc_attr( $sb_nonce ); ?>">
+                        <?php echo esc_html( $label ); ?>
+                    </button>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endif; ?>
+
             <div id="swi-mb-msg" style="margin-top:6px;font-size:12px;min-height:16px;"></div>
         </div>
         <?php
@@ -172,6 +197,7 @@ class SWI_Order_Metabox {
             function swiToggleMeritActions() {
                 var selected = $('#swi-mb-service').val();
                 $('#swi-mb-merit-actions').toggle(selected === 'merit');
+                $('#swi-mb-sb-actions').toggle(selected === 'simplebooks');
             }
             swiToggleMeritActions();
             $('#swi-mb-service').on('change', swiToggleMeritActions);
@@ -209,12 +235,40 @@ class SWI_Order_Metabox {
                             row.append('<span style="color:#9ca3af;font-size:11px;">' + today + '</span>');
                         }
                     } else {
-                        var err = (r.data && r.data.message) ? r.data.message : 'Saatmine ebaõnnestus';
+                        var err = (r.data && (r.data.message || r.data.error)) || 'Saatmine ebaõnnestus';
                         msg.css('color','#dc2626').text('✗ ' + err);
                     }
                 }).fail(function(xhr){
                     btn.prop('disabled', false).text('Saada');
                     msg.css('color','#dc2626').text('✗ HTTP ' + xhr.status + ': ' + (xhr.responseText || 'Ühenduse viga').substring(0,120));
+                });
+            });
+
+            // Simplebooksi nupud (makse, kreeditarve, PDF): ühine käsitleja; kind=pdf → fail alla
+            $('.swi-mb-sb-btn').on('click', function(){
+                var btn = $(this), msg = $('#swi-mb-msg'), label = btn.data('label');
+                if (btn.data('kind') === 'confirm' && !window.confirm(label + '?')) return;
+                btn.prop('disabled', true).text('…');
+                msg.css('color','#6b7280').text('');
+                $.post(ajaxurl, { action: btn.data('action'), security: btn.data('nonce'), order_id: btn.data('id') }, function(r){
+                    btn.prop('disabled', false).text(label);
+                    if (!r.success) {
+                        msg.css('color','#dc2626').text('✗ ' + ((r.data && (r.data.error || r.data.message)) || 'Viga'));
+                        return;
+                    }
+                    if (btn.data('kind') === 'pdf' && r.data.pdf_base64) {
+                        var bin = atob(r.data.pdf_base64), arr = new Uint8Array(bin.length);
+                        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+                        var url = URL.createObjectURL(new Blob([arr], {type:'application/pdf'}));
+                        var a = document.createElement('a'); a.href = url; a.download = r.data.filename || 'arve.pdf';
+                        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+                        msg.css('color','#16a34a').text('✓ PDF alla laaditud');
+                        return;
+                    }
+                    msg.css('color','#16a34a').text('✓ ' + (r.data.message || 'Tehtud'));
+                }).fail(function(xhr){
+                    btn.prop('disabled', false).text(label);
+                    msg.css('color','#dc2626').text('✗ Ühenduse viga (HTTP ' + xhr.status + ')');
                 });
             });
 

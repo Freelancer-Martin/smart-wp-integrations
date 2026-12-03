@@ -38,6 +38,17 @@ if ( ! defined( 'WPINC' ) ) {
 define( 'SMART_WP_INTEGRATIONS_VERSION', '1.0.0' );
 
 /**
+ * Vaheserveri (Laravel) aadress — fikseeritud, seadete lehel seda muuta ei saa.
+ * Testimise ajal ainult see keskkond; vajadusel saab wp-config.php-s üle kirjutada:
+ * define( 'SWI_SERVER_URL', 'https://...' );
+ */
+if ( ! defined( 'SWI_SERVER_URL' ) ) {
+	define( 'SWI_SERVER_URL', 'https://hyphen-rematch-frequent.ngrok-free.dev' );
+}
+// Kõik moodulid loevad aadressi sellest seadest — tagasta alati fikseeritud aadress
+add_filter( 'pre_option_smart_wp_integration_server_url', static fn() => rtrim( SWI_SERVER_URL, '/' ) );
+
+/**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-smart-wp-integrations-activator.php
  */
