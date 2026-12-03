@@ -60,6 +60,12 @@ class SWI_Simplebooks_Create_Invoices {
         add_action( 'wp_ajax_swi_sb_create_credit', [ $this, 'handle_create_credit' ] );
         add_action( 'wp_ajax_swi_sb_get_pdf',       [ $this, 'handle_get_pdf' ] );
         add_action( 'wp_ajax_swi_sb_load_warehouses', [ $this, 'handle_load_warehouses' ] );
+        add_action( 'wp_ajax_swi_sb_load_vat_types', [ $this, 'handle_load_vat_types' ] );
+        add_action( 'wp_ajax_swi_sb_invoice_status', [ $this, 'handle_invoice_status' ] );
+        add_action( 'wp_ajax_swi_sb_delete_invoice', [ $this, 'handle_delete_invoice' ] );
+        // Toote SimplBooksi ladu (Product data → Inventory)
+        add_action( 'woocommerce_product_options_inventory_product_data', [ $this, 'render_product_warehouse_field' ] );
+        add_action( 'woocommerce_admin_process_product_object', [ $this, 'save_product_warehouse_field' ] );
 
         // Massiline saatmine tellimuste nimekirjast (vana + HPOS), nagu Meritil
         add_filter( 'bulk_actions-edit-shop_order', [ $this, 'add_bulk_action' ] );
@@ -127,6 +133,7 @@ class SWI_Simplebooks_Create_Invoices {
                 [ 'key' => '_swi_simplebooks_retry', 'compare' => 'NOT EXISTS' ],
                 [ 'key' => '_swi_simplebooks_send_error', 'compare' => 'NOT EXISTS' ],
                 [ 'key' => '_swi_simplebooks_build_error', 'compare' => 'NOT EXISTS' ], // andmeviga — admin-teade
+                [ 'key' => '_swi_simplebooks_deleted', 'compare' => 'NOT EXISTS' ],     // arve kustutati teadlikult
             ],
         ] );
 
@@ -484,6 +491,9 @@ class SWI_Simplebooks_Create_Invoices {
         if ( $order->get_meta( '_swi_sent_simplebooks' ) ) {
             return;
         }
+        if ( $order->get_meta( '_swi_simplebooks_deleted' ) ) {
+            return; // arve kustutati teadlikult SimplBooksist — ainult käsitsi uuesti
+        }
 
         $payload = $this->build_payload( $order );
         if ( ! $payload ) {
@@ -725,6 +735,63 @@ class SWI_Simplebooks_Create_Invoices {
         return 'WC-' . $pid . ( $vid ? '-' . $vid : '' );
     }
 
+    /** Toote kategooriad koos ülemkategooriatega (lähim enne). */
+    private static function product_category_chain( $product ): array {
+        if ( ! $product ) return [];
+        $pid  = $product->get_parent_id() ?: $product->get_id();
+        $ids  = [];
+        foreach ( (array) wc_get_product_term_ids( $pid, 'product_cat' ) as $tid ) {
+            $ids[] = (int) $tid;
+            foreach ( get_ancestors( (int) $tid, 'product_cat', 'taxonomy' ) as $anc ) {
+                $ids[] = (int) $anc;
+            }
+        }
+        return array_values( array_unique( $ids ) );
+    }
+
+    /** SimplBooksi ladu tootele: toode → põhitoode → kategooria (ka ülem) → vaikeladu. */
+    public static function resolve_warehouse( $product ): int {
+        $default = (int) get_option( 'swi_sb_warehouse_id', 0 );
+        if ( ! $product ) return $default;
+        $own = (int) $product->get_meta( '_swi_sb_warehouse_id' );
+        if ( $own ) return $own;
+        if ( $product->get_parent_id() ) {
+            $parent = wc_get_product( $product->get_parent_id() );
+            if ( $parent && ( $p = (int) $parent->get_meta( '_swi_sb_warehouse_id' ) ) ) return $p;
+        }
+        $map = (array) get_option( 'swi_sb_category_warehouse_map', [] );
+        foreach ( self::product_category_chain( $product ) as $tid ) {
+            if ( ! empty( $map[ $tid ] ) ) return (int) $map[ $tid ];
+        }
+        return $default;
+    }
+
+    /** Projekti kood tootele: kategooria (ka ülem) → vaikimisi projekt; transport/tasud vaikimisi. */
+    private static function resolve_project( $product ): string {
+        $map = (array) get_option( 'swi_sb_category_project_map', [] );
+        foreach ( self::product_category_chain( $product ) as $tid ) {
+            if ( ! empty( $map[ $tid ] ) ) return (string) $map[ $tid ];
+        }
+        return trim( (string) get_option( 'swi_sb_project_default', '' ) );
+    }
+
+    /** E-mail adminile (seade „E-mail teavitus ebaõnnestumisel“) — sama põhjuse kohta ainult üks kord. */
+    private static function notify_failure( \WC_Order $order, string $message ): void {
+        if ( get_option( 'swi_sb_email_notify' ) !== 'yes' ) return;
+        $hash = md5( $message );
+        if ( $order->get_meta( '_swi_simplebooks_notified' ) === $hash ) return;
+        $order->update_meta_data( '_swi_simplebooks_notified', $hash );
+        $order->save();
+        wp_mail(
+            get_option( 'admin_email' ),
+            'Simplebooks: arve saatmine ebaõnnestus #' . $order->get_id(),
+            'Tellimuse #' . $order->get_id() . ' arvet ei saadetud SimplBooksi.' . "\n\n"
+            . 'Põhjus: ' . $message . "\n\n"
+            . 'Tellimus: ' . $order->get_edit_order_url() . "\n"
+            . 'Seaded: ' . admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' )
+        );
+    }
+
     /**
      * Salvestab payloadi koostamise vea: tellimuse märkus + ajalugu (sama teadet ei korrata) ja tagastab null.
      */
@@ -738,6 +805,7 @@ class SWI_Simplebooks_Create_Invoices {
             $order->save();
             $order->add_order_note( 'Simplebooks: arvet ei saadetud — ' . $message );
             swi_sb_log_send_history( $order->get_id(), 'error', $message );
+            self::notify_failure( $order, $message );
         }
         return null;
     }
@@ -800,6 +868,8 @@ class SWI_Simplebooks_Create_Invoices {
                 'kind'           => 'goods',
                 // Uus artikkel luuakse laoartiklina, kui seade sees, ladu valitud ja tootel laoarvestus
                 'inventory'      => $new_as_inventory && $product && $product->managing_stock(),
+                'warehouse_id'   => self::resolve_warehouse( $product ) ?: null,
+                'projects'       => array_filter( [ self::resolve_project( $product ) ] ),
                 '_net'           => $net,
                 '_tax'           => $tax,
             ];
@@ -809,8 +879,12 @@ class SWI_Simplebooks_Create_Invoices {
             $net = (float) $ship->get_total();
             if ( $net == 0.0 ) continue;
             $tax     = (float) $ship->get_total_tax();
+            // Tarneviisi artikkel (Simplebooks → Tarne): "meetod:instants" või meetod, muidu TRANSPORT
+            $ship_map  = (array) get_option( 'swi_sb_shipping_map', [] );
+            $ship_code = (string) ( $ship_map[ $ship->get_method_id() . ':' . $ship->get_instance_id() ] ?? $ship_map[ $ship->get_method_id() ] ?? '' );
             $items[] = [
-                'article_id'     => 'TRANSPORT',
+                'projects'       => array_filter( [ self::resolve_project( null ) ] ),
+                'article_id'     => $ship_code !== '' ? $ship_code : 'TRANSPORT',
                 'name'           => $ship->get_name() ?: 'Transport',
                 'unit'           => 'tk',
                 'amount'         => 1,
@@ -828,6 +902,7 @@ class SWI_Simplebooks_Create_Invoices {
             if ( $net == 0.0 ) continue;
             $tax     = (float) $fee->get_total_tax();
             $items[] = [
+                'projects'       => array_filter( [ self::resolve_project( null ) ] ),
                 'article_id'     => 'FEE',
                 'name'           => $fee->get_name() ?: 'Tasu',
                 'unit'           => 'tk',
@@ -882,8 +957,13 @@ class SWI_Simplebooks_Create_Invoices {
             }
         }
 
+        // Riigi KM tüüp (Simplebooks → Riigid, nt OSS) — kõigile ridadele
+        $country_vat = (int) ( ( (array) get_option( 'swi_sb_country_vat_map', [] ) )[ $country ] ?? 0 );
         foreach ( $items as &$it ) {
             unset( $it['_net'], $it['_tax'] );
+            if ( $country_vat ) {
+                $it['vat_type_id'] = $country_vat;
+            }
         }
         unset( $it );
 
@@ -909,7 +989,15 @@ class SWI_Simplebooks_Create_Invoices {
             ];
         }
 
+        // Arve keel: seade või kliendi riigi järgi (Eesti → eesti, muu → inglise)
+        $lang = (string) get_option( 'swi_sb_language', 'et_EE' );
+        if ( $lang === 'auto' ) {
+            $lang = $country === 'EE' ? 'et_EE' : 'en_US';
+        }
+
         return [
+            'language'        => $lang ?: 'et_EE',
+            'additional_info' => (string) get_option( 'swi_sb_additional_info', '' ),
             'warehouse_id' => (int) get_option( 'swi_sb_warehouse_id', 0 ) ?: null,
             'payment'    => $payment,
             'order_id'   => $order->get_id(),
@@ -1020,6 +1108,7 @@ class SWI_Simplebooks_Create_Invoices {
 
     /** Tellimuse kasti lisanupud: arve PDF, kreeditarve (kui on krediteerimata refund). */
     public function metabox_buttons( array $buttons, \WC_Order $order ): array {
+        array_unshift( $buttons, [ 'swi_sb_invoice_status', 'Vaata SimplBooksi staatust', '' ] );
         $buttons[] = [ 'swi_sb_get_pdf', 'Laadi arve PDF', 'pdf' ];
         foreach ( $order->get_refunds() as $refund ) {
             if ( ! $refund->get_meta( '_swi_simplebooks_credit_sent' ) ) {
@@ -1027,6 +1116,7 @@ class SWI_Simplebooks_Create_Invoices {
                 break;
             }
         }
+        $buttons[] = [ 'swi_sb_delete_invoice', 'Kustuta SimplBooksi arve', 'danger' ];
         return $buttons;
     }
 
@@ -1245,6 +1335,91 @@ class SWI_Simplebooks_Create_Invoices {
         );
     }
 
+    /** Arve number/ID päringuteks. */
+    private static function invoice_ref( \WC_Order $order ): array {
+        $prefix = get_option( 'swi_simplebooks_prefix', 'SB' );
+        return array_filter( [
+            'invoice_id' => (int) $order->get_meta( '_swi_simplebooks_invoice_id' ) ?: null,
+            'number'     => (string) ( $order->get_meta( '_swi_simplebooks_invoice_no' ) ?: $prefix . $order->get_id() ),
+        ] );
+    }
+
+    /** AJAX: "Vaata SimplBooksi staatust" — ainult lugemine. */
+    public function handle_invoice_status(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        $r = self::proxy( 'GET', 'invoice/status', self::invoice_ref( $order ) );
+        if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
+        $d     = $r['data'];
+        $money = fn( $v ) => number_format( (float) $v, 2, ',', ' ' ) . ' €';
+        $state = $d['paid_date'] ? '✓ Tasutud ' . date_i18n( 'd.m.Y', strtotime( $d['paid_date'] ) )
+            : ( (float) $d['remnant'] < 0 ? 'Kreeditarve, tagastamata ' . $money( abs( $d['remnant'] ) ) : 'Tasumata, jääk ' . $money( $d['remnant'] ) );
+        wp_send_json_success( [ 'message' => 'Arve ' . $d['number'] . ' · ' . $money( $d['total'] ) . ' · ' . $state ] );
+    }
+
+    /** AJAX: "Kustuta SimplBooksi arve" — tellimus märgitakse, et seda automaatselt uuesti ei saadetaks. */
+    public function handle_delete_invoice(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order || ! $order->get_meta( '_swi_sent_simplebooks' ) ) wp_send_json_error( [ 'error' => 'Arvet pole SimplBooksi saadetud.' ] );
+        $ref = self::invoice_ref( $order );
+        $r   = self::proxy( 'POST', 'invoice/delete', $ref );
+        if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
+        foreach ( [ '_swi_sent_simplebooks', '_swi_simplebooks_invoice_id', '_swi_simplebooks_payment_sent', '_swi_simplebooks_retry', '_swi_simplebooks_retry_count' ] as $k ) {
+            $order->delete_meta_data( $k );
+        }
+        $order->update_meta_data( '_swi_simplebooks_deleted', current_time( 'mysql' ) );
+        $order->save();
+        $msg = 'Arve ' . $ref['number'] . ' kustutatud SimplBooksist. Automaatselt uuesti ei saadeta — vajadusel „Saada“ loob sama numbriga uue.';
+        $order->add_order_note( 'Simplebooks: ' . $msg );
+        swi_sb_log_send_history( $order->get_id(), 'ok', 'Kustutatud: ' . $ref['number'] );
+        wp_send_json_success( [ 'message' => $msg ] );
+    }
+
+    /** AJAX: laadib SimplBooksi müügi KM tüübid vahemällu (Riigid paneel). */
+    public function handle_load_vat_types(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        $r = self::proxy( 'GET', 'vat-types' );
+        if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
+        $list = [];
+        foreach ( (array) ( $r['data']['vat_types'] ?? [] ) as $t ) {
+            if ( ! empty( $t['id'] ) ) $list[ (int) $t['id'] ] = (string) $t['name'];
+        }
+        update_option( 'swi_sb_vat_types_cache', $list, false );
+        wp_send_json_success( [ 'count' => count( $list ) ] );
+    }
+
+    /** Tootelehe väli "SimplBooksi ladu" (Inventory). */
+    public function render_product_warehouse_field(): void {
+        global $product_object;
+        $wh = (array) get_option( 'swi_sb_warehouses_cache', [] );
+        if ( ! $wh ) return;
+        $options = [ '' => '— kategooria / vaikeladu —' ] + array_map( 'strval', $wh );
+        $value   = $product_object ? (string) $product_object->get_meta( '_swi_sb_warehouse_id' ) : '';
+        woocommerce_wp_select( [
+            'id'          => '_swi_sb_warehouse_id',
+            'label'       => 'SimplBooksi ladu',
+            'options'     => $options,
+            'value'       => $value,
+            'desc_tip'    => true,
+            'description' => 'Laoartikli arverea ladu ja laoseisu sünk. Tühi = kategooria või vaikeladu (Simplebooks → Laod).',
+        ] );
+    }
+
+    public function save_product_warehouse_field( $product ): void {
+        if ( ! isset( $_POST['_swi_sb_warehouse_id'] ) ) return;
+        $wid = absint( $_POST['_swi_sb_warehouse_id'] );
+        if ( $wid ) {
+            $product->update_meta_data( '_swi_sb_warehouse_id', $wid );
+        } else {
+            $product->delete_meta_data( '_swi_sb_warehouse_id' );
+        }
+    }
+
     /** AJAX: laadib SimplBooksi laod vahemällu (Laod paneel). */
     public function handle_load_warehouses(): void {
         check_ajax_referer( 'my_nonce', 'security' );
@@ -1281,21 +1456,25 @@ class SWI_Simplebooks_Create_Invoices {
      * ainult laoarvestusega ("Manage stock") tooted. Negatiivne laoseis → 0. Koodi, mida laos pole, ei puutu.
      */
     public function sync_stock(): array {
-        $wid = (int) get_option( 'swi_sb_warehouse_id', 0 );
-        if ( ! $wid ) {
-            return [ 'updated' => 0, 'checked' => 0, 'error' => 'Ladu valimata — Simplebooks → Laod.' ];
-        }
-        $r = self::proxy( 'GET', 'stock', [ 'warehouse_id' => $wid ], 60 );
-        if ( ! $r['ok'] ) {
-            update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . ' — viga: ' . $r['error'], false );
-            return [ 'updated' => 0, 'checked' => 0, 'error' => $r['error'] ];
-        }
-        $stock   = (array) ( $r['data']['stock'] ?? [] );
         $updated = $checked = 0;
+        $stocks  = [];   // ladu => [kood => kogus]
         $products = wc_get_products( [ 'limit' => -1, 'type' => [ 'simple', 'variation' ], 'return' => 'objects' ] );
         foreach ( $products as $product ) {
             $sku = trim( (string) $product->get_sku() );
-            if ( ! $product->managing_stock() || $sku === '' || ! array_key_exists( $sku, $stock ) ) continue;
+            if ( ! $product->managing_stock() || $sku === '' ) continue;
+            // Iga toode oma laost (toode → kategooria → vaikeladu)
+            $wid = self::resolve_warehouse( $product );
+            if ( ! $wid ) continue;
+            if ( ! isset( $stocks[ $wid ] ) ) {
+                $r = self::proxy( 'GET', 'stock', [ 'warehouse_id' => $wid ], 60 );
+                if ( ! $r['ok'] ) {
+                    update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . ' — viga: ' . $r['error'], false );
+                    return [ 'updated' => $updated, 'checked' => $checked, 'error' => $r['error'] ];
+                }
+                $stocks[ $wid ] = (array) ( $r['data']['stock'] ?? [] );
+            }
+            $stock = $stocks[ $wid ];
+            if ( ! array_key_exists( $sku, $stock ) ) continue;
             $checked++;
             $qty = max( 0, (int) floor( (float) $stock[ $sku ] ) );
             if ( (int) $product->get_stock_quantity() !== $qty ) {
@@ -1303,8 +1482,12 @@ class SWI_Simplebooks_Create_Invoices {
                 $updated++;
             }
         }
-        update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . " — laos " . count( $stock ) . " artiklit, kontrollitud {$checked}, uuendatud {$updated}", false );
-        return [ 'updated' => $updated, 'checked' => $checked, 'in_warehouse' => count( $stock ), 'error' => null ];
+        if ( ! $stocks && ! (int) get_option( 'swi_sb_warehouse_id', 0 ) ) {
+            return [ 'updated' => 0, 'checked' => 0, 'error' => 'Ladu valimata — Simplebooks → Laod.' ];
+        }
+        $in_wh = array_sum( array_map( 'count', $stocks ) );
+        update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . ' — ' . count( $stocks ) . " ladu, laos {$in_wh} artiklit, kontrollitud {$checked}, uuendatud {$updated}", false );
+        return [ 'updated' => $updated, 'checked' => $checked, 'in_warehouse' => $in_wh, 'error' => null ];
     }
 
     /** AJAX: "Loo kreeditarve" — viimasest krediteerimata refundist. */
@@ -1395,7 +1578,7 @@ class SWI_Simplebooks_Create_Invoices {
         if ( ! empty( $result['invoice_id'] ) ) {
             $order->update_meta_data( '_swi_simplebooks_invoice_id', (int) $result['invoice_id'] );
         }
-        foreach ( [ '_swi_simplebooks_send_error', '_swi_simplebooks_build_error', '_swi_simplebooks_retry', '_swi_simplebooks_retry_count' ] as $k ) {
+        foreach ( [ '_swi_simplebooks_send_error', '_swi_simplebooks_build_error', '_swi_simplebooks_retry', '_swi_simplebooks_retry_count', '_swi_simplebooks_deleted', '_swi_simplebooks_notified' ] as $k ) {
             $order->delete_meta_data( $k );
         }
         $order->save();
@@ -1431,8 +1614,12 @@ class SWI_Simplebooks_Create_Invoices {
             $order->delete_meta_data( '_swi_simplebooks_retry' );
             $order->delete_meta_data( '_swi_simplebooks_retry_count' );
             $order->update_meta_data( '_swi_simplebooks_send_error', mb_substr( $msg, 0, 300 ) );
+            $notify = true;
         }
         $order->save();
+        if ( ! empty( $notify ) ) {
+            self::notify_failure( $order, $msg );
+        }
         $order->add_order_note( 'Simplebooks: edastamine ebaõnnestus (' . $how . ( $transient ? ', katse ' . ( $count + 1 ) : '' ) . ') — ' . $msg );
         swi_sb_log_send_history( $order->get_id(), 'error', $how . ': ' . $msg );
         return $msg;

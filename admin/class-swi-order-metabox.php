@@ -166,7 +166,7 @@ class SWI_Order_Metabox {
                 <div style="font-size:11px;color:#9ca3af;margin-bottom:4px;">Simplebooks<?php echo $order->get_meta( '_swi_simplebooks_invoice_no' ) ? ' · ' . esc_html( $order->get_meta( '_swi_simplebooks_invoice_no' ) ) : ''; ?></div>
                 <div style="display:flex;flex-direction:column;gap:4px;">
                     <?php foreach ( $sb_btns as [ $action, $label, $kind ] ) : ?>
-                    <button type="button" class="button swi-mb-sb-btn" style="height:26px;font-size:11px;"
+                    <button type="button" class="button swi-mb-sb-btn" style="height:26px;font-size:11px;<?php echo $kind === 'danger' ? 'color:#dc2626;' : ''; ?>"
                             data-action="<?php echo esc_attr( $action ); ?>" data-kind="<?php echo esc_attr( $kind ); ?>"
                             data-label="<?php echo esc_attr( $label ); ?>"
                             data-id="<?php echo esc_attr( $order_id ); ?>" data-nonce="<?php echo esc_attr( $sb_nonce ); ?>">
@@ -248,6 +248,7 @@ class SWI_Order_Metabox {
             $('.swi-mb-sb-btn').on('click', function(){
                 var btn = $(this), msg = $('#swi-mb-msg'), label = btn.data('label');
                 if (btn.data('kind') === 'confirm' && !window.confirm(label + '?')) return;
+                if (btn.data('kind') === 'danger' && !window.confirm(label + '? Seda ei saa tagasi võtta.')) return;
                 btn.prop('disabled', true).text('…');
                 msg.css('color','#6b7280').text('');
                 $.post(ajaxurl, { action: btn.data('action'), security: btn.data('nonce'), order_id: btn.data('id') }, function(r){

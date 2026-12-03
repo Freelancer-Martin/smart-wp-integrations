@@ -403,6 +403,14 @@ function swi_do_simplebooks_retry(): void {
 			continue;
 		}
 
+		if ( $order->get_meta( '_swi_simplebooks_deleted' ) ) {
+			// Arve kustutati teadlikult — korduskatse ei saada uuesti
+			$order->delete_meta_data( '_swi_simplebooks_retry' );
+			$order->delete_meta_data( '_swi_simplebooks_retry_count' );
+			$order->save();
+			continue;
+		}
+
 		$payload = $handler->build_payload( $order );
 		if ( ! $payload ) {
 			// Andmeviga (põhjus tellimuse märkuses) — korduskatse ei aita, admin-teade näitab

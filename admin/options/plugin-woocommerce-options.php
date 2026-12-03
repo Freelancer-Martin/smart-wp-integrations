@@ -911,6 +911,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         $sb_nav = [
                             ['key'=>'sb-general',  'icon'=>'⚙',  'label'=>'Üldseaded'],
                             ['key'=>'sb-payments', 'icon'=>'💳', 'label'=>'Maksed'],
+                            ['key'=>'sb-shipping', 'icon'=>'🚚', 'label'=>'Tarne'],
+                            ['key'=>'sb-countries','icon'=>'🌍', 'label'=>'Riigid'],
+                            ['key'=>'sb-projects', 'icon'=>'🏷', 'label'=>'Projektid'],
                             ['key'=>'sb-stock',    'icon'=>'📦', 'label'=>'Laod'],
                             ['key'=>'sb-history',  'icon'=>'📋', 'label'=>'Saatmise ajalugu'],
                             ['key'=>'sb-sync',     'icon'=>'🔄', 'label'=>'Sünkroniseerimine'],
@@ -941,6 +944,28 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <?php $this->render_toggle('swi_simplebooks_enable', 'Luba Simplebooks', $sb_on); ?>
                                 <?php woocommerce_admin_fields($sb_s); ?>
                                 <?php $this->render_toggle('swi_sb_pdf_email', 'Arve PDF täidetud tellimuse e-kirjale', get_option('swi_sb_pdf_email') === 'yes'); ?>
+                                <?php $this->render_toggle('swi_sb_email_notify', 'E-mail teavitus ebaõnnestumisel', get_option('swi_sb_email_notify') === 'yes'); ?>
+                                <?php $sb_lang = (string) get_option( 'swi_sb_language', 'et_EE' ); $sb_info = (string) get_option( 'swi_sb_additional_info', '' ); ?>
+                                <table class="form-table">
+                                    <tr>
+                                        <th>Arve keel</th>
+                                        <td>
+                                            <select name="swi_sb_language">
+                                                <?php foreach ( [ 'et_EE' => 'Eesti', 'en_US' => 'Inglise', 'ru_RU' => 'Vene', 'fi_FI' => 'Soome', 'auto' => 'Kliendi riigi järgi (Eesti → eesti, muu → inglise)' ] as $lv => $ll ) : ?>
+                                                <option value="<?php echo esc_attr( $lv ); ?>" <?php selected( $sb_lang, $lv ); ?>><?php echo esc_html( $ll ); ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <span class="description">SimplBooksi arve ja PDF-i keel.</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Lisatekst arvel</th>
+                                        <td>
+                                            <textarea name="swi_sb_additional_info" rows="2" style="width:100%;max-width:520px;" placeholder="nt Täname ostu eest!"><?php echo esc_textarea( $sb_info ); ?></textarea>
+                                            <span class="description">Kuvatakse arve allosas. Tühi = lisateksti pole.</span>
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
                             <div class="swi-alert info">ℹ <div>Simplebooks ei vaja maksude kaardistust: iga rea KM määr tuleb WooCommerce'ist ja KM tüüp (nt „24% Sale of goods“, „0% EU sale“) valitakse SimplBooksi konto KM tüüpidest automaatselt.</div></div>
                         </div>
@@ -995,6 +1020,115 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-alert info">ℹ <div>Laekumine luuakse ainult tellimusele, millel on WooCommerce'is makse kuupäev (makstud). Sisse nõudmisega ja ülekandega tellimused jäävad tasumata, kuni märgid need käsitsi makstuks.</div></div>
                         </div>
 
+                        <!-- ── Tarne ── -->
+                        <?php
+                        $sb_ship_map = (array) get_option( 'swi_sb_shipping_map', [] );
+                        $sb_ship_rows = [];
+                        if ( class_exists( 'WC_Shipping_Zones' ) ) {
+                            $zones   = WC_Shipping_Zones::get_zones();
+                            $zones[] = [ 'zone_name' => 'Ülejäänud maailm', 'shipping_methods' => ( new WC_Shipping_Zone( 0 ) )->get_shipping_methods() ];
+                            foreach ( $zones as $z ) {
+                                foreach ( (array) ( $z['shipping_methods'] ?? [] ) as $m ) {
+                                    $sb_ship_rows[ $m->id . ':' . $m->instance_id ] = [ $z['zone_name'], $m->get_title() ?: $m->id, $m->id ];
+                                }
+                            }
+                        }
+                        ?>
+                        <div class="swi-panel" id="swi-panel-sb-shipping">
+                            <div class="swi-section-title">Simplebooks – Tarne</div>
+                            <div class="swi-section-desc">Igale tarneviisile oma SimplBooksi artikkel (teenus). Tühi = ühine artikkel TRANSPORT. Puuduv artikkel luuakse automaatselt.</div>
+                            <div class="swi-card">
+                                <?php if ( ! $sb_ship_rows ) : ?>
+                                <p style="margin:0;color:#6b7280;">Poes pole tarneviise seadistatud (WooCommerce → Settings → Shipping).</p>
+                                <?php else : ?>
+                                <table class="widefat">
+                                    <thead><tr><th>Tsoon</th><th>Tarneviis</th><th>SimplBooksi artikli kood</th></tr></thead>
+                                    <tbody>
+                                    <?php foreach ( $sb_ship_rows as $key => [ $zone, $title, $mid ] ) : ?>
+                                        <tr>
+                                            <td><?php echo esc_html( $zone ); ?></td>
+                                            <td><?php echo esc_html( $title ); ?><br><code style="opacity:.55;font-size:.85em"><?php echo esc_html( $key ); ?></code></td>
+                                            <td><input type="text" name="swi_sb_shipping_map[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $sb_ship_map[ $key ] ?? '' ); ?>" placeholder="TRANSPORT"></td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+
+                        <!-- ── Riigid (KM tüüp) ── -->
+                        <?php
+                        $sb_vt      = (array) get_option( 'swi_sb_vat_types_cache', [] );
+                        $sb_cvm     = (array) get_option( 'swi_sb_country_vat_map', [] );
+                        $sb_cc_list = function_exists( 'WC' ) ? WC()->countries->get_countries() : [];
+                        $sb_vt_sel  = function ( string $name, string $cur ) use ( $sb_vt ) {
+                            $h = '<select name="' . esc_attr( $name ) . '" style="width:100%;"><option value="">— automaatne —</option>';
+                            foreach ( $sb_vt as $id => $n ) $h .= '<option value="' . esc_attr( $id ) . '"' . selected( $cur, (string) $id, false ) . '>' . esc_html( $n ) . '</option>';
+                            if ( $cur !== '' && ! isset( $sb_vt[ $cur ] ) ) $h .= '<option value="' . esc_attr( $cur ) . '" selected>KM tüüp ' . esc_html( $cur ) . '</option>';
+                            return $h . '</select>';
+                        };
+                        $sb_cc_sel  = function ( string $name, string $cur ) use ( $sb_cc_list ) {
+                            $h = '<select name="' . esc_attr( $name ) . '" style="width:100%;"><option value="">— riik —</option>';
+                            foreach ( $sb_cc_list as $cc => $cn ) $h .= '<option value="' . esc_attr( $cc ) . '"' . selected( $cur, $cc, false ) . '>' . esc_html( $cn . ' (' . $cc . ')' ) . '</option>';
+                            return $h . '</select>';
+                        };
+                        ?>
+                        <div class="swi-panel" id="swi-panel-sb-countries">
+                            <div class="swi-section-title">Simplebooks – Riigid</div>
+                            <div class="swi-section-desc">Riigi tellimuse ridadele kindel SimplBooksi KM tüüp (nt OSS: „25,5% Soome“ — loo tüüp SimplBooksis). Kaardistamata riigid: KM tüüp valitakse määra järgi automaatselt.</div>
+                            <div class="swi-card">
+                                <p style="margin:0 0 12px;">
+                                    <button type="button" id="swi-sb-load-vat-types" class="button button-secondary">Lae SimplBooksi KM tüübid</button>
+                                    <span style="margin-left:8px;color:#6b7280;font-size:12px;"><?php echo $sb_vt ? count( $sb_vt ) . ' KM tüüpi laaditud' : 'KM tüübid laadimata'; ?></span>
+                                </p>
+                                <table class="widefat">
+                                    <thead><tr><th style="width:45%">Riik</th><th>KM tüüp</th></tr></thead>
+                                    <tbody>
+                                    <?php foreach ( $sb_cvm as $cc => $vt ) : ?>
+                                        <tr><td><?php echo $sb_cc_sel( 'swi_sb_cvm_cc[]', (string) $cc ); ?></td><td><?php echo $sb_vt_sel( 'swi_sb_cvm_vt[]', (string) $vt ); ?></td></tr>
+                                    <?php endforeach; ?>
+                                    <?php for ( $i = 0; $i < 2; $i++ ) : ?>
+                                        <tr><td><?php echo $sb_cc_sel( 'swi_sb_cvm_cc[]', '' ); ?></td><td><?php echo $sb_vt_sel( 'swi_sb_cvm_vt[]', '' ); ?></td></tr>
+                                    <?php endfor; ?>
+                                    </tbody>
+                                </table>
+                                <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Rea eemaldamiseks vali riigiks „— riik —“ ja salvesta. Pärast salvestamist tuleb juurde kaks tühja rida.</p>
+                            </div>
+                        </div>
+
+                        <!-- ── Projektid ── -->
+                        <?php
+                        $sb_cats    = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false ] );
+                        $sb_cpm     = (array) get_option( 'swi_sb_category_project_map', [] );
+                        $sb_cwm     = (array) get_option( 'swi_sb_category_warehouse_map', [] );
+                        ?>
+                        <div class="swi-panel" id="swi-panel-sb-projects">
+                            <div class="swi-section-title">Simplebooks – Projektid</div>
+                            <div class="swi-section-desc">Arveread seotakse SimplBooksi projektiga (kulukoht). Sisesta projekti kood täpselt nagu SimplBooksis. Tühi = projekti ei lisata.</div>
+                            <div class="swi-card">
+                                <table class="form-table">
+                                    <tr>
+                                        <th>Vaikimisi projekt</th>
+                                        <td><input type="text" name="swi_sb_project_default" value="<?php echo esc_attr( get_option( 'swi_sb_project_default', '' ) ); ?>" placeholder="nt EPOOD">
+                                        <span class="description">Kõigile ridadele (ka transport ja tasud), kui kategoorial pole oma projekti.</span></td>
+                                    </tr>
+                                </table>
+                                <?php if ( ! is_wp_error( $sb_cats ) && $sb_cats ) : ?>
+                                <table class="widefat" style="margin-top:12px;">
+                                    <thead><tr><th>Kategooria</th><th>Projekti kood</th></tr></thead>
+                                    <tbody>
+                                    <?php foreach ( $sb_cats as $cat ) : ?>
+                                        <tr><td><?php echo esc_html( $cat->parent ? '— ' . $cat->name : $cat->name ); ?></td>
+                                            <td><input type="text" name="swi_sb_category_project_map[<?php echo (int) $cat->term_id; ?>]" value="<?php echo esc_attr( $sb_cpm[ $cat->term_id ] ?? '' ); ?>"></td></tr>
+                                    <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                                <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Alamkategooria pärib ülemkategooria projekti.</p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+
                         <!-- ── Laod ── -->
                         <?php
                         $sb_wh      = (array) get_option( 'swi_sb_warehouses_cache', [] );
@@ -1026,6 +1160,24 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                     </tr>
                                 </table>
                             </div>
+                            <?php if ( $sb_wh && ! is_wp_error( $sb_cats ) && $sb_cats ) : ?>
+                            <div class="swi-card">
+                                <p style="margin:0 0 12px;font-weight:600;font-size:12.5px;">Kategooria → ladu</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Toote enda ladu (Toote andmed → Inventory → „SimplBooksi ladu“) on eelisjärjekorras, seejärel kategooria (ka ülemkategooria), siis ülal valitud ladu.</p>
+                                <table class="widefat">
+                                    <thead><tr><th>Kategooria</th><th>Ladu</th></tr></thead>
+                                    <tbody>
+                                    <?php foreach ( $sb_cats as $cat ) : $cw = (string) ( $sb_cwm[ $cat->term_id ] ?? '' ); ?>
+                                        <tr><td><?php echo esc_html( $cat->parent ? '— ' . $cat->name : $cat->name ); ?></td>
+                                            <td><select name="swi_sb_category_warehouse_map[<?php echo (int) $cat->term_id; ?>]" style="width:100%;">
+                                                <option value="">— vaikeladu —</option>
+                                                <?php foreach ( $sb_wh as $wid => $wname ) : ?><option value="<?php echo esc_attr( $wid ); ?>" <?php selected( $cw, (string) $wid ); ?>><?php echo esc_html( $wname ); ?></option><?php endforeach; ?>
+                                            </select></td></tr>
+                                    <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <?php endif; ?>
                             <div class="swi-card">
                                 <?php $this->render_toggle( 'swi_sb_new_inventory', 'Uued artiklid laoartiklitena', get_option( 'swi_sb_new_inventory' ) === 'yes' ); ?>
                                 <p style="margin:0;font-size:12px;color:#6b7280;">Kui SimplBooksis artiklit (toote SKU) veel pole, luuakse see laoarvestusega („Manage stock“) tootele <strong>laoartiklina</strong> valitud lattu; muud tooted, transport ja tasud teenusena. Vajab valitud ladu. ⚠ SimplBooks ei luba kasutusel oleva artikli tüüpi hiljem muuta — lülita sisse enne esimesi arveid.</p>
@@ -3233,6 +3385,18 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         }).fail(function() { sbWhBtn.disabled = false; swiNotify('Serveri viga ladude laadimisel.', 'error'); });
                     });
                 }
+                var sbVtBtn = document.getElementById('swi-sb-load-vat-types');
+                if (sbVtBtn) {
+                    sbVtBtn.addEventListener('click', function() {
+                        sbVtBtn.disabled = true;
+                        jQuery.post(ajaxurl, { action: 'swi_sb_load_vat_types', security: MyAjax.nonce }, function(resp) {
+                            sbVtBtn.disabled = false;
+                            if (!resp.success) { swiNotify((resp.data && resp.data.error) || 'KM tüüpide laadimine ebaõnnestus', 'error'); return; }
+                            swiNotify(resp.data.count + ' KM tüüpi laaditud.', 'ok');
+                            setTimeout(function() { window.location.reload(); }, 800);
+                        }).fail(function() { sbVtBtn.disabled = false; swiNotify('Serveri viga KM tüüpide laadimisel.', 'error'); });
+                    });
+                }
                 var sbStockBtn = document.getElementById('swi-sb-sync-stock');
                 if (sbStockBtn) {
                     sbStockBtn.addEventListener('click', function() {
@@ -3769,6 +3933,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_simplebooks_order_status',
                 'swi_sb_payment_account',
                 'swi_sb_warehouse_id',
+                'swi_sb_language',
+                'swi_sb_project_default',
                 'swi_smartaccounts_order_status',
                 'swi_erply_order_status',
             ] as $field ) {
@@ -3798,6 +3964,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_sb_pdf_email',
                 'swi_sb_stock_sync',
                 'swi_sb_new_inventory',
+                'swi_sb_email_notify',
             ] as $field ) {
                 $val = sanitize_text_field( wp_unslash( $_POST[ $field ] ?? 'no' ) );
                 update_option( $field, $val === 'yes' ? 'yes' : 'no' );
@@ -3811,6 +3978,38 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                     if ( $gw !== '' && (int) $acc > 0 ) $sb_map[ $gw ] = (int) $acc;
                 }
                 update_option( 'swi_sb_payment_map', $sb_map );
+            }
+
+            // Simplebooks: lisatekst, tarne-, riigi-, projekti- ja laokaardistused
+            if ( isset( $_POST['swi_sb_additional_info'] ) ) {
+                update_option( 'swi_sb_additional_info', sanitize_textarea_field( wp_unslash( $_POST['swi_sb_additional_info'] ) ) );
+            }
+            if ( isset( $_POST['swi_sb_shipping_map'] ) && is_array( $_POST['swi_sb_shipping_map'] ) ) {
+                $m = [];
+                foreach ( wp_unslash( $_POST['swi_sb_shipping_map'] ) as $k => $v ) {
+                    $k = sanitize_text_field( $k ); $v = trim( sanitize_text_field( $v ) );
+                    if ( $k !== '' && $v !== '' ) $m[ $k ] = $v;
+                }
+                update_option( 'swi_sb_shipping_map', $m );
+            }
+            if ( isset( $_POST['swi_sb_cvm_cc'] ) && is_array( $_POST['swi_sb_cvm_cc'] ) ) {
+                $m  = [];
+                $vt = (array) ( $_POST['swi_sb_cvm_vt'] ?? [] );
+                foreach ( array_values( (array) $_POST['swi_sb_cvm_cc'] ) as $i => $cc ) {
+                    $cc = strtoupper( sanitize_key( $cc ) ); $id = absint( array_values( $vt )[ $i ] ?? 0 );
+                    if ( $cc !== '' && $id ) $m[ $cc ] = $id;
+                }
+                update_option( 'swi_sb_country_vat_map', $m );
+            }
+            foreach ( [ 'swi_sb_category_project_map' => 'text', 'swi_sb_category_warehouse_map' => 'int' ] as $opt => $type ) {
+                if ( isset( $_POST[ $opt ] ) && is_array( $_POST[ $opt ] ) ) {
+                    $m = [];
+                    foreach ( wp_unslash( $_POST[ $opt ] ) as $tid => $v ) {
+                        $v = $type === 'int' ? absint( $v ) : trim( sanitize_text_field( $v ) );
+                        if ( absint( $tid ) && $v ) $m[ absint( $tid ) ] = $v;
+                    }
+                    update_option( $opt, $m );
+                }
             }
 
             // Feature 9: Kategooria → osakond kaardistus
@@ -3888,6 +4087,14 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_sb_warehouse_id',
                 'swi_sb_stock_sync',
                 'swi_sb_new_inventory',
+                'swi_sb_email_notify',
+                'swi_sb_language',
+                'swi_sb_additional_info',
+                'swi_sb_shipping_map',
+                'swi_sb_country_vat_map',
+                'swi_sb_project_default',
+                'swi_sb_category_project_map',
+                'swi_sb_category_warehouse_map',
                 'swi_smartaccounts_enable',
                 'swi_smartaccounts_license_key',
                 'swi_smartaccounts_crypto_key',
