@@ -365,7 +365,7 @@ function swi_do_simplebooks_retry(): void {
 		return;
 	}
 
-	$handler = new SWI_Simplebooks_Create_Invoices();
+	$handler = SWI_Simplebooks_Create_Invoices::instance();
 
 	foreach ( $orders as $order ) {
 		$order_id = $order->get_id();
@@ -391,6 +391,10 @@ function swi_do_simplebooks_retry(): void {
 
 		$payload = $handler->build_payload( $order );
 		if ( ! $payload ) {
+			// Andmeviga (põhjus tellimuse märkuses) — korduskatse ei aita, admin-teade näitab
+			$order->delete_meta_data( '_swi_simplebooks_retry' );
+			$order->delete_meta_data( '_swi_simplebooks_retry_count' );
+			$order->save();
 			continue;
 		}
 

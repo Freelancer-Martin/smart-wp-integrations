@@ -156,7 +156,7 @@ class Smart_Wp_Integrations {
 		// objekt luuakse ainult siis kui Simplebooks on seadetes lubatud.
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/accounting/simplebooks/class-simplebooks-create-invoices.php';
 		if ( get_option( 'swi_simplebooks_enable' ) === 'yes' ) {
-			new SWI_Simplebooks_Create_Invoices();
+			SWI_Simplebooks_Create_Invoices::instance();
 		}
 
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php';

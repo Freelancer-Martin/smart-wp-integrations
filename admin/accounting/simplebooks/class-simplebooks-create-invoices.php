@@ -104,6 +104,7 @@ class SWI_Simplebooks_Create_Invoices {
                 [ 'key' => '_swi_sent_simplebooks', 'compare' => 'NOT EXISTS' ],
                 [ 'key' => '_swi_simplebooks_retry', 'compare' => 'NOT EXISTS' ],
                 [ 'key' => '_swi_simplebooks_send_error', 'compare' => 'NOT EXISTS' ],
+                [ 'key' => '_swi_simplebooks_build_error', 'compare' => 'NOT EXISTS' ], // andmeviga — admin-teade
             ],
         ] );
 
@@ -288,6 +289,7 @@ class SWI_Simplebooks_Create_Invoices {
                     'relation' => 'OR',
                     [ 'key' => '_swi_simplebooks_retry_count', 'value' => 3, 'compare' => '>=', 'type' => 'NUMERIC' ],
                     [ 'key' => '_swi_simplebooks_send_error', 'compare' => 'EXISTS' ],
+                    [ 'key' => '_swi_simplebooks_build_error', 'compare' => 'EXISTS' ],
                 ],
             ],
         ] );
@@ -320,7 +322,7 @@ class SWI_Simplebooks_Create_Invoices {
         $order->save();
 
         $payload = $this->build_payload( $order );
-        if ( ! $payload ) wp_send_json_error( [ 'error' => 'Payload ehitamine ebaõnnestus.' ] );
+        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Payload ehitamine ebaõnnestus.' ] );
 
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
@@ -365,7 +367,11 @@ class SWI_Simplebooks_Create_Invoices {
 
         foreach ( $orders as $order ) {
             $payload = $this->build_payload( $order );
-            if ( ! $payload ) { $failed++; continue; }
+            if ( ! $payload ) {
+                $errors[] = '#' . $order->get_id() . ': ' . $this->last_build_error;
+                $failed++;
+                continue;
+            }
 
             $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
@@ -527,7 +533,7 @@ class SWI_Simplebooks_Create_Invoices {
 
         $payload = $this->build_payload( $order );
         if ( ! $payload ) {
-            wp_send_json_error( [ 'error' => 'Payload ehitamine ebaõnnestus (pole tooteid?).' ] );
+            wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Payload ehitamine ebaõnnestus.' ] );
         }
 
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
@@ -562,9 +568,9 @@ class SWI_Simplebooks_Create_Invoices {
             wp_send_json_error( [ 'error' => 'Orderit ei leitud.' ] );
         }
 
-        $payload = $this->build_payload( $order );
+        $payload = $this->build_payload( $order, $preview_only );
         if ( ! $payload ) {
-            wp_send_json_error( [ 'error' => 'Payload ehitamine ebaõnnestus (pole tooteid?).' ] );
+            wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Payload ehitamine ebaõnnestus.' ] );
         }
 
         // Eelvaate režiimis tagasta payload ilma saatmata
@@ -614,61 +620,230 @@ class SWI_Simplebooks_Create_Invoices {
      * @param \WC_Order $order WooCommerce tellimuse objekt.
      * @return array|null Payload või null kui orderil pole ridasi.
      */
-    public function build_payload( \WC_Order $order ): ?array {
+    /** Suurim lubatud sendi-ümardus tellimuse ja arveridade vahel (€). */
+    const MAX_ROUNDING = 0.05;
+
+    /** Viimane payloadi koostamise viga (näidatakse AJAX vastuses). */
+    public string $last_build_error = '';
+
+    private static ?SWI_Simplebooks_Create_Invoices $instance = null;
+
+    /** Ühine objekt: hookid registreeritakse konstruktoris, teist objekti luua ei tohi (hookid topelt). */
+    public static function instance(): self {
+        if ( self::$instance === null ) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+
+    private static function clean_name( string $name ): string {
+        return trim( (string) preg_replace( '/\s+/u', ' ', $name ) );
+    }
+
+    private static function order_field( \WC_Order $order, string $key ): string {
+        $v = $order->get_meta( '_billing_' . $key );
+        if ( $v === '' || $v === null ) {
+            $v = $order->get_meta( 'billing_' . $key );
+        }
+        return trim( (string) $v );
+    }
+
+    /**
+     * Rea KM määr WooCommerce'i maksumäärast (nt 24 / 25.5). Kui real maksumäära pole,
+     * arvutatakse summadest ja ümardatakse 1 komakohani.
+     */
+    private static function line_vat_rate( \WC_Order_Item $item, float $net, float $tax ): float {
+        $taxes = $item->get_taxes();
+        foreach ( (array) ( $taxes['total'] ?? [] ) as $rate_id => $amount ) {
+            if ( $amount === '' || $amount === null ) continue;
+            $pct = \WC_Tax::get_rate_percent_value( (int) $rate_id );
+            if ( $pct > 0 || (float) $amount == 0.0 ) {
+                return round( (float) $pct, 2 );
+            }
+        }
+        return abs( $net ) > 0.00001 ? round( $tax / $net * 100, 1 ) : 0.0;
+    }
+
+    /** Toote kood SimplBooksis: SKU või SKU puudumisel WC-<id> (variatsioonil WC-<põhitoode>-<id>). */
+    private static function article_code( $product, \WC_Order_Item_Product $item ): string {
+        $sku = $product ? trim( (string) $product->get_sku() ) : '';
+        if ( $sku !== '' ) {
+            return $sku;
+        }
+        $pid = (int) $item->get_product_id();
+        $vid = (int) $item->get_variation_id();
+        if ( ! $pid && $product ) {
+            $pid = (int) ( $product->get_parent_id() ?: $product->get_id() );
+        }
+        if ( ! $pid ) {
+            // Toode kustutatud ja ID-d pole — kood nime järgi, et eri tooted ei satuks ühele artiklile
+            return 'WC-ITEM-' . substr( md5( (string) $item->get_name() ), 0, 8 );
+        }
+        return 'WC-' . $pid . ( $vid ? '-' . $vid : '' );
+    }
+
+    /**
+     * Salvestab payloadi koostamise vea: tellimuse märkus + ajalugu (sama teadet ei korrata) ja tagastab null.
+     */
+    private function fail_build( \WC_Order $order, string $message, bool $dry ): ?array {
+        $this->last_build_error = $message;
+        if ( $dry ) {
+            return null;
+        }
+        if ( $order->get_meta( '_swi_simplebooks_build_error' ) !== $message ) {
+            $order->update_meta_data( '_swi_simplebooks_build_error', $message );
+            $order->save();
+            $order->add_order_note( 'Simplebooks: arvet ei saadetud — ' . $message );
+            swi_sb_log_send_history( $order->get_id(), 'error', $message );
+        }
+        return null;
+    }
+
+    /**
+     * Koostab Simplebooks payloadi.
+     *
+     * Read: tooted (kaup), transport ja tasud (teenus). Iga rea KM määr tuleb WooCommerce'i maksumäärast;
+     * KM tüübi (vat_type_id) valib vaheserver SimplBooksi KM tüüpidest määra, rea liigi ja kliendi järgi.
+     * Kaitsed: ridade summa ja KM peavad klappima tellimusega (±0,05 €), KM 0% Eesti/EL eraisikule ei saadeta.
+     *
+     * @param bool $dry Eelvaade: vigu tellimusele ei salvestata.
+     * @return array|null Payload või null (põhjus $this->last_build_error ja tellimuse märkuses).
+     */
+    public function build_payload( \WC_Order $order, bool $dry = false ): ?array {
+        $this->last_build_error = '';
         $prefix = get_option( 'swi_simplebooks_prefix', 'SB' );
 
+        $company = self::clean_name( (string) $order->get_billing_company() );
+        $reg_no  = self::order_field( $order, 'reg_no' );
+        $vat_no  = self::order_field( $order, 'vat_no' );
+        $country = $order->get_billing_country() ?: ( $order->get_shipping_country() ?: 'EE' );
+
         $billing = [
-            'first_name' => $order->get_billing_first_name(),
-            'last_name'  => $order->get_billing_last_name(),
-            'company'    => $order->get_billing_company(),
-            'email'      => $order->get_billing_email(),
+            'first_name' => self::clean_name( (string) $order->get_billing_first_name() ),
+            'last_name'  => self::clean_name( (string) $order->get_billing_last_name() ),
+            'company'    => $company,
+            'email'      => trim( (string) $order->get_billing_email() ),
             'phone'      => $order->get_billing_phone(),
             'address'    => $order->get_billing_address_1(),
             'city'       => $order->get_billing_city(),
             'postcode'   => $order->get_billing_postcode(),
-            'country'    => $order->get_billing_country(),
-            'reg_no'     => $order->get_meta( '_billing_reg_no' ) ?: $order->get_meta( 'billing_reg_no' ) ?: '',
-            'vat_no'     => $order->get_meta( '_billing_vat_no' )  ?: $order->get_meta( 'billing_vat_no' )  ?: '',
+            'country'    => $country,
+            'reg_no'     => $reg_no,
+            'vat_no'     => $vat_no,
         ];
+        $is_company = $company !== '' || $reg_no !== '';
+        $name       = $company !== '' ? $company : self::clean_name( $billing['first_name'] . ' ' . $billing['last_name'] );
+        if ( $name === '' ) {
+            return $this->fail_build( $order, 'Kliendi nimi puudub — lisa tellimusele arve saaja nimi või ettevõtte nimi.', $dry );
+        }
 
         $items = [];
         foreach ( $order->get_items() as $item ) {
             /** @var \WC_Order_Item_Product $item */
-            $product   = $item->get_product();
-            $sku       = $product ? $product->get_sku() : '';
-            $tax_total = (float) $item->get_total_tax();
-            $subtotal  = (float) $item->get_total();
-            $qty       = (int) $item->get_quantity();
-            $tax_pct   = ( $subtotal > 0 ) ? round( $tax_total / $subtotal * 100, 2 ) : 0;
+            $product = $item->get_product();
+            $net     = (float) $item->get_total();
+            $tax     = (float) $item->get_total_tax();
+            $qty     = (float) $item->get_quantity();
+            if ( $qty == 0.0 ) continue;
 
             $items[] = [
-                'article_id'     => $sku ?: 'ITEM',
+                'article_id'     => self::article_code( $product, $item ),
                 'name'           => $item->get_name(),
                 'unit'           => 'tk',
                 'amount'         => $qty,
-                'price_per_unit' => $qty > 0 ? round( $subtotal / $qty, 4 ) : 0,
-                'vat'            => $tax_pct,
+                'price_per_unit' => round( $net / $qty, 4 ),
+                'vat'            => self::line_vat_rate( $item, $net, $tax ),
+                'kind'           => 'goods',
+                '_net'           => $net,
+                '_tax'           => $tax,
             ];
         }
 
         foreach ( $order->get_items( 'shipping' ) as $ship ) {
-            $ship_total = (float) $ship->get_total();
-            if ( $ship_total > 0 ) {
-                $ship_tax = (float) $ship->get_total_tax();
-                $ship_vat = round( $ship_tax / $ship_total * 100, 2 );
-                $items[]  = [
-                    'article_id'     => 'TRANSPORT',
-                    'name'           => $ship->get_name() ?: 'Tarne',
-                    'unit'           => 'tk',
-                    'amount'         => 1,
-                    'price_per_unit' => $ship_total,
-                    'vat'            => $ship_vat,
-                ];
-            }
+            $net = (float) $ship->get_total();
+            if ( $net == 0.0 ) continue;
+            $tax     = (float) $ship->get_total_tax();
+            $items[] = [
+                'article_id'     => 'TRANSPORT',
+                'name'           => $ship->get_name() ?: 'Transport',
+                'unit'           => 'tk',
+                'amount'         => 1,
+                'price_per_unit' => round( $net, 4 ),
+                'vat'            => self::line_vat_rate( $ship, $net, $tax ),
+                'kind'           => 'service',
+                '_net'           => $net,
+                '_tax'           => $tax,
+            ];
+        }
+
+        // Tasud (nt toote lisad, käitlustasu; negatiivne tasu = allahindlus)
+        foreach ( $order->get_items( 'fee' ) as $fee ) {
+            $net = (float) $fee->get_total();
+            if ( $net == 0.0 ) continue;
+            $tax     = (float) $fee->get_total_tax();
+            $items[] = [
+                'article_id'     => 'FEE',
+                'name'           => $fee->get_name() ?: 'Tasu',
+                'unit'           => 'tk',
+                'amount'         => 1,
+                'price_per_unit' => round( $net, 4 ),
+                'vat'            => self::line_vat_rate( $fee, $net, $tax ),
+                'kind'           => 'service',
+                '_net'           => $net,
+                '_tax'           => $tax,
+            ];
         }
 
         if ( empty( $items ) ) {
-            return null;
+            return $this->fail_build( $order, 'Tellimusel pole ühtegi arverida.', $dry );
+        }
+
+        // Kaitse 1: ridade netosumma = tellimuse summa ilma KM-ita (vahe läheb SimplBooksi ümardusse)
+        $order_tax = round( (float) $order->get_total_tax(), 2 );
+        $order_net = round( (float) $order->get_total() - $order_tax, 2 );
+        $rows_net  = 0.0;
+        $rows_tax  = 0.0;
+        foreach ( $items as $it ) {
+            $rows_net += round( $it['amount'] * $it['price_per_unit'], 2 );
+            $rows_tax += $it['_net'] * $it['vat'] / 100;
+        }
+        $rounding = round( $order_net - $rows_net, 2 );
+        if ( abs( $rounding ) > self::MAX_ROUNDING ) {
+            return $this->fail_build( $order, sprintf(
+                'Arveridade summa (%s) ei võrdu tellimuse summaga ilma KM-ita (%s), vahe %s. Mõni tellimuse osa ei jõudnud arveridadele.',
+                number_format( $rows_net, 2, ',', '' ), number_format( $order_net, 2, ',', '' ), number_format( $rounding, 2, ',', '' )
+            ), $dry );
+        }
+
+        // Kaitse 2: SimplBooks arvutab KM-i rea määra järgi — see peab klappima tellimuse KM-iga
+        if ( abs( round( $rows_tax, 2 ) - $order_tax ) > self::MAX_ROUNDING ) {
+            return $this->fail_build( $order, sprintf(
+                'Tellimusel on KM %s €, aga ridade KM määrade järgi tuleks arvele KM %s € — arve summa ei klapiks tellimusega. Kontrolli WooCommerce\'i maksuseadeid.',
+                number_format( $order_tax, 2, ',', '' ), number_format( $rows_tax, 2, ',', '' )
+            ), $dry );
+        }
+
+        // Kaitse 3: KM 0% Eesti või EL-i eraisikule (ilma KMKR-ita) on peaaegu alati vale maksuseadistus
+        $eu = WC()->countries ? WC()->countries->get_european_union_countries() : [];
+        if ( ! ( $is_company && $vat_no !== '' ) && in_array( $country, $eu, true ) ) {
+            foreach ( $items as $it ) {
+                if ( (float) $it['vat'] == 0.0 ) {
+                    return $this->fail_build( $order, sprintf(
+                        'KM 0%% eraisikule riigis %s (rida „%s“) — kontrolli WooCommerce\'i maksuseadeid (poe asukoht ja selle riigi maksumäär).',
+                        $country, $it['name']
+                    ), $dry );
+                }
+            }
+        }
+
+        foreach ( $items as &$it ) {
+            unset( $it['_net'], $it['_tax'] );
+        }
+        unset( $it );
+
+        if ( ! $dry && $order->get_meta( '_swi_simplebooks_build_error' ) ) {
+            $order->delete_meta_data( '_swi_simplebooks_build_error' );
+            $order->save();
         }
 
         $created_at = $order->get_date_created();
@@ -677,15 +852,18 @@ class SWI_Simplebooks_Create_Invoices {
         $due        = date( 'Y-m-d', strtotime( '+' . $deadline . ' days', strtotime( $date ) ) );
 
         return [
-            'order_id'  => $order->get_id(),
-            'number'    => $prefix . $order->get_id(),
-            'date'      => $date,
-            'due'       => $due,
-            'currency'  => $order->get_currency() ?: 'EUR',
-            'total'     => (float) $order->get_total(),
-            'total_tax' => (float) $order->get_total_tax(),
-            'billing'   => $billing,
-            'items'     => $items,
+            'order_id'   => $order->get_id(),
+            'number'     => $prefix . $order->get_id(),
+            'date'       => $date,
+            'due'        => $due,
+            'currency'   => $order->get_currency() ?: 'EUR',
+            'total'      => (float) $order->get_total(),
+            'total_tax'  => $order_tax,
+            'rounding'   => $rounding,
+            'is_company' => $is_company,
+            'eu_member'  => in_array( $country, $eu, true ),
+            'billing'    => $billing,
+            'items'      => $items,
         ];
     }
 
