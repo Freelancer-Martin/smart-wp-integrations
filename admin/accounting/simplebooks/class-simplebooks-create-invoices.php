@@ -57,6 +57,8 @@ class SWI_Simplebooks_Create_Invoices {
         add_action( 'wp_ajax_swi_sb_order_send',    [ $this, 'handle_order_send' ] );
         add_action( 'wp_ajax_swi_sb_load_accounts', [ $this, 'handle_load_accounts' ] );
         add_action( 'wp_ajax_swi_sb_mark_paid',     [ $this, 'handle_mark_paid' ] );
+        add_action( 'wp_ajax_swi_sb_create_credit', [ $this, 'handle_create_credit' ] );
+        add_filter( 'swi_sb_metabox_buttons',       [ $this, 'metabox_buttons' ], 10, 2 );
 
         // Kolumn on kombineeritud — vt class-swi-order-column.php
 
@@ -997,6 +999,146 @@ class SWI_Simplebooks_Create_Invoices {
             $order->add_order_note( 'Simplebooks: ' . $msg );
         }
         wp_send_json_success( [ 'message' => $msg ] );
+    }
+
+    /** Tellimuse kasti lisanupud: kreeditarve (kui on krediteerimata refund). */
+    public function metabox_buttons( array $buttons, \WC_Order $order ): array {
+        foreach ( $order->get_refunds() as $refund ) {
+            if ( ! $refund->get_meta( '_swi_simplebooks_credit_sent' ) ) {
+                $buttons[] = [ 'swi_sb_create_credit', 'Loo kreeditarve (refund #' . $refund->get_id() . ')', 'confirm' ];
+                break;
+            }
+        }
+        return $buttons;
+    }
+
+    /**
+     * Kreeditarve payload WooCommerce'i refundist: refundi read negatiivse kogusega (hind positiivne),
+     * ainult summaga refund → read algse tellimuse KM määrade kaupa proportsionaalselt.
+     * Arve number: <algne arve>-C<refundi ID>, credit_for = algse arve number.
+     */
+    public function build_credit_payload( \WC_Order $order, \WC_Order_Refund $refund ): ?array {
+        $base = $this->build_payload( $order, true );
+        if ( ! $base ) {
+            return null;
+        }
+        $reason = trim( (string) $refund->get_reason() );
+        $items  = [];
+        $add    = function ( string $code, string $name, float $qty, float $net, float $tax, float $rate, string $kind ) use ( &$items ) {
+            if ( $net == 0.0 ) return;
+            // Kogus alati negatiivne, hind positiivne (summaga rida: -1 × summa)
+            $qty     = $qty == 0.0 ? -1.0 : -abs( $qty );
+            $items[] = [
+                'article_id'     => $code,
+                'name'           => $name,
+                'unit'           => 'tk',
+                'amount'         => $qty,
+                'price_per_unit' => round( abs( $net ) / abs( $qty ), 4 ),
+                'vat'            => $rate,
+                'kind'           => $kind,
+            ];
+        };
+
+        foreach ( $refund->get_items() as $item ) {
+            /** @var \WC_Order_Item_Product $item */
+            $net = (float) $item->get_total();
+            $tax = (float) $item->get_total_tax();
+            $add( self::article_code( $item->get_product(), $item ), $item->get_name(), (float) $item->get_quantity(), $net, $tax, self::line_vat_rate( $item, $net, $tax ), 'goods' );
+        }
+        foreach ( $refund->get_items( 'shipping' ) as $ship ) {
+            $net = (float) $ship->get_total();
+            $tax = (float) $ship->get_total_tax();
+            $add( 'TRANSPORT', $ship->get_name() ?: 'Transport', 0, $net, $tax, self::line_vat_rate( $ship, $net, $tax ), 'service' );
+        }
+        foreach ( $refund->get_items( 'fee' ) as $fee ) {
+            $net = (float) $fee->get_total();
+            $tax = (float) $fee->get_total_tax();
+            $add( 'FEE', $fee->get_name() ?: 'Tasu', 0, $net, $tax, self::line_vat_rate( $fee, $net, $tax ), 'service' );
+        }
+
+        $gross = round( abs( (float) $refund->get_amount() ), 2 );
+        if ( empty( $items ) ) {
+            // Ainult summaga refund: jaga algse arve ridade KM määrade kaupa (neto osakaal)
+            if ( $gross <= 0 ) {
+                $this->last_build_error = 'Refundi summa on 0.';
+                return null;
+            }
+            $by_rate = [];
+            foreach ( $base['items'] as $it ) {
+                $r = (string) $it['vat'];
+                $by_rate[ $r ] = ( $by_rate[ $r ] ?? 0 ) + $it['amount'] * $it['price_per_unit'];
+            }
+            $order_gross = (float) $order->get_total();
+            $share       = $order_gross > 0 ? $gross / $order_gross : 0;
+            foreach ( $by_rate as $r => $net ) {
+                $add( 'REFUND', 'Tagastus' . ( $reason !== '' ? ': ' . $reason : '' ), -1, -round( $net * $share, 2 ), 0, (float) $r, 'service' );
+            }
+        }
+        if ( empty( $items ) ) {
+            $this->last_build_error = 'Refundil pole krediteeritavaid ridu.';
+            return null;
+        }
+
+        // Sendi-ümardus, et kreeditarve kogusumma = refundi summa
+        $calc = 0.0;
+        foreach ( $items as $it ) {
+            $line  = round( $it['amount'] * $it['price_per_unit'], 2 );
+            $calc += $line + round( $line * $it['vat'] / 100, 2 );
+        }
+        $rounding = round( -$gross - $calc, 2 );
+        if ( abs( $rounding ) > self::MAX_ROUNDING ) {
+            $this->last_build_error = sprintf( 'Kreeditarve ridade summa (%s) ei klapi refundi summaga (%s).', number_format( -$calc, 2, ',', '' ), number_format( $gross, 2, ',', '' ) );
+            return null;
+        }
+
+        $date = $refund->get_date_created() ? $refund->get_date_created()->date( 'Y-m-d' ) : current_time( 'Y-m-d' );
+        return array_merge( $base, [
+            'number'     => $base['number'] . '-C' . $refund->get_id(),
+            'credit_for' => $base['number'],
+            'date'       => $date,
+            'due'        => $date,
+            'total'      => -$gross,
+            'total_tax'  => -abs( (float) $refund->get_total_tax() ),
+            'rounding'   => $rounding,
+            'items'      => $items,
+            'payment'    => null,
+        ] );
+    }
+
+    /** AJAX: "Loo kreeditarve" — viimasest krediteerimata refundist. */
+    public function handle_create_credit(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        }
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        if ( ! $order->get_meta( '_swi_sent_simplebooks' ) ) {
+            wp_send_json_error( [ 'error' => 'Algne arve pole veel SimplBooksi saadetud.' ] );
+        }
+        $refund = null;
+        foreach ( array_reverse( $order->get_refunds() ) as $candidate ) {
+            if ( ! $candidate->get_meta( '_swi_simplebooks_credit_sent' ) ) { $refund = $candidate; break; }
+        }
+        if ( ! $refund ) wp_send_json_error( [ 'error' => 'Ühtegi krediteerimata refundi ei leitud.' ] );
+
+        $payload = $this->build_credit_payload( $order, $refund );
+        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Kreeditarve koostamine ebaõnnestus.' ] );
+
+        $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
+        if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
+            $refund->update_meta_data( '_swi_simplebooks_credit_sent', current_time( 'mysql' ) );
+            $refund->update_meta_data( '_swi_simplebooks_credit_no', $payload['number'] );
+            $refund->save();
+            $existed = str_contains( (string) ( $res['response']['result']['message'] ?? '' ), 'juba olemas' );
+            $order->add_order_note( 'Simplebooks: kreeditarve ' . $payload['number'] . ( $existed ? ' oli SimplBooksis juba olemas.' : ' loodud.' ) );
+            swi_sb_log_send_history( $order->get_id(), 'ok', 'Kreeditarve ' . $payload['number'] );
+            wp_send_json_success( [ 'message' => 'Kreeditarve ' . $payload['number'] . ( $existed ? ' oli juba olemas.' : ' loodud.' ) ] );
+        }
+        $msg = self::humanize_error( $res );
+        $order->add_order_note( 'Simplebooks: kreeditarve ' . $payload['number'] . ' loomine ebaõnnestus — ' . $msg );
+        swi_sb_log_send_history( $order->get_id(), 'error', 'Kreeditarve ' . $payload['number'] . ': ' . $msg );
+        wp_send_json_error( [ 'error' => $msg ] );
     }
 
     /**
