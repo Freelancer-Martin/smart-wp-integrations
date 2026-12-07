@@ -945,19 +945,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <?php woocommerce_admin_fields($sb_s); ?>
                                 <?php $this->render_toggle('swi_sb_pdf_email', 'Arve PDF täidetud tellimuse e-kirjale', get_option('swi_sb_pdf_email') === 'yes'); ?>
                                 <?php $this->render_toggle('swi_sb_email_notify', 'E-mail teavitus ebaõnnestumisel', get_option('swi_sb_email_notify') === 'yes'); ?>
-                                <?php $sb_lang = (string) get_option( 'swi_sb_language', 'et_EE' ); $sb_info = (string) get_option( 'swi_sb_additional_info', '' ); ?>
+                                <?php $sb_info = (string) get_option( 'swi_sb_additional_info', '' ); ?>
                                 <table class="form-table">
-                                    <tr>
-                                        <th>Arve keel</th>
-                                        <td>
-                                            <select name="swi_sb_language">
-                                                <?php foreach ( [ 'et_EE' => 'Eesti', 'en_US' => 'Inglise', 'ru_RU' => 'Vene', 'fi_FI' => 'Soome', 'auto' => 'Kliendi riigi järgi (Eesti → eesti, muu → inglise)' ] as $lv => $ll ) : ?>
-                                                <option value="<?php echo esc_attr( $lv ); ?>" <?php selected( $sb_lang, $lv ); ?>><?php echo esc_html( $ll ); ?></option>
-                                                <?php endforeach; ?>
-                                            </select>
-                                            <span class="description">SimplBooksi arve ja PDF-i keel.</span>
-                                        </td>
-                                    </tr>
                                     <tr>
                                         <th>Lisatekst arvel</th>
                                         <td>
@@ -3965,7 +3954,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_simplebooks_order_status',
                 'swi_sb_payment_account',
                 'swi_sb_warehouse_id',
-                'swi_sb_language',
                 'swi_sb_project_default',
                 'swi_smartaccounts_order_status',
                 'swi_erply_order_status',
@@ -4120,7 +4108,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_sb_stock_sync',
                 'swi_sb_new_inventory',
                 'swi_sb_email_notify',
-                'swi_sb_language',
                 'swi_sb_additional_info',
                 'swi_sb_shipping_map',
                 'swi_sb_country_vat_map',

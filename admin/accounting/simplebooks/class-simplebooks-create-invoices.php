@@ -998,14 +998,7 @@ class SWI_Simplebooks_Create_Invoices {
             ];
         }
 
-        // Arve keel: seade või kliendi riigi järgi (Eesti → eesti, muu → inglise)
-        $lang = (string) get_option( 'swi_sb_language', 'et_EE' );
-        if ( $lang === 'auto' ) {
-            $lang = $country === 'EE' ? 'et_EE' : 'en_US';
-        }
-
         return [
-            'language'        => $lang ?: 'et_EE',
             'additional_info' => (string) get_option( 'swi_sb_additional_info', '' ),
             'warehouse_id' => (int) get_option( 'swi_sb_warehouse_id', 0 ) ?: null,
             'payment'    => $payment,
