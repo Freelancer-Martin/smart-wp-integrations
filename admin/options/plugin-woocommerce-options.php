@@ -1289,12 +1289,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-alert err">⚠ <div><strong>Vaheserver ei ole kättesaadav.</strong><br><?php echo esc_html($this->proxy_error); ?></div></div>
                             <?php endif; ?>
                             <div class="swi-section-title">Smart Accounts – Üldseaded</div>
-                            <div class="swi-section-desc">Smart Accounts API võtmed seadista Laravel rakenduses jaotises <em>Litsentsid → Seadista → Smart Accounts</em>. Plugin edastab tellimused automaatselt vaheserveri kaudu.</div>
+                            <div class="swi-section-desc">Litsents, saatmise staatus, arve eesliide ja maksetähtaeg. Smart Accountsi API võtmed sisestatakse rakenduses: <em>Minu litsentsid → Seadista → Smart Accounts</em>.</div>
                             <div class="swi-card">
                                 <?php $this->render_toggle('swi_smartaccounts_enable', 'Luba Smart Accounts', $sa_on); ?>
                                 <?php woocommerce_admin_fields($sa_s); ?>
                             </div>
-                            <div class="swi-alert info">ℹ <div>Smart Accounts API (Client ID ja Client Secret) seadistatakse Laravel vaheserveri litsentsi seadetes, mitte siia.</div></div>
+                            <div class="swi-alert info">ℹ <div>Smart Accountsi API võti ja salajane võti sisestatakse rakenduse litsentsi seadetes, mitte siia.</div></div>
                         </div>
 
                         <input type="hidden" id="swi_sa_nonce" value="<?php echo wp_create_nonce('my_nonce'); ?>">
@@ -1356,6 +1356,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                     <?php echo $sa_sel( 'swi_sa_payment_account', $sa_acc, (string) get_option( 'swi_sa_payment_account', '' ), '— vali konto —', 'min-width:300px;' ); ?>
                                     <p class="description">Tellimuse kasti nupp „Märgi makstuks“ kasutab seda kontot, kui makseviis pole ülal seotud.</p></td></tr></table>
                             </div>
+                            <div class="swi-alert info">ℹ <div>Laekumine luuakse ainult tellimusele, millel on WooCommerce'is makse kuupäev (makstud). Sisse nõudmisega ja ülekandega tellimused jäävad tasumata, kuni märgid need käsitsi makstuks.</div></div>
                         </div>
 
                         <!-- TARNE -->
@@ -1524,7 +1525,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
 
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <h3 style="margin:0 0 8px;font-size:14px;">Tühista saatmise märgid</h3>
-                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Eemaldab kõik "_swi_sent_smartaccounts" märgid — kasulik kui SA-st kustutati arved ja soovid uuesti saata.</p>
+                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Eemaldab kõigilt tellimustelt Smart Accountsi saatmise märke — kasulik, kui kustutasid arved Smart Accountsis ja soovid need uuesti saata.</p>
                                 <button type="button" class="button" id="swi-sa-reset-btn" onclick="if(!confirm('Kustutad kõik saatmise märgid. Jätka?')) return; this.disabled=true; jQuery.post(ajaxurl, {action:'swi_sa_reset_sent', security:document.getElementById('swi_sa_nonce').value}, function(r){ document.getElementById('swi-sa-reset-btn').disabled=false; document.getElementById('swi-sa-reset-result').innerHTML = r.success ? '<span style=color:#16a34a>✓ '+r.data.message+'</span>' : '<span style=color:#dc2626>✗ Viga</span>'; });">
                                     Tühista kõik saatmise märgid
                                 </button>
