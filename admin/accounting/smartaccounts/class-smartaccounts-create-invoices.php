@@ -44,9 +44,28 @@ class SWI_SmartAccounts_Create_Invoices {
         add_action( 'wp_ajax_swi_sa_clear_history',  [ $this, 'handle_clear_history' ] );
         add_action( 'wp_ajax_swi_sa_reset_sent',     [ $this, 'handle_reset_sent' ] );
         add_action( 'wp_ajax_swi_sa_reset_single',   [ $this, 'handle_reset_single' ] );
-        add_action( 'wp_ajax_swi_sa_bulk_send',     [ $this, 'handle_bulk_send' ] );
         add_action( 'wp_ajax_swi_sa_order_send',    [ $this, 'handle_order_send' ] );
         add_action( 'wp_ajax_swi_sa_get_pdf',       [ $this, 'handle_get_pdf' ] );
+        add_action( 'wp_ajax_swi_sa_load_list',     [ $this, 'handle_load_list' ] );
+        add_action( 'wp_ajax_swi_sa_mark_paid',     [ $this, 'handle_mark_paid' ] );
+        add_action( 'wp_ajax_swi_sa_invoice_status', [ $this, 'handle_invoice_status' ] );
+        add_action( 'wp_ajax_swi_sa_create_credit', [ $this, 'handle_create_credit' ] );
+        add_action( 'wp_ajax_swi_sa_delete_invoice', [ $this, 'handle_delete_invoice' ] );
+        add_action( 'wp_ajax_swi_sa_sync_stock',    [ $this, 'handle_sync_stock' ] );
+        add_filter( 'swi_sa_metabox_buttons',       [ $this, 'metabox_buttons' ], 10, 2 );
+
+        // Massiline toiming tellimuste nimekirjas
+        add_filter( 'bulk_actions-edit-shop_order', [ $this, 'add_bulk_action' ] );
+        add_filter( 'bulk_actions-woocommerce_page_wc-orders', [ $this, 'add_bulk_action' ] );
+        add_filter( 'handle_bulk_actions-edit-shop_order', [ $this, 'handle_list_bulk_action' ], 10, 3 );
+        add_filter( 'handle_bulk_actions-woocommerce_page_wc-orders', [ $this, 'handle_list_bulk_action' ], 10, 3 );
+        add_action( 'admin_notices', [ $this, 'show_list_bulk_notice' ] );
+
+        // Saatmata tellimuste kontroll ja laoseisu sünk (ajastus: swi_ensure_background_jobs())
+        add_action( 'swi_sa_cron_send', [ $this, 'cron_send_orders' ] );
+        add_action( 'swi_sa_stock_cron', [ $this, 'sync_stock' ] );
+        add_action( 'admin_notices', [ $this, 'show_paused_notice' ] );
+        add_action( 'admin_init', [ $this, 'dismiss_paused_notice' ] );
 
         // Registrikood/KMKR kassas: ühine SWI_Company_Fields („Olen ettevõte“)
 
@@ -276,6 +295,7 @@ class SWI_SmartAccounts_Create_Invoices {
         if ( ! $order ) return;
 
         if ( $order->get_meta( '_swi_sent_smartaccounts' ) ) return;
+        if ( $order->get_meta( '_swi_smartaccounts_deleted' ) ) return; // kustutati teadlikult — ainult käsitsi
 
         $payload = $this->build_payload( $order );
         if ( ! $payload ) return;
@@ -381,8 +401,8 @@ class SWI_SmartAccounts_Create_Invoices {
 
         $prefix  = get_option( 'swi_smartaccounts_prefix', 'SA' );
         $status  = get_option( 'swi_smartaccounts_order_status', 'wc-completed' );
-        $api_url = get_option( 'swi_api_url', '' );
-        $lic_key = get_option( 'swi_smartaccounts_license_key', get_option( 'swi_license_key', '' ) );
+        $api_url = LocalApiClient::get_base_url_public();
+        $lic_key = (string) get_option( 'swi_smartaccounts_license_key', '' );
         $orders  = wc_get_orders( [ 'type' => 'shop_order', 'limit' => 100, 'status' => $status ] );
 
         // Küsi SA-st kõik tegelikult olemasolevad arvenumbrid
@@ -416,7 +436,8 @@ class SWI_SmartAccounts_Create_Invoices {
 
             $rows[] = [
                 'order_id'    => $order->get_id(),
-                'inv_no'      => $prefix . $order->get_id(),
+                'inv_no'      => (string) ( $order->get_meta( '_swi_sa_invoice_number' ) ?: $prefix . $order->get_id() ),
+                'edit_url'    => $order->get_edit_order_url(),
                 'sa_inv_no'   => $sa_inv_no ?: null,
                 'total'       => $order->get_total(),
                 'total_html'  => wc_price( $order->get_total() ),
@@ -503,61 +524,6 @@ class SWI_SmartAccounts_Create_Invoices {
         }
     }
 
-    /* ─── AJAX: sünkroniseeri kõik puuduvad ─── */
-
-    public function handle_bulk_send(): void {
-        check_ajax_referer( 'my_nonce', 'security' );
-        if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
-        }
-
-        $status   = get_option( 'swi_smartaccounts_order_status', 'wc-completed' );
-        $all      = wc_get_orders( [ 'type' => 'shop_order', 'limit' => 200, 'status' => $status, 'orderby' => 'id', 'order' => 'ASC' ] );
-        $orders   = array_slice( array_filter( $all, fn( $o ) => ! $o->get_meta( '_swi_sent_smartaccounts' ) ), 0, 50 );
-
-        // Debug: kui 0 orderit, tagasta info miks
-        if ( empty( $orders ) ) {
-            $sent_count = count( array_filter( $all, fn( $o ) => (bool) $o->get_meta( '_swi_sent_smartaccounts' ) ) );
-            $statuses   = array_unique( array_map( fn( $o ) => $o->get_status(), $all ) );
-            wp_send_json_success( [
-                'sent'    => 0, 'failed' => 0, 'total' => 0,
-                'message' => 'Kõik arved on juba saadetud.',
-                '_debug'  => [
-                    'queried_status' => $status,
-                    'all_found'      => count( $all ),
-                    'order_statuses' => $statuses,
-                    'meta_set_count' => $sent_count,
-                ],
-            ] );
-        }
-
-        $sent = 0; $failed = 0; $errors = [];
-
-        foreach ( $orders as $order ) {
-            $payload = $this->build_payload( $order );
-            if ( ! $payload ) { $errors[] = '#' . $order->get_id() . ': ' . $this->last_build_error; $failed++; continue; }
-
-            $res = LocalApiClient::sendEncryptedOrder( $payload, 'smartaccounts' );
-
-            if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-                self::record_success( $order, $res, $payload, 'hulga saatmine' );
-                $sent++;
-            } else {
-                $errors[] = '#' . $order->get_id() . ': ' . self::record_failure( $order, $res, 'hulga saatmine' );
-                $failed++;
-            }
-        }
-
-        $total = count( $orders );
-        wp_send_json_success( [
-            'sent'    => $sent,
-            'failed'  => $failed,
-            'total'   => $total,
-            'errors'  => $errors,
-            'message' => "Saadetud: {$sent}/{$total}. Ebaõnnestunud: {$failed}.",
-        ] );
-    }
-
     /* ─── AJAX: kustuta ajalugu ─── */
 
     public function handle_clear_history(): void {
@@ -600,8 +566,8 @@ class SWI_SmartAccounts_Create_Invoices {
         // Kustuta ka Laravel duplikaadi tabelist
         $prefix   = get_option( 'swi_smartaccounts_prefix', 'SA' );
         $ref      = $prefix . $order_id;
-        $api_url  = get_option( 'swi_api_url', '' );
-        $lic_key  = get_option( 'swi_smartaccounts_license_key', get_option( 'swi_license_key', '' ) );
+        $api_url  = LocalApiClient::get_base_url_public();
+        $lic_key  = (string) get_option( 'swi_smartaccounts_license_key', '' );
         if ( $api_url && $lic_key ) {
             wp_remote_post( trailingslashit( $api_url ) . 'api/sa/reset-reference', [
                 'headers' => [ 'X-License-Token' => $lic_key, 'Content-Type' => 'application/json' ],
@@ -676,21 +642,24 @@ class SWI_SmartAccounts_Create_Invoices {
         }
 
         $items = [];
-        $add = function ( string $sku, string $name, float $qty, float $net, float $tax, float $rate, string $kind ) use ( &$items ) {
+        $add = function ( string $sku, string $name, float $qty, float $net, float $tax, float $rate, string $kind, $product = null ) use ( &$items ) {
             $items[] = [ 'sku' => $sku, 'name' => $name, 'quantity' => $qty, 'price' => round( $net / $qty, 4 ),
-                         'vat' => $rate, 'kind' => $kind, '_net' => $net ];
+                         'vat' => $rate, 'kind' => $kind, 'object_id' => self::resolve_object( $product ) ?: null, '_net' => $net ];
         };
         foreach ( $order->get_items() as $item ) {
             /** @var \WC_Order_Item_Product $item */
             $qty = (float) $item->get_quantity();
             if ( $qty == 0.0 ) continue;
             $net = (float) $item->get_total(); $tax = (float) $item->get_total_tax();
-            $add( self::article_code( $item->get_product(), $item ), $item->get_name(), $qty, $net, $tax, self::line_vat_rate( $item, $net, $tax ), 'goods' );
+            $add( self::article_code( $item->get_product(), $item ), $item->get_name(), $qty, $net, $tax, self::line_vat_rate( $item, $net, $tax ), 'goods', $item->get_product() );
         }
         foreach ( $order->get_items( 'shipping' ) as $ship ) {
             $net = (float) $ship->get_total(); if ( $net == 0.0 ) continue;
             $tax = (float) $ship->get_total_tax();
-            $add( 'TRANSPORT', $ship->get_name() ?: 'Transport', 1, $net, $tax, self::line_vat_rate( $ship, $net, $tax ), 'service' );
+            // Tarneviisi artikkel (Smart Accounts → Tarne), muidu TRANSPORT
+            $map  = (array) get_option( 'swi_sa_shipping_map', [] );
+            $code = (string) ( $map[ $ship->get_method_id() . ':' . $ship->get_instance_id() ] ?? $map[ $ship->get_method_id() ] ?? '' );
+            $add( $code !== '' ? $code : 'TRANSPORT', $ship->get_name() ?: 'Transport', 1, $net, $tax, self::line_vat_rate( $ship, $net, $tax ), 'service' );
         }
         foreach ( $order->get_items( 'fee' ) as $fee ) {
             $net = (float) $fee->get_total(); if ( $net == 0.0 ) continue;
@@ -725,7 +694,12 @@ class SWI_SmartAccounts_Create_Invoices {
                 }
             }
         }
-        foreach ( $items as &$it ) unset( $it['_net'] );
+        // Riigi KM kood (Smart Accounts → Riigid, nt OSS)
+        $country_vat = (string) ( ( (array) get_option( 'swi_sa_country_vat_map', [] ) )[ $country ] ?? '' );
+        foreach ( $items as &$it ) {
+            unset( $it['_net'] );
+            if ( $country_vat !== '' ) $it['vat_pc'] = $country_vat;
+        }
         unset( $it );
 
         if ( ! $dry && $order->get_meta( '_swi_smartaccounts_build_error' ) ) {
@@ -737,7 +711,17 @@ class SWI_SmartAccounts_Create_Invoices {
         $date       = $created_at ? $created_at->format( 'Y-m-d' ) : current_time( 'Y-m-d' );
         $deadline   = (int) get_option( 'swi_smartaccounts_payment_days', 14 );
 
+        // Makstud tellimus + makseviis seotud kontoga → laekumine kohe arvele
+        $payment = null;
+        $acc     = (string) ( ( (array) get_option( 'swi_sa_payment_map', [] ) )[ $order->get_payment_method() ] ?? '' );
+        if ( $acc !== '' && $order->get_date_paid() ) {
+            [ $type, $name ] = array_pad( explode( '|', $acc, 2 ), 2, '' );
+            $payment = [ 'account_type' => $type, 'account_name' => $name, 'date' => $order->get_date_paid()->date( 'Y-m-d' ) ];
+        }
+
         return [
+            'payment'    => $payment,
+            'object_id'  => (string) get_option( 'swi_sa_object_default', '' ) ?: null,
             'id'         => $order->get_id(),
             'number'     => (string) ( $order->get_meta( '_swi_sa_invoice_number' ) ?: $prefix . $order->get_id() ),
             'date'       => $date,
@@ -762,6 +746,312 @@ class SWI_SmartAccounts_Create_Invoices {
             'meta_data'  => [ 'company_reg_no' => $reg_no, 'company_vat_no' => $vat_no ],
             'items'      => $items,
         ];
+    }
+
+    /* ─── Objektid, proxy, lisavõimalused ─── */
+
+    /** Objekt (kulukoht) tootele: kategooria (ka ülem) → vaikimisi objekt. */
+    private static function resolve_object( $product ): string {
+        $map = (array) get_option( 'swi_sa_category_object_map', [] );
+        if ( $product && $map ) {
+            $pid = $product->get_parent_id() ?: $product->get_id();
+            foreach ( (array) wc_get_product_term_ids( $pid, 'product_cat' ) as $tid ) {
+                foreach ( array_merge( [ (int) $tid ], get_ancestors( (int) $tid, 'product_cat', 'taxonomy' ) ) as $t ) {
+                    if ( ! empty( $map[ $t ] ) ) return (string) $map[ $t ];
+                }
+            }
+        }
+        return '';
+    }
+
+    /** Päring vaheserveri Smart Accountsi endpointile. */
+    public static function proxy( string $method, string $path, array $body = [], int $timeout = 30 ): array {
+        $url  = rtrim( LocalApiClient::get_base_url_public(), '/' ) . '/api/smartaccounts/' . ltrim( $path, '/' );
+        $args = [ 'method' => $method, 'timeout' => $timeout, 'headers' => [
+            'X-License-Token' => (string) get_option( 'swi_smartaccounts_license_key', '' ), 'Accept' => 'application/json', 'Content-Type' => 'application/json' ] ];
+        if ( $method === 'GET' ) $url = add_query_arg( $body, $url ); else $args['body'] = wp_json_encode( $body );
+        $resp = wp_remote_request( $url, $args );
+        if ( is_wp_error( $resp ) ) return [ 'ok' => false, 'code' => 0, 'data' => [], 'error' => 'Vaheserveriga ei saa ühendust: ' . $resp->get_error_message() ];
+        $code = (int) wp_remote_retrieve_response_code( $resp );
+        $data = json_decode( wp_remote_retrieve_body( $resp ), true );
+        if ( ! is_array( $data ) ) return [ 'ok' => false, 'code' => $code, 'data' => [], 'error' => 'Vaheserver ei vasta (HTTP ' . $code . ').' ];
+        $ok = $code >= 200 && $code < 300 && ( $data['ok'] ?? true );
+        return [ 'ok' => (bool) $ok, 'code' => $code, 'data' => $data, 'error' => $ok ? '' : (string) ( $data['error'] ?? $data['message'] ?? 'HTTP ' . $code ) ];
+    }
+
+    private static function invoice_ref( \WC_Order $order ): array {
+        $prefix = get_option( 'swi_smartaccounts_prefix', 'SA' );
+        return array_filter( [
+            'invoice_id' => (string) $order->get_meta( '_swi_sa_invoice_id' ) ?: null,
+            'number'     => (string) ( $order->get_meta( '_swi_sa_invoice_number' ) ?: $prefix . $order->get_id() ),
+        ] );
+    }
+
+    private static function ajax_guard(): void {
+        check_ajax_referer( 'my_nonce', 'security' );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+    }
+
+    /** AJAX: laadib nimekirja vahemällu — accounts | objects | vatpcs. */
+    public function handle_load_list(): void {
+        self::ajax_guard();
+        $what = sanitize_key( $_POST['what'] ?? '' );
+        $conf = [ 'accounts' => [ 'accounts', 'swi_sa_accounts_cache' ], 'objects' => [ 'objects', 'swi_sa_objects_cache' ], 'vatpcs' => [ 'vatpcs', 'swi_sa_vatpcs_cache' ] ];
+        if ( ! isset( $conf[ $what ] ) ) wp_send_json_error( [ 'error' => 'Tundmatu nimekiri.' ] );
+        $r = self::proxy( 'GET', $conf[ $what ][0] );
+        if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
+        $list = [];
+        foreach ( (array) ( $r['data'][ $conf[ $what ][0] ] ?? [] ) as $row ) {
+            if ( $what === 'accounts' ) $list[ $row['type'] . '|' . $row['name'] ] = ( $row['type'] === 'CASH' ? 'Kassa: ' : 'Pank: ' ) . $row['name'] . ( ! empty( $row['iban'] ) ? ' (' . $row['iban'] . ')' : '' );
+            if ( $what === 'objects' )  $list[ $row['id'] ] = trim( $row['code'] . ' ' . $row['name'] );
+            if ( $what === 'vatpcs' )   $list[ $row['vatPc'] ] = $row['name'];
+        }
+        update_option( $conf[ $what ][1], $list, false );
+        wp_send_json_success( [ 'count' => count( $list ) ] );
+    }
+
+    public function metabox_buttons( array $buttons, \WC_Order $order ): array {
+        $paid = $order->get_meta( '_swi_sa_payment_sent' );
+        $buttons = [
+            [ 'swi_sa_invoice_status', 'Vaata Smart Accountsi staatust', '' ],
+            [ 'swi_sa_mark_paid', $paid ? '✓ Makse registreeritud (' . date( 'd.m.y', strtotime( $paid ) ) . ') — kontrolli uuesti' : 'Märgi makstuks Smart Accountsis', '' ],
+            [ 'swi_sa_get_pdf', 'Laadi arve PDF', 'pdf' ],
+        ];
+        foreach ( $order->get_refunds() as $refund ) {
+            if ( ! $refund->get_meta( '_swi_smartaccounts_credit_sent' ) ) {
+                $buttons[] = [ 'swi_sa_create_credit', 'Loo kreeditarve (refund #' . $refund->get_id() . ')', 'confirm' ];
+                break;
+            }
+        }
+        $buttons[] = [ 'swi_sa_delete_invoice', 'Kustuta Smart Accountsi arve', 'danger' ];
+        return $buttons;
+    }
+
+    public function handle_invoice_status(): void {
+        self::ajax_guard();
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        $r = self::proxy( 'GET', 'invoice/status', self::invoice_ref( $order ) );
+        if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
+        $d = $r['data']; $money = fn( $v ) => number_format( (float) $v, 2, ',', ' ' ) . ' €';
+        $state = (float) $d['outstanding'] <= 0.004 ? '✓ Tasutud' : 'Tasumata, jääk ' . $money( $d['outstanding'] );
+        wp_send_json_success( [ 'message' => 'Arve ' . $d['number'] . ' · ' . $money( $d['total'] ) . ' · ' . $state ] );
+    }
+
+    public function handle_mark_paid(): void {
+        self::ajax_guard();
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order || ! $order->get_meta( '_swi_sent_smartaccounts' ) ) wp_send_json_error( [ 'error' => 'Arvet pole Smart Accountsi saadetud.' ] );
+        $acc = (string) ( ( (array) get_option( 'swi_sa_payment_map', [] ) )[ $order->get_payment_method() ] ?? '' ) ?: (string) get_option( 'swi_sa_payment_account', '' );
+        if ( $acc === '' ) wp_send_json_error( [ 'error' => 'Vali Smart Accounts → Maksed → „Märgi makstuks“ konto.' ] );
+        [ $type, $name ] = array_pad( explode( '|', $acc, 2 ), 2, '' );
+        $r = self::proxy( 'POST', 'payment', self::invoice_ref( $order ) + [ 'account_type' => $type, 'account_name' => $name,
+            'date' => $order->get_date_paid() ? $order->get_date_paid()->date( 'Y-m-d' ) : current_time( 'Y-m-d' ) ] );
+        if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
+        $msg = (string) ( $r['data']['message'] ?? 'Makse registreeritud.' );
+        if ( empty( $r['data']['already_paid'] ) ) {
+            $order->update_meta_data( '_swi_sa_payment_sent', current_time( 'mysql' ) );
+            $order->save();
+            $order->add_order_note( 'Smart Accounts: ' . $msg );
+        }
+        wp_send_json_success( [ 'message' => $msg ] );
+    }
+
+    public function handle_delete_invoice(): void {
+        self::ajax_guard();
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order || ! $order->get_meta( '_swi_sent_smartaccounts' ) ) wp_send_json_error( [ 'error' => 'Arvet pole Smart Accountsi saadetud.' ] );
+        $ref = self::invoice_ref( $order );
+        $r   = self::proxy( 'POST', 'invoice/delete', $ref );
+        if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
+        foreach ( [ '_swi_sent_smartaccounts', '_swi_sa_invoice_id', '_swi_sa_payment_sent', '_swi_smartaccounts_retry', '_swi_smartaccounts_retry_count' ] as $k ) $order->delete_meta_data( $k );
+        $order->update_meta_data( '_swi_smartaccounts_deleted', current_time( 'mysql' ) );
+        $order->save();
+        $msg = 'Arve ' . $ref['number'] . ' kustutatud Smart Accountsist. Automaatselt uuesti ei saadeta — vajadusel „Saada“ loob sama numbriga uue.';
+        $order->add_order_note( 'Smart Accounts: ' . $msg );
+        swi_sa_log_send_history( $order->get_id(), 'ok', 'Kustutatud: ' . $ref['number'] );
+        wp_send_json_success( [ 'message' => $msg ] );
+    }
+
+    /** Kreeditarve refundist: read negatiivse kogusega; refundi rida ilma KM-ita → algse rea määraga. */
+    public function build_credit_payload( \WC_Order $order, \WC_Order_Refund $refund ): ?array {
+        $base = $this->build_payload( $order, true );
+        if ( ! $base ) return null;
+        $reason = trim( (string) $refund->get_reason() );
+        $items  = [];
+        $line = function ( \WC_Order_Item $item ) use ( $order ): array {
+            $net = (float) $item->get_total(); $tax = (float) $item->get_total_tax();
+            $rate = self::line_vat_rate( $item, $net, $tax );
+            if ( abs( $tax ) < 0.005 && $rate == 0.0 && ( $orig = $order->get_item( (int) $item->get_meta( '_refunded_item_id' ) ) ) ) {
+                $or = self::line_vat_rate( $orig, (float) $orig->get_total(), (float) $orig->get_total_tax() );
+                if ( $or > 0 ) { $net = round( $net / ( 1 + $or / 100 ), 4 ); $rate = $or; }
+            }
+            return [ $net, $rate ];
+        };
+        $add = function ( string $sku, string $name, float $qty, float $net, float $rate, string $kind ) use ( &$items ) {
+            if ( $net == 0.0 ) return;
+            $qty = $qty == 0.0 ? -1.0 : -abs( $qty );
+            $items[] = [ 'sku' => $sku, 'name' => $name, 'quantity' => $qty, 'price' => round( abs( $net ) / abs( $qty ), 4 ), 'vat' => $rate, 'kind' => $kind ];
+        };
+        foreach ( $refund->get_items() as $it ) { [ $n, $r ] = $line( $it ); $add( self::article_code( $it->get_product(), $it ), $it->get_name(), (float) $it->get_quantity(), $n, $r, 'goods' ); }
+        foreach ( $refund->get_items( 'shipping' ) as $it ) { [ $n, $r ] = $line( $it ); $add( 'TRANSPORT', $it->get_name() ?: 'Transport', 0, $n, $r, 'service' ); }
+        foreach ( $refund->get_items( 'fee' ) as $it ) { [ $n, $r ] = $line( $it ); $add( 'FEE', $it->get_name() ?: 'Tasu', 0, $n, $r, 'service' ); }
+        $gross = round( abs( (float) $refund->get_amount() ), 2 );
+        if ( ! $items ) {
+            if ( $gross <= 0 ) { $this->last_build_error = 'Refundi summa on 0.'; return null; }
+            $by = [];
+            foreach ( $base['items'] as $it ) $by[ (string) $it['vat'] ] = ( $by[ (string) $it['vat'] ] ?? 0 ) + $it['quantity'] * $it['price'];
+            $share = (float) $order->get_total() > 0 ? $gross / (float) $order->get_total() : 0;
+            foreach ( $by as $r => $net ) $add( 'REFUND', 'Tagastus' . ( $reason !== '' ? ': ' . $reason : '' ), -1, -round( $net * $share, 2 ), (float) $r, 'service' );
+        }
+        if ( ! $items ) { $this->last_build_error = 'Refundil pole krediteeritavaid ridu.'; return null; }
+        $date = $refund->get_date_created() ? $refund->get_date_created()->date( 'Y-m-d' ) : current_time( 'Y-m-d' );
+        return array_merge( $base, [ 'number' => $base['number'] . '-C' . $refund->get_id(), 'credit_for' => $base['number'], 'date' => $date, 'due' => $date,
+            'total' => -$gross, 'items' => $items, 'payment' => null ] );
+    }
+
+    public function handle_create_credit(): void {
+        self::ajax_guard();
+        $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
+        if ( ! $order || ! $order->get_meta( '_swi_sent_smartaccounts' ) ) wp_send_json_error( [ 'error' => 'Algne arve pole veel Smart Accountsi saadetud.' ] );
+        $refund = null;
+        foreach ( array_reverse( $order->get_refunds() ) as $c ) { if ( ! $c->get_meta( '_swi_smartaccounts_credit_sent' ) ) { $refund = $c; break; } }
+        if ( ! $refund ) wp_send_json_error( [ 'error' => 'Ühtegi krediteerimata refundi ei leitud.' ] );
+        $payload = $this->build_credit_payload( $order, $refund );
+        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Kreeditarve koostamine ebaõnnestus.' ] );
+        $res = LocalApiClient::sendEncryptedOrder( $payload, 'smartaccounts' );
+        if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
+            $refund->update_meta_data( '_swi_smartaccounts_credit_sent', current_time( 'mysql' ) );
+            $refund->update_meta_data( '_swi_smartaccounts_credit_no', $payload['number'] );
+            $refund->save();
+            $order->add_order_note( 'Smart Accounts: kreeditarve ' . $payload['number'] . ' loodud.' );
+            swi_sa_log_send_history( $order->get_id(), 'ok', 'Kreeditarve ' . $payload['number'] );
+            wp_send_json_success( [ 'message' => 'Kreeditarve ' . $payload['number'] . ' loodud.' ] );
+        }
+        $msg = self::humanize_error( $res );
+        $order->add_order_note( 'Smart Accounts: kreeditarve ' . $payload['number'] . ' loomine ebaõnnestus — ' . $msg );
+        wp_send_json_error( [ 'error' => $msg ] );
+    }
+
+    /** Laoseis vaikimisi laost: toote SKU = artikli kood, ainult laoarvestusega tooted; negatiivne → 0. */
+    public function sync_stock(): array {
+        $products = array_filter( wc_get_products( [ 'limit' => -1, 'type' => [ 'simple', 'variation' ], 'return' => 'objects' ] ),
+            fn( $p ) => $p->managing_stock() && trim( (string) $p->get_sku() ) !== '' );
+        if ( ! $products ) return [ 'updated' => 0, 'checked' => 0, 'in_warehouse' => 0, 'error' => null ];
+        $r = self::proxy( 'POST', 'stock', [ 'codes' => array_values( array_map( fn( $p ) => trim( $p->get_sku() ), $products ) ) ], 60 );
+        if ( ! $r['ok'] ) {
+            update_option( 'swi_sa_stock_last_sync', current_time( 'mysql' ) . ' — viga: ' . $r['error'], false );
+            return [ 'updated' => 0, 'checked' => 0, 'error' => $r['error'] ];
+        }
+        $stock = (array) ( $r['data']['stock'] ?? [] ); $updated = $checked = 0;
+        foreach ( $products as $p ) {
+            $sku = trim( $p->get_sku() );
+            if ( ! array_key_exists( $sku, $stock ) ) continue;
+            $checked++;
+            $qty = max( 0, (int) floor( (float) $stock[ $sku ] ) );
+            if ( (int) $p->get_stock_quantity() !== $qty ) { wc_update_product_stock( $p, $qty, 'set' ); $updated++; }
+        }
+        update_option( 'swi_sa_stock_last_sync', current_time( 'mysql' ) . ' — laos ' . count( $stock ) . " artiklit, kontrollitud {$checked}, uuendatud {$updated}", false );
+        return [ 'updated' => $updated, 'checked' => $checked, 'in_warehouse' => count( $stock ), 'error' => null ];
+    }
+
+    public function handle_sync_stock(): void {
+        self::ajax_guard();
+        $res = $this->sync_stock();
+        if ( ! empty( $res['error'] ) ) wp_send_json_error( [ 'error' => $res['error'] ] );
+        wp_send_json_success( $res );
+    }
+
+    /* ─── Massiline toiming, saatmata tellimuste kontroll, välja/sisse ─── */
+
+    public function add_bulk_action( $actions ) {
+        if ( get_option( 'swi_smartaccounts_enable' ) === 'yes' ) $actions['swi_sa_send'] = 'Saada Smart Accountsi';
+        return $actions;
+    }
+
+    public function handle_list_bulk_action( $redirect_url, $action, $ids ) {
+        if ( $action !== 'swi_sa_send' || ! current_user_can( 'manage_woocommerce' ) ) return $redirect_url;
+        $ok = $fail = $skip = 0;
+        foreach ( array_map( 'absint', (array) $ids ) as $id ) {
+            $order = wc_get_order( $id );
+            if ( ! $order ) continue;
+            if ( $order->get_meta( '_swi_sent_smartaccounts' ) ) { $skip++; continue; }
+            $payload = $this->build_payload( $order );
+            if ( ! $payload ) { $fail++; continue; }
+            $res = LocalApiClient::sendEncryptedOrder( $payload, 'smartaccounts' );
+            if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) { self::record_success( $order, $res, $payload, 'massiline saatmine' ); $ok++; }
+            else { self::record_failure( $order, $res, 'massiline saatmine' ); $fail++; }
+            usleep( 1100000 ); // Smart Accountsi limiit 60 päringut minutis
+        }
+        return add_query_arg( [ 'swi_sa_bulk' => $ok . '-' . $fail . '-' . $skip ], $redirect_url );
+    }
+
+    public function show_list_bulk_notice(): void {
+        if ( empty( $_GET['swi_sa_bulk'] ) ) return;
+        [ $ok, $fail, $skip ] = array_pad( array_map( 'absint', explode( '-', sanitize_text_field( wp_unslash( $_GET['swi_sa_bulk'] ) ) ) ), 3, 0 );
+        printf( '<div class="notice %s is-dismissible"><p>Smart Accounts: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s</p></div>',
+            esc_attr( $fail ? 'notice-warning' : 'notice-success' ), $ok, $fail, $skip, $fail ? ' Põhjused leiad tellimuse märkustest.' : '' );
+    }
+
+    /** Saatmata tellimuste kontroll (iga 10 min): pärast kontrolli algust loodud, mitte kustutatud/vigased. */
+    public function cron_send_orders(): void {
+        if ( get_option( 'swi_smartaccounts_enable' ) !== 'yes' ) return;
+        $since = (int) get_option( 'swi_sa_sweep_since', 0 );
+        if ( ! $since ) { $since = time(); update_option( 'swi_sa_sweep_since', $since, false ); }
+        $orders = wc_get_orders( [ 'type' => 'shop_order', 'limit' => 10, 'status' => get_option( 'swi_smartaccounts_order_status', 'wc-completed' ),
+            'orderby' => 'id', 'order' => 'ASC', 'date_created' => $since . '...' . ( time() - 120 ),
+            'meta_query' => [ 'relation' => 'AND',
+                [ 'key' => '_swi_sent_smartaccounts', 'compare' => 'NOT EXISTS' ],
+                [ 'key' => '_swi_smartaccounts_retry', 'compare' => 'NOT EXISTS' ],
+                [ 'key' => '_swi_smartaccounts_send_error', 'compare' => 'NOT EXISTS' ],
+                [ 'key' => '_swi_smartaccounts_build_error', 'compare' => 'NOT EXISTS' ],
+                [ 'key' => '_swi_smartaccounts_deleted', 'compare' => 'NOT EXISTS' ] ] ] );
+        foreach ( $orders as $order ) {
+            $payload = $this->build_payload( $order );
+            if ( ! $payload ) continue;
+            $res = LocalApiClient::sendEncryptedOrder( $payload, 'smartaccounts' );
+            if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) self::record_success( $order, $res, $payload, 'cron' );
+            else self::record_failure( $order, $res, 'cron' );
+            usleep( 1100000 );
+        }
+    }
+
+    public static function on_enable_toggled( $old, $new ): void {
+        $now = time();
+        if ( $old === 'yes' && $new !== 'yes' ) { update_option( 'swi_sa_disabled_at', $now, false ); return; }
+        if ( $old !== 'yes' && $new === 'yes' ) {
+            $from = (int) get_option( 'swi_sa_disabled_at', 0 );
+            update_option( 'swi_sa_sweep_since', $now, false );
+            delete_option( 'swi_sa_disabled_at' );
+            if ( $from ) {
+                $prev = get_option( 'swi_sa_paused_range' );
+                if ( is_array( $prev ) && ! empty( $prev[0] ) ) $from = min( $from, (int) $prev[0] );
+                update_option( 'swi_sa_paused_range', [ $from, $now ], false );
+            }
+        }
+    }
+
+    public function show_paused_notice(): void {
+        if ( ! current_user_can( 'manage_woocommerce' ) || get_option( 'swi_smartaccounts_enable' ) !== 'yes' ) return;
+        $range = get_option( 'swi_sa_paused_range' );
+        if ( ! is_array( $range ) || empty( $range[0] ) ) return;
+        $ids = wc_get_orders( [ 'type' => 'shop_order', 'limit' => 100, 'return' => 'ids',
+            'status' => array_diff( array_keys( wc_get_order_statuses() ), [ 'wc-cancelled', 'wc-failed', 'wc-refunded', 'wc-checkout-draft' ] ),
+            'date_created' => (int) $range[0] . '...' . (int) $range[1], 'meta_query' => [ [ 'key' => '_swi_sent_smartaccounts', 'compare' => 'NOT EXISTS' ] ] ] );
+        if ( ! $ids ) { delete_option( 'swi_sa_paused_range' ); return; }
+        $links = [];
+        foreach ( array_slice( $ids, 0, 10 ) as $id ) { $o = wc_get_order( $id ); if ( $o ) $links[] = '<a href="' . esc_url( $o->get_edit_order_url() ) . '">#' . (int) $id . '</a>'; }
+        $dismiss = wp_nonce_url( add_query_arg( 'swi_sa_paused_dismiss', '1' ), 'swi_sa_paused_dismiss' );
+        echo '<div class="notice notice-warning"><p><strong>Smart Accounts:</strong> ' . count( $ids ) . ' tellimust tehti ajal, kui Smart Accounts oli välja lülitatud, ja neid automaatselt ei saadeta: '
+            . implode( ', ', $links ) . ( count( $ids ) > 10 ? ' …' : '' ) . '.</p><p>Kui arveid pole käsitsi sisestatud, saada need tellimuse kastist või Tööriistadest. <a href="' . esc_url( $dismiss ) . '">Peida teade</a></p></div>';
+    }
+
+    public function dismiss_paused_notice(): void {
+        if ( empty( $_GET['swi_sa_paused_dismiss'] ) || ! current_user_can( 'manage_woocommerce' ) ) return;
+        check_admin_referer( 'swi_sa_paused_dismiss' );
+        delete_option( 'swi_sa_paused_range' );
+        wp_safe_redirect( remove_query_arg( [ 'swi_sa_paused_dismiss', '_wpnonce' ] ) );
+        exit;
     }
 
     /* ─── Tulemuse käsitlemine ─── */
@@ -795,13 +1085,22 @@ class SWI_SmartAccounts_Create_Invoices {
         $order->update_meta_data( '_swi_sent_smartaccounts', current_time( 'mysql' ) );
         $order->update_meta_data( '_swi_sa_invoice_number', (string) ( $result['number'] ?? $payload['number'] ?? '' ) );
         if ( ! empty( $result['invoice_id'] ) ) $order->update_meta_data( '_swi_sa_invoice_id', (string) $result['invoice_id'] );
-        foreach ( [ '_swi_smartaccounts_send_error', '_swi_smartaccounts_build_error', '_swi_smartaccounts_retry', '_swi_smartaccounts_retry_count' ] as $k ) {
+        foreach ( [ '_swi_smartaccounts_send_error', '_swi_smartaccounts_build_error', '_swi_smartaccounts_retry', '_swi_smartaccounts_retry_count', '_swi_smartaccounts_deleted' ] as $k ) {
             $order->delete_meta_data( $k );
         }
         $order->save();
         $existed = str_contains( (string) ( $result['message'] ?? '' ), 'juba olemas' );
         $order->add_order_note( 'Smart Accounts: arve ' . ( $payload['number'] ?? '' ) . ' edastatud (' . $how . ')' . ( $existed ? ' — oli Smart Accountsis juba olemas' : '' ) . '.' );
         swi_sa_log_send_history( $order->get_id(), 'ok', $how . ': ' . ( $payload['number'] ?? '' ) );
+        if ( ! empty( $result['payment'] ) ) {
+            if ( ! empty( $result['payment']['success'] ) ) {
+                $order->update_meta_data( '_swi_sa_payment_sent', current_time( 'mysql' ) );
+                $order->save();
+                $order->add_order_note( 'Smart Accounts: ' . ( $result['payment']['message'] ?? 'makse registreeritud.' ) );
+            } else {
+                $order->add_order_note( 'Smart Accounts: arve loodi, aga makset ei õnnestunud registreerida — ' . ( $result['payment']['message'] ?? '' ) . ' Kasuta tellimuse kastis „Märgi makstuks Smart Accountsis“.' );
+            }
+        }
     }
 
     /** Ajutine viga → korduskatse (kuni 3), püsiv → kohe veateade. Tagastab loetava teate. */
@@ -824,3 +1123,6 @@ class SWI_SmartAccounts_Create_Invoices {
         return $msg;
     }
 }
+
+// Välja/sisse lülitamise jälgija alati (klassi objekt luuakse ainult, kui Smart Accounts on sees)
+add_action( 'update_option_swi_smartaccounts_enable', [ 'SWI_SmartAccounts_Create_Invoices', 'on_enable_toggled' ], 10, 2 );

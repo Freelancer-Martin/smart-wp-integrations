@@ -102,6 +102,12 @@ function swi_background_jobs(): array {
 			$jobs['swi_merit_stock_cron'] = [ 3600, 'hourly' ];
 		}
 	}
+	if ( get_option( 'swi_smartaccounts_enable' ) === 'yes' ) {
+		$jobs['swi_sa_cron_send'] = [ 600, 'swi_10min' ];
+		if ( get_option( 'swi_sa_stock_sync' ) === 'yes' ) {
+			$jobs['swi_sa_stock_cron'] = [ 3600, 'hourly' ];
+		}
+	}
 	if ( get_option( 'swi_simplebooks_enable' ) === 'yes' && get_option( 'swi_sb_stock_sync' ) === 'yes' ) {
 		$jobs['swi_sb_stock_cron'] = [ 3600, 'hourly' ];
 	}
@@ -115,7 +121,7 @@ function swi_background_jobs(): array {
 
 /** Kõik taustatööde hookid (ka keelatud moodulite omad) — ajastuse koristamiseks. */
 function swi_all_background_hooks(): array {
-	return [ 'swi_retry_failed_orders', 'swi_merit_cron_send', 'swi_merit_stock_cron', 'swi_sb_cron_send', 'swi_sb_stock_cron', 'swi_erply_cron_send', 'swi_stdb_cron_send' ];
+	return [ 'swi_retry_failed_orders', 'swi_merit_cron_send', 'swi_merit_stock_cron', 'swi_sb_cron_send', 'swi_sb_stock_cron', 'swi_sa_cron_send', 'swi_sa_stock_cron', 'swi_erply_cron_send', 'swi_stdb_cron_send' ];
 }
 
 /**

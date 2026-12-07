@@ -1261,18 +1261,22 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 <div class="swi-tabview" id="swi-tab-smartaccounts">
                     <nav class="swi-sidebar">
                         <div class="swi-sidebar-label">Smart Accounts</div>
-                        <div class="swi-nav-item active" data-panel="sa-general" onclick="swiPanel('sa-general', this, 'smartaccounts')">
-                            <span class="swi-nav-icon">⚙</span> Üldseaded
+                        <?php
+                        // Sama järjekord mis Merit Aktival (Objektid = Meriti Osakonnad)
+                        $sa_nav = [
+                            ['key'=>'sa-general',   'icon'=>'⚙',  'label'=>'Üldseaded'],
+                            ['key'=>'sa-countries', 'icon'=>'🌍', 'label'=>'Riigid'],
+                            ['key'=>'sa-payments',  'icon'=>'💳', 'label'=>'Maksed'],
+                            ['key'=>'sa-shipping',  'icon'=>'🚚', 'label'=>'Tarne'],
+                            ['key'=>'sa-objects',   'icon'=>'🏢', 'label'=>'Objektid'],
+                            ['key'=>'sa-stock',     'icon'=>'📦', 'label'=>'Laod'],
+                            ['key'=>'sa-tools',     'icon'=>'🔧', 'label'=>'Tööriistad'],
+                        ];
+                        foreach ($sa_nav as $i => $item) : ?>
+                        <div class="swi-nav-item <?php echo $i===0?'active':''; ?>" data-panel="<?php echo esc_attr($item['key']); ?>" onclick="swiPanel('<?php echo esc_js($item['key']); ?>', this, 'smartaccounts')">
+                            <span class="swi-nav-icon"><?php echo $item['icon']; ?></span> <?php echo esc_html($item['label']); ?>
                         </div>
-                        <div class="swi-nav-item" data-panel="sa-history" onclick="swiPanel('sa-history', this, 'smartaccounts')">
-                            <span class="swi-nav-icon">📋</span> Saatmise ajalugu
-                        </div>
-                        <div class="swi-nav-item" data-panel="sa-sync" onclick="swiPanel('sa-sync', this, 'smartaccounts')">
-                            <span class="swi-nav-icon">🔄</span> Sünkroniseerimise kontroll
-                        </div>
-                        <div class="swi-nav-item" data-panel="sa-tools" onclick="swiPanel('sa-tools', this, 'smartaccounts')">
-                            <span class="swi-nav-icon">🔧</span> Tööriistad
-                        </div>
+                        <?php endforeach; ?>
                     </nav>
                     <div class="swi-content">
 
@@ -1294,12 +1298,284 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         </div>
 
                         <input type="hidden" id="swi_sa_nonce" value="<?php echo wp_create_nonce('my_nonce'); ?>">
+                        <?php
+                        $sa_acc  = (array) get_option( 'swi_sa_accounts_cache', [] );
+                        $sa_obj  = (array) get_option( 'swi_sa_objects_cache', [] );
+                        $sa_vat  = (array) get_option( 'swi_sa_vatpcs_cache', [] );
+                        $sa_sel  = function ( string $name, array $opts, string $cur, string $empty, string $style = 'width:100%;' ) {
+                            $h = '<select name="' . esc_attr( $name ) . '" style="' . esc_attr( $style ) . '"><option value="">' . esc_html( $empty ) . '</option>';
+                            foreach ( $opts as $v => $l ) $h .= '<option value="' . esc_attr( $v ) . '"' . selected( $cur, (string) $v, false ) . '>' . esc_html( $l ) . '</option>';
+                            if ( $cur !== '' && ! isset( $opts[ $cur ] ) ) $h .= '<option value="' . esc_attr( $cur ) . '" selected>' . esc_html( $cur ) . ' (laadi nimekiri uuesti)</option>';
+                            return $h . '</select>';
+                        };
+                        $sa_load = function ( string $what, string $label, array $list, string $unit ) {
+                            return '<p style="margin:0 0 12px;"><button type="button" class="button button-secondary swi-sa-load" data-what="' . esc_attr( $what ) . '">' . esc_html( $label ) . '</button>'
+                                . '<span style="margin-left:8px;color:#6b7280;font-size:12px;">' . ( $list ? count( $list ) . ' ' . esc_html( $unit ) . ' laaditud' : 'pole veel laaditud' ) . '</span></p>';
+                        };
+                        $sa_cats = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false ] );
+                        ?>
 
-                        <!-- SAATMISE AJALUGU -->
-                        <div class="swi-panel" id="swi-panel-sa-history">
-                            <div class="swi-section-title">Saatmise ajalugu</div>
-                            <div class="swi-section-desc">Viimased 50 Smart Accounts saatmiskatset (uusim üleval).</div>
+                        <!-- RIIGID -->
+                        <div class="swi-panel" id="swi-panel-sa-countries">
+                            <div class="swi-section-title">Smart Accounts – Riigid</div>
+                            <div class="swi-section-desc">Riigi tellimustele kindel Smart Accountsi KM kood (nt OSS müük). Kaardistamata riikidel valitakse KM kood määra järgi automaatselt.</div>
                             <div class="swi-card">
+                                <?php echo $sa_load( 'vatpcs', 'Lae Smart Accountsi KM koodid', $sa_vat, 'koodi' ); ?>
+                                <table class="widefat"><thead><tr><th style="width:45%">Riik</th><th>KM kood</th></tr></thead><tbody>
+                                <?php
+                                $sa_cvm  = (array) get_option( 'swi_sa_country_vat_map', [] );
+                                $sa_cc   = function_exists( 'WC' ) ? WC()->countries->get_countries() : [];
+                                $sa_rows = [];
+                                foreach ( $sa_cvm as $cc => $vt ) $sa_rows[] = [ (string) $cc, (string) $vt ];
+                                $sa_rows[] = [ '', '' ]; $sa_rows[] = [ '', '' ];
+                                foreach ( $sa_rows as [ $cc, $vt ] ) : ?>
+                                    <tr><td><?php echo $sa_sel( 'swi_sa_cvm_cc[]', $sa_cc, $cc, '— vali riik —' ); ?></td>
+                                        <td><?php echo $sa_sel( 'swi_sa_cvm_vt[]', $sa_vat, $vt, '— automaatne —' ); ?></td></tr>
+                                <?php endforeach; ?>
+                                </tbody></table>
+                                <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Uue riigi lisamiseks täida tühi rida ja salvesta. Rea eemaldamiseks vali „— automaatne —“.</p>
+                            </div>
+                        </div>
+
+                        <!-- MAKSED -->
+                        <div class="swi-panel" id="swi-panel-sa-payments">
+                            <div class="swi-section-title">Smart Accounts – Maksed</div>
+                            <div class="swi-section-desc">Makstud tellimuse arvele registreeritakse Smart Accountsis kohe ka laekumine — makseviisi järgi valitud pangakontole või kassasse.</div>
+                            <div class="swi-card">
+                                <?php echo $sa_load( 'accounts', 'Lae Smart Accountsi pangakontod ja kassad', $sa_acc, 'kontot' ); ?>
+                                <table class="widefat" style="margin:0 0 16px;"><thead><tr><th>WooCommerce makseviis</th><th>Smart Accountsi konto</th></tr></thead><tbody>
+                                <?php
+                                $sa_pm  = (array) get_option( 'swi_sa_payment_map', [] );
+                                $sa_gws = ( function_exists( 'WC' ) && WC()->payment_gateways() ) ? WC()->payment_gateways()->payment_gateways() : [];
+                                foreach ( $sa_gws as $gw_id => $gw ) : ?>
+                                    <tr><td><?php echo esc_html( $gw->get_title() ?: $gw_id ); ?><br><code style="opacity:.55;font-size:.85em"><?php echo esc_html( $gw_id ); ?></code></td>
+                                        <td><?php echo $sa_sel( 'swi_sa_payment_map[' . $gw_id . ']', $sa_acc, (string) ( $sa_pm[ $gw_id ] ?? '' ), '— ära registreeri laekumist —' ); ?></td></tr>
+                                <?php endforeach; ?>
+                                </tbody></table>
+                                <table class="form-table"><tr><th>„Märgi makstuks“ konto</th><td>
+                                    <?php echo $sa_sel( 'swi_sa_payment_account', $sa_acc, (string) get_option( 'swi_sa_payment_account', '' ), '— vali konto —', 'min-width:300px;' ); ?>
+                                    <p class="description">Tellimuse kasti nupp „Märgi makstuks“ kasutab seda kontot, kui makseviis pole ülal seotud.</p></td></tr></table>
+                            </div>
+                        </div>
+
+                        <!-- TARNE -->
+                        <div class="swi-panel" id="swi-panel-sa-shipping">
+                            <div class="swi-section-title">Smart Accounts – Tarne</div>
+                            <div class="swi-section-desc">Igale tarneviisile oma Smart Accountsi artikkel (teenus). Tühi = TRANSPORT.</div>
+                            <div class="swi-card">
+                                <table class="widefat"><thead><tr><th>Tsoon</th><th>Tarneviis</th><th>Artikli kood</th></tr></thead><tbody>
+                                <?php
+                                $sa_sm = (array) get_option( 'swi_sa_shipping_map', [] );
+                                if ( class_exists( 'WC_Shipping_Zones' ) ) :
+                                    $sa_zones   = WC_Shipping_Zones::get_zones();
+                                    $sa_zones[] = [ 'zone_name' => 'Ülejäänud maailm', 'shipping_methods' => ( new WC_Shipping_Zone( 0 ) )->get_shipping_methods() ];
+                                    foreach ( $sa_zones as $z ) : foreach ( (array) $z['shipping_methods'] as $m ) : $k = $m->id . ':' . $m->instance_id; ?>
+                                    <tr><td><?php echo esc_html( $z['zone_name'] ); ?></td>
+                                        <td><?php echo esc_html( $m->get_title() ?: $m->id ); ?><br><code style="opacity:.55;font-size:.85em"><?php echo esc_html( $k ); ?></code></td>
+                                        <td><input type="text" name="swi_sa_shipping_map[<?php echo esc_attr( $k ); ?>]" value="<?php echo esc_attr( $sa_sm[ $k ] ?? '' ); ?>" placeholder="TRANSPORT"></td></tr>
+                                <?php endforeach; endforeach; endif; ?>
+                                </tbody></table>
+                                <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Puuduv artikkel luuakse Smart Accountsis automaatselt teenusena.</p>
+                            </div>
+                        </div>
+
+                        <!-- OBJEKTID -->
+                        <div class="swi-panel" id="swi-panel-sa-objects">
+                            <div class="swi-section-title">Smart Accounts – Objektid</div>
+                            <div class="swi-section-desc">Arve ja arveread seotakse Smart Accountsi objektiga (kulukoht, projekt) — sama mis Meriti osakond.</div>
+                            <div class="swi-card">
+                                <?php echo $sa_load( 'objects', 'Lae Smart Accountsi objektid', $sa_obj, 'objekti' ); ?>
+                                <table class="form-table"><tr><th>Vaikimisi objekt</th><td><?php echo $sa_sel( 'swi_sa_object_default', $sa_obj, (string) get_option( 'swi_sa_object_default', '' ), '— objekti pole —', 'min-width:300px;' ); ?></td></tr></table>
+                                <?php if ( ! is_wp_error( $sa_cats ) && $sa_cats ) : $sa_com = (array) get_option( 'swi_sa_category_object_map', [] ); ?>
+                                <table class="widefat" style="margin-top:12px;"><thead><tr><th>Tootekategooria</th><th>Objekt</th></tr></thead><tbody>
+                                <?php foreach ( $sa_cats as $cat ) : ?>
+                                    <tr><td><?php echo esc_html( $cat->parent ? '— ' . $cat->name : $cat->name ); ?></td>
+                                        <td><?php echo $sa_sel( 'swi_sa_category_object_map[' . (int) $cat->term_id . ']', $sa_obj, (string) ( $sa_com[ $cat->term_id ] ?? '' ), '— vaikimisi —' ); ?></td></tr>
+                                <?php endforeach; ?>
+                                </tbody></table>
+                                <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Alamkategooria pärib ülemkategooria objekti.</p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+
+                        <!-- LAOD -->
+                        <div class="swi-panel" id="swi-panel-sa-stock">
+                            <div class="swi-section-title">Smart Accounts – Laod</div>
+                            <div class="swi-section-desc">Laoseis tuleb Smart Accountsist (toote SKU = artikli kood, ainult laoartiklid).</div>
+                            <div class="swi-card">
+                                <?php $this->render_toggle( 'swi_sa_stock_sync', 'Laoseisu sünkroonimine Smart Accountsist', get_option( 'swi_sa_stock_sync' ) === 'yes' ); ?>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kord tunnis uuendatakse laoarvestusega („Manage stock“) toodete laoseis. Negatiivne laoseis → 0.</p>
+                                <p style="margin:0;"><button type="button" id="swi-sa-sync-stock" class="button button-secondary">Sünkroniseeri laoseis kohe</button>
+                                <?php $sa_last = get_option( 'swi_sa_stock_last_sync' ); if ( $sa_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;">Viimati: <?php echo esc_html( $sa_last ); ?></span><?php endif; ?></p>
+                            </div>
+                        </div>
+
+                        <!-- TÖÖRIISTAD -->
+                        <div class="swi-panel" id="swi-panel-sa-tools">
+                            <div class="swi-section-title">Smart Accounts – Tööriistad</div>
+                            <div class="swi-section-desc">Sünkroniseerimise kontroll, käsitsi saatmine, eelvaade ja saatmise ajalugu.</div>
+                            <div class="swi-card" style="margin-bottom:20px;">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Kontrolli sünkroniseerimist</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Võrdleb WooCommerce'i tellimusi Smart Accountsi tegelike arvetega. Puuduvaid saad siit saata.</p>
+                                <button type="button" class="button button-primary" id="swi-sa-sync-btn">
+                                    Kontrolli sünkroniseerimist
+                                </button>
+                                <span id="swi-sa-sync-spinner" style="display:none;margin-left:10px;">⏳ Kontrollin...</span>
+                                <div id="swi-sa-sync-result" style="margin-top:16px;"></div>
+                            </div>
+                            <script>
+                            document.addEventListener('DOMContentLoaded', function() {
+                                var saBtn = document.getElementById('swi-sa-sync-btn');
+                                if (!saBtn) return;
+                                saBtn.addEventListener('click', function() {
+                                    var spinner = document.getElementById('swi-sa-sync-spinner');
+                                    var result  = document.getElementById('swi-sa-sync-result');
+                                    saBtn.disabled = true;
+                                    spinner.style.display = 'inline';
+                                    result.innerHTML = '';
+                                    jQuery.post(ajaxurl, {
+                                        action: 'swi_sa_sync_check',
+                                        security: jQuery('#swi_sa_nonce').val()
+                                    }, function(r) {
+                                        saBtn.disabled = false;
+                                        spinner.style.display = 'none';
+                                        if (!r.success) {
+                                            result.innerHTML = '<div class="swi-alert err">⚠ <div>' + (r.data.error||'Viga') + '</div></div>';
+                                            return;
+                                        }
+                                        var rows = r.data.rows || [];
+                                        var missing = r.data.missing_count || 0;
+                                        var td = 'style="padding:5px 10px;border-bottom:1px solid #f3f4f6;"';
+                                        var th = 'style="text-align:left;padding:5px 10px;border-bottom:1px solid #e5e7eb;"';
+                                        var html = '<div style="overflow-x:auto;margin-top:10px;"><table class="swi-table" style="width:100%;border-collapse:collapse;font-size:13px;">';
+                                        html += '<thead><tr><th '+th+'>WC tellimus</th><th '+th+'>SA arvenr</th><th '+th+'>Summa</th><th '+th+'>Saadetud</th><th '+th+'>Staatus</th><th></th></tr></thead><tbody>';
+                                        rows.forEach(function(row) {
+                                            var sent = row.in_sa;
+                                            var statusColor = sent ? '#16a34a' : '#dc2626';
+                                            var statusText  = sent ? '✓ saadetud' : '— puudub';
+                                            html += '<tr>';
+                                            html += '<td '+td+'>' + row.inv_no + '</td>';
+                                            html += '<td '+td+'>' + (row.sa_inv_no || '—') + '</td>';
+                                            html += '<td '+td+'>' + row.total_html + '</td>';
+                                            html += '<td '+td+'>' + (row.meta_sent||'—') + '</td>';
+                                            html += '<td '+td+'><span style="color:'+statusColor+';font-weight:600;">'+statusText+'</span></td>';
+                                            html += '<td '+td+'>';
+                                            if (!sent) {
+                                                html += '<button class="button button-small swi-sa-resend-btn" data-id="' + row.order_id + '">Saada</button>';
+                                            } else {
+                                                html += '<button class="button button-small swi-sa-unmark-btn" data-id="' + row.order_id + '" style="color:#dc2626;">Tühista</button>';
+                                            }
+                                            html += '<span id="swi-sa-resend-result-' + row.order_id + '" style="margin-left:6px;font-size:11.5px;"></span>';
+                                            html += '</td>';
+                                            html += '</tr>';
+                                        });
+                                        html += '</tbody></table></div>';
+                                        if (missing > 0) html = '<div class="swi-alert err">⚠ <div>' + missing + ' arvet puudub <button type="button" class="button button-small" id="swi-sa-send-missing" style="margin-left:8px;">Saada kõik puuduvad</button></div></div>' + html;
+                                        else html = '<div class="swi-alert ok">✓ <div>Kõik arved on sünkroniseeritud.</div></div>' + html;
+                                        result.innerHTML = html;
+                                        var sendAll = document.getElementById('swi-sa-send-missing');
+                                        if (sendAll) sendAll.addEventListener('click', function() {
+                                            // Ükshaaval, 1,1 s vahega (Smart Accountsi limiit 60 päringut/min)
+                                            var q = Array.prototype.slice.call(document.querySelectorAll('.swi-sa-resend-btn:not(:disabled)'));
+                                            sendAll.disabled = true;
+                                            (function next() { var b = q.shift(); if (!b) { sendAll.textContent = 'Valmis'; return; } b.click(); setTimeout(next, 1100); })();
+                                        });
+                                        document.querySelectorAll('.swi-sa-resend-btn').forEach(function(btn) {
+                                            btn.addEventListener('click', function() {
+                                                var id = btn.dataset.id;
+                                                btn.disabled = true; btn.textContent = '...';
+                                                jQuery.post(ajaxurl, {action: 'swi_sa_sync_resend', security: jQuery('#swi_sa_nonce').val(), order_id: id}, function(r) {
+                                                    btn.disabled = false;
+                                                    var res = document.getElementById('swi-sa-resend-result-' + id);
+                                                    if (r.success) { btn.textContent = 'Saadetud'; res.innerHTML = '<span style="color:#16a34a">✓</span>'; }
+                                                    else { btn.textContent = 'Uuesti'; res.innerHTML = '<span style="color:#dc2626">✗ ' + ((r.data&&r.data.error)||'Viga') + '</span>'; }
+                                                });
+                                            });
+                                        });
+                                        document.querySelectorAll('.swi-sa-unmark-btn').forEach(function(btn) {
+                                            btn.addEventListener('click', function() {
+                                                var id = btn.dataset.id;
+                                                btn.disabled = true; btn.textContent = '...';
+                                                jQuery.post(ajaxurl, {action: 'swi_sa_reset_single', security: jQuery('#swi_sa_nonce').val(), order_id: id}, function(r) {
+                                                    var res = document.getElementById('swi-sa-resend-result-' + id);
+                                                    if (r.success) {
+                                                        btn.textContent = 'Saada';
+                                                        btn.classList.remove('swi-sa-unmark-btn');
+                                                        btn.classList.add('swi-sa-resend-btn');
+                                                        btn.style.color = '';
+                                                        btn.disabled = false;
+                                                        res.innerHTML = '<span style="color:#6b7280;font-size:11px;">märgitud puuduvaks</span>';
+                                                        btn.addEventListener('click', arguments.callee);
+                                                    } else {
+                                                        btn.disabled = false; btn.textContent = 'Tühista';
+                                                        res.innerHTML = '<span style="color:#dc2626">✗ Viga</span>';
+                                                    }
+                                                });
+                                            });
+                                        });
+                                    }).fail(function() {
+                                        saBtn.disabled = false;
+                                        spinner.style.display = 'none';
+                                        result.innerHTML = '<div class="swi-alert err">⚠ <div>AJAX päring ebaõnnestus.</div></div>';
+                                    });
+                                });
+                            });
+                            </script>
+
+                            <div class="swi-card" style="margin-bottom:20px;">
+                                <h3 style="margin:0 0 8px;font-size:14px;">Tühista saatmise märgid</h3>
+                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Eemaldab kõik "_swi_sent_smartaccounts" märgid — kasulik kui SA-st kustutati arved ja soovid uuesti saata.</p>
+                                <button type="button" class="button" id="swi-sa-reset-btn" onclick="if(!confirm('Kustutad kõik saatmise märgid. Jätka?')) return; this.disabled=true; jQuery.post(ajaxurl, {action:'swi_sa_reset_sent', security:document.getElementById('swi_sa_nonce').value}, function(r){ document.getElementById('swi-sa-reset-btn').disabled=false; document.getElementById('swi-sa-reset-result').innerHTML = r.success ? '<span style=color:#16a34a>✓ '+r.data.message+'</span>' : '<span style=color:#dc2626>✗ Viga</span>'; });">
+                                    Tühista kõik saatmise märgid
+                                </button>
+                                <span id="swi-sa-reset-result" style="margin-left:10px;font-size:13px;"></span>
+                            </div>
+
+                            <div class="swi-card" style="margin-bottom:20px;">
+                                <h3 style="margin:0 0 8px;font-size:14px;">Käsitsi saatmine</h3>
+                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Saada üks konkreetne tellimus tellimuse ID järgi.</p>
+                                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                                    <input type="number" id="swi-sa-manual-id" placeholder="Tellimuse ID" style="width:150px;" class="regular-text">
+                                    <button type="button" class="button" id="swi-sa-manual-btn">Saada</button>
+                                    <button type="button" class="button" id="swi-sa-preview-btn">Eelvaade (JSON)</button>
+                                </div>
+                                <div id="swi-sa-manual-result" style="margin-top:10px;font-size:13px;"></div>
+                                <pre id="swi-sa-preview-result" style="display:none;margin-top:10px;background:#f9fafb;border:1px solid #e5e7eb;padding:10px;border-radius:4px;font-size:11px;overflow:auto;max-height:300px;"></pre>
+                            </div>
+
+                            <script>
+                            document.addEventListener('DOMContentLoaded', function() {
+                                // Manual send
+                                var saManBtn = document.getElementById('swi-sa-manual-btn');
+                                var saPrvBtn = document.getElementById('swi-sa-preview-btn');
+                                function saSendManual(preview) {
+                                    var id = document.getElementById('swi-sa-manual-id').value;
+                                    if (!id) { alert('Sisesta tellimuse ID'); return; }
+                                    var result = document.getElementById('swi-sa-manual-result');
+                                    var pre    = document.getElementById('swi-sa-preview-result');
+                                    result.innerHTML = '⏳ Saadan...';
+                                    pre.style.display = 'none';
+                                    var data = {action:'swi_sa_manual_send', security:document.getElementById('swi_sa_nonce').value, order_id:id};
+                                    if (preview) data.preview_only = 1;
+                                    jQuery.post(ajaxurl, data, function(r) {
+                                        if (preview && r.success) {
+                                            result.innerHTML = '';
+                                            pre.textContent = JSON.stringify(r.data.payload, null, 2);
+                                            pre.style.display = 'block';
+                                        } else if (r.success) {
+                                            result.innerHTML = '<span style="color:#16a34a">✓ ' + r.data.message + '</span>';
+                                        } else {
+                                            result.innerHTML = '<span style="color:#dc2626">⚠ ' + ((r.data&&r.data.error)||'Viga') + '</span>';
+                                        }
+                                    });
+                                }
+                                if (saManBtn) saManBtn.addEventListener('click', function() { saSendManual(false); });
+                                if (saPrvBtn) saPrvBtn.addEventListener('click', function() { saSendManual(true); });
+                            });
+                            </script>
+                            <div class="swi-card" style="margin-top:20px;">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Saatmise ajalugu</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Viimased 50 Smart Accountsi saatmiskatset (uusim üleval).</p>
                                 <?php
                                 $sa_hist = get_option('swi_sa_send_history', []);
                                 if (empty($sa_hist)) : ?>
@@ -1371,201 +1647,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 </div>
                                 <?php endif; ?>
                             </div>
-                        </div>
-
-                        <!-- SÜNKRONISEERIMISE KONTROLL -->
-                        <div class="swi-panel" id="swi-panel-sa-sync">
-                            <div class="swi-section-title">Sünkroniseerimise kontroll</div>
-                            <div class="swi-section-desc">Näitab milliseid tellimusi pole veel Smart Accountsi saadetud (plugina andmete põhjal).</div>
-                            <div class="swi-card">
-                                <button type="button" class="button button-primary" id="swi-sa-sync-btn">
-                                    Kontrolli sünkroniseerimist
-                                </button>
-                                <span id="swi-sa-sync-spinner" style="display:none;margin-left:10px;">⏳ Kontrollin...</span>
-                                <div id="swi-sa-sync-result" style="margin-top:16px;"></div>
-                            </div>
-                            <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                var saBtn = document.getElementById('swi-sa-sync-btn');
-                                if (!saBtn) return;
-                                saBtn.addEventListener('click', function() {
-                                    var spinner = document.getElementById('swi-sa-sync-spinner');
-                                    var result  = document.getElementById('swi-sa-sync-result');
-                                    saBtn.disabled = true;
-                                    spinner.style.display = 'inline';
-                                    result.innerHTML = '';
-                                    jQuery.post(ajaxurl, {
-                                        action: 'swi_sa_sync_check',
-                                        security: jQuery('#swi_sa_nonce').val()
-                                    }, function(r) {
-                                        saBtn.disabled = false;
-                                        spinner.style.display = 'none';
-                                        if (!r.success) {
-                                            result.innerHTML = '<div class="swi-alert err">⚠ <div>' + (r.data.error||'Viga') + '</div></div>';
-                                            return;
-                                        }
-                                        var rows = r.data.rows || [];
-                                        var missing = r.data.missing_count || 0;
-                                        var td = 'style="padding:5px 10px;border-bottom:1px solid #f3f4f6;"';
-                                        var th = 'style="text-align:left;padding:5px 10px;border-bottom:1px solid #e5e7eb;"';
-                                        var html = '<div style="overflow-x:auto;margin-top:10px;"><table class="swi-table" style="width:100%;border-collapse:collapse;font-size:13px;">';
-                                        html += '<thead><tr><th '+th+'>WC tellimus</th><th '+th+'>SA arvenr</th><th '+th+'>Summa</th><th '+th+'>Saadetud</th><th '+th+'>Staatus</th><th></th></tr></thead><tbody>';
-                                        rows.forEach(function(row) {
-                                            var sent = row.in_sa;
-                                            var statusColor = sent ? '#16a34a' : '#dc2626';
-                                            var statusText  = sent ? '✓ saadetud' : '— puudub';
-                                            html += '<tr>';
-                                            html += '<td '+td+'>' + row.inv_no + '</td>';
-                                            html += '<td '+td+'>' + (row.sa_inv_no || '—') + '</td>';
-                                            html += '<td '+td+'>' + row.total_html + '</td>';
-                                            html += '<td '+td+'>' + (row.meta_sent||'—') + '</td>';
-                                            html += '<td '+td+'><span style="color:'+statusColor+';font-weight:600;">'+statusText+'</span></td>';
-                                            html += '<td '+td+'>';
-                                            if (!sent) {
-                                                html += '<button class="button button-small swi-sa-resend-btn" data-id="' + row.order_id + '">Saada</button>';
-                                            } else {
-                                                html += '<button class="button button-small swi-sa-unmark-btn" data-id="' + row.order_id + '" style="color:#dc2626;">Tühista</button>';
-                                            }
-                                            html += '<span id="swi-sa-resend-result-' + row.order_id + '" style="margin-left:6px;font-size:11.5px;"></span>';
-                                            html += '</td>';
-                                            html += '</tr>';
-                                        });
-                                        html += '</tbody></table></div>';
-                                        if (missing > 0) html = '<div class="swi-alert err">⚠ <div>' + missing + ' arvet puudub</div></div>' + html;
-                                        else html = '<div class="swi-alert ok">✓ <div>Kõik arved on sünkroniseeritud.</div></div>' + html;
-                                        result.innerHTML = html;
-                                        document.querySelectorAll('.swi-sa-resend-btn').forEach(function(btn) {
-                                            btn.addEventListener('click', function() {
-                                                var id = btn.dataset.id;
-                                                btn.disabled = true; btn.textContent = '...';
-                                                jQuery.post(ajaxurl, {action: 'swi_sa_sync_resend', security: jQuery('#swi_sa_nonce').val(), order_id: id}, function(r) {
-                                                    btn.disabled = false;
-                                                    var res = document.getElementById('swi-sa-resend-result-' + id);
-                                                    if (r.success) { btn.textContent = 'Saadetud'; res.innerHTML = '<span style="color:#16a34a">✓</span>'; }
-                                                    else { btn.textContent = 'Uuesti'; res.innerHTML = '<span style="color:#dc2626">✗ ' + ((r.data&&r.data.error)||'Viga') + '</span>'; }
-                                                });
-                                            });
-                                        });
-                                        document.querySelectorAll('.swi-sa-unmark-btn').forEach(function(btn) {
-                                            btn.addEventListener('click', function() {
-                                                var id = btn.dataset.id;
-                                                btn.disabled = true; btn.textContent = '...';
-                                                jQuery.post(ajaxurl, {action: 'swi_sa_reset_single', security: jQuery('#swi_sa_nonce').val(), order_id: id}, function(r) {
-                                                    var res = document.getElementById('swi-sa-resend-result-' + id);
-                                                    if (r.success) {
-                                                        btn.textContent = 'Saada';
-                                                        btn.classList.remove('swi-sa-unmark-btn');
-                                                        btn.classList.add('swi-sa-resend-btn');
-                                                        btn.style.color = '';
-                                                        btn.disabled = false;
-                                                        res.innerHTML = '<span style="color:#6b7280;font-size:11px;">märgitud puuduvaks</span>';
-                                                        btn.addEventListener('click', arguments.callee);
-                                                    } else {
-                                                        btn.disabled = false; btn.textContent = 'Tühista';
-                                                        res.innerHTML = '<span style="color:#dc2626">✗ Viga</span>';
-                                                    }
-                                                });
-                                            });
-                                        });
-                                    }).fail(function() {
-                                        saBtn.disabled = false;
-                                        spinner.style.display = 'none';
-                                        result.innerHTML = '<div class="swi-alert err">⚠ <div>AJAX päring ebaõnnestus.</div></div>';
-                                    });
-                                });
-                            });
-                            </script>
-                        </div>
-
-                        <!-- TÖÖRIISTAD -->
-                        <div class="swi-panel" id="swi-panel-sa-tools">
-                            <div class="swi-section-title">Tööriistad</div>
-
-                            <div class="swi-card" style="margin-bottom:20px;">
-                                <h3 style="margin:0 0 8px;font-size:14px;">Tühista saatmise märgid</h3>
-                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Eemaldab kõik "_swi_sent_smartaccounts" märgid — kasulik kui SA-st kustutati arved ja soovid uuesti saata.</p>
-                                <button type="button" class="button" id="swi-sa-reset-btn" onclick="if(!confirm('Kustutad kõik saatmise märgid. Jätka?')) return; this.disabled=true; jQuery.post(ajaxurl, {action:'swi_sa_reset_sent', security:document.getElementById('swi_sa_nonce').value}, function(r){ document.getElementById('swi-sa-reset-btn').disabled=false; document.getElementById('swi-sa-reset-result').innerHTML = r.success ? '<span style=color:#16a34a>✓ '+r.data.message+'</span>' : '<span style=color:#dc2626>✗ Viga</span>'; });">
-                                    Tühista kõik saatmise märgid
-                                </button>
-                                <span id="swi-sa-reset-result" style="margin-left:10px;font-size:13px;"></span>
-                            </div>
-
-                            <div class="swi-card" style="margin-bottom:20px;">
-                                <h3 style="margin:0 0 8px;font-size:14px;">Sünkroniseeri kõik puuduvad</h3>
-                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Saadab kõik saadetamata tellimused Smart Accountsi (max 50 korraga).</p>
-                                <button type="button" class="button button-primary" id="swi-sa-bulk-btn">
-                                    Sünkroniseeri kõik puuduvad
-                                </button>
-                                <span id="swi-sa-bulk-spinner" style="display:none;margin-left:10px;">⏳ Saadan...</span>
-                                <div id="swi-sa-bulk-result" style="margin-top:12px;font-size:13px;"></div>
-                            </div>
-
-                            <div class="swi-card" style="margin-bottom:20px;">
-                                <h3 style="margin:0 0 8px;font-size:14px;">Käsitsi saatmine</h3>
-                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Saada üks konkreetne tellimus tellimuse ID järgi.</p>
-                                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                                    <input type="number" id="swi-sa-manual-id" placeholder="Tellimuse ID" style="width:150px;" class="regular-text">
-                                    <button type="button" class="button" id="swi-sa-manual-btn">Saada</button>
-                                    <button type="button" class="button" id="swi-sa-preview-btn">Eelvaade (JSON)</button>
-                                </div>
-                                <div id="swi-sa-manual-result" style="margin-top:10px;font-size:13px;"></div>
-                                <pre id="swi-sa-preview-result" style="display:none;margin-top:10px;background:#f9fafb;border:1px solid #e5e7eb;padding:10px;border-radius:4px;font-size:11px;overflow:auto;max-height:300px;"></pre>
-                            </div>
-
-                            <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                // Bulk send
-                                var saBlkBtn = document.getElementById('swi-sa-bulk-btn');
-                                if (saBlkBtn) {
-                                    saBlkBtn.addEventListener('click', function() {
-                                        var spinner = document.getElementById('swi-sa-bulk-spinner');
-                                        var result  = document.getElementById('swi-sa-bulk-result');
-                                        saBlkBtn.disabled = true;
-                                        spinner.style.display = 'inline';
-                                        result.innerHTML = '';
-                                        jQuery.post(ajaxurl, {action:'swi_sa_bulk_send', security:document.getElementById('swi_sa_nonce').value}, function(r) {
-                                            saBlkBtn.disabled = false;
-                                            spinner.style.display = 'none';
-                                            if (r.success) {
-                                                var d = r.data;
-                                                var color = d.failed > 0 ? '#d97706' : '#16a34a';
-                                                result.innerHTML = '<span style="color:' + color + ';font-weight:600;">' + d.message + '</span>';
-                                                if (d._debug) result.innerHTML += '<br><small style="color:#6b7280;">Status: ' + d._debug.queried_status + ' | Leitud: ' + d._debug.all_found + ' | Staatused: ' + (d._debug.order_statuses||[]).join(', ') + ' | Meta märgitud: ' + (d._debug.meta_set_count||0) + '</small>';
-                                                if (d.errors && d.errors.length) result.innerHTML += '<br><span style="color:#dc2626;font-size:12px;">' + d.errors.join('<br>') + '</span>';
-                                            } else {
-                                                result.innerHTML = '<span style="color:#dc2626">⚠ ' + ((r.data&&r.data.error)||'Viga') + '</span>';
-                                            }
-                                        }).fail(function(){ saBlkBtn.disabled=false; spinner.style.display='none'; result.innerHTML='<span style="color:#dc2626">AJAX viga.</span>'; });
-                                    });
-                                }
-                                // Manual send
-                                var saManBtn = document.getElementById('swi-sa-manual-btn');
-                                var saPrvBtn = document.getElementById('swi-sa-preview-btn');
-                                function saSendManual(preview) {
-                                    var id = document.getElementById('swi-sa-manual-id').value;
-                                    if (!id) { alert('Sisesta tellimuse ID'); return; }
-                                    var result = document.getElementById('swi-sa-manual-result');
-                                    var pre    = document.getElementById('swi-sa-preview-result');
-                                    result.innerHTML = '⏳ Saadan...';
-                                    pre.style.display = 'none';
-                                    var data = {action:'swi_sa_manual_send', security:document.getElementById('swi_sa_nonce').value, order_id:id};
-                                    if (preview) data.preview_only = 1;
-                                    jQuery.post(ajaxurl, data, function(r) {
-                                        if (preview && r.success) {
-                                            result.innerHTML = '';
-                                            pre.textContent = JSON.stringify(r.data.payload, null, 2);
-                                            pre.style.display = 'block';
-                                        } else if (r.success) {
-                                            result.innerHTML = '<span style="color:#16a34a">✓ ' + r.data.message + '</span>';
-                                        } else {
-                                            result.innerHTML = '<span style="color:#dc2626">⚠ ' + ((r.data&&r.data.error)||'Viga') + '</span>';
-                                        }
-                                    });
-                                }
-                                if (saManBtn) saManBtn.addEventListener('click', function() { saSendManual(false); });
-                                if (saPrvBtn) saPrvBtn.addEventListener('click', function() { saSendManual(true); });
-                            });
-                            </script>
                         </div>
 
                     </div>
@@ -3371,6 +3452,30 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         }).fail(function() { sbVtBtn.disabled = false; swiNotify('Serveri viga KM tüüpide laadimisel.', 'error'); });
                     });
                 }
+                // Smart Accounts: nimekirjade laadimine + laoseisu sünk
+                document.querySelectorAll('.swi-sa-load').forEach(function(b) {
+                    b.addEventListener('click', function() {
+                        b.disabled = true;
+                        jQuery.post(ajaxurl, { action: 'swi_sa_load_list', what: b.getAttribute('data-what'), security: jQuery('#swi_sa_nonce').val() }, function(resp) {
+                            b.disabled = false;
+                            if (!resp.success) { swiNotify((resp.data && resp.data.error) || 'Laadimine ebaõnnestus', 'error'); return; }
+                            swiNotify(resp.data.count + ' kirjet laaditud. Leht laeb uuesti…', 'ok');
+                            setTimeout(function() { window.location.reload(); }, 900);
+                        }).fail(function() { b.disabled = false; swiNotify('Serveri viga laadimisel.', 'error'); });
+                    });
+                });
+                var saStockBtn = document.getElementById('swi-sa-sync-stock');
+                if (saStockBtn) {
+                    saStockBtn.addEventListener('click', function() {
+                        saStockBtn.disabled = true;
+                        jQuery.post(ajaxurl, { action: 'swi_sa_sync_stock', security: jQuery('#swi_sa_nonce').val() }, function(resp) {
+                            saStockBtn.disabled = false;
+                            if (!resp.success) { swiNotify((resp.data && resp.data.error) || 'Laoseisu sünk ebaõnnestus', 'error'); return; }
+                            var d = resp.data;
+                            swiNotify('Laos ' + d.in_warehouse + ' artiklit, kontrollitud ' + d.checked + ', uuendatud ' + d.updated + '.', 'ok');
+                        }).fail(function() { saStockBtn.disabled = false; swiNotify('Serveri viga laoseisu sünkil.', 'error'); });
+                    });
+                }
                 var sbStockBtn = document.getElementById('swi-sb-sync-stock');
                 if (sbStockBtn) {
                     sbStockBtn.addEventListener('click', function() {
@@ -3903,6 +4008,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_sb_warehouse_id',
                 'swi_sb_project_default',
                 'swi_smartaccounts_order_status',
+                'swi_sa_payment_account',
+                'swi_sa_object_default',
                 'swi_erply_order_status',
             ] as $field ) {
                 if ( isset( $_POST[ $field ] ) ) {
@@ -3932,6 +4039,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_sb_stock_sync',
                 'swi_sb_new_inventory',
                 'swi_sb_email_notify',
+                'swi_sa_stock_sync',
             ] as $field ) {
                 $val = sanitize_text_field( wp_unslash( $_POST[ $field ] ?? 'no' ) );
                 update_option( $field, $val === 'yes' ? 'yes' : 'no' );
@@ -3977,6 +4085,30 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                     }
                     update_option( $opt, $m );
                 }
+            }
+
+            // Smart Accounts: makseviis → konto, tarneviis → artikkel, kategooria → objekt
+            foreach ( [ 'swi_sa_payment_map' => 'key', 'swi_sa_shipping_map' => 'text', 'swi_sa_category_object_map' => 'int' ] as $opt => $kt ) {
+                if ( isset( $_POST[ $opt ] ) && is_array( $_POST[ $opt ] ) ) {
+                    $m = [];
+                    foreach ( wp_unslash( $_POST[ $opt ] ) as $k => $v ) {
+                        $k = $kt === 'int' ? absint( $k ) : ( $kt === 'key' ? sanitize_key( $k ) : sanitize_text_field( $k ) );
+                        $v = trim( sanitize_text_field( (string) $v ) );
+                        if ( $k && $v !== '' ) $m[ $k ] = $v;
+                    }
+                    update_option( $opt, $m );
+                }
+            }
+            // Smart Accounts: riik → KM kood
+            if ( isset( $_POST['swi_sa_cvm_cc'] ) && is_array( $_POST['swi_sa_cvm_cc'] ) ) {
+                $m  = [];
+                $vt = array_values( (array) wp_unslash( $_POST['swi_sa_cvm_vt'] ?? [] ) );
+                foreach ( array_values( (array) wp_unslash( $_POST['swi_sa_cvm_cc'] ) ) as $i => $cc ) {
+                    $cc = strtoupper( sanitize_key( (string) $cc ) );
+                    $v  = trim( sanitize_text_field( (string) ( $vt[ $i ] ?? '' ) ) );
+                    if ( $cc !== '' && $v !== '' ) $m[ $cc ] = $v;
+                }
+                update_option( 'swi_sa_country_vat_map', $m );
             }
 
             // Feature 9: Kategooria → osakond kaardistus
@@ -4066,6 +4198,14 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_smartaccounts_crypto_key',
                 'swi_smartaccounts_order_status',
                 'swi_smartaccounts_prefix',
+                'swi_smartaccounts_payment_days',
+                'swi_sa_payment_map',
+                'swi_sa_payment_account',
+                'swi_sa_shipping_map',
+                'swi_sa_country_vat_map',
+                'swi_sa_object_default',
+                'swi_sa_category_object_map',
+                'swi_sa_stock_sync',
                 'swi_erply_enable',
                 'swi_erply_license_key',
                 'swi_erply_crypto_key',

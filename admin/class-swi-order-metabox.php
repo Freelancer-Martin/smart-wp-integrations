@@ -103,15 +103,22 @@ class SWI_Order_Metabox {
             <?php
             $sa_sent = $order->get_meta( '_swi_sent_smartaccounts' );
             if ( $sa_sent && isset( $this->services['smartaccounts'] ) ) :
-                $pdf_nonce = wp_create_nonce( 'my_nonce' );
+                $sa_btns  = apply_filters( 'swi_sa_metabox_buttons', [], $order );
+                $sa_nonce = wp_create_nonce( 'my_nonce' );
             ?>
-            <button id="swi-mb-pdf-btn"
-                    class="button"
-                    style="margin-top:6px;width:100%;height:28px;font-size:12px;"
-                    data-id="<?php echo esc_attr( $order_id ); ?>"
-                    data-nonce="<?php echo esc_attr( $pdf_nonce ); ?>">
-                Laadi SA arve PDF
-            </button>
+            <div id="swi-mb-sa-actions" style="margin-top:8px;padding-top:8px;border-top:1px solid #f0f0f0;">
+                <div style="font-size:11px;color:#9ca3af;margin-bottom:4px;">Smart Accounts<?php echo $order->get_meta( '_swi_sa_invoice_number' ) ? ' · ' . esc_html( $order->get_meta( '_swi_sa_invoice_number' ) ) : ''; ?></div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                    <?php foreach ( $sa_btns as [ $action, $label, $kind ] ) : ?>
+                    <button type="button" class="button swi-mb-sb-btn" style="height:26px;font-size:11px;<?php echo $kind === 'danger' ? 'color:#dc2626;' : ''; ?>"
+                            data-action="<?php echo esc_attr( $action ); ?>" data-kind="<?php echo esc_attr( $kind ); ?>"
+                            data-label="<?php echo esc_attr( $label ); ?>"
+                            data-id="<?php echo esc_attr( $order_id ); ?>" data-nonce="<?php echo esc_attr( $sa_nonce ); ?>">
+                        <?php echo esc_html( $label ); ?>
+                    </button>
+                    <?php endforeach; ?>
+                </div>
+            </div>
             <?php endif; ?>
 
             <?php
@@ -198,6 +205,7 @@ class SWI_Order_Metabox {
                 var selected = $('#swi-mb-service').val();
                 $('#swi-mb-merit-actions').toggle(selected === 'merit');
                 $('#swi-mb-sb-actions').toggle(selected === 'simplebooks');
+                $('#swi-mb-sa-actions').toggle(selected === 'smartaccounts');
             }
             swiToggleMeritActions();
             $('#swi-mb-service').on('change', swiToggleMeritActions);
@@ -270,38 +278,6 @@ class SWI_Order_Metabox {
                 }).fail(function(xhr){
                     btn.prop('disabled', false).text(label);
                     msg.css('color','#dc2626').text('✗ Ühenduse viga (HTTP ' + xhr.status + ')');
-                });
-            });
-
-            $('#swi-mb-pdf-btn').on('click', function(){
-                var btn  = $(this);
-                var msg  = $('#swi-mb-msg');
-                btn.prop('disabled', true).text('Laen PDF…');
-                msg.css('color','#6b7280').text('');
-                $.post(ajaxurl, {
-                    action:   'swi_sa_get_pdf',
-                    security: btn.data('nonce'),
-                    order_id: btn.data('id')
-                }, function(r){
-                    btn.prop('disabled', false).text('Laadi SA arve PDF');
-                    if (r.success && r.data.pdf_base64) {
-                        var byteStr = atob(r.data.pdf_base64);
-                        var arr = new Uint8Array(byteStr.length);
-                        for (var i = 0; i < byteStr.length; i++) arr[i] = byteStr.charCodeAt(i);
-                        var blob = new Blob([arr], {type:'application/pdf'});
-                        var url  = URL.createObjectURL(blob);
-                        var a    = document.createElement('a');
-                        a.href = url; a.download = r.data.filename || 'arve.pdf';
-                        document.body.appendChild(a); a.click();
-                        document.body.removeChild(a); URL.revokeObjectURL(url);
-                        msg.css('color','#16a34a').text('✓ PDF allalaaditud');
-                    } else {
-                        var err = (r.data && r.data.error) ? r.data.error : 'PDF viga';
-                        msg.css('color','#dc2626').text('✗ ' + err);
-                    }
-                }).fail(function(xhr){
-                    btn.prop('disabled', false).text('Laadi SA arve PDF');
-                    msg.css('color','#dc2626').text('✗ Ühenduse viga');
                 });
             });
 
