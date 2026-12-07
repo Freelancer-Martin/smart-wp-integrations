@@ -53,7 +53,6 @@ class SWI_Simplebooks_Create_Invoices {
         add_action( 'wp_ajax_swi_sb_sync_resend',   [ $this, 'handle_sync_resend' ] );
         add_action( 'wp_ajax_swi_sb_manual_send',   [ $this, 'handle_manual_send' ] );
         add_action( 'wp_ajax_swi_sb_clear_history', [ $this, 'handle_clear_history' ] );
-        add_action( 'wp_ajax_swi_sb_bulk_send',     [ $this, 'handle_bulk_send' ] );
         add_action( 'wp_ajax_swi_sb_order_send',    [ $this, 'handle_order_send' ] );
         add_action( 'wp_ajax_swi_sb_load_accounts', [ $this, 'handle_load_accounts' ] );
         add_action( 'wp_ajax_swi_sb_mark_paid',     [ $this, 'handle_mark_paid' ] );
@@ -417,57 +416,6 @@ class SWI_Simplebooks_Create_Invoices {
         } else {
             wp_send_json_error( [ 'error' => self::record_failure( $order, $res, 'tellimuse lehelt' ) ] );
         }
-    }
-
-    /* ─── AJAX: bulk send kõik saadetamata orderid ─── */
-
-    public function handle_bulk_send(): void {
-        check_ajax_referer( 'my_nonce', 'security' );
-        if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
-        }
-
-        if ( get_option( 'swi_simplebooks_enable' ) !== 'yes' ) {
-            wp_send_json_error( [ 'error' => 'Simplebooks pole lubatud.' ] );
-        }
-
-        $status = preg_replace( '/^wc-/', '', (string) get_option( 'swi_simplebooks_order_status', 'wc-completed' ) );
-        $all    = wc_get_orders( [ 'type' => 'shop_order', 'status' => $status, 'limit' => 200 ] );
-        $orders = array_slice( array_filter( $all, fn( $o ) => ! $o->get_meta( '_swi_sent_simplebooks' ) ), 0, 50 );
-
-        if ( empty( $orders ) ) {
-            wp_send_json_success( [ 'sent' => 0, 'failed' => 0, 'total' => 0, 'message' => 'Kõik arved on juba saadetud.' ] );
-        }
-
-        $sent = $failed = 0;
-        $errors = [];
-
-        foreach ( $orders as $order ) {
-            $payload = $this->build_payload( $order );
-            if ( ! $payload ) {
-                $errors[] = '#' . $order->get_id() . ': ' . $this->last_build_error;
-                $failed++;
-                continue;
-            }
-
-            $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
-
-            if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-                self::record_success( $order, $res, $payload, 'hulga saatmine' );
-                $sent++;
-            } else {
-                $errors[] = '#' . $order->get_id() . ': ' . self::record_failure( $order, $res, 'hulga saatmine' );
-                $failed++;
-            }
-        }
-
-        wp_send_json_success( [
-            'sent'    => $sent,
-            'failed'  => $failed,
-            'total'   => count( $orders ),
-            'errors'  => $errors,
-            'message' => $sent . ' arvet edastatud' . ( $failed ? ', ' . $failed . ' ebaõnnestus' : '.' ),
-        ] );
     }
 
     /**
