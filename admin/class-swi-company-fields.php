@@ -182,15 +182,23 @@ class SWI_Company_Fields {
         if ( ! ( $order instanceof \WC_Order ) ) return;
         $is_company = (string) $order->get_meta( '_wc_other/' . self::NS . 'is_company' ) === '1';
 
+        // Esimese versiooni jääk (linnuke aadressiplokis) — ei kehti enam
+        $order->delete_meta_data( '_wc_billing/' . self::NS . 'is_company' );
+        $order->delete_meta_data( '_wc_shipping/' . self::NS . 'is_company' );
+
         if ( ! $is_company ) {
-            foreach ( [ '_billing_reg_no', '_billing_vat_no' ] as $k ) $order->delete_meta_data( $k );
+            foreach ( [ '_billing_reg_no', '_billing_vat_no', '_swi_company_name_from_field' ] as $k ) $order->delete_meta_data( $k );
             foreach ( [ 'company_name', 'reg_no', 'vat_no' ] as $f ) {
                 $order->delete_meta_data( '_wc_billing/' . self::NS . $f );
                 $order->delete_meta_data( '_wc_shipping/' . self::NS . $f );
             }
-            if ( (string) $order->get_meta( '_swi_company_name_from_field' ) === '1' ) {
+            // Kui WooCommerce'i enda „Company“ väli on kassas peidetud, saab ettevõtte nimi tulla ainult
+            // meie väljast või kasutajakontolt eelmisest tellimusest → linnukeseta see ei kehti
+            if ( get_option( 'woocommerce_checkout_company_field', 'optional' ) === 'hidden' ) {
                 $order->set_billing_company( '' );
+                $order->set_shipping_company( '' );
             }
+            self::clear_customer_company();
             return;
         }
 
@@ -213,6 +221,27 @@ class SWI_Company_Fields {
         $order->update_meta_data( '_swi_company_name_from_field', '1' );
         $order->update_meta_data( '_billing_reg_no', $reg );
         $vat === '' ? $order->delete_meta_data( '_billing_vat_no' ) : $order->update_meta_data( '_billing_vat_no', $vat );
+    }
+
+    /** Linnukeseta: kasutajakontole jäänud ettevõtte andmed ära, et järgmine kassa neid ette ei täidaks. */
+    private static function clear_customer_company(): void {
+        $customer = function_exists( 'WC' ) ? WC()->customer : null;
+        if ( ! ( $customer instanceof \WC_Customer ) || ! $customer->get_id() ) return;
+        $changed = false;
+        foreach ( [ 'billing', 'shipping' ] as $g ) {
+            foreach ( [ 'is_company', 'company_name', 'reg_no', 'vat_no' ] as $f ) {
+                if ( $customer->meta_exists( '_wc_' . $g . '/' . self::NS . $f ) ) {
+                    $customer->delete_meta_data( '_wc_' . $g . '/' . self::NS . $f );
+                    $changed = true;
+                }
+            }
+        }
+        if ( get_option( 'woocommerce_checkout_company_field', 'optional' ) === 'hidden' && $customer->get_billing_company() !== '' ) {
+            $customer->set_billing_company( '' );
+            $customer->set_shipping_company( '' );
+            $changed = true;
+        }
+        if ( $changed ) $customer->save();
     }
 
     /* ─── Klassikaline kassa ─── */
