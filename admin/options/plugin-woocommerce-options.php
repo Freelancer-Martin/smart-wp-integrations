@@ -909,13 +909,13 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         <div class="swi-sidebar-label">Simplebooks</div>
                         <?php
                         $sb_nav = [
+                            // Sama järjekord mis Merit Aktival (Maksud pole vaja — KM tüüp automaatne; Projektid = Osakonnad)
                             ['key'=>'sb-general',  'icon'=>'⚙',  'label'=>'Üldseaded'],
+                            ['key'=>'sb-countries','icon'=>'🌍', 'label'=>'Riigid'],
                             ['key'=>'sb-payments', 'icon'=>'💳', 'label'=>'Maksed'],
                             ['key'=>'sb-shipping', 'icon'=>'🚚', 'label'=>'Tarne'],
-                            ['key'=>'sb-countries','icon'=>'🌍', 'label'=>'Riigid'],
-                            ['key'=>'sb-projects', 'icon'=>'🏷', 'label'=>'Projektid'],
+                            ['key'=>'sb-projects', 'icon'=>'🏢', 'label'=>'Projektid'],
                             ['key'=>'sb-stock',    'icon'=>'📦', 'label'=>'Laod'],
-                            ['key'=>'sb-history',  'icon'=>'📋', 'label'=>'Saatmise ajalugu'],
                             ['key'=>'sb-tools',    'icon'=>'🔧', 'label'=>'Tööriistad'],
                         ];
                         foreach ($sb_nav as $i => $item) : ?>
@@ -1181,52 +1181,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             </div>
                         </div>
 
-                        <!-- ── Saatmise ajalugu ── -->
-                        <?php $sb_history = (array) get_option('swi_sb_send_history', []); ?>
-                        <div class="swi-panel" id="swi-panel-sb-history">
-                            <div class="swi-section-title">Simplebooks – Saatmise ajalugu</div>
-                            <div class="swi-section-desc">Viimased 50 Simplebooks saatmiskatset.</div>
-                            <div class="swi-card">
-                                <?php if (empty($sb_history)) : ?>
-                                <p style="color:#9ca3af;font-size:12.5px;margin:0;">Saatmisi pole veel toimunud.</p>
-                                <?php else : ?>
-                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-                                    <button type="button" id="swi-sb-clear-history-btn" class="button button-small" style="color:#b32d2e;">Tühista ajalugu</button>
-                                    <span style="font-size:12px;color:#6b7280;"><?php echo count($sb_history); ?> kirjet</span>
-                                </div>
-                                <table class="widefat striped" id="swi-sb-history-table">
-                                    <thead><tr>
-                                        <th>Aeg</th><th>Tellimus</th><th>Staatus</th><th>Sõnum</th>
-                                    </tr></thead>
-                                    <tbody>
-                                    <?php foreach ($sb_history as $i => $entry) :
-                                        $es = $entry['status'] ?? '';
-                                        $col = $es === 'ok' ? '#14532d' : '#991b1b';
-                                        $bg  = $es === 'ok' ? '#dcfce7' : '#fee2e2';
-                                    ?>
-                                    <tr data-row="<?php echo $i; ?>">
-                                        <td style="font-size:12px;"><?php echo esc_html($entry['time'] ?? ''); ?></td>
-                                        <td><a href="<?php echo esc_url(admin_url('post.php?post='.intval($entry['order_id']??0).'&action=edit')); ?>" target="_blank">#<?php echo intval($entry['order_id']??0); ?></a></td>
-                                        <td><span style="padding:2px 8px;border-radius:10px;font-size:11px;background:<?php echo $bg; ?>;color:<?php echo $col; ?>;"><?php echo esc_html($es); ?></span></td>
-                                        <td style="font-size:12px;"><?php echo esc_html($entry['message'] ?? ''); ?></td>
-                                    </tr>
-                                    <?php endforeach; ?>
-                                    </tbody>
-                                </table>
-                                <div id="swi-sb-history-pagination" style="display:flex;align-items:center;gap:4px;margin-top:12px;flex-wrap:wrap;"></div>
-                                <script>
-                                (function(){
-                                    var PER=10, rows=document.querySelectorAll('#swi-sb-history-table tbody tr'), total=rows.length, pages=Math.ceil(total/PER), cur=1;
-                                    if(pages<=1) return;
-                                    function showPage(p){cur=p;rows.forEach(function(tr,i){tr.style.display=(i>=(p-1)*PER&&i<p*PER)?'':'none';});renderPager();}
-                                    function renderPager(){var nav=document.getElementById('swi-sb-history-pagination');nav.innerHTML='';for(var i=1;i<=pages;i++){var btn=document.createElement('button');btn.type='button';btn.textContent=i;btn.style.cssText='min-width:32px;padding:3px 8px;border-radius:4px;border:1px solid #d1d5db;cursor:pointer;font-size:12px;'+(i===cur?'background:#2563eb;color:#fff;border-color:#2563eb;':'background:#fff;color:#374151;');(function(pg){btn.addEventListener('click',function(){showPage(pg);});})(i);nav.appendChild(btn);}}
-                                    showPage(1);
-                                })();
-                                </script>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-
                         <!-- ── Tööriistad ── -->
                         <div class="swi-panel" id="swi-panel-sb-tools">
                             <div class="swi-section-title">Simplebooks – Tööriistad</div>
@@ -1261,6 +1215,49 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <input type="number" id="swi-sb-preview-id" placeholder="Tellimuse ID (nt 42)" style="width:180px;margin-right:8px;">
                                 <button type="button" id="swi-sb-preview-btn" class="button button-secondary">Näita JSON</button>
                                 <pre id="swi-sb-preview-result" style="display:none;margin-top:12px;background:#f3f4f6;padding:12px;border-radius:4px;font-size:11px;overflow:auto;max-height:400px;"></pre>
+                            </div>
+                        <!-- ── Saatmise ajalugu ── -->
+                        <?php $sb_history = (array) get_option('swi_sb_send_history', []); ?>
+                            <div class="swi-card">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Saatmise ajalugu</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Viimased 50 Simplebooksi saatmiskatset.</p>
+                                <?php if (empty($sb_history)) : ?>
+                                <p style="color:#9ca3af;font-size:12.5px;margin:0;">Saatmisi pole veel toimunud.</p>
+                                <?php else : ?>
+                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                                    <button type="button" id="swi-sb-clear-history-btn" class="button button-small" style="color:#b32d2e;">Tühista ajalugu</button>
+                                    <span style="font-size:12px;color:#6b7280;"><?php echo count($sb_history); ?> kirjet</span>
+                                </div>
+                                <table class="widefat striped" id="swi-sb-history-table">
+                                    <thead><tr>
+                                        <th>Aeg</th><th>Tellimus</th><th>Staatus</th><th>Sõnum</th>
+                                    </tr></thead>
+                                    <tbody>
+                                    <?php foreach ($sb_history as $i => $entry) :
+                                        $es = $entry['status'] ?? '';
+                                        $col = $es === 'ok' ? '#14532d' : '#991b1b';
+                                        $bg  = $es === 'ok' ? '#dcfce7' : '#fee2e2';
+                                    ?>
+                                    <tr data-row="<?php echo $i; ?>">
+                                        <td style="font-size:12px;"><?php echo esc_html($entry['time'] ?? ''); ?></td>
+                                        <td><a href="<?php $ho = wc_get_order( intval( $entry['order_id'] ?? 0 ) ); echo esc_url( $ho ? $ho->get_edit_order_url() : '#' ); ?>" target="_blank">#<?php echo intval($entry['order_id']??0); ?></a></td>
+                                        <td><span style="padding:2px 8px;border-radius:10px;font-size:11px;background:<?php echo $bg; ?>;color:<?php echo $col; ?>;"><?php echo esc_html($es); ?></span></td>
+                                        <td style="font-size:12px;"><?php echo esc_html($entry['message'] ?? ''); ?></td>
+                                    </tr>
+                                    <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                                <div id="swi-sb-history-pagination" style="display:flex;align-items:center;gap:4px;margin-top:12px;flex-wrap:wrap;"></div>
+                                <script>
+                                (function(){
+                                    var PER=10, rows=document.querySelectorAll('#swi-sb-history-table tbody tr'), total=rows.length, pages=Math.ceil(total/PER), cur=1;
+                                    if(pages<=1) return;
+                                    function showPage(p){cur=p;rows.forEach(function(tr,i){tr.style.display=(i>=(p-1)*PER&&i<p*PER)?'':'none';});renderPager();}
+                                    function renderPager(){var nav=document.getElementById('swi-sb-history-pagination');nav.innerHTML='';for(var i=1;i<=pages;i++){var btn=document.createElement('button');btn.type='button';btn.textContent=i;btn.style.cssText='min-width:32px;padding:3px 8px;border-radius:4px;border:1px solid #d1d5db;cursor:pointer;font-size:12px;'+(i===cur?'background:#2563eb;color:#fff;border-color:#2563eb;':'background:#fff;color:#374151;');(function(pg){btn.addEventListener('click',function(){showPage(pg);});})(i);nav.appendChild(btn);}}
+                                    showPage(1);
+                                })();
+                                </script>
+                                <?php endif; ?>
                             </div>
                         </div>
 
