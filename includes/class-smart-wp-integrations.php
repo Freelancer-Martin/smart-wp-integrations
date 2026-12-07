@@ -203,6 +203,10 @@ class Smart_Wp_Integrations {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/omniva/class-omniva-admin.php';
 		new SWI_Omniva_Admin();
 
+		// Ettevõtte väljad kassas (Registrikood, KMKR) — plugina põhiosa, mitte ainult RIK moodul
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-swi-company-fields.php';
+		new SWI_Company_Fields();
+
 		// Kombineeritud meta-box edit order lehel
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-swi-order-metabox.php';
 		new SWI_Order_Metabox();
