@@ -304,7 +304,7 @@ class SWI_StandardBooks_Create_Invoices {
                 'address_2'  => $order->get_billing_address_2(),
                 'city'       => $order->get_billing_city(),
                 'country'    => $order->get_billing_country(),
-                'reg_no'     => $order->get_meta( 'billing_reg_no' ),
+                'reg_no'     => class_exists( 'SWI_Company_Fields' ) ? SWI_Company_Fields::get( $order, 'reg_no' ) : $order->get_meta( 'billing_reg_no' ),
                 'vat_no'     => $order->get_meta( 'billing_vat_no' ),
             ],
             'items'          => array_map( function ( $item ) {

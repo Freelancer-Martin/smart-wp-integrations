@@ -731,8 +731,8 @@ class SWI_SmartAccounts_Create_Invoices {
                 'country'   => $order->get_billing_country(),
             ],
             'meta_data'     => [
-                'company_reg_no' => $order->get_meta( '_billing_reg_no' ) ?: $order->get_meta( 'billing_reg_no' ) ?: $order->get_meta( 'company_code' ) ?: '',
-                'company_vat_no' => $order->get_meta( '_billing_vat_no' ) ?: $order->get_meta( 'billing_vat_no' ) ?: $order->get_meta( 'company_kmkr' ) ?: '',
+                'company_reg_no' => class_exists( 'SWI_Company_Fields' ) ? SWI_Company_Fields::get( $order, 'reg_no' ) : ( $order->get_meta( '_billing_reg_no' ) ?: '' ),
+                'company_vat_no' => class_exists( 'SWI_Company_Fields' ) ? SWI_Company_Fields::get( $order, 'vat_no' ) : ( $order->get_meta( '_billing_vat_no' ) ?: '' ),
             ],
             'items'         => $items,
         ];

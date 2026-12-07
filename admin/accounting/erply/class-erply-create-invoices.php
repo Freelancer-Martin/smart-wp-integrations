@@ -496,7 +496,7 @@ class SWI_Erply_Create_Invoices {
                 'country'    => $order->get_billing_country(),
                 'email'      => $order->get_billing_email(),
                 'phone'      => $order->get_billing_phone(),
-                'reg_code'   => $order->get_meta( '_billing_reg_no' ) ?: '',
+                'reg_code'   => class_exists( 'SWI_Company_Fields' ) ? SWI_Company_Fields::get( $order, 'reg_no' ) : ( $order->get_meta( '_billing_reg_no' ) ?: '' ),
             ],
             'currency'   => $order->get_currency() ?: 'EUR',
             'total'      => (float) $order->get_total(),

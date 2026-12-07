@@ -695,6 +695,10 @@ class SWI_Simplebooks_Create_Invoices {
     }
 
     private static function order_field( \WC_Order $order, string $key ): string {
+        // Ühine ettevõtte väljade lugeja (kassa linnuke „Olen ettevõte“, vanad pluginad)
+        if ( class_exists( 'SWI_Company_Fields' ) && in_array( $key, [ 'reg_no', 'vat_no' ], true ) ) {
+            return SWI_Company_Fields::get( $order, $key );
+        }
         $v = $order->get_meta( '_billing_' . $key );
         if ( $v === '' || $v === null ) {
             $v = $order->get_meta( 'billing_' . $key );
