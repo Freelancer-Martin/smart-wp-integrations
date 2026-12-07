@@ -161,7 +161,7 @@ class Smart_Wp_Integrations {
 
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php';
 		if ( get_option( 'swi_smartaccounts_enable' ) === 'yes' ) {
-			new SWI_SmartAccounts_Create_Invoices();
+			SWI_SmartAccounts_Create_Invoices::instance();
 		}
 
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/accounting/erply/class-erply-create-invoices.php';

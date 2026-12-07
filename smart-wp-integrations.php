@@ -457,6 +457,9 @@ function swi_do_smartaccounts_retry(): void {
 		if ( $count >= 3 ) {
 			$order->delete_meta_data( '_swi_smartaccounts_retry' );
 			$order->delete_meta_data( '_swi_smartaccounts_retry_count' );
+			if ( ! $order->get_meta( '_swi_smartaccounts_send_error' ) ) {
+				$order->update_meta_data( '_swi_smartaccounts_send_error', 'Automaatne uuesti saatmine ebaõnnestus 3 korda — vaata tellimuse märkusi.' );
+			}
 			$order->save();
 			continue;
 		}
@@ -472,29 +475,22 @@ function swi_do_smartaccounts_retry(): void {
 			continue;
 		}
 
-		$instance = new SWI_SmartAccounts_Create_Invoices();
+		$instance = SWI_SmartAccounts_Create_Invoices::instance();
 		$payload  = $instance->build_payload( $order );
 		if ( ! $payload ) {
+			// Andmeviga (põhjus märkuses) — korduskatse ei aita
+			$order->delete_meta_data( '_swi_smartaccounts_retry' );
+			$order->delete_meta_data( '_swi_smartaccounts_retry_count' );
+			$order->save();
 			continue;
 		}
 
 		$res = LocalApiClient::sendEncryptedOrder( $payload, 'smartaccounts' );
 
 		if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-			$order->update_meta_data( '_swi_sent_smartaccounts', current_time( 'mysql' ) );
-			$order->delete_meta_data( '_swi_smartaccounts_retry' );
-			$order->delete_meta_data( '_swi_smartaccounts_retry_count' );
-			$order->save();
-			$order->add_order_note( 'Smart Accounts: arve edastatud automaatse uuesti saatmisega (katse ' . ( $count + 1 ) . ').' );
-			if ( function_exists( 'swi_sa_log_send_history' ) ) {
-				swi_sa_log_send_history( $order_id, 'ok', 'Automaatne uuesti saatmine õnnestus (katse ' . ( $count + 1 ) . ')' );
-			}
+			SWI_SmartAccounts_Create_Invoices::record_success( $order, $res, $payload, 'korduskatse ' . ( $count + 1 ) );
 		} else {
-			$order->update_meta_data( '_swi_smartaccounts_retry_count', $count + 1 );
-			$order->save();
-			if ( function_exists( 'swi_sa_log_send_history' ) ) {
-				swi_sa_log_send_history( $order_id, 'error', 'Automaatne uuesti saatmine ebaõnnestus (katse ' . ( $count + 1 ) . ')' );
-			}
+			SWI_SmartAccounts_Create_Invoices::record_failure( $order, $res, 'korduskatse' );
 		}
 	}
 }
