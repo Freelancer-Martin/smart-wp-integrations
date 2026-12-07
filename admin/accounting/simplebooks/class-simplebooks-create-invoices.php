@@ -1149,21 +1149,36 @@ class SWI_Simplebooks_Create_Invoices {
             ];
         };
 
+        // Refundi rea KM: kui refundi real KM 0, aga algsel tellimuse real oli KM (refundivormis täideti ainult
+        // summa lahter), on refundi summa koos KM-iga → jagame algse rea määra järgi neto + KM
+        $line = function ( \WC_Order_Item $item ) use ( $order ): array {
+            $net  = (float) $item->get_total();
+            $tax  = (float) $item->get_total_tax();
+            $rate = self::line_vat_rate( $item, $net, $tax );
+            if ( abs( $tax ) < 0.005 && $rate == 0.0 ) {
+                $orig = $order->get_item( (int) $item->get_meta( '_refunded_item_id' ) );
+                if ( $orig ) {
+                    $orig_rate = self::line_vat_rate( $orig, (float) $orig->get_total(), (float) $orig->get_total_tax() );
+                    if ( $orig_rate > 0 ) {
+                        $net  = round( $net / ( 1 + $orig_rate / 100 ), 4 );
+                        $rate = $orig_rate;
+                    }
+                }
+            }
+            return [ $net, $rate == 0.0 ? 0.0 : $rate ]; // -0 → 0
+        };
         foreach ( $refund->get_items() as $item ) {
             /** @var \WC_Order_Item_Product $item */
-            $net = (float) $item->get_total();
-            $tax = (float) $item->get_total_tax();
-            $add( self::article_code( $item->get_product(), $item ), $item->get_name(), (float) $item->get_quantity(), $net, $tax, self::line_vat_rate( $item, $net, $tax ), 'goods' );
+            [ $net, $rate ] = $line( $item );
+            $add( self::article_code( $item->get_product(), $item ), $item->get_name(), (float) $item->get_quantity(), $net, 0, $rate, 'goods' );
         }
         foreach ( $refund->get_items( 'shipping' ) as $ship ) {
-            $net = (float) $ship->get_total();
-            $tax = (float) $ship->get_total_tax();
-            $add( 'TRANSPORT', $ship->get_name() ?: 'Transport', 0, $net, $tax, self::line_vat_rate( $ship, $net, $tax ), 'service' );
+            [ $net, $rate ] = $line( $ship );
+            $add( 'TRANSPORT', $ship->get_name() ?: 'Transport', 0, $net, 0, $rate, 'service' );
         }
         foreach ( $refund->get_items( 'fee' ) as $fee ) {
-            $net = (float) $fee->get_total();
-            $tax = (float) $fee->get_total_tax();
-            $add( 'FEE', $fee->get_name() ?: 'Tasu', 0, $net, $tax, self::line_vat_rate( $fee, $net, $tax ), 'service' );
+            [ $net, $rate ] = $line( $fee );
+            $add( 'FEE', $fee->get_name() ?: 'Tasu', 0, $net, 0, $rate, 'service' );
         }
 
         $gross = round( abs( (float) $refund->get_amount() ), 2 );
