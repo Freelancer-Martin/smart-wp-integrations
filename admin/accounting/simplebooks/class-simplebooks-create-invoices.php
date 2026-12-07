@@ -848,6 +848,10 @@ class SWI_Simplebooks_Create_Invoices {
         if ( $name === '' ) {
             return $this->fail_build( $order, 'Kliendi nimi puudub — lisa tellimusele arve saaja nimi või ettevõtte nimi.', $dry );
         }
+        // SimplBooks ei loo kliendikaarti ilma tänavaaadressita ("street address is mandatory")
+        if ( trim( (string) $billing['address'] ) === '' ) {
+            return $this->fail_build( $order, 'Arveaadress (tänav) puudub — SimplBooks nõuab kliendikaardil aadressi. Lisa tellimusele arveaadress.', $dry );
+        }
 
         $new_as_inventory = get_option( 'swi_sb_new_inventory' ) === 'yes' && (int) get_option( 'swi_sb_warehouse_id', 0 ) > 0;
         $items = [];
