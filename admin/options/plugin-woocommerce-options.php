@@ -916,7 +916,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             ['key'=>'sb-projects', 'icon'=>'🏷', 'label'=>'Projektid'],
                             ['key'=>'sb-stock',    'icon'=>'📦', 'label'=>'Laod'],
                             ['key'=>'sb-history',  'icon'=>'📋', 'label'=>'Saatmise ajalugu'],
-                            ['key'=>'sb-sync',     'icon'=>'🔄', 'label'=>'Sünkroniseerimine'],
                             ['key'=>'sb-tools',    'icon'=>'🔧', 'label'=>'Tööriistad'],
                         ];
                         foreach ($sb_nav as $i => $item) : ?>
@@ -1228,26 +1227,22 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             </div>
                         </div>
 
-                        <!-- ── Sünkroniseerimise kontroll ── -->
-                        <div class="swi-panel" id="swi-panel-sb-sync">
-                            <div class="swi-section-title">Simplebooks – Sünkroniseerimise kontroll</div>
-                            <div class="swi-section-desc">Võrdle WooCommerce tellimusi Simplebooks arvetega. Puuduvaid arveid saad siit uuesti saata.</div>
+                        <!-- ── Tööriistad ── -->
+                        <div class="swi-panel" id="swi-panel-sb-tools">
+                            <div class="swi-section-title">Simplebooks – Tööriistad</div>
                             <div class="swi-card">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Kontrolli sünkroniseerimist</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Võrdleb WooCommerce'i tellimusi SimplBooksi tegelike arvetega — leiab ka arved, mis on märgitud saadetuks, aga SimplBooksis puuduvad. Puuduvaid saad siit ükshaaval või kõik korraga saata.</p>
                                 <button type="button" id="swi-sb-sync-btn" class="button button-secondary">Kontrolli sünkroniseerimist</button>
                                 <span id="swi-sb-sync-spinner" style="display:none;margin-left:10px;">Laen...</span>
                                 <div id="swi-sb-sync-result" style="margin-top:16px;"></div>
                             </div>
-                        </div>
-
-                        <!-- ── Tööriistad ── -->
-                        <div class="swi-panel" id="swi-panel-sb-tools">
-                            <div class="swi-section-title">Simplebooks – Tööriistad</div>
                             <div class="swi-section-desc">Hulga saatmine, käsitsi saatmine, arve eelvaade.</div>
 
                             <div class="swi-card">
-                                <p style="margin:0 0 8px;font-weight:600;font-size:12.5px;">Sünkroniseeri kõik</p>
+                                <p style="margin:0 0 8px;font-weight:600;font-size:12.5px;">Saada kõik saatmata</p>
                                 <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Saada kõik saadetamata tellimused korraga Simplebooks'i (max 50 korraga).</p>
-                                <button type="button" id="swi-sb-bulk-btn" class="button button-primary">Sünkroniseeri kõik puuduvad</button>
+                                <button type="button" id="swi-sb-bulk-btn" class="button button-primary">Saada kõik saatmata tellimused</button>
                                 <span id="swi-sb-bulk-spinner" style="display:none;margin-left:10px;font-size:12px;">Saadan...</span>
                                 <div id="swi-sb-bulk-result" style="margin-top:12px;font-size:12.5px;"></div>
                             </div>
