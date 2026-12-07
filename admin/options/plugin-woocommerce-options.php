@@ -1184,6 +1184,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         <!-- ── Tööriistad ── -->
                         <div class="swi-panel" id="swi-panel-sb-tools">
                             <div class="swi-section-title">Simplebooks – Tööriistad</div>
+                            <div class="swi-section-desc">Sünkroniseerimise kontroll, käsitsi saatmine, arve eelvaade ja saatmise ajalugu.</div>
                             <div class="swi-card">
                                 <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Kontrolli sünkroniseerimist</p>
                                 <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Võrdleb WooCommerce'i tellimusi SimplBooksi tegelike arvetega — leiab ka arved, mis on märgitud saadetuks, aga SimplBooksis puuduvad. Puuduvaid saad siit ükshaaval või kõik korraga saata.</p>
@@ -1191,7 +1192,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <span id="swi-sb-sync-spinner" style="display:none;margin-left:10px;">Laen...</span>
                                 <div id="swi-sb-sync-result" style="margin-top:16px;"></div>
                             </div>
-                            <div class="swi-section-desc">Hulga saatmine, käsitsi saatmine, arve eelvaade.</div>
 
 
                             <div class="swi-card">
