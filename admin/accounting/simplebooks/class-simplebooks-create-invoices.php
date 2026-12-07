@@ -938,10 +938,11 @@ class SWI_Simplebooks_Create_Invoices {
         $payment    = null;
         $pay_map    = (array) get_option( 'swi_sb_payment_map', [] );
         $account_id = (int) ( $pay_map[ $order->get_payment_method() ] ?? 0 );
-        if ( $account_id > 0 && $order->get_date_paid() ) {
+        $paid       = swi_order_paid_date( $order );
+        if ( $account_id > 0 && $paid ) {
             $payment = [
                 'account_id' => $account_id,
-                'date'       => $order->get_date_paid()->date( 'Y-m-d' ),
+                'date'       => $paid->date( 'Y-m-d' ),
                 'sum'        => (float) $order->get_total(),
             ];
         }

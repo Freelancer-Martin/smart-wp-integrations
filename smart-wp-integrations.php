@@ -94,6 +94,18 @@ add_filter( 'cron_schedules', function ( array $schedules ): array {
  *
  * Ainult lubatud moodulite tööd — keelatud mooduli töö eemaldatakse ajastusest.
  */
+/**
+ * Tellimuse tegelik makse kuupäev raamatupidamise laekumise jaoks.
+ * WooCommerce paneb „Processing“ staatusel makse kuupäeva ka sisse nõudmisega (COD) tellimusele,
+ * kuigi raha pole veel käes — COD loetakse makstuks alles „Completed“ staatusel (kaup üle antud).
+ */
+function swi_order_paid_date( WC_Order $order ): ?WC_DateTime {
+    $paid = $order->get_date_paid();
+    if ( ! $paid ) return null;
+    if ( $order->get_payment_method() === 'cod' && ! $order->has_status( 'completed' ) ) return null;
+    return $paid;
+}
+
 function swi_background_jobs(): array {
 	$jobs = [ 'swi_retry_failed_orders' => [ 600, 'swi_every_10min' ] ];
 	if ( get_option( 'smart_wp_integtaion_enable' ) === 'yes' ) {

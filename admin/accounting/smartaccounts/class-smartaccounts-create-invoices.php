@@ -714,9 +714,10 @@ class SWI_SmartAccounts_Create_Invoices {
         // Makstud tellimus + makseviis seotud kontoga → laekumine kohe arvele
         $payment = null;
         $acc     = (string) ( ( (array) get_option( 'swi_sa_payment_map', [] ) )[ $order->get_payment_method() ] ?? '' );
-        if ( $acc !== '' && $order->get_date_paid() ) {
+        $paid    = swi_order_paid_date( $order );
+        if ( $acc !== '' && $paid ) {
             [ $type, $name ] = array_pad( explode( '|', $acc, 2 ), 2, '' );
-            $payment = [ 'account_type' => $type, 'account_name' => $name, 'date' => $order->get_date_paid()->date( 'Y-m-d' ) ];
+            $payment = [ 'account_type' => $type, 'account_name' => $name, 'date' => $paid->date( 'Y-m-d' ) ];
         }
 
         return [
