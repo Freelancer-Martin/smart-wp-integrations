@@ -1676,6 +1676,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         <input type="hidden" id="swi_erply_nonce" value="<?php echo wp_create_nonce('my_nonce'); ?>">
                         <?php
                         $er_types = (array) get_option( 'swi_erply_payment_types_cache', [] );
+                        // Välja lülitatud moodul: nupud ei tööta (käsitlejad pole laetud) — näita seda selgelt
+                        $er_off   = $erply_on ? '' : ' disabled title="Lülita Erply sisse ja salvesta"';
+                        $er_hint  = $erply_on ? '' : '<span style="margin-left:8px;font-size:12px;color:#b45309;">Lülita Erply sisse ja salvesta.</span>';
                         $er_sel   = function ( string $name, array $opts, string $cur, string $empty, string $style = 'width:100%;' ) {
                             $h = '<select name="' . esc_attr( $name ) . '" style="' . esc_attr( $style ) . '"><option value="">' . esc_html( $empty ) . '</option>';
                             foreach ( $opts as $v => $l ) $h .= '<option value="' . esc_attr( $v ) . '"' . selected( $cur, (string) $v, false ) . '>' . esc_html( $l ) . '</option>';
@@ -1695,7 +1698,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card">
                                 <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
                                 <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Logib vaheserveri kaudu Erplysse sisse ja annab tulemuse.</p>
-                                <button type="button" id="swi-erply-test-btn" class="button button-secondary">Testi ühendust</button>
+                                <button type="button" id="swi-erply-test-btn" class="button button-secondary"<?php echo $er_off; ?>>Testi ühendust</button><?php echo $er_hint; ?>
                                 <span id="swi-erply-test-result" style="margin-left:12px;font-size:12.5px;"></span>
                             </div>
                         </div>
@@ -1705,7 +1708,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-section-title">Erply – Maksed</div>
                             <div class="swi-section-desc">Makstud tellimuse arvele registreeritakse Erplys kohe ka laekumine — makseviisi järgi valitud Erply makseviisiga.</div>
                             <div class="swi-card">
-                                <p style="margin:0 0 12px;"><button type="button" class="button button-secondary" id="swi-erply-load-types">Lae Erply makseviisid</button>
+                                <p style="margin:0 0 12px;"><button type="button" class="button button-secondary" id="swi-erply-load-types"<?php echo $er_off; ?>>Lae Erply makseviisid</button>
                                     <span style="margin-left:8px;color:#6b7280;font-size:12px;"><?php echo $er_types ? count( $er_types ) . ' makseviisi laaditud' : 'pole veel laaditud'; ?></span></p>
                                 <table class="widefat" style="margin:0 0 16px;"><thead><tr><th>WooCommerce makseviis</th><th>Erply makseviis</th></tr></thead><tbody>
                                 <?php
@@ -1748,11 +1751,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         <div class="swi-panel" id="swi-panel-erply-tools">
                             <div class="swi-section-title">Erply – Tööriistad</div>
                             <div class="swi-section-desc">Sünkroniseerimise kontroll, käsitsi saatmine, eelvaade ja saatmise ajalugu.</div>
+                            <?php if ( ! $erply_on ) : ?><div class="swi-alert info">ℹ <div>Erply on välja lülitatud — tööriistad töötavad, kui lülitad Erply Üldseadetes sisse ja salvestad.</div></div><?php endif; ?>
 
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Kontrolli sünkroniseerimist</p>
                                 <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Võrdleb WooCommerce'i tellimusi Erply tegelike arvetega. Puuduvaid saad siit saata.</p>
-                                <button type="button" class="button button-primary" id="swi-erply-sync-btn">Kontrolli sünkroniseerimist</button>
+                                <button type="button" class="button button-primary" id="swi-erply-sync-btn"<?php echo $er_off; ?>>Kontrolli sünkroniseerimist</button>
                                 <span id="swi-erply-sync-spinner" style="display:none;margin-left:10px;">⏳ Kontrollin...</span>
                                 <div id="swi-erply-sync-result" style="margin-top:16px;"></div>
                             </div>
@@ -1762,8 +1766,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Saada üks tellimus tellimuse ID järgi või vaata enne arve andmeid.</p>
                                 <div style="display:flex;gap:8px;align-items:center;">
                                     <input type="number" id="swi-erply-manual-id" placeholder="Tellimuse ID" style="width:150px;">
-                                    <button type="button" class="button" id="swi-erply-manual-btn">Saada</button>
-                                    <button type="button" class="button" id="swi-erply-preview-btn">Eelvaade (JSON)</button>
+                                    <button type="button" class="button" id="swi-erply-manual-btn"<?php echo $er_off; ?>>Saada</button>
+                                    <button type="button" class="button" id="swi-erply-preview-btn"<?php echo $er_off; ?>>Eelvaade (JSON)</button>
                                 </div>
                                 <div id="swi-erply-manual-result" style="margin-top:10px;font-size:13px;"></div>
                                 <pre id="swi-erply-preview-result" style="display:none;margin-top:10px;background:#f9fafb;border:1px solid #e5e7eb;padding:10px;border-radius:4px;font-size:11px;overflow:auto;max-height:300px;"></pre>
@@ -1772,7 +1776,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <h3 style="margin:0 0 8px;font-size:14px;">Tühista saatmise märgid</h3>
                                 <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Eemaldab kõigilt tellimustelt Erply saatmise märke — kasulik, kui kustutasid arved Erplys ja soovid need uuesti saata.</p>
-                                <button type="button" class="button" id="swi-erply-reset-btn">Tühista kõik saatmise märgid</button>
+                                <button type="button" class="button" id="swi-erply-reset-btn"<?php echo $er_off; ?>>Tühista kõik saatmise märgid</button>
                                 <span id="swi-erply-reset-result" style="margin-left:10px;font-size:13px;"></span>
                             </div>
 

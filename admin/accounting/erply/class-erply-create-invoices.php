@@ -40,7 +40,9 @@ class SWI_Erply_Create_Invoices {
         add_action( 'wp_ajax_swi_erply_reset_sent',       [ $this, 'handle_reset_sent' ] );
         add_action( 'wp_ajax_swi_erply_reset_single',     [ $this, 'handle_reset_single' ] );
         add_action( 'wp_ajax_swi_erply_manual_send',      [ $this, 'handle_manual_send' ] );
+        add_action( 'wp_ajax_swi_erply_connection_test',  [ $this, 'handle_connection_test' ] );
         add_action( 'wp_ajax_swi_erply_clear_history',    [ $this, 'handle_clear_history' ] );
+        add_action( 'wp_ajax_swi_erply_load_list',        [ $this, 'handle_load_list' ] );
         add_action( 'wp_ajax_swi_erply_invoice_status',   [ $this, 'handle_invoice_status' ] );
         add_action( 'wp_ajax_swi_erply_mark_paid',        [ $this, 'handle_mark_paid' ] );
         add_action( 'wp_ajax_swi_erply_create_credit',    [ $this, 'handle_create_credit' ] );
@@ -289,14 +291,14 @@ class SWI_Erply_Create_Invoices {
 
     /* ─── Tööriistad ─── */
 
-    public static function handle_connection_test(): void {
+    public function handle_connection_test(): void {
         self::ajax_guard();
         $r = self::proxy( 'GET', 'test', [], 15 );
         $r['ok'] ? wp_send_json_success( [ 'message' => $r['data']['message'] ?? 'Ühendus toimib.' ] ) : wp_send_json_error( [ 'error' => $r['error'] ] );
     }
 
     /** AJAX: Erply makseviisid vahemällu. */
-    public static function handle_load_list(): void {
+    public function handle_load_list(): void {
         self::ajax_guard();
         $r = self::proxy( 'GET', 'payment-types' );
         if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
@@ -646,6 +648,3 @@ class SWI_Erply_Create_Invoices {
 
 // Välja/sisse lülitamise jälgija alati (klassi objekt luuakse ainult, kui Erply on sees)
 add_action( 'update_option_swi_erply_enable', [ 'SWI_Erply_Create_Invoices', 'on_enable_toggled' ], 10, 2 );
-// Ühenduse test ja makseviiside laadimine töötavad ka välja lülitatud moodulil (seadistamine enne sisselülitamist)
-add_action( 'wp_ajax_swi_erply_connection_test', [ 'SWI_Erply_Create_Invoices', 'handle_connection_test' ] );
-add_action( 'wp_ajax_swi_erply_load_list',       [ 'SWI_Erply_Create_Invoices', 'handle_load_list' ] );
