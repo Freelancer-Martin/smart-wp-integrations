@@ -179,8 +179,20 @@ class Smart_Wp_Integrations {
 			new SWI_Rik_Module();
 		}
 
-		// Smartpost pakiautomaadid — shipping klass laetakse woocommerce_shipping_init hookis,
-		// kuna WC_Shipping_Method pole plugins_loaded ajal veel saadaval.
+		// Tarneviiside klassid: laetakse woocommerce_shipping_init hookis (WC_Shipping_Method pole plugins_loaded
+		// ajal kindlasti olemas) VÕI esimesel kasutusel — nt admini tellimuse lehel, kus shipping_init ei käivitu,
+		// aga kulleri infokast kasutab klassi konstante.
+		spl_autoload_register( function ( $class ) {
+			$files = [
+				'SWI_Smartpost_Shipping'         => 'admin/shipping/smartpost/class-smartpost-shipping.php',
+				'SWI_Smartpost_Courier_Shipping' => 'admin/shipping/smartpost/class-smartpost-courier-shipping.php',
+				'SWI_Itella_EU_Courier_Shipping' => 'admin/shipping/itella/class-itella-eu-courier-shipping.php',
+				'SWI_Omniva_Shipping'            => 'admin/shipping/omniva/class-omniva-shipping.php',
+			];
+			if ( isset( $files[ $class ] ) && class_exists( 'WC_Shipping_Method' ) ) {
+				require_once plugin_dir_path( dirname( __FILE__ ) ) . $files[ $class ];
+			}
+		} );
 		add_action( 'woocommerce_shipping_init', function() {
 			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-shipping.php';
 			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-courier-shipping.php';
