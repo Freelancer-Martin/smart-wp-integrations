@@ -180,10 +180,11 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                     flex-shrink: 0;
                 }
                 .swi-tabs-row {
-                    display: flex; align-items: center;
+                    display: flex; align-items: stretch; flex-wrap: wrap;
                     padding: 0 12px;
-                    height: 40px;
+                    min-height: 40px;
                 }
+                .swi-tabs-row > .swi-tab, .swi-tabs-row > .swi-tabs-label { height: 40px; }
                 .swi-tabs-row + .swi-tabs-row {
                     border-top: 1px solid #1f2937;
                 }
