@@ -39,6 +39,14 @@ class SWI_Order_Metabox {
                 'nonce_act'   => 'my_nonce',
                 'nonce_field' => 'security',
             ],
+            'erply' => [
+                'label'       => 'Erply',
+                'option'      => 'swi_erply_enable',
+                'meta_sent'   => '_swi_sent_erply',
+                'ajax'        => 'swi_erply_order_send',
+                'nonce_act'   => 'my_nonce',
+                'nonce_field' => 'security',
+            ],
         ];
         return array_filter( $all, fn( $s ) => get_option( $s['option'] ) === 'yes' );
     }
@@ -114,6 +122,26 @@ class SWI_Order_Metabox {
                             data-action="<?php echo esc_attr( $action ); ?>" data-kind="<?php echo esc_attr( $kind ); ?>"
                             data-label="<?php echo esc_attr( $label ); ?>"
                             data-id="<?php echo esc_attr( $order_id ); ?>" data-nonce="<?php echo esc_attr( $sa_nonce ); ?>">
+                        <?php echo esc_html( $label ); ?>
+                    </button>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endif; ?>
+
+            <?php
+            if ( $order->get_meta( '_swi_erply_invoice_id' ) && isset( $this->services['erply'] ) ) :
+                $er_btns  = apply_filters( 'swi_erply_metabox_buttons', [], $order );
+                $er_nonce = wp_create_nonce( 'my_nonce' );
+            ?>
+            <div id="swi-mb-erply-actions" style="margin-top:8px;padding-top:8px;border-top:1px solid #f0f0f0;">
+                <div style="font-size:11px;color:#9ca3af;margin-bottom:4px;">Erply<?php echo $order->get_meta( '_swi_erply_invoice_no' ) ? ' · ' . esc_html( $order->get_meta( '_swi_erply_invoice_no' ) ) : ''; ?></div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                    <?php foreach ( $er_btns as [ $action, $label, $kind ] ) : ?>
+                    <button type="button" class="button swi-mb-sb-btn" style="height:26px;font-size:11px;<?php echo $kind === 'danger' ? 'color:#dc2626;' : ''; ?>"
+                            data-action="<?php echo esc_attr( $action ); ?>" data-kind="<?php echo esc_attr( $kind ); ?>"
+                            data-label="<?php echo esc_attr( $label ); ?>"
+                            data-id="<?php echo esc_attr( $order_id ); ?>" data-nonce="<?php echo esc_attr( $er_nonce ); ?>">
                         <?php echo esc_html( $label ); ?>
                     </button>
                     <?php endforeach; ?>
@@ -206,6 +234,7 @@ class SWI_Order_Metabox {
                 $('#swi-mb-merit-actions').toggle(selected === 'merit');
                 $('#swi-mb-sb-actions').toggle(selected === 'simplebooks');
                 $('#swi-mb-sa-actions').toggle(selected === 'smartaccounts');
+                $('#swi-mb-erply-actions').toggle(selected === 'erply');
             }
             swiToggleMeritActions();
             $('#swi-mb-service').on('change', swiToggleMeritActions);

@@ -515,6 +515,43 @@ function swi_do_smartaccounts_retry(): void {
 add_action( 'swi_retry_failed_orders', 'swi_do_smartaccounts_retry' );
 
 /**
+ * Erply automaatne uuesti saatmine (ajutised vead, kuni 3 korda).
+ */
+function swi_do_erply_retry(): void {
+	if ( get_option( 'swi_erply_enable' ) !== 'yes' || ! class_exists( 'SWI_Erply_Create_Invoices' ) || ! class_exists( 'LocalApiClient' ) ) {
+		return;
+	}
+	$orders = wc_get_orders( [ 'type' => 'shop_order', 'limit' => 20, 'meta_key' => '_swi_erply_retry', 'meta_value' => '1' ] );
+	foreach ( $orders as $order ) {
+		$count = (int) $order->get_meta( '_swi_erply_retry_count' );
+		if ( $count >= 3 || $order->get_meta( '_swi_sent_erply' ) ) {
+			$order->delete_meta_data( '_swi_erply_retry' );
+			$order->delete_meta_data( '_swi_erply_retry_count' );
+			if ( $count >= 3 && ! $order->get_meta( '_swi_sent_erply' ) && ! $order->get_meta( '_swi_erply_send_error' ) ) {
+				$order->update_meta_data( '_swi_erply_send_error', 'Automaatne uuesti saatmine ebaõnnestus 3 korda — vaata tellimuse märkusi.' );
+			}
+			$order->save();
+			continue;
+		}
+		$instance = SWI_Erply_Create_Invoices::instance();
+		$payload  = $instance->build_payload( $order );
+		if ( ! $payload ) {
+			$order->delete_meta_data( '_swi_erply_retry' );
+			$order->delete_meta_data( '_swi_erply_retry_count' );
+			$order->save();
+			continue;
+		}
+		$res = LocalApiClient::sendEncryptedOrder( $payload, 'erply' );
+		if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
+			SWI_Erply_Create_Invoices::record_success( $order, $res, $payload, 'korduskatse ' . ( $count + 1 ) );
+		} else {
+			SWI_Erply_Create_Invoices::record_failure( $order, $res, 'korduskatse' );
+		}
+	}
+}
+add_action( 'swi_retry_failed_orders', 'swi_do_erply_retry' );
+
+/**
  * The core plugin class that is used to define internationalization,
  * admin-specific hooks, and public-facing site hooks.
  */

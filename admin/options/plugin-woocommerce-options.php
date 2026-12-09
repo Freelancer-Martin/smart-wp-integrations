@@ -107,6 +107,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 [ 'name' => 'Krüptovõti (HEX)', 'type' => 'text', 'id' => 'swi_erply_crypto_key',  'default' => '', 'desc' => '64-märgiline HEX — kopeeri rakenduse litsentsi lehelt' ],
                 [ 'type' => 'sectionend', 'id' => 'swi_erply_conn' ],
                 [ 'type' => 'title', 'id' => 'swi_erply' ],
+                [ 'name' => 'Maksetähtaeg (päeva)',       'type' => 'number', 'id' => 'swi_erply_payment_days', 'default' => '14', 'desc' => 'päeva alates arve kuupäevast' ],
                 [ 'name' => 'Saada tellimused staatuses', 'type' => 'select', 'id' => 'swi_erply_order_status', 'options' => $s, 'default' => 'wc-completed' ],
                 [ 'type' => 'sectionend', 'id' => 'swi_erply' ],
             ];
@@ -1657,293 +1658,232 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 <div class="swi-tabview" id="swi-tab-erply">
                     <nav class="swi-sidebar">
                         <div class="swi-sidebar-label">Erply</div>
-                        <div class="swi-nav-item active" data-panel="erply-general" onclick="swiPanel('erply-general', this, 'erply')">
-                            <span class="swi-nav-icon">⚙</span> Üldseaded
+                        <?php
+                        // Sama järjekord mis Merit Aktival
+                        $er_nav = [
+                            ['key'=>'erply-general',  'icon'=>'⚙',  'label'=>'Üldseaded'],
+                            ['key'=>'erply-payments', 'icon'=>'💳', 'label'=>'Maksed'],
+                            ['key'=>'erply-shipping', 'icon'=>'🚚', 'label'=>'Tarne'],
+                            ['key'=>'erply-tools',    'icon'=>'🔧', 'label'=>'Tööriistad'],
+                        ];
+                        foreach ($er_nav as $i => $item) : ?>
+                        <div class="swi-nav-item <?php echo $i===0?'active':''; ?>" data-panel="<?php echo esc_attr($item['key']); ?>" onclick="swiPanel('<?php echo esc_js($item['key']); ?>', this, 'erply')">
+                            <span class="swi-nav-icon"><?php echo $item['icon']; ?></span> <?php echo esc_html($item['label']); ?>
                         </div>
-                        <div class="swi-nav-item" data-panel="erply-history" onclick="swiPanel('erply-history', this, 'erply')">
-                            <span class="swi-nav-icon">📋</span> Saatmise ajalugu
-                        </div>
-                        <div class="swi-nav-item" data-panel="erply-sync" onclick="swiPanel('erply-sync', this, 'erply')">
-                            <span class="swi-nav-icon">🔄</span> Sünkroniseerimise kontroll
-                        </div>
-                        <div class="swi-nav-item" data-panel="erply-tools" onclick="swiPanel('erply-tools', this, 'erply')">
-                            <span class="swi-nav-icon">🔧</span> Tööriistad
-                        </div>
+                        <?php endforeach; ?>
                     </nav>
                     <div class="swi-content">
+                        <input type="hidden" id="swi_erply_nonce" value="<?php echo wp_create_nonce('my_nonce'); ?>">
+                        <?php
+                        $er_types = (array) get_option( 'swi_erply_payment_types_cache', [] );
+                        $er_sel   = function ( string $name, array $opts, string $cur, string $empty, string $style = 'width:100%;' ) {
+                            $h = '<select name="' . esc_attr( $name ) . '" style="' . esc_attr( $style ) . '"><option value="">' . esc_html( $empty ) . '</option>';
+                            foreach ( $opts as $v => $l ) $h .= '<option value="' . esc_attr( $v ) . '"' . selected( $cur, (string) $v, false ) . '>' . esc_html( $l ) . '</option>';
+                            if ( $cur !== '' && ! isset( $opts[ $cur ] ) ) $h .= '<option value="' . esc_attr( $cur ) . '" selected>#' . esc_html( $cur ) . ' (laadi nimekiri uuesti)</option>';
+                            return $h . '</select>';
+                        };
+                        ?>
 
                         <!-- ÜLDSEADED -->
                         <div class="swi-panel active" id="swi-panel-erply-general">
-                            <?php if ( isset($_GET['settings-updated']) ) : ?>
-                            <div class="swi-alert ok">✓ <div><strong>Seaded on salvestatud.</strong></div></div>
-                            <?php endif; ?>
-                            <?php if ($this->proxy_error) : ?>
-                            <div class="swi-alert err">⚠ <div><strong>Vaheserver ei ole kättesaadav.</strong><br><?php echo esc_html($this->proxy_error); ?></div></div>
-                            <?php endif; ?>
                             <div class="swi-section-title">Erply – Üldseaded</div>
-                            <div class="swi-section-desc">Erply API URL, kasutajanimi ja parool seadistatakse Laravel rakenduses jaotises <em>Litsentsid → Seadista → Erply</em>.</div>
+                            <div class="swi-section-desc">Litsents, saatmise staatus ja maksetähtaeg. Erply API URL, kasutajanimi ja parool sisestatakse rakenduses: <em>Minu litsentsid → Seadista → Erply</em>.</div>
                             <div class="swi-card">
                                 <?php $this->render_toggle('swi_erply_enable', 'Luba Erply', $erply_on); ?>
                                 <?php woocommerce_admin_fields($erply_s); ?>
                             </div>
-                            <div class="swi-alert info">ℹ <div>Erply API seaded (URL, kasutajanimi, parool) konfigureeritakse Laravel vaheserveri litsentsi seadetes.</div></div>
                             <div class="swi-card">
-                                <p style="margin:0 0 8px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
-                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kontrollib ühendust Erply API-ga — autentib ja tagastab tulemuse.</p>
-                                <input type="hidden" id="swi_erply_gen_nonce" value="<?php echo wp_create_nonce('my_nonce'); ?>">
-                                <button type="button" id="swi-erply-test-btn" class="button button-secondary">🔌 Testi ühendust</button>
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Logib vaheserveri kaudu Erplysse sisse ja annab tulemuse.</p>
+                                <button type="button" id="swi-erply-test-btn" class="button button-secondary">Testi ühendust</button>
                                 <span id="swi-erply-test-result" style="margin-left:12px;font-size:12.5px;"></span>
-                                <script>
-                                document.addEventListener('DOMContentLoaded', function() {
-                                    var btn = document.getElementById('swi-erply-test-btn');
-                                    if (!btn) return;
-                                    btn.addEventListener('click', function() {
-                                        btn.disabled = true;
-                                        btn.textContent = '...';
-                                        document.getElementById('swi-erply-test-result').innerHTML = '';
-                                        jQuery.post(ajaxurl, {action:'swi_erply_connection_test', security:document.getElementById('swi_erply_gen_nonce').value}, function(r) {
-                                            btn.disabled = false;
-                                            btn.textContent = '🔌 Testi ühendust';
-                                            if (r.success) {
-                                                document.getElementById('swi-erply-test-result').innerHTML = '<span style="color:#16a34a;font-weight:600;">✓ ' + r.data.message + '</span>';
-                                            } else {
-                                                document.getElementById('swi-erply-test-result').innerHTML = '<span style="color:#dc2626;font-weight:600;">✗ ' + (r.data&&r.data.error||'Viga') + '</span>';
-                                            }
-                                        }).fail(function(){ btn.disabled=false; btn.textContent='🔌 Testi ühendust'; });
-                                    });
-                                });
-                                </script>
                             </div>
                         </div>
 
-                        <!-- SAATMISE AJALUGU -->
-                        <?php $erply_hist = (array) get_option('swi_erply_send_history', []); ?>
-                        <div class="swi-panel" id="swi-panel-erply-history">
-                            <div class="swi-section-title">Erply – Saatmise ajalugu</div>
-                            <div class="swi-section-desc">Viimased 50 Erply saatmiskatset (uusim üleval).</div>
+                        <!-- MAKSED -->
+                        <div class="swi-panel" id="swi-panel-erply-payments">
+                            <div class="swi-section-title">Erply – Maksed</div>
+                            <div class="swi-section-desc">Makstud tellimuse arvele registreeritakse Erplys kohe ka laekumine — makseviisi järgi valitud Erply makseviisiga.</div>
                             <div class="swi-card">
-                                <?php if (empty($erply_hist)) : ?>
-                                <p style="color:#9ca3af;font-size:12.5px;margin:0;">Saatmisi pole veel toimunud.</p>
-                                <?php else : ?>
-                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-                                    <button type="button" id="swi-erply-clear-history-btn" class="button button-small" style="color:#b32d2e;">Tühista ajalugu</button>
-                                    <span id="swi-erply-hist-count" style="font-size:12px;color:#6b7280;"><?php echo count($erply_hist); ?> kirjet</span>
-                                </div>
-                                <div style="overflow-x:auto;">
-                                <table class="widefat" id="swi-erply-history-table">
-                                    <thead><tr>
-                                        <th>Aeg</th><th>Tellimus</th><th>Staatus</th><th>Teade</th>
-                                    </tr></thead>
-                                    <tbody>
-                                    <?php foreach ($erply_hist as $i => $row) :
-                                        $ok  = ($row['status'] ?? '') === 'ok';
-                                        $col = $ok ? '#14532d' : '#991b1b';
-                                        $bg  = $ok ? '#dcfce7' : '#fee2e2';
-                                    ?>
-                                    <tr data-row="<?php echo $i; ?>">
-                                        <td style="font-size:12px;"><?php echo esc_html($row['time'] ?? ''); ?></td>
-                                        <td><a href="<?php echo esc_url(admin_url('post.php?post='.intval($row['order_id']??0).'&action=edit')); ?>" target="_blank">#<?php echo intval($row['order_id']??0); ?></a></td>
-                                        <td><span style="padding:2px 8px;border-radius:10px;font-size:11px;background:<?php echo $bg; ?>;color:<?php echo $col; ?>;"><?php echo $ok?'✓ ok':'✗ viga'; ?></span></td>
-                                        <td style="font-size:12px;"><?php echo esc_html($row['message'] ?? ''); ?></td>
-                                    </tr>
-                                    <?php endforeach; ?>
-                                    </tbody>
-                                </table>
-                                </div>
-                                <div id="swi-erply-hist-pager" style="display:flex;align-items:center;gap:4px;margin-top:12px;flex-wrap:wrap;"></div>
-                                <script>
-                                (function(){
-                                    var PER=10,rows=document.querySelectorAll('#swi-erply-history-table tbody tr'),total=rows.length,pages=Math.ceil(total/PER),cur=1;
-                                    if(pages<=1) return;
-                                    function showPage(p){cur=p;rows.forEach(function(tr,i){tr.style.display=(i>=(p-1)*PER&&i<p*PER)?'':'none';});renderPager();}
-                                    function renderPager(){var nav=document.getElementById('swi-erply-hist-pager');nav.innerHTML='';for(var i=1;i<=pages;i++){var btn=document.createElement('button');btn.type='button';btn.textContent=i;btn.style.cssText='min-width:32px;padding:3px 8px;border-radius:4px;border:1px solid #d1d5db;cursor:pointer;font-size:12px;'+(i===cur?'background:#2563eb;color:#fff;border-color:#2563eb;':'background:#fff;color:#374151;');(function(pg){btn.addEventListener('click',function(){showPage(pg);});})(i);nav.appendChild(btn);}}
-                                    showPage(1);
-                                })();
-                                document.addEventListener('DOMContentLoaded', function() {
-                                    var clrBtn = document.getElementById('swi-erply-clear-history-btn');
-                                    if (clrBtn) clrBtn.addEventListener('click', function() {
-                                        if (!confirm('Kustutad kogu Erply saatmise ajaloo?')) return;
-                                        jQuery.post(ajaxurl, {action:'swi_erply_clear_history', security:'<?php echo wp_create_nonce('my_nonce'); ?>'}, function(r) {
-                                            if (r.success) { document.querySelector('#swi-panel-erply-history .swi-card').innerHTML = '<p style="color:#9ca3af;font-size:12.5px;margin:0;">Saatmisi pole veel toimunud.</p>'; }
-                                        });
-                                    });
-                                });
-                                </script>
-                                <?php endif; ?>
+                                <p style="margin:0 0 12px;"><button type="button" class="button button-secondary" id="swi-erply-load-types">Lae Erply makseviisid</button>
+                                    <span style="margin-left:8px;color:#6b7280;font-size:12px;"><?php echo $er_types ? count( $er_types ) . ' makseviisi laaditud' : 'pole veel laaditud'; ?></span></p>
+                                <table class="widefat" style="margin:0 0 16px;"><thead><tr><th>WooCommerce makseviis</th><th>Erply makseviis</th></tr></thead><tbody>
+                                <?php
+                                $er_pm  = (array) get_option( 'swi_erply_payment_map', [] );
+                                $er_gws = ( function_exists( 'WC' ) && WC()->payment_gateways() ) ? WC()->payment_gateways()->payment_gateways() : [];
+                                foreach ( $er_gws as $gw_id => $gw ) : ?>
+                                    <tr><td><?php echo esc_html( $gw->get_title() ?: $gw_id ); ?><br><code style="opacity:.55;font-size:.85em"><?php echo esc_html( $gw_id ); ?></code></td>
+                                        <td><?php echo $er_sel( 'swi_erply_payment_map[' . $gw_id . ']', $er_types, (string) ( $er_pm[ $gw_id ] ?? '' ), '— ära registreeri laekumist —' ); ?></td></tr>
+                                <?php endforeach; ?>
+                                </tbody></table>
+                                <table class="form-table"><tr><th>„Märgi makstuks“ makseviis</th><td>
+                                    <?php echo $er_sel( 'swi_erply_payment_type', $er_types, (string) get_option( 'swi_erply_payment_type', '' ), '— vali makseviis —', 'min-width:300px;' ); ?>
+                                    <p class="description">Tellimuse kasti nupp „Märgi makstuks Erplys“ kasutab seda, kui makseviis pole ülal seotud.</p></td></tr></table>
                             </div>
+                            <div class="swi-alert info">ℹ <div>Laekumine luuakse ainult tellimusele, millel on WooCommerce'is makse kuupäev (makstud). Sisse nõudmisega ja ülekandega tellimused jäävad tasumata, kuni märgid need käsitsi makstuks.</div></div>
                         </div>
 
-                        <!-- SÜNKRONISEERIMISE KONTROLL -->
-                        <div class="swi-panel" id="swi-panel-erply-sync">
-                            <div class="swi-section-title">Sünkroniseerimise kontroll</div>
-                            <div class="swi-section-desc">Kontrolli millised tellimused on Erplysse saadetud.</div>
+                        <!-- TARNE -->
+                        <div class="swi-panel" id="swi-panel-erply-shipping">
+                            <div class="swi-section-title">Erply – Tarne</div>
+                            <div class="swi-section-desc">Tarneviisile Erply toote kood (teenus). Tühi = transport läheb arvele tekstireana „Transport“.</div>
                             <div class="swi-card">
-                                <input type="hidden" id="swi_erply_nonce" value="<?php echo wp_create_nonce('my_nonce'); ?>">
-                                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                                    <button class="button button-secondary" id="swi-erply-sync-btn">🔄 Kontrolli</button>
-                                    <button class="button button-primary" id="swi-erply-syncall-btn">⬆ Sync kõik</button>
-                                    <span id="swi-erply-sync-spinner" style="display:none;margin-left:2px;">⏳</span>
-                                    <span id="swi-erply-syncall-result" style="font-size:13px;"></span>
-                                </div>
-                                <div id="swi-erply-sync-result" style="margin-top:14px;"></div>
+                                <table class="widefat"><thead><tr><th>Tsoon</th><th>Tarneviis</th><th>Erply toote kood</th></tr></thead><tbody>
+                                <?php
+                                $er_sm = (array) get_option( 'swi_erply_shipping_map', [] );
+                                if ( class_exists( 'WC_Shipping_Zones' ) ) :
+                                    $er_zones   = WC_Shipping_Zones::get_zones();
+                                    $er_zones[] = [ 'zone_name' => 'Ülejäänud maailm', 'shipping_methods' => ( new WC_Shipping_Zone( 0 ) )->get_shipping_methods() ];
+                                    foreach ( $er_zones as $z ) : foreach ( (array) $z['shipping_methods'] as $m ) : $k = $m->id . ':' . $m->instance_id; ?>
+                                    <tr><td><?php echo esc_html( $z['zone_name'] ); ?></td>
+                                        <td><?php echo esc_html( $m->get_title() ?: $m->id ); ?><br><code style="opacity:.55;font-size:.85em"><?php echo esc_html( $k ); ?></code></td>
+                                        <td><input type="text" name="swi_erply_shipping_map[<?php echo esc_attr( $k ); ?>]" value="<?php echo esc_attr( $er_sm[ $k ] ?? '' ); ?>" placeholder="tekstirida"></td></tr>
+                                <?php endforeach; endforeach; endif; ?>
+                                </tbody></table>
+                                <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Toode peab Erplys selle koodiga olemas olema; muidu läheb rida tekstireana. Tooted seotakse samamoodi: WooCommerce'i SKU = Erply toote kood.</p>
                             </div>
-                            <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                var btn = document.getElementById('swi-erply-sync-btn');
-                                if (!btn) return;
-                                btn.addEventListener('click', function() {
-                                    btn.disabled = true;
-                                    document.getElementById('swi-erply-sync-spinner').style.display = 'inline';
-                                    document.getElementById('swi-erply-sync-result').innerHTML = '';
-                                    jQuery.post(ajaxurl, {action:'swi_erply_sync_check', security:document.getElementById('swi_erply_nonce').value}, function(r) {
-                                        btn.disabled = false;
-                                        document.getElementById('swi-erply-sync-spinner').style.display = 'none';
-                                        if (!r.success) { document.getElementById('swi-erply-sync-result').innerHTML = '<span style="color:#dc2626">⚠ ' + (r.data&&r.data.error||'Viga') + '</span>'; return; }
-                                        var d = r.data;
-                                        var html = '<p style="margin:0 0 10px;font-size:13px;color:#374151;">Leitud: <strong>' + d.rows.length + '</strong> tellimust, puudub Erplys: <strong style="color:#dc2626">' + d.missing_count + '</strong></p>';
-                                        html += '<div style="overflow-x:auto;"><table class="swi-table" style="width:100%;border-collapse:collapse;font-size:13px;">';
-                                        html += '<thead><tr><th style="text-align:left;padding:6px 10px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;">WC tellimus</th><th style="text-align:left;padding:6px 10px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;">Erply arve ID</th><th style="text-align:left;padding:6px 10px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;">Summa</th><th style="text-align:left;padding:6px 10px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;">Saadetud</th><th style="text-align:left;padding:6px 10px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;">Staatus</th><th style="padding:6px 10px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;"></th></tr></thead><tbody>';
-                                        d.rows.forEach(function(row) {
-                                            var status = row.in_erply
-                                                ? '<span style="color:#16a34a;font-weight:600;">✓ saadetud</span>'
-                                                : '<span style="color:#dc2626;font-weight:600;">— puudub</span>';
-                                            var btn_html = '';
-                                            if (row.in_erply) {
-                                                btn_html = '<button class="button button-small swi-erply-unmark-btn" data-id="'+row.order_id+'" style="color:#dc2626;border-color:#dc2626;">Tühista</button>';
-                                            } else {
-                                                btn_html = '<button class="button button-small swi-erply-row-send-btn" data-id="'+row.order_id+'">Saada</button>';
-                                            }
-                                            html += '<tr style="border-bottom:1px solid #f3f4f6;">'
-                                                + '<td style="padding:6px 10px;">#'+row.order_id+'</td>'
-                                                + '<td style="padding:6px 10px;font-size:12px;color:#6b7280;">'+(row.inv_id||'—')+'</td>'
-                                                + '<td style="padding:6px 10px;">'+row.total_html+'</td>'
-                                                + '<td style="padding:6px 10px;font-size:12px;color:#6b7280;">'+(row.meta_sent||'—')+'</td>'
-                                                + '<td style="padding:6px 10px;">'+status+'</td>'
-                                                + '<td style="padding:6px 10px;">'+btn_html+'</td>'
-                                                + '</tr>';
-                                        });
-                                        html += '</tbody></table></div>';
-                                        document.getElementById('swi-erply-sync-result').innerHTML = html;
-                                    }).fail(function(){ btn.disabled=false; document.getElementById('swi-erply-sync-spinner').style.display='none'; document.getElementById('swi-erply-sync-result').innerHTML='<span style="color:#dc2626">AJAX viga.</span>'; });
-                                });
-                                // Sync kõik nupp
-                                var syncallBtn = document.getElementById('swi-erply-syncall-btn');
-                                if (syncallBtn) {
-                                    syncallBtn.addEventListener('click', function() {
-                                        var res = document.getElementById('swi-erply-syncall-result');
-                                        syncallBtn.disabled = true;
-                                        res.innerHTML = '<span style="color:#6b7280">⏳ Saadan...</span>';
-                                        jQuery.post(ajaxurl, {action:'swi_erply_bulk_send', security:document.getElementById('swi_erply_nonce').value}, function(r) {
-                                            syncallBtn.disabled = false;
-                                            if (r.success) {
-                                                var d = r.data;
-                                                var color = d.failed > 0 ? '#d97706' : '#16a34a';
-                                                res.innerHTML = '<span style="color:'+color+';font-weight:600;">'+d.message+'</span>';
-                                                if (d.errors && d.errors.length) {
-                                                    res.innerHTML += '<div style="margin-top:6px;font-size:12px;color:#dc2626;">' + d.errors.join('<br>') + '</div>';
-                                                }
-                                            } else {
-                                                res.innerHTML = '<span style="color:#dc2626;font-weight:600;">✗ ' + (r.data&&r.data.error||'Viga') + '</span>';
-                                            }
-                                        }).fail(function() { syncallBtn.disabled=false; res.innerHTML='<span style="color:#dc2626">AJAX viga.</span>'; });
-                                    });
-                                }
-                                // Tühista nupp
-                                jQuery(document).on('click', '.swi-erply-unmark-btn', function() {
-                                    var b = jQuery(this), id = b.data('id');
-                                    b.prop('disabled', true).text('...');
-                                    jQuery.post(ajaxurl, {action:'swi_erply_reset_single', security:document.getElementById('swi_erply_nonce').value, order_id:id}, function(r) {
-                                        if (r.success) { b.closest('tr').find('td:nth-child(5)').html('<span style="color:#dc2626;font-weight:600;">— puudub</span>'); b.replaceWith('<button class="button button-small swi-erply-row-send-btn" data-id="'+id+'">Saada</button>'); }
-                                        else { b.prop('disabled', false).text('Tühista'); alert(r.data&&r.data.error||'Viga'); }
-                                    });
-                                });
-                                // Saada nupp
-                                jQuery(document).on('click', '.swi-erply-row-send-btn', function() {
-                                    var b = jQuery(this), id = b.data('id');
-                                    b.prop('disabled', true).text('...');
-                                    jQuery.post(ajaxurl, {action:'swi_erply_order_send', security:document.getElementById('swi_erply_nonce').value, order_id:id}, function(r) {
-                                        if (r.success) { b.closest('tr').find('td:nth-child(5)').html('<span style="color:#16a34a;font-weight:600;">✓ saadetud</span>'); b.replaceWith('<button class="button button-small swi-erply-unmark-btn" data-id="'+id+'" style="color:#dc2626;border-color:#dc2626;">Tühista</button>'); }
-                                        else { b.prop('disabled', false).text('Saada'); alert(r.data&&r.data.error||'Viga'); }
-                                    });
-                                });
-                            });
-                            </script>
                         </div>
 
                         <!-- TÖÖRIISTAD -->
                         <div class="swi-panel" id="swi-panel-erply-tools">
-                            <div class="swi-section-title">Tööriistad</div>
-                            <input type="hidden" id="swi_erply_tools_nonce" value="<?php echo wp_create_nonce('my_nonce'); ?>">
+                            <div class="swi-section-title">Erply – Tööriistad</div>
+                            <div class="swi-section-desc">Sünkroniseerimise kontroll, käsitsi saatmine, eelvaade ja saatmise ajalugu.</div>
 
                             <div class="swi-card" style="margin-bottom:20px;">
-                                <p style="margin:0 0 8px;font-weight:600;font-size:12.5px;">Käsitsi saatmine</p>
-                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Saada konkreetne tellimus Erplysse (ka juba saadetud).</p>
-                                <input type="number" id="swi-erply-manual-id" placeholder="Tellimuse ID (nt 42)" style="width:180px;margin-right:8px;">
-                                <button type="button" id="swi-erply-manual-btn" class="button button-secondary">Saada Erplysse</button>
-                                <span id="swi-erply-manual-result" style="margin-left:10px;font-size:12.5px;"></span>
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Kontrolli sünkroniseerimist</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Võrdleb WooCommerce'i tellimusi Erply tegelike arvetega. Puuduvaid saad siit saata.</p>
+                                <button type="button" class="button button-primary" id="swi-erply-sync-btn">Kontrolli sünkroniseerimist</button>
+                                <span id="swi-erply-sync-spinner" style="display:none;margin-left:10px;">⏳ Kontrollin...</span>
+                                <div id="swi-erply-sync-result" style="margin-top:16px;"></div>
                             </div>
 
                             <div class="swi-card" style="margin-bottom:20px;">
-                                <p style="margin:0 0 8px;font-weight:600;font-size:12.5px;">Arve JSON eelvaade</p>
-                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kuva mis andmed Erplysse läheksid enne päris saatmist.</p>
-                                <input type="number" id="swi-erply-preview-id" placeholder="Tellimuse ID (nt 42)" style="width:180px;margin-right:8px;">
-                                <button type="button" id="swi-erply-preview-btn" class="button button-secondary">Näita JSON</button>
-                                <pre id="swi-erply-preview-result" style="display:none;margin-top:12px;background:#f3f4f6;padding:12px;border-radius:4px;font-size:11px;overflow:auto;max-height:400px;"></pre>
+                                <h3 style="margin:0 0 8px;font-size:14px;">Käsitsi saatmine</h3>
+                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Saada üks tellimus tellimuse ID järgi või vaata enne arve andmeid.</p>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="number" id="swi-erply-manual-id" placeholder="Tellimuse ID" style="width:150px;">
+                                    <button type="button" class="button" id="swi-erply-manual-btn">Saada</button>
+                                    <button type="button" class="button" id="swi-erply-preview-btn">Eelvaade (JSON)</button>
+                                </div>
+                                <div id="swi-erply-manual-result" style="margin-top:10px;font-size:13px;"></div>
+                                <pre id="swi-erply-preview-result" style="display:none;margin-top:10px;background:#f9fafb;border:1px solid #e5e7eb;padding:10px;border-radius:4px;font-size:11px;overflow:auto;max-height:300px;"></pre>
                             </div>
 
+                            <div class="swi-card" style="margin-bottom:20px;">
+                                <h3 style="margin:0 0 8px;font-size:14px;">Tühista saatmise märgid</h3>
+                                <p style="margin:0 0 12px;color:#6b7280;font-size:13px;">Eemaldab kõigilt tellimustelt Erply saatmise märke — kasulik, kui kustutasid arved Erplys ja soovid need uuesti saata.</p>
+                                <button type="button" class="button" id="swi-erply-reset-btn">Tühista kõik saatmise märgid</button>
+                                <span id="swi-erply-reset-result" style="margin-left:10px;font-size:13px;"></span>
+                            </div>
+
+                            <?php $erply_hist = (array) get_option('swi_erply_send_history', []); ?>
                             <div class="swi-card">
-                                <p style="margin:0 0 8px;font-weight:600;font-size:12.5px;">Tühista kõik saatmise märgid</p>
-                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Eemaldab kõik "_swi_sent_erply" märgid — kasulik kui Erplyst kustutati arved ja soovid uuesti saata.</p>
-                                <button class="button" id="swi-erply-reset-btn" style="color:#dc2626;border-color:#dc2626;">⚠ Tühista saatmise märgid</button>
-                                <div id="swi-erply-reset-result" style="margin-top:8px;font-size:13px;"></div>
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Saatmise ajalugu</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Viimased 50 Erply saatmiskatset (uusim üleval).</p>
+                                <?php if (empty($erply_hist)) : ?>
+                                <p style="color:#9ca3af;font-size:13px;margin:0;">Ajalugu puudub.</p>
+                                <?php else : ?>
+                                <table class="widefat" style="font-size:12.5px;"><thead><tr><th style="width:150px;">Aeg</th><th style="width:70px;">Tellimus</th><th style="width:70px;">Staatus</th><th>Teade</th></tr></thead><tbody>
+                                <?php foreach (array_slice($erply_hist, 0, 50) as $row) : $ok = ($row['status'] ?? '') === 'ok'; ?>
+                                    <tr><td><?php echo esc_html($row['time'] ?? ''); ?></td><td>#<?php echo (int) ($row['order_id'] ?? 0); ?></td>
+                                        <td><span style="color:<?php echo $ok ? '#16a34a' : '#dc2626'; ?>;font-weight:600;"><?php echo $ok ? '✓ OK' : '✗ Viga'; ?></span></td>
+                                        <td><?php echo esc_html($row['message'] ?? ''); ?></td></tr>
+                                <?php endforeach; ?>
+                                </tbody></table>
+                                <div style="margin-top:12px;text-align:right;"><button type="button" class="button" id="swi-erply-clear-hist-btn">Kustuta ajalugu</button></div>
+                                <?php endif; ?>
                             </div>
-                            <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                var nonce = function(){ return document.getElementById('swi_erply_tools_nonce').value; };
-
-                                // Käsitsi saatmine
-                                var manBtn = document.getElementById('swi-erply-manual-btn');
-                                if (manBtn) manBtn.addEventListener('click', function() {
-                                    var id = document.getElementById('swi-erply-manual-id').value;
-                                    var res = document.getElementById('swi-erply-manual-result');
-                                    if (!id) { res.innerHTML = '<span style="color:#dc2626">Sisesta tellimuse ID.</span>'; return; }
-                                    manBtn.disabled = true; manBtn.textContent = '...';
-                                    jQuery.post(ajaxurl, {action:'swi_erply_order_send', security:nonce(), order_id:id}, function(r) {
-                                        manBtn.disabled = false; manBtn.textContent = 'Saada Erplysse';
-                                        res.innerHTML = r.success
-                                            ? '<span style="color:#16a34a;font-weight:600;">✓ ' + r.data.message + '</span>'
-                                            : '<span style="color:#dc2626;font-weight:600;">✗ ' + (r.data&&r.data.error||'Viga') + '</span>';
-                                    }).fail(function(){ manBtn.disabled=false; manBtn.textContent='Saada Erplysse'; });
-                                });
-
-                                // Eelvaade
-                                var prvBtn = document.getElementById('swi-erply-preview-btn');
-                                if (prvBtn) prvBtn.addEventListener('click', function() {
-                                    var id = document.getElementById('swi-erply-preview-id').value;
-                                    var pre = document.getElementById('swi-erply-preview-result');
-                                    if (!id) { pre.style.display='block'; pre.textContent='Sisesta tellimuse ID.'; return; }
-                                    prvBtn.disabled = true; prvBtn.textContent = 'Laen...';
-                                    jQuery.post(ajaxurl, {action:'swi_erply_preview', security:nonce(), order_id:id}, function(r) {
-                                        prvBtn.disabled = false; prvBtn.textContent = 'Näita JSON';
-                                        pre.style.display = 'block';
-                                        pre.textContent = r.success ? JSON.stringify(r.data.payload, null, 2) : '✗ ' + (r.data&&r.data.error||'Viga');
-                                    }).fail(function(){ prvBtn.disabled=false; prvBtn.textContent='Näita JSON'; });
-                                });
-
-                                // Reset all
-                                var rstBtn = document.getElementById('swi-erply-reset-btn');
-                                if (rstBtn) rstBtn.addEventListener('click', function() {
-                                    if (!confirm('Kas oled kindel? Kõik Erply saatmise märgid kustutatakse.')) return;
-                                    jQuery.post(ajaxurl, {action:'swi_erply_reset_sent', security:nonce()}, function(r) {
-                                        document.getElementById('swi-erply-reset-result').innerHTML = r.success
-                                            ? '<span style="color:#16a34a">✓ ' + r.data.message + '</span>'
-                                            : '<span style="color:#dc2626">⚠ Viga</span>';
-                                    });
-                                });
-                            });
-                            </script>
                         </div>
 
+                        <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            var $ = jQuery, nonce = function(){ return $('#swi_erply_nonce').val(); };
+                            var note = function(el, ok, msg) { $(el).html('<span style="color:' + (ok ? '#16a34a' : '#dc2626') + ';font-weight:600;">' + (ok ? '✓ ' : '✗ ') + $('<div>').text(msg).html() + '</span>'); };
+                            var err = function(r, d) { return (r && r.data && (r.data.error || r.data.message)) || d; };
+
+                            $('#swi-erply-test-btn').on('click', function() {
+                                var b = $(this).prop('disabled', true); $('#swi-erply-test-result').text('Kontrollin...');
+                                $.post(ajaxurl, {action:'swi_erply_connection_test', security:nonce()}, function(r) {
+                                    b.prop('disabled', false); note('#swi-erply-test-result', r.success, r.success ? r.data.message : err(r, 'Viga'));
+                                }).fail(function(){ b.prop('disabled', false); note('#swi-erply-test-result', false, 'Serveri viga.'); });
+                            });
+
+                            $('#swi-erply-load-types').on('click', function() {
+                                var b = $(this).prop('disabled', true);
+                                $.post(ajaxurl, {action:'swi_erply_load_list', security:nonce()}, function(r) {
+                                    b.prop('disabled', false);
+                                    if (!r.success) { swiNotify(err(r, 'Laadimine ebaõnnestus'), 'error'); return; }
+                                    swiNotify(r.data.count + ' makseviisi laaditud. Leht laeb uuesti…', 'ok');
+                                    setTimeout(function(){ window.location.reload(); }, 900);
+                                }).fail(function(){ b.prop('disabled', false); swiNotify('Serveri viga laadimisel.', 'error'); });
+                            });
+
+                            $('#swi-erply-sync-btn').on('click', function() {
+                                var b = $(this).prop('disabled', true), out = $('#swi-erply-sync-result').empty();
+                                $('#swi-erply-sync-spinner').show();
+                                $.post(ajaxurl, {action:'swi_erply_sync_check', security:nonce()}, function(r) {
+                                    b.prop('disabled', false); $('#swi-erply-sync-spinner').hide();
+                                    if (!r.success) { out.html('<div class="swi-alert err">⚠ <div>' + $('<div>').text(err(r, 'Viga')).html() + '</div></div>'); return; }
+                                    var d = r.data, td = 'style="padding:5px 10px;border-bottom:1px solid #f3f4f6;"', th = 'style="text-align:left;padding:5px 10px;border-bottom:1px solid #e5e7eb;"';
+                                    var html = d.missing_count > 0
+                                        ? '<div class="swi-alert err">⚠ <div>' + d.missing_count + ' arvet puudub Erplys <button type="button" class="button button-small" id="swi-erply-send-missing" style="margin-left:8px;">Saada kõik puuduvad</button></div></div>'
+                                        : '<div class="swi-alert ok">✓ <div>Kõik arved on Erplys.</div></div>';
+                                    if (!d.verified) html += '<p style="font-size:12px;color:#b45309;">Erplyga ei saanud ühendust — seis näidatud plugina märgete järgi.</p>';
+                                    html += '<div style="overflow-x:auto;"><table class="swi-table" style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th '+th+'>Tellimus</th><th '+th+'>Erply arve</th><th '+th+'>Summa</th><th '+th+'>Saadetud</th><th '+th+'>Staatus</th><th '+th+'></th></tr></thead><tbody>';
+                                    d.rows.forEach(function(row) {
+                                        var st = row.in_erply ? '<span style="color:#16a34a;font-weight:600;">✓ Erplys</span>'
+                                               : row.deleted ? '<span style="color:#6b7280;">kustutatud</span>'
+                                               : '<span style="color:#dc2626;font-weight:600;">— puudub</span>';
+                                        if (!row.in_erply && row.error) st += '<br><span style="font-size:11px;color:#dc2626;">' + $('<div>').text(row.error).html() + '</span>';
+                                        var act = row.in_erply
+                                            ? '<button type="button" class="button button-small swi-erply-unmark" data-id="' + row.order_id + '" style="color:#dc2626;">Tühista</button>'
+                                            : '<button type="button" class="button button-small swi-erply-resend" data-id="' + row.order_id + '">Saada</button>';
+                                        html += '<tr><td '+td+'><a href="' + row.edit_url + '">#' + row.number + '</a></td><td '+td+'>' + (row.erply_no || '—') + '</td><td '+td+'>' + row.total_html + '</td><td '+td+'>' + (row.meta_sent || '—') + '</td><td '+td+'>' + st + '</td><td '+td+'>' + act + ' <span class="swi-erply-row-res" style="font-size:11.5px;"></span></td></tr>';
+                                    });
+                                    out.html(html + '</tbody></table></div>');
+                                }).fail(function(){ b.prop('disabled', false); $('#swi-erply-sync-spinner').hide(); out.html('<div class="swi-alert err">⚠ <div>Serveri viga.</div></div>'); });
+                            });
+                            $(document).on('click', '.swi-erply-resend', function() {
+                                var b = $(this).prop('disabled', true).text('…'), res = b.siblings('.swi-erply-row-res');
+                                $.post(ajaxurl, {action:'swi_erply_sync_resend', security:nonce(), order_id:b.data('id')}, function(r) {
+                                    if (r.success) { b.text('Saadetud'); res.html('<span style="color:#16a34a">✓</span>'); }
+                                    else { b.prop('disabled', false).text('Uuesti'); res.html('<span style="color:#dc2626">✗ ' + $('<div>').text(err(r, 'Viga')).html() + '</span>'); }
+                                });
+                            });
+                            $(document).on('click', '#swi-erply-send-missing', function() {
+                                var q = $('.swi-erply-resend:not(:disabled)').toArray(), b = $(this).prop('disabled', true);
+                                (function next(){ var x = q.shift(); if (!x) { b.text('Valmis'); return; } $(x).trigger('click'); setTimeout(next, 1200); })();
+                            });
+                            $(document).on('click', '.swi-erply-unmark', function() {
+                                if (!confirm('Eemaldad selle tellimuse Erply saatmise märke (arve jääb Erplysse alles). Jätka?')) return;
+                                var b = $(this).prop('disabled', true), res = b.siblings('.swi-erply-row-res');
+                                $.post(ajaxurl, {action:'swi_erply_reset_single', security:nonce(), order_id:b.data('id')}, function(r) {
+                                    r.success ? res.html('<span style="color:#6b7280;">märgitud puuduvaks</span>') : (b.prop('disabled', false), res.html('<span style="color:#dc2626">✗ ' + $('<div>').text(err(r, 'Viga')).html() + '</span>'));
+                                });
+                            });
+
+                            function manual(preview) {
+                                var id = $('#swi-erply-manual-id').val(); if (!id) return;
+                                $('#swi-erply-manual-result').text('…'); $('#swi-erply-preview-result').hide();
+                                $.post(ajaxurl, {action:'swi_erply_manual_send', security:nonce(), order_id:id, preview_only: preview ? 1 : ''}, function(r) {
+                                    if (preview && r.success) { $('#swi-erply-manual-result').empty(); $('#swi-erply-preview-result').text(JSON.stringify(r.data.payload, null, 2)).show(); return; }
+                                    note('#swi-erply-manual-result', r.success, r.success ? r.data.message : err(r, 'Viga'));
+                                }).fail(function(){ note('#swi-erply-manual-result', false, 'Serveri viga.'); });
+                            }
+                            $('#swi-erply-manual-btn').on('click', function(){ manual(false); });
+                            $('#swi-erply-preview-btn').on('click', function(){ manual(true); });
+
+                            $('#swi-erply-reset-btn').on('click', function() {
+                                if (!confirm('Kustutad kõik Erply saatmise märgid. Jätka?')) return;
+                                var b = $(this).prop('disabled', true);
+                                $.post(ajaxurl, {action:'swi_erply_reset_sent', security:nonce()}, function(r) { b.prop('disabled', false); note('#swi-erply-reset-result', r.success, r.success ? r.data.message : err(r, 'Viga')); });
+                            });
+                            $('#swi-erply-clear-hist-btn').on('click', function() {
+                                if (!confirm('Kustuta kogu Erply saatmise ajalugu?')) return;
+                                $.post(ajaxurl, {action:'swi_erply_clear_history', security:nonce()}, function(r) { if (r.success) window.location.reload(); });
+                            });
+                        });
+                        </script>
                     </div>
                 </div>
 
@@ -3818,6 +3758,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_smartaccounts_crypto_key',
                 'swi_smartaccounts_prefix',
                 'swi_smartaccounts_payment_days',
+                'swi_erply_payment_days',
+                'swi_erply_payment_type',
                 'swi_erply_license_key',
                 'swi_erply_crypto_key',
                 'swi_stdb_license_key',
@@ -4088,6 +4030,19 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 }
             }
 
+            // Erply: makseviis → Erply makseviisi ID, tarneviis → toote kood
+            foreach ( [ 'swi_erply_payment_map' => 'int', 'swi_erply_shipping_map' => 'text' ] as $opt => $vt ) {
+                if ( isset( $_POST[ $opt ] ) && is_array( $_POST[ $opt ] ) ) {
+                    $m = [];
+                    foreach ( wp_unslash( $_POST[ $opt ] ) as $k => $v ) {
+                        $k = $vt === 'int' ? sanitize_key( $k ) : sanitize_text_field( $k );
+                        $v = $vt === 'int' ? absint( $v ) : trim( sanitize_text_field( (string) $v ) );
+                        if ( $k !== '' && $v ) $m[ $k ] = $v;
+                    }
+                    update_option( $opt, $m );
+                }
+            }
+
             // Smart Accounts: makseviis → konto, tarneviis → artikkel, kategooria → objekt
             foreach ( [ 'swi_sa_payment_map' => 'key', 'swi_sa_shipping_map' => 'text', 'swi_sa_category_object_map' => 'int' ] as $opt => $kt ) {
                 if ( isset( $_POST[ $opt ] ) && is_array( $_POST[ $opt ] ) ) {
@@ -4211,6 +4166,10 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_erply_license_key',
                 'swi_erply_crypto_key',
                 'swi_erply_order_status',
+                'swi_erply_payment_days',
+                'swi_erply_payment_map',
+                'swi_erply_payment_type',
+                'swi_erply_shipping_map',
                 'swi_stdb_enable',
                 'swi_stdb_license_key',
                 'swi_stdb_crypto_key',

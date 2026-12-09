@@ -32,20 +32,31 @@ class SWI_Order_Column {
                 'meta_sent' => '_swi_sent_merit',
                 'ajax'      => 'swi_merit_order_send',
                 'nonce'     => 'swi_merit_order_send',
+                'field'     => 'nonce',
             ],
             'simplebooks' => [
                 'label'     => 'Simplebooks',
                 'option'    => 'swi_simplebooks_enable',
                 'meta_sent' => '_swi_sent_simplebooks',
                 'ajax'      => 'swi_sb_order_send',
-                'nonce'     => 'swi_sb_order_send',
+                'nonce'     => 'my_nonce',
+                'field'     => 'security',
             ],
             'smartaccounts' => [
                 'label'     => 'Smart Accounts',
                 'option'    => 'swi_smartaccounts_enable',
                 'meta_sent' => '_swi_sent_smartaccounts',
                 'ajax'      => 'swi_sa_order_send',
-                'nonce'     => 'swi_sa_order_send',
+                'nonce'     => 'my_nonce',
+                'field'     => 'security',
+            ],
+            'erply' => [
+                'label'     => 'Erply',
+                'option'    => 'swi_erply_enable',
+                'meta_sent' => '_swi_sent_erply',
+                'ajax'      => 'swi_erply_order_send',
+                'nonce'     => 'my_nonce',
+                'field'     => 'security',
             ],
         ];
         return array_filter( $all, fn( $s ) => get_option( $s['option'] ) === 'yes' );
@@ -93,7 +104,7 @@ class SWI_Order_Column {
                 $rows[] = '<div class="swi-dd-row" data-key="' . esc_attr( $key ) . '">'
                     . '<span style="color:#9ca3af;">–</span> '
                     . '<span class="swi-dd-label">' . $label . '</span>'
-                    . '<button class="swi-dd-send" data-id="' . $id . '" data-ajax="' . esc_attr( $svc['ajax'] ) . '" data-nonce="' . $nonce . '" data-key="' . esc_attr( $key ) . '">Saada</button>'
+                    . '<button class="swi-dd-send" data-id="' . $id . '" data-ajax="' . esc_attr( $svc['ajax'] ) . '" data-nonce="' . $nonce . '" data-field="' . esc_attr( $svc['field'] ) . '" data-key="' . esc_attr( $key ) . '">Saada</button>'
                     . '</div>';
             }
         }
@@ -139,11 +150,9 @@ class SWI_Order_Column {
                 var btn  = $(this);
                 var row  = btn.closest('.swi-dd-row');
                 btn.prop('disabled', true).text('…');
-                $.post(ajaxurl, {
-                    action:   btn.data('ajax'),
-                    order_id: btn.data('id'),
-                    nonce:    btn.data('nonce'),
-                }, function(r){
+                var data = { action: btn.data('ajax'), order_id: btn.data('id') };
+                data[ btn.data('field') || 'nonce' ] = btn.data('nonce');
+                $.post(ajaxurl, data, function(r){
                     if (r.success) {
                         var today = new Date().toLocaleDateString('et-EE',{day:'2-digit',month:'2-digit',year:'2-digit'});
                         row.find('span:first').css('color','#16a34a').text('✓');
@@ -156,7 +165,7 @@ class SWI_Order_Column {
                         }
                     } else {
                         btn.prop('disabled', false).text('!').css('color','#dc2626');
-                        btn.attr('title', (r.data && r.data.message) ? r.data.message : 'Viga');
+                        btn.attr('title', (r.data && (r.data.error || r.data.message)) || 'Viga');
                     }
                 }).fail(function(){
                     btn.prop('disabled', false).text('!');
