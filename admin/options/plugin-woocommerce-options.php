@@ -1679,9 +1679,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         <?php
                         // Sama järjekord mis Merit Aktival
                         $er_nav = [
-                            ['key'=>'erply-general',  'icon'=>'⚙',  'label'=>'Üldseaded'],
-                            ['key'=>'erply-payments', 'icon'=>'💳', 'label'=>'Maksed'],
-                            ['key'=>'erply-shipping', 'icon'=>'🚚', 'label'=>'Tarne'],
+                            ['key'=>'erply-general',   'icon'=>'⚙',  'label'=>'Üldseaded'],
+                            ['key'=>'erply-countries', 'icon'=>'🌍', 'label'=>'Riigid'],
+                            ['key'=>'erply-payments',  'icon'=>'💳', 'label'=>'Maksed'],
+                            ['key'=>'erply-shipping',  'icon'=>'🚚', 'label'=>'Tarne'],
+                            ['key'=>'erply-projects',  'icon'=>'🏢', 'label'=>'Projektid'],
+                            ['key'=>'erply-stock',     'icon'=>'📦', 'label'=>'Laod'],
                             ['key'=>'erply-tools',    'icon'=>'🔧', 'label'=>'Tööriistad'],
                         ];
                         foreach ($er_nav as $i => $item) : ?>
@@ -1712,6 +1715,10 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card">
                                 <?php $this->render_toggle('swi_erply_enable', 'Luba Erply', $erply_on); ?>
                                 <?php woocommerce_admin_fields($erply_s); ?>
+                                <table class="form-table"><tr><th>Lisatekst arvele</th><td>
+                                    <textarea name="swi_erply_additional_info" rows="2" style="width:100%;max-width:520px;" placeholder="nt Täname ostu eest!"><?php echo esc_textarea( (string) get_option( 'swi_erply_additional_info', '' ) ); ?></textarea>
+                                    <p class="description">Lisatakse Erply arve märkustesse tellimuse numbri järele.</p></td></tr></table>
+                                <?php $this->render_toggle( 'swi_erply_email_notify', 'E-mail teavitus ebaõnnestumisel', get_option( 'swi_erply_email_notify' ) === 'yes' ); ?>
                             </div>
                             <div class="swi-card">
                                 <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
@@ -1726,7 +1733,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-section-title">Erply – Maksed</div>
                             <div class="swi-section-desc">Makstud tellimuse arvele registreeritakse Erplys kohe ka laekumine — makseviisi järgi valitud Erply makseviisiga.</div>
                             <div class="swi-card">
-                                <p style="margin:0 0 12px;"><button type="button" class="button button-secondary" id="swi-erply-load-types"<?php echo $er_off; ?>>Lae Erply makseviisid</button>
+                                <p style="margin:0 0 12px;"><button type="button" class="button button-secondary swi-erply-load" data-what="payment_types" id="swi-erply-load-types"<?php echo $er_off; ?>>Lae Erply makseviisid</button>
                                     <span style="margin-left:8px;color:#6b7280;font-size:12px;"><?php echo $er_types ? count( $er_types ) . ' makseviisi laaditud' : 'pole veel laaditud'; ?></span></p>
                                 <table class="widefat" style="margin:0 0 16px;"><thead><tr><th>WooCommerce makseviis</th><th>Erply makseviis</th></tr></thead><tbody>
                                 <?php
@@ -1762,6 +1769,72 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <?php endforeach; endforeach; endif; ?>
                                 </tbody></table>
                                 <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Toode peab Erplys selle koodiga olemas olema; muidu läheb rida tekstireana. Tooted seotakse samamoodi: WooCommerce'i SKU = Erply toote kood.</p>
+                            </div>
+                        </div>
+
+                        <?php
+                        $er_vat  = (array) get_option( 'swi_erply_vatrates_cache', [] );
+                        $er_proj = (array) get_option( 'swi_erply_projects_cache', [] );
+                        $er_wh   = (array) get_option( 'swi_erply_warehouses_cache', [] );
+                        $er_load = function ( string $what, string $label, array $list, string $unit ) use ( $er_off ) {
+                            return '<p style="margin:0 0 12px;"><button type="button" class="button button-secondary swi-erply-load" data-what="' . esc_attr( $what ) . '"' . $er_off . '>' . esc_html( $label ) . '</button>'
+                                . '<span style="margin-left:8px;color:#6b7280;font-size:12px;">' . ( $list ? count( $list ) . ' ' . esc_html( $unit ) . ' laaditud' : 'pole veel laaditud' ) . '</span></p>';
+                        };
+                        $er_cats = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false ] );
+                        ?>
+
+                        <!-- RIIGID -->
+                        <div class="swi-panel" id="swi-panel-erply-countries">
+                            <div class="swi-section-title">Erply – Riigid</div>
+                            <div class="swi-section-desc">Riigi tellimustele kindel Erply KM määr (nt OSS müük või pöördmaks). Kaardistamata riikidel valitakse KM määr rea protsendi järgi automaatselt.</div>
+                            <div class="swi-card">
+                                <?php echo $er_load( 'vatrates', 'Lae Erply KM määrad', $er_vat, 'määra' ); ?>
+                                <table class="widefat"><thead><tr><th style="width:45%">Riik</th><th>Erply KM määr</th></tr></thead><tbody>
+                                <?php
+                                $er_cvm  = (array) get_option( 'swi_erply_country_vat_map', [] );
+                                $er_cc   = function_exists( 'WC' ) ? WC()->countries->get_countries() : [];
+                                $er_rows = [];
+                                foreach ( $er_cvm as $cc => $vt ) $er_rows[] = [ (string) $cc, (string) $vt ];
+                                $er_rows[] = [ '', '' ]; $er_rows[] = [ '', '' ];
+                                foreach ( $er_rows as [ $cc, $vt ] ) : ?>
+                                    <tr><td><?php echo $er_sel( 'swi_erply_cvm_cc[]', $er_cc, $cc, '— vali riik —' ); ?></td>
+                                        <td><?php echo $er_sel( 'swi_erply_cvm_vt[]', $er_vat, $vt, '— automaatne —' ); ?></td></tr>
+                                <?php endforeach; ?>
+                                </tbody></table>
+                                <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Uue riigi lisamiseks täida tühi rida ja salvesta. Rea eemaldamiseks vali „— automaatne —“.</p>
+                            </div>
+                        </div>
+
+                        <!-- PROJEKTID -->
+                        <div class="swi-panel" id="swi-panel-erply-projects">
+                            <div class="swi-section-title">Erply – Projektid</div>
+                            <div class="swi-section-desc">Arve seotakse Erply projektiga — vaikimisi projekt või tellimuse toodete kategooria järgi (sama mis Meriti osakond).</div>
+                            <div class="swi-card">
+                                <?php echo $er_load( 'projects', 'Lae Erply projektid', $er_proj, 'projekti' ); ?>
+                                <table class="form-table"><tr><th>Vaikimisi projekt</th><td><?php echo $er_sel( 'swi_erply_project_default', $er_proj, (string) get_option( 'swi_erply_project_default', '' ), '— projekti pole —', 'min-width:300px;' ); ?></td></tr></table>
+                                <?php if ( ! is_wp_error( $er_cats ) && $er_cats ) : $er_cpm = (array) get_option( 'swi_erply_category_project_map', [] ); ?>
+                                <table class="widefat" style="margin-top:12px;"><thead><tr><th>Tootekategooria</th><th>Projekt</th></tr></thead><tbody>
+                                <?php foreach ( $er_cats as $cat ) : ?>
+                                    <tr><td><?php echo esc_html( $cat->parent ? '— ' . $cat->name : $cat->name ); ?></td>
+                                        <td><?php echo $er_sel( 'swi_erply_category_project_map[' . (int) $cat->term_id . ']', $er_proj, (string) ( $er_cpm[ $cat->term_id ] ?? '' ), '— vaikimisi —' ); ?></td></tr>
+                                <?php endforeach; ?>
+                                </tbody></table>
+                                <p style="margin:8px 0 0;font-size:12px;color:#6b7280;">Kasutatakse esimese kategooriaga seotud toote projekti; alamkategooria pärib ülemkategooria projekti.</p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+
+                        <!-- LAOD -->
+                        <div class="swi-panel" id="swi-panel-erply-stock">
+                            <div class="swi-section-title">Erply – Laod</div>
+                            <div class="swi-section-desc">Ladu, kust arve kaup väljastatakse, ja laoseisu sünkroonimine Erplyst (toote SKU = Erply toote kood).</div>
+                            <div class="swi-card">
+                                <?php echo $er_load( 'warehouses', 'Lae Erply laod', $er_wh, 'ladu' ); ?>
+                                <table class="form-table"><tr><th>Ladu</th><td><?php echo $er_sel( 'swi_erply_warehouse_id', $er_wh, (string) get_option( 'swi_erply_warehouse_id', '' ), '— Erply vaikimisi ladu —', 'min-width:300px;' ); ?></td></tr></table>
+                                <?php $this->render_toggle( 'swi_erply_stock_sync', 'Laoseisu sünkroonimine Erplyst', get_option( 'swi_erply_stock_sync' ) === 'yes' ); ?>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kord tunnis uuendatakse laoarvestusega („Manage stock“) toodete laoseis valitud lao vaba koguse järgi (lao valimata: kõigi ladude kokku). Negatiivne → 0.</p>
+                                <p style="margin:0;"><button type="button" id="swi-erply-sync-stock" class="button button-secondary"<?php echo $er_off; ?>>Sünkroniseeri laoseis kohe</button>
+                                <?php $er_last = get_option( 'swi_erply_stock_last_sync' ); if ( $er_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;">Viimati: <?php echo esc_html( $er_last ); ?></span><?php endif; ?></p>
                             </div>
                         </div>
 
@@ -1830,14 +1903,22 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 }).fail(function(){ b.prop('disabled', false); note('#swi-erply-test-result', false, 'Serveri viga.'); });
                             });
 
-                            $('#swi-erply-load-types').on('click', function() {
+                            $('.swi-erply-load').on('click', function() {
                                 var b = $(this).prop('disabled', true);
-                                $.post(ajaxurl, {action:'swi_erply_load_list', security:nonce()}, function(r) {
+                                $.post(ajaxurl, {action:'swi_erply_load_list', what:b.data('what'), security:nonce()}, function(r) {
                                     b.prop('disabled', false);
                                     if (!r.success) { swiNotify(err(r, 'Laadimine ebaõnnestus'), 'error'); return; }
-                                    swiNotify(r.data.count + ' makseviisi laaditud. Leht laeb uuesti…', 'ok');
+                                    swiNotify(r.data.count + ' kirjet laaditud. Leht laeb uuesti…', 'ok');
                                     setTimeout(function(){ window.location.reload(); }, 900);
                                 }).fail(function(){ b.prop('disabled', false); swiNotify('Serveri viga laadimisel.', 'error'); });
+                            });
+                            $('#swi-erply-sync-stock').on('click', function() {
+                                var b = $(this).prop('disabled', true);
+                                $.post(ajaxurl, {action:'swi_erply_sync_stock', security:nonce()}, function(r) {
+                                    b.prop('disabled', false);
+                                    if (!r.success) { swiNotify(err(r, 'Laoseisu sünk ebaõnnestus'), 'error'); return; }
+                                    var d = r.data; swiNotify('Erplys ' + d.in_warehouse + ' toodet, kontrollitud ' + d.checked + ', uuendatud ' + d.updated + '.', 'ok');
+                                }).fail(function(){ b.prop('disabled', false); swiNotify('Serveri viga.', 'error'); });
                             });
 
                             $('#swi-erply-sync-btn').on('click', function() {
@@ -3835,6 +3916,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_smartaccounts_payment_days',
                 'swi_erply_payment_days',
                 'swi_erply_payment_type',
+                'swi_erply_project_default',
+                'swi_erply_warehouse_id',
                 'swi_erply_license_key',
                 'swi_erply_crypto_key',
                 'swi_stdb_license_key',
@@ -4058,6 +4141,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_sb_new_inventory',
                 'swi_sb_email_notify',
                 'swi_sa_stock_sync',
+                'swi_erply_email_notify',
+                'swi_erply_stock_sync',
             ] as $field ) {
                 $val = sanitize_text_field( wp_unslash( $_POST[ $field ] ?? 'no' ) );
                 update_option( $field, $val === 'yes' ? 'yes' : 'no' );
@@ -4106,6 +4191,24 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
             }
 
             // Erply: makseviis → Erply makseviisi ID, tarneviis → toote kood
+            if ( isset( $_POST['swi_erply_additional_info'] ) ) {
+                update_option( 'swi_erply_additional_info', sanitize_textarea_field( wp_unslash( $_POST['swi_erply_additional_info'] ) ) );
+            }
+            if ( isset( $_POST['swi_erply_cvm_cc'] ) && is_array( $_POST['swi_erply_cvm_cc'] ) ) {
+                $m  = [];
+                $vt = array_values( (array) wp_unslash( $_POST['swi_erply_cvm_vt'] ?? [] ) );
+                foreach ( array_values( (array) wp_unslash( $_POST['swi_erply_cvm_cc'] ) ) as $i => $cc ) {
+                    $cc = strtoupper( sanitize_key( (string) $cc ) );
+                    $v  = absint( $vt[ $i ] ?? 0 );
+                    if ( $cc !== '' && $v ) $m[ $cc ] = $v;
+                }
+                update_option( 'swi_erply_country_vat_map', $m );
+            }
+            if ( isset( $_POST['swi_erply_category_project_map'] ) && is_array( $_POST['swi_erply_category_project_map'] ) ) {
+                $m = [];
+                foreach ( wp_unslash( $_POST['swi_erply_category_project_map'] ) as $k => $v ) { if ( absint( $k ) && absint( $v ) ) $m[ absint( $k ) ] = absint( $v ); }
+                update_option( 'swi_erply_category_project_map', $m );
+            }
             foreach ( [ 'swi_erply_payment_map' => 'int', 'swi_erply_shipping_map' => 'text' ] as $opt => $vt ) {
                 if ( isset( $_POST[ $opt ] ) && is_array( $_POST[ $opt ] ) ) {
                     $m = [];
@@ -4245,6 +4348,13 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_erply_payment_map',
                 'swi_erply_payment_type',
                 'swi_erply_shipping_map',
+                'swi_erply_additional_info',
+                'swi_erply_email_notify',
+                'swi_erply_country_vat_map',
+                'swi_erply_project_default',
+                'swi_erply_category_project_map',
+                'swi_erply_warehouse_id',
+                'swi_erply_stock_sync',
                 'swi_stdb_enable',
                 'swi_stdb_license_key',
                 'swi_stdb_crypto_key',

@@ -48,6 +48,8 @@ class SWI_Erply_Create_Invoices {
         add_action( 'wp_ajax_swi_erply_create_credit',    [ $this, 'handle_create_credit' ] );
         add_action( 'wp_ajax_swi_erply_delete_invoice',   [ $this, 'handle_delete_invoice' ] );
         add_filter( 'swi_erply_metabox_buttons',          [ $this, 'metabox_buttons' ], 10, 2 );
+        add_action( 'wp_ajax_swi_erply_sync_stock',       [ $this, 'handle_sync_stock' ] );
+        add_action( 'swi_erply_stock_cron',               [ $this, 'sync_stock' ] );
 
         // Massiline toiming tellimuste nimekirjas
         add_filter( 'bulk_actions-edit-shop_order', [ $this, 'add_bulk_action' ] );
@@ -147,6 +149,7 @@ class SWI_Erply_Create_Invoices {
             $order->save();
             $order->add_order_note( 'Erply: arvet ei saadetud — ' . $message );
             swi_erply_log_history( $order->get_id(), 'error', $message );
+            self::notify_failure( $order, $message );
         }
         return null;
     }
@@ -212,7 +215,11 @@ class SWI_Erply_Create_Invoices {
                 }
             }
         }
-        foreach ( $items as &$it ) unset( $it['_net'] );
+        $country_vat = (int) ( ( (array) get_option( 'swi_erply_country_vat_map', [] ) )[ $country ] ?? 0 );
+        foreach ( $items as &$it ) {
+            unset( $it['_net'] );
+            if ( $country_vat ) $it['vat_rate_id'] = $country_vat;
+        }
         unset( $it );
 
         if ( ! $dry && $order->get_meta( '_swi_erply_build_error' ) ) {
@@ -232,7 +239,10 @@ class SWI_Erply_Create_Invoices {
 
         $countries = WC()->countries ? WC()->countries->get_countries() : [];
         return [
-            'payment'    => $payment,
+            'payment'      => $payment,
+            'notes'        => trim( (string) get_option( 'swi_erply_additional_info', '' ) ),
+            'project_id'   => self::resolve_project( $order ) ?: null,
+            'warehouse_id' => (int) get_option( 'swi_erply_warehouse_id', 0 ) ?: null,
             'id'         => $order->get_id(),
             'order_no'   => (string) $order->get_order_number(),
             'number'     => (string) $order->get_order_number(),
@@ -297,15 +307,90 @@ class SWI_Erply_Create_Invoices {
         $r['ok'] ? wp_send_json_success( [ 'message' => $r['data']['message'] ?? 'Ühendus toimib.' ] ) : wp_send_json_error( [ 'error' => $r['error'] ] );
     }
 
-    /** AJAX: Erply makseviisid vahemällu. */
+    /** AJAX: Erply nimekiri vahemällu — payment_types | vatrates | projects | warehouses. */
     public function handle_load_list(): void {
         self::ajax_guard();
-        $r = self::proxy( 'GET', 'payment-types' );
+        $what = sanitize_key( $_POST['what'] ?? 'payment_types' );
+        if ( $what === 'payment_types' ) {
+            $r = self::proxy( 'GET', 'payment-types' );
+            $rows = (array) ( $r['data']['payment_types'] ?? [] );
+        } elseif ( in_array( $what, [ 'vatrates', 'projects', 'warehouses' ], true ) ) {
+            $r = self::proxy( 'GET', 'lists', [ 'what' => $what ] );
+            $rows = (array) ( $r['data']['list'] ?? [] );
+        } else {
+            wp_send_json_error( [ 'error' => 'Tundmatu nimekiri.' ] );
+        }
         if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
         $list = [];
-        foreach ( (array) ( $r['data']['payment_types'] ?? [] ) as $row ) $list[ (int) $row['id'] ] = $row['name'] . ( $row['type'] ? ' (' . $row['type'] . ')' : '' );
-        update_option( 'swi_erply_payment_types_cache', $list, false );
+        foreach ( $rows as $row ) {
+            $id = (int) $row['id'];
+            if ( $what === 'payment_types' ) $list[ $id ] = $row['name'] . ( $row['type'] ? ' (' . $row['type'] . ')' : '' );
+            if ( $what === 'vatrates' )      $list[ $id ] = str_contains( (string) $row['name'], '%' ) ? $row['name'] : $row['name'] . ' (' . rtrim( rtrim( number_format( (float) $row['rate'], 2, '.', '' ), '0' ), '.' ) . '%)';
+            if ( $what === 'projects' )      $list[ $id ] = $row['name'];
+            if ( $what === 'warehouses' )    $list[ $id ] = $row['name'] . ( $row['code'] ? ' (' . $row['code'] . ')' : '' );
+        }
+        update_option( 'swi_erply_' . $what . '_cache', $list, false );
         wp_send_json_success( [ 'count' => count( $list ) ] );
+    }
+
+    /** Laoseis Erplyst: toote SKU = Erply toote kood, ainult laoarvestusega tooted; negatiivne → 0. */
+    public function sync_stock(): array {
+        $products = array_filter( wc_get_products( [ 'limit' => -1, 'type' => [ 'simple', 'variation' ], 'return' => 'objects' ] ),
+            fn( $p ) => $p->managing_stock() && trim( (string) $p->get_sku() ) !== '' );
+        if ( ! $products ) return [ 'updated' => 0, 'checked' => 0, 'in_warehouse' => 0, 'error' => null ];
+        $r = self::proxy( 'POST', 'stock', [ 'codes' => array_values( array_map( fn( $p ) => trim( $p->get_sku() ), $products ) ),
+            'warehouse_id' => (int) get_option( 'swi_erply_warehouse_id', 0 ) ], 90 );
+        if ( ! $r['ok'] ) {
+            update_option( 'swi_erply_stock_last_sync', current_time( 'mysql' ) . ' — viga: ' . $r['error'], false );
+            return [ 'updated' => 0, 'checked' => 0, 'error' => $r['error'] ];
+        }
+        $stock = (array) ( $r['data']['stock'] ?? [] ); $updated = $checked = 0;
+        foreach ( $products as $p ) {
+            $sku = trim( $p->get_sku() );
+            if ( ! array_key_exists( $sku, $stock ) ) continue;
+            $checked++;
+            $qty = max( 0, (int) floor( (float) $stock[ $sku ] ) );
+            if ( (int) $p->get_stock_quantity() !== $qty ) { wc_update_product_stock( $p, $qty, 'set' ); $updated++; }
+        }
+        update_option( 'swi_erply_stock_last_sync', current_time( 'mysql' ) . ' — Erplys ' . count( $stock ) . " toodet, kontrollitud {$checked}, uuendatud {$updated}", false );
+        return [ 'updated' => $updated, 'checked' => $checked, 'in_warehouse' => count( $stock ), 'error' => null ];
+    }
+
+    public function handle_sync_stock(): void {
+        self::ajax_guard();
+        $res = $this->sync_stock();
+        if ( ! empty( $res['error'] ) ) wp_send_json_error( [ 'error' => $res['error'] ] );
+        wp_send_json_success( $res );
+    }
+
+    /** Projekt tootele: kategooria (ka ülem) → vaikimisi projekt. */
+    private static function resolve_project( \WC_Order $order ): int {
+        $map = (array) get_option( 'swi_erply_category_project_map', [] );
+        if ( $map ) {
+            foreach ( $order->get_items() as $item ) {
+                $product = $item->get_product();
+                if ( ! $product ) continue;
+                $pid = $product->get_parent_id() ?: $product->get_id();
+                foreach ( (array) wc_get_product_term_ids( $pid, 'product_cat' ) as $tid ) {
+                    foreach ( array_merge( [ (int) $tid ], get_ancestors( (int) $tid, 'product_cat', 'taxonomy' ) ) as $t ) {
+                        if ( ! empty( $map[ $t ] ) ) return (int) $map[ $t ];
+                    }
+                }
+            }
+        }
+        return (int) get_option( 'swi_erply_project_default', 0 );
+    }
+
+    /** E-mail administraatorile püsiva vea korral (sama teadet ei korrata). */
+    private static function notify_failure( \WC_Order $order, string $message ): void {
+        if ( get_option( 'swi_erply_email_notify' ) !== 'yes' ) return;
+        $hash = md5( $message );
+        if ( $order->get_meta( '_swi_erply_notified' ) === $hash ) return;
+        $order->update_meta_data( '_swi_erply_notified', $hash );
+        $order->save();
+        wp_mail( get_option( 'admin_email' ), 'Erply: arve saatmine ebaõnnestus #' . $order->get_id(),
+            'Tellimuse #' . $order->get_id() . ' arvet ei saadetud Erplysse.' . "\n\nPõhjus: " . $message . "\n\n"
+            . 'Tellimus: ' . $order->get_edit_order_url() . "\n" . 'Seaded: ' . admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' ) );
     }
 
     public function handle_sync_check(): void {
@@ -638,6 +723,7 @@ class SWI_Erply_Create_Invoices {
             $order->delete_meta_data( '_swi_erply_retry' );
             $order->delete_meta_data( '_swi_erply_retry_count' );
             $order->update_meta_data( '_swi_erply_send_error', mb_substr( $msg, 0, 300 ) );
+            self::notify_failure( $order, $msg );
         }
         $order->save();
         $order->add_order_note( 'Erply: edastamine ebaõnnestus (' . $how . ( $transient ? ', katse ' . ( $count + 1 ) : '' ) . ') — ' . $msg );
