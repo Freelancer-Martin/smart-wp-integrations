@@ -213,6 +213,8 @@ class SWI_Company_Fields {
         if ( ! $error && $order->get_billing_country() === 'EE' && ! self::valid_ee_reg_no( $reg ) ) {
             $error = self::reg_label() . ' ei ole kehtiv Eesti äriregistri kood.';
         }
+        // Kassa vahesalvestus (PUT, nt linnukese panemisel): viga alles tellimuse esitamisel (POST)
+        if ( $error && $request instanceof \WP_REST_Request && strtoupper( $request->get_method() ) !== 'POST' ) return;
         if ( $error && class_exists( '\Automattic\WooCommerce\StoreApi\Exceptions\RouteException' ) ) {
             throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'swi_company_fields_invalid', $error, 400 );
         }

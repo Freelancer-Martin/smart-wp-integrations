@@ -69,6 +69,9 @@ class SWI_Rik_Module {
             '1.0.1',
             true
         );
+        // Plokk-kassa: ühised ettevõtte väljad (swi/reg_no → swi/company_name)
+        wp_enqueue_script( 'swi-rik-blocks', plugin_dir_url( __FILE__ ) . 'swi-rik-blocks.js', [ 'wp-data' ], '1.0.0', true );
+        wp_localize_script( 'swi-rik-blocks', 'swiRik', [ 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'swi_rik_nonce' ) ] );
         wp_localize_script( 'swi-rik-checkout', 'swiRik', [
             'ajaxurl'         => admin_url( 'admin-ajax.php' ),
             'nonce'           => wp_create_nonce( 'swi_rik_nonce' ),
@@ -126,7 +129,7 @@ class SWI_Rik_Module {
         }
 
         $resp = wp_remote_get(
-            trailingslashit( $api_url ) . 'api/rik/company?reg_code=10000003',
+            trailingslashit( $api_url ) . 'api/rik/company?reg_code=10137319',
             [ 'headers' => [ 'X-License-Token' => $lic_key, 'Accept' => 'application/json' ], 'timeout' => 15 ]
         );
 
