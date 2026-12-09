@@ -184,6 +184,9 @@ class Smart_Wp_Integrations {
 				'SWI_Smartpost_Courier_Shipping' => 'admin/shipping/smartpost/class-smartpost-courier-shipping.php',
 				'SWI_Itella_EU_Courier_Shipping' => 'admin/shipping/itella/class-itella-eu-courier-shipping.php',
 				'SWI_Omniva_Shipping'            => 'admin/shipping/omniva/class-omniva-shipping.php',
+				'SWI_Pickup_Shipping'            => 'admin/shipping/class-swi-pickup-shipping.php',
+				'SWI_Omniva_PM_Shipping'         => 'admin/shipping/class-swi-pickup-shipping.php',
+				'SWI_Omniva_PO_Shipping'         => 'admin/shipping/class-swi-pickup-shipping.php',
 			];
 			if ( isset( $files[ $class ] ) && class_exists( 'WC_Shipping_Method' ) ) {
 				require_once plugin_dir_path( dirname( __FILE__ ) ) . $files[ $class ];
@@ -200,8 +203,18 @@ class Smart_Wp_Integrations {
 			$methods['swi_smartpost_courier']   = 'SWI_Smartpost_Courier_Shipping';
 			$methods['swi_itella_eu_courier']   = 'SWI_Itella_EU_Courier_Shipping';
 			$methods['swi_omniva']              = 'SWI_Omniva_Shipping';
+			foreach ( SWI_Carriers::all() as $c ) $methods[ $c['method'] ] = $c['class'];   // punktikullerid
 			return $methods;
 		} );
+		// Punktikullerid (Omniva pakiautomaat/postipunkt jt): register, kassa valik, saadetised
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/class-swi-carriers.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/class-swi-shipment-admin.php';
+		add_action( 'init', function () {
+			if ( ! class_exists( 'WC_Shipping_Method' ) ) return;
+			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/class-swi-pickup-shipping.php';
+			SWI_Pickup_Checkout::init();
+			SWI_Shipment_Admin::init();
+		}, 5 );
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-admin.php';
 		new SWI_Smartpost_Admin();
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-courier-admin.php';

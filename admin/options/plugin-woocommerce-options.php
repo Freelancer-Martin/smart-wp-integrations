@@ -409,6 +409,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <?php $omniva_badge_on = get_option('swi_omniva_enable') === 'yes'; ?>
                             <span class="swi-tab-badge <?php echo $omniva_badge_on ? 'on' : 'off'; ?>"><?php echo $omniva_badge_on ? 'aktiivne' : 'väljas'; ?></span>
                         </div>
+                        <?php foreach ( ( class_exists( 'SWI_Carriers' ) ? SWI_Carriers::all() : [] ) as $ck => $cc ) : $c_on = get_option( $cc['prefix'] . '_enable' ) === 'yes'; ?>
+                        <div class="swi-tab" data-tab="<?php echo esc_attr( $ck ); ?>" onclick="swiTab('<?php echo esc_js( $ck ); ?>', this)">
+                            <?php echo esc_html( $cc['icon'] . ' ' . $cc['label'] ); ?>
+                            <span class="swi-tab-badge <?php echo $c_on ? 'on' : 'off'; ?>"><?php echo $c_on ? 'aktiivne' : 'väljas'; ?></span>
+                        </div>
+                        <?php endforeach; ?>
                     </div>
 
                 </div>
@@ -2905,6 +2911,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                     </div>
                 </div><!-- #swi-tab-omniva -->
 
+                <!-- ══ PUNKTIKULLERID (SWI_Carriers) ══ -->
+                <?php foreach ( ( class_exists( 'SWI_Carriers' ) ? array_keys( SWI_Carriers::all() ) : [] ) as $ck ) SWI_Carriers::render_tab( $ck ); ?>
+
             </div><!-- .swi-frame -->
 
             <script>
@@ -3763,6 +3772,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 }
             }
 
+            // Punktikullerid (Omniva pakiautomaat/postipunkt jt)
+            if ( class_exists( 'SWI_Carriers' ) ) foreach ( array_keys( SWI_Carriers::all() ) as $ck ) SWI_Carriers::save_tab( $ck );
+
             // Omniva kuller — hinnad
             $omniva_price_raw   = $_POST['swi_omniva_price'] ?? [];
             $omniva_prices_save = [];
@@ -4079,6 +4091,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_erply_category_project_map',
                 'swi_erply_warehouse_id',
                 'swi_erply_stock_sync',
+                ...( class_exists( 'SWI_Carriers' ) ? SWI_Carriers::option_keys() : [] ),
                 'swi_rik_enable',
                 'swi_rik_license_key',
                 'swi_rik_crypto_key',
