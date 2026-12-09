@@ -38,16 +38,47 @@ class SWI_Carriers {
                 'icon'      => '🏤',
                 'product'   => 'Omniva postipunkt',
             ],
+            'venipak_pm' => [
+                'label'     => 'Venipak pakiautomaat',
+                'method'    => 'swi_venipak_pm',
+                'class'     => 'SWI_Venipak_PM_Shipping',
+                'prefix'    => 'swi_vppm',
+                'api'       => 'venipak',
+                'channel'   => 'PICKUP',
+                'countries' => [ 'EE' => 'Eesti', 'LV' => 'Läti', 'LT' => 'Leedu' ],
+                'point'     => 'pakiautomaat',
+                'tracking'  => 'https://venipak.ee/tracking/track/',
+                'icon'      => '🟢',
+                'product'   => 'Venipak',
+            ],
+            'venipak_courier' => [
+                'label'     => 'Venipak kuller',
+                'kind'      => 'courier',
+                'method'    => 'swi_venipak_courier',
+                'class'     => 'SWI_Venipak_Courier_Shipping',
+                'prefix'    => 'swi_vpc',
+                'api'       => 'venipak',
+                'channel'   => 'COURIER',
+                'countries' => [ 'EE' => 'Eesti', 'LV' => 'Läti', 'LT' => 'Leedu' ],
+                'point'     => '',
+                'tracking'  => 'https://venipak.ee/tracking/track/',
+                'icon'      => '🚚',
+                'product'   => 'Venipak',
+            ],
         ];
     }
 
     public static function get( string $key ): ?array {
         $c = self::all()[ $key ] ?? null;
-        return $c ? $c + [ 'key' => $key ] : null;
+        return $c ? $c + [ 'key' => $key, 'kind' => 'pickup' ] : null;
+    }
+
+    public static function is_pickup( array $c ): bool {
+        return ( $c['kind'] ?? 'pickup' ) === 'pickup';
     }
 
     public static function by_method( string $method_id ): ?array {
-        foreach ( self::all() as $key => $c ) if ( $c['method'] === $method_id ) return $c + [ 'key' => $key ];
+        foreach ( self::all() as $key => $c ) if ( $c['method'] === $method_id ) return $c + [ 'key' => $key, 'kind' => 'pickup' ];
         return null;
     }
 
@@ -117,7 +148,7 @@ class SWI_Carriers {
             <div class="swi-content">
                 <div class="swi-panel active" id="swi-panel-<?php echo esc_attr( $key ); ?>-general">
                     <div class="swi-section-title"><?php echo esc_html( $c['label'] ); ?> – Üldseaded</div>
-                    <div class="swi-section-desc">Kassas valib klient <?php echo esc_html( $c['point'] ); ?>i. Kulleri konto andmed sisestatakse rakenduses: <em>Minu litsentsid → Seadista → <?php echo esc_html( $c['product'] ); ?></em>.</div>
+                    <div class="swi-section-desc"><?php echo self::is_pickup( $c ) ? 'Kassas valib klient ' . esc_html( $c['point'] ) . 'i.' : 'Kuller toob paki kliendi aadressile.'; ?> Kulleri konto andmed sisestatakse rakenduses: <em>Minu litsentsid → Seadista → <?php echo esc_html( $c['product'] ); ?></em>.</div>
                     <div class="swi-card">
                         <?php $toggle( $p . '_enable', 'Luba ' . $c['label'], $on ); ?>
                         <table class="form-table">

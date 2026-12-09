@@ -44,7 +44,11 @@ class SWI_Shipment_Admin {
         if ( ! SWI_Carriers::enabled( $c ) ) return new WP_Error( 'disabled', $c['label'] . ' on välja lülitatud.' );
         if ( $b = $order->get_meta( '_swi_ship_barcode' ) ) return $b;
         $point = (string) $order->get_meta( '_swi_pickup_code' );
-        if ( $point === '' ) return new WP_Error( 'no_point', 'Tellimusel pole valitud ' . $c['point'] . 'i.' );
+        $info  = null;
+        if ( SWI_Carriers::is_pickup( $c ) ) {
+            if ( $point === '' ) return new WP_Error( 'no_point', 'Tellimusel pole valitud ' . $c['point'] . 'i.' );
+            if ( class_exists( $c['class'] ) ) $info = call_user_func( [ $c['class'], 'find_point' ], $order->get_shipping_country() ?: $order->get_billing_country() ?: 'EE', $point );
+        }
 
         $weight = 0.0;
         foreach ( $order->get_items() as $it ) {
@@ -56,6 +60,7 @@ class SWI_Shipment_Admin {
             'order_id'  => $order->get_order_number(),
             'channel'   => $c['channel'],
             'point'     => $point,
+            'point_info'=> $info,
             'weight'    => round( max( 0.1, $weight ?: 1.0 ), 3 ),
             'cod'       => null,
             'recipient' => [
@@ -143,7 +148,7 @@ class SWI_Shipment_Admin {
         ?>
         <div class="swi-ship-box" style="margin-top:12px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;">
             <strong style="font-size:12px;"><?php echo esc_html( $c['icon'] . ' ' . $c['label'] ); ?></strong>
-            <div style="font-size:13px;margin:4px 0;"><?php echo esc_html( ucfirst( $c['point'] ) ); ?>: <?php echo esc_html( $order->get_meta( '_swi_pickup_name' ) ?: '— valimata —' ); ?></div>
+            <?php if ( SWI_Carriers::is_pickup( $c ) ) : ?><div style="font-size:13px;margin:4px 0;"><?php echo esc_html( ucfirst( $c['point'] ) ); ?>: <?php echo esc_html( $order->get_meta( '_swi_pickup_name' ) ?: '— valimata —' ); ?></div><?php endif; ?>
             <?php if ( $barcode ) : ?>
                 <div style="font-size:12px;color:#374151;">Jälgimiskood: <a href="<?php echo esc_url( $c['tracking'] . rawurlencode( $barcode ) ); ?>" target="_blank"><?php echo esc_html( $barcode ); ?></a></div>
                 <a class="button button-small" style="margin-top:6px;" target="_blank" href="<?php echo esc_url( admin_url( 'admin-ajax.php?action=swi_ship_label&order_id=' . $order->get_id() . '&nonce=' . $nonce ) ); ?>">Prindi pakisilt</a>

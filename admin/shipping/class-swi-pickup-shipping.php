@@ -17,7 +17,9 @@ abstract class SWI_Pickup_Shipping extends WC_Shipping_Method {
         $this->id                 = $c['method'];
         $this->instance_id        = absint( $instance_id );
         $this->method_title       = $c['label'];
-        $this->method_description = sprintf( '%s — klient valib kassas %si. Hinnad: Smart WP Integration → %s.', $c['label'], $c['point'], $c['label'] );
+        $this->method_description = SWI_Carriers::is_pickup( $c )
+            ? sprintf( '%s — klient valib kassas %si. Hinnad: Smart WP Integration → %s.', $c['label'], $c['point'], $c['label'] )
+            : sprintf( '%s — kohaletoimetamine aadressile. Hinnad: Smart WP Integration → %s.', $c['label'], $c['label'] );
         $this->supports           = [ 'shipping-zones' ];
         $this->title              = SWI_Carriers::opt( $c, 'title', $c['label'] ) ?: $c['label'];
     }
@@ -89,7 +91,7 @@ class SWI_Pickup_Checkout {
     private static function active(): array {
         $out = [];
         foreach ( SWI_Carriers::all() as $key => $c ) {
-            if ( SWI_Carriers::enabled( $c ) && class_exists( $c['class'] ) ) $out[ $c['method'] ] = $c + [ 'key' => $key ];
+            if ( ( $c['kind'] ?? 'pickup' ) === 'pickup' && SWI_Carriers::enabled( $c ) && class_exists( $c['class'] ) ) $out[ $c['method'] ] = $c + [ 'key' => $key ];
         }
         return $out;
     }
@@ -235,4 +237,34 @@ class SWI_Omniva_PM_Shipping extends SWI_Omniva_Points_Shipping {
 class SWI_Omniva_PO_Shipping extends SWI_Omniva_Points_Shipping {
     const CARRIER     = 'omniva_po';
     const OMNIVA_TYPE = '1';
+}
+
+/* ═══ Venipak ═══ */
+
+class SWI_Venipak_PM_Shipping extends SWI_Pickup_Shipping {
+    const CARRIER = 'venipak_pm';
+
+    /** Avalik nimekiri; „code“ pole unikaalne (nt kõik uDrop automaadid) → valikus id, saadetisele code = ext_code. */
+    protected static function fetch_points( string $country ): array {
+        $all = get_transient( 'swi_venipak_points_raw' );
+        if ( ! is_array( $all ) ) {
+            $resp = wp_remote_get( 'https://go.venipak.lt/ws/get_pickup_points', [ 'timeout' => 25 ] );
+            $all  = is_wp_error( $resp ) ? null : json_decode( wp_remote_retrieve_body( $resp ), true );
+            if ( ! is_array( $all ) ) return [];
+            $all = array_map( fn( $p ) => array_intersect_key( $p, array_flip( [ 'id', 'code', 'name', 'display_name', 'city', 'address', 'zip', 'country', 'type' ] ) ), $all );
+            set_transient( 'swi_venipak_points_raw', $all, 12 * HOUR_IN_SECONDS );
+        }
+        $out = [];
+        foreach ( $all as $p ) {
+            if ( ( $p['country'] ?? '' ) !== $country || empty( $p['id'] ) || empty( $p['code'] ) ) continue;
+            $out[] = [ 'code' => (string) $p['id'], 'name' => trim( (string) ( $p['display_name'] ?: $p['name'] ) ), 'city' => trim( (string) $p['city'] ),
+                       'address' => trim( (string) $p['address'] ), 'zip' => (string) $p['zip'], 'ext_code' => (string) $p['code'] ];
+        }
+        return $out;
+    }
+}
+
+class SWI_Venipak_Courier_Shipping extends SWI_Pickup_Shipping {
+    const CARRIER = 'venipak_courier';
+    protected static function fetch_points( string $country ): array { return []; }
 }
