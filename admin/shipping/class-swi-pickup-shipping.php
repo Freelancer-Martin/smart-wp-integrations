@@ -54,7 +54,8 @@ abstract class SWI_Pickup_Shipping extends WC_Shipping_Method {
         if ( is_array( $cached ) ) return $cached;
         $points = static::fetch_points( $country );
         usort( $points, fn( $a, $b ) => strcasecmp( $a['city'] . $a['name'], $b['city'] . $b['name'] ) );
-        if ( $points ) set_transient( $key, $points, 12 * HOUR_IN_SECONDS );
+        // Tühi tulemus (viga/konto puudub) ka 10 min meelde — kassa ei oota igal laadimisel uuesti
+        set_transient( $key, $points, $points ? 12 * HOUR_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
         return $points;
     }
 
@@ -267,4 +268,23 @@ class SWI_Venipak_PM_Shipping extends SWI_Pickup_Shipping {
 class SWI_Venipak_Courier_Shipping extends SWI_Pickup_Shipping {
     const CARRIER = 'venipak_courier';
     protected static function fetch_points( string $country ): array { return []; }
+}
+
+/* ═══ DPD ═══ */
+
+class SWI_DPD_PM_Shipping extends SWI_Pickup_Shipping {
+    const CARRIER = 'dpd_pm';
+
+    /** DPD punktid nõuavad DPD API kasutajat → vaheserver (GET /api/dpd/points, mooduli litsentsiga). */
+    protected static function fetch_points( string $country ): array {
+        $c   = SWI_Carriers::get( self::CARRIER );
+        $key = trim( (string) SWI_Carriers::opt( $c, 'license_key' ) );
+        if ( $key === '' || ! class_exists( 'LocalApiClient' ) ) return [];
+        $resp = wp_remote_get( add_query_arg( 'country', $country, rtrim( LocalApiClient::get_base_url_public(), '/' ) . '/api/dpd/points' ), [
+            'timeout' => 40, 'headers' => [ 'X-License-Token' => $key, 'Accept' => 'application/json' ] ] );
+        $data = is_wp_error( $resp ) ? null : json_decode( wp_remote_retrieve_body( $resp ), true );
+        if ( empty( $data['ok'] ) ) return [];
+        return array_map( fn( $p ) => [ 'code' => (string) $p['code'], 'name' => (string) $p['name'], 'city' => (string) $p['city'],
+            'address' => (string) $p['address'], 'zip' => (string) ( $p['zip'] ?? '' ) ], (array) ( $data['points'] ?? [] ) );
+    }
 }

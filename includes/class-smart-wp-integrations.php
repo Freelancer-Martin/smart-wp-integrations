@@ -189,6 +189,7 @@ class Smart_Wp_Integrations {
 				'SWI_Omniva_PO_Shipping'         => 'admin/shipping/class-swi-pickup-shipping.php',
 				'SWI_Venipak_PM_Shipping'        => 'admin/shipping/class-swi-pickup-shipping.php',
 				'SWI_Venipak_Courier_Shipping'   => 'admin/shipping/class-swi-pickup-shipping.php',
+				'SWI_DPD_PM_Shipping'            => 'admin/shipping/class-swi-pickup-shipping.php',
 			];
 			if ( isset( $files[ $class ] ) && class_exists( 'WC_Shipping_Method' ) ) {
 				require_once plugin_dir_path( dirname( __FILE__ ) ) . $files[ $class ];

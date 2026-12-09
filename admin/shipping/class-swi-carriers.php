@@ -65,6 +65,19 @@ class SWI_Carriers {
                 'icon'      => '🚚',
                 'product'   => 'Venipak',
             ],
+            'dpd_pm' => [
+                'label'     => 'DPD pakiautomaat',
+                'method'    => 'swi_dpd_pm',
+                'class'     => 'SWI_DPD_PM_Shipping',
+                'prefix'    => 'swi_dpdpm',
+                'api'       => 'dpd',
+                'channel'   => 'PICKUP',
+                'countries' => [ 'EE' => 'Eesti', 'LV' => 'Läti', 'LT' => 'Leedu' ],
+                'point'     => 'pakiautomaat',
+                'tracking'  => 'https://www.dpdgroup.com/ee/mydpd/my-parcels/track?lang=et_et&parcelNumber=',
+                'icon'      => '🔴',
+                'product'   => 'DPD pakiautomaatid',
+            ],
         ];
     }
 
