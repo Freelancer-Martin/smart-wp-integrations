@@ -106,6 +106,26 @@ function swi_order_paid_date( WC_Order $order ): ?WC_DateTime {
     return $paid;
 }
 
+/**
+ * Mooduli „Testi ühendust“ (AJAX): vaheserveri /api/<path> testimarsruut mooduli litsentsiga.
+ * Registreeritakse ainult sisse lülitatud mooduli klassis — väljas moodul ei vasta.
+ */
+function swi_ajax_connection_test( string $path, string $license_option ): void {
+	check_ajax_referer( 'my_nonce', 'security' );
+	if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+	$key = trim( (string) get_option( $license_option, '' ) );
+	if ( $key === '' ) wp_send_json_error( [ 'error' => 'Litsentsi võti puudub — sisesta see ja salvesta.' ] );
+	$resp = wp_remote_get( rtrim( LocalApiClient::get_base_url_public(), '/' ) . '/api/' . ltrim( $path, '/' ), [
+		'headers' => [ 'X-License-Token' => $key, 'Accept' => 'application/json' ],
+		'timeout' => 20,
+	] );
+	if ( is_wp_error( $resp ) ) wp_send_json_error( [ 'error' => 'Vaheserveriga ei saa ühendust: ' . $resp->get_error_message() ] );
+	$data = json_decode( wp_remote_retrieve_body( $resp ), true );
+	if ( ! is_array( $data ) ) wp_send_json_error( [ 'error' => 'Vaheserver ei vasta (HTTP ' . wp_remote_retrieve_response_code( $resp ) . ').' ] );
+	if ( ! empty( $data['ok'] ) ) wp_send_json_success( [ 'message' => (string) ( $data['message'] ?? 'Ühendus toimib.' ) ] );
+	wp_send_json_error( [ 'error' => (string) ( $data['error'] ?? $data['message'] ?? 'Ühenduse test ebaõnnestus.' ) ] );
+}
+
 function swi_background_jobs(): array {
 	$jobs = [ 'swi_retry_failed_orders' => [ 600, 'swi_every_10min' ] ];
 	if ( get_option( 'smart_wp_integtaion_enable' ) === 'yes' ) {

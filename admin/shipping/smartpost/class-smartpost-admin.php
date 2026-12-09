@@ -8,6 +8,9 @@ class SWI_Smartpost_Admin {
     public function __construct() {
         add_action( 'woocommerce_admin_order_data_after_shipping_address', [ $this, 'show_parcel_info' ] );
         add_action( 'wp_ajax_swi_smartpost_flush_cache',                   [ $this, 'handle_flush_cache' ] );
+        if ( get_option( 'swi_smartpost_enable' ) === 'yes' ) {
+            add_action( 'wp_ajax_swi_sp_connection_test', fn() => swi_ajax_connection_test( 'smartpost/test', 'swi_smartpost_license_key' ) );
+        }
         add_action( 'wp_ajax_swi_sp_manual_send',                          [ $this, 'ajax_send' ] );
         add_action( 'wp_ajax_swi_sp_get_label',                            [ $this, 'ajax_label' ] );
 

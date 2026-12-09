@@ -67,6 +67,9 @@ class My_Simple_Ajax_Plugin {
         add_action( 'wp_enqueue_scripts',   [ $this, 'enqueue_scripts' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
         add_action( 'wp_ajax_my_custom_action',        [ $this, 'handle_ajax' ] );
+        if ( get_option( 'smart_wp_integtaion_enable' ) === 'yes' ) {
+            add_action( 'wp_ajax_swi_merit_connection_test', fn() => swi_ajax_connection_test( 'merit/test', 'smart_wp_integtaion_license_text' ) );
+        }
         add_action( 'wp_ajax_nopriv_my_custom_action', [ $this, 'handle_ajax' ] );
         add_action( 'wp_ajax_send_invoice_action',        [ $this, 'send_invoice_to_customer' ] );
         add_action( 'wp_ajax_nopriv_send_invoice_action', [ $this, 'send_invoice_to_customer' ] );

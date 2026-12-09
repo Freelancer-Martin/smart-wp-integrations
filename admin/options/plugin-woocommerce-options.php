@@ -499,6 +499,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 ?>
                                 <?php woocommerce_admin_fields($merit_s); ?>
                             </div>
+                            <div class="swi-card">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kontrollib vaheserveri kaudu ühendust Merit Aktivaga (rakenduses sisestatud API võtmetega).</p>
+                                <button type="button" class="button button-secondary swi-conn-test" id="swi-merit-test-btn" data-action="swi_merit_connection_test">Testi ühendust</button>
+                                <span class="swi-conn-test-result" style="margin-left:12px;font-size:12.5px;"></span>
+                            </div>
                             <div class="swi-section-title" style="margin-top:24px;">Sünkroniseerimine</div>
                             <div class="swi-section-desc">Võrdle WooCommerce tellimusi Merit Aktiva arvetega. Puuduvaid arveid saad siit uuesti saata.</div>
                             <div class="swi-card">
@@ -956,6 +962,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                     </tr>
                                 </table>
                             </div>
+                            <div class="swi-card">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kontrollib vaheserveri kaudu ühendust SimplBooksiga (rakenduses sisestatud API võtmetega).</p>
+                                <button type="button" class="button button-secondary swi-conn-test" id="swi-sb-test-btn" data-action="swi_sb_connection_test">Testi ühendust</button>
+                                <span class="swi-conn-test-result" style="margin-left:12px;font-size:12.5px;"></span>
+                            </div>
                             <div class="swi-alert info">ℹ <div>Simplebooks ei vaja maksude kaardistust: iga rea KM määr tuleb WooCommerce'ist ja KM tüüp (nt „24% Sale of goods“, „0% EU sale“) valitakse SimplBooksi konto KM tüüpidest automaatselt.</div></div>
                         </div>
 
@@ -1294,6 +1306,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card">
                                 <?php $this->render_toggle('swi_smartaccounts_enable', 'Luba Smart Accounts', $sa_on); ?>
                                 <?php woocommerce_admin_fields($sa_s); ?>
+                            </div>
+                            <div class="swi-card">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kontrollib vaheserveri kaudu ühendust Smart Accountsga (rakenduses sisestatud API võtmetega).</p>
+                                <button type="button" class="button button-secondary swi-conn-test" id="swi-sa-test-btn" data-action="swi_sa_connection_test">Testi ühendust</button>
+                                <span class="swi-conn-test-result" style="margin-left:12px;font-size:12.5px;"></span>
                             </div>
                             <div class="swi-alert info">ℹ <div>Smart Accountsi API võti ja salajane võti sisestatakse rakenduse litsentsi seadetes, mitte siia.</div></div>
                         </div>
@@ -1894,9 +1912,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 <?php
                 // Välja lülitatud moodul on passiivne: tema nupud (AJAX) hallid + teade. Seadeid saab muuta ja salvestada.
                 $swi_off = array_filter( [
-                    'merit'         => [ ! $merit_on, 'Merit Aktiva', [ '#swi-sync-btn', '#swi-preview-btn', '#swi-load-paytypes-btn', '#swi-load-vatcodes-btn', '#swi-load-locations-btn', '#swi-sync-stock-btn', '#swi-clear-history-btn' ] ],
-                    'simplebooks'   => [ ! $sb_on, 'Simplebooks', [ '#swi-sb-load-accounts', '#swi-sb-load-vat-types', '#swi-sb-load-warehouses', '#swi-sb-sync-stock', '#swi-sb-sync-btn', '#swi-sb-manual-btn', '#swi-sb-preview-btn', '#swi-sb-clear-history-btn' ] ],
-                    'smartaccounts' => [ ! $sa_on, 'Smart Accounts', [ '.swi-sa-load', '#swi-sa-sync-stock', '#swi-sa-sync-btn', '#swi-sa-reset-btn', '#swi-sa-manual-btn', '#swi-sa-preview-btn', '#swi-sa-clear-hist-btn' ] ],
+                    'merit'         => [ ! $merit_on, 'Merit Aktiva', [ '#swi-merit-test-btn', '#swi-sync-btn', '#swi-preview-btn', '#swi-load-paytypes-btn', '#swi-load-vatcodes-btn', '#swi-load-locations-btn', '#swi-sync-stock-btn', '#swi-clear-history-btn' ] ],
+                    'simplebooks'   => [ ! $sb_on, 'Simplebooks', [ '#swi-sb-test-btn', '#swi-sb-load-accounts', '#swi-sb-load-vat-types', '#swi-sb-load-warehouses', '#swi-sb-sync-stock', '#swi-sb-sync-btn', '#swi-sb-manual-btn', '#swi-sb-preview-btn', '#swi-sb-clear-history-btn' ] ],
+                    'smartaccounts' => [ ! $sa_on, 'Smart Accounts', [ '#swi-sa-test-btn', '.swi-sa-load', '#swi-sa-sync-stock', '#swi-sa-sync-btn', '#swi-sa-reset-btn', '#swi-sa-manual-btn', '#swi-sa-preview-btn', '#swi-sa-clear-hist-btn' ] ],
                 ], fn( $m ) => $m[0] );
                 if ( $swi_off ) : ?>
                 <script>
@@ -1917,6 +1935,20 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 });
                 </script>
                 <?php endif; ?>
+
+                <script>
+                // Ühine „Testi ühendust“ (Merit, Simplebooks, Smart Accounts, Smartpost, Smartpost kuller)
+                jQuery(document).on('click', '.swi-conn-test', function() {
+                    var b = jQuery(this), r = b.nextAll('.swi-conn-test-result').first();
+                    var show = function(ok, msg) { r.html('<span style="color:' + (ok ? '#16a34a' : '#dc2626') + ';font-weight:600;">' + (ok ? '✓ ' : '✗ ') + jQuery('<div>').text(msg).html() + '</span>'); };
+                    b.prop('disabled', true); r.text('Kontrollin...');
+                    jQuery.post(ajaxurl, { action: b.data('action'), security: '<?php echo esc_js( wp_create_nonce( 'my_nonce' ) ); ?>' }, function(x) {
+                        b.prop('disabled', false);
+                        if (x === 0 || x === '0') { show(false, 'Moodul on välja lülitatud — lülita sisse ja salvesta.'); return; }
+                        show(!!x.success, x.success ? x.data.message : ((x.data && x.data.error) || 'Ühenduse test ebaõnnestus.'));
+                    }).fail(function() { b.prop('disabled', false); show(false, 'Serveri viga.'); });
+                });
+                </script>
 
                 <!-- ══ TAB: STANDARD BOOKS ══ -->
                 <div class="swi-tabview" id="swi-tab-stdb">
@@ -2357,6 +2389,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                     </tr>
                                 </table>
                             </div>
+                            <div class="swi-card">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kontrollib vaheserveri kaudu ühendust Smartpostiga (rakenduses sisestatud API võtmetega).</p>
+                                <button type="button" class="button button-secondary swi-conn-test" id="swi-sp-test-btn" data-action="swi_sp_connection_test"<?php echo $smartpost_on ? '' : ' disabled title="Lülita Smartpost sisse ja salvesta"'; ?>>Testi ühendust</button>
+                                <span class="swi-conn-test-result" style="margin-left:12px;font-size:12.5px;"></span>
+                            </div>
 
                             <!-- Saatja info -->
                             <div class="swi-card" style="margin-bottom:20px;">
@@ -2520,6 +2558,12 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                         <td><input type="text" id="swi_spc_title" name="swi_spc_title" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_title', 'Smartpost kuller') ); ?>"></td>
                                     </tr>
                                 </table>
+                            </div>
+                            <div class="swi-card">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Ühenduse test</p>
+                                <p style="margin:0 0 12px;font-size:12px;color:#6b7280;">Kontrollib vaheserveri kaudu ühendust Smartpostiga (rakenduses sisestatud API võtmetega).</p>
+                                <button type="button" class="button button-secondary swi-conn-test" id="swi-spc-test-btn" data-action="swi_spc_connection_test"<?php echo $spc_on ? '' : ' disabled title="Lülita Smartpost kuller sisse ja salvesta"'; ?>>Testi ühendust</button>
+                                <span class="swi-conn-test-result" style="margin-left:12px;font-size:12.5px;"></span>
                             </div>
 
                             <!-- Saatja info -->

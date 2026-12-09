@@ -47,6 +47,7 @@ class SWI_Simplebooks_Create_Invoices {
         $status = get_option( 'swi_simplebooks_order_status', 'wc-completed' );
         $hook   = 'woocommerce_order_status_' . ( str_starts_with( $status, 'wc-' ) ? substr( $status, 3 ) : $status );
         add_action( $hook, [ $this, 'auto_send_order' ], 20, 1 );
+        add_action( 'wp_ajax_swi_sb_connection_test', fn() => swi_ajax_connection_test( 'simplebooks/test', 'swi_simplebooks_license_key' ) );
 
         // AJAX
         add_action( 'wp_ajax_swi_sb_sync_check',    [ $this, 'handle_sync_check' ] );

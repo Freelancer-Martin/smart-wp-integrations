@@ -47,6 +47,7 @@ class SWI_SmartAccounts_Create_Invoices {
         add_action( 'wp_ajax_swi_sa_order_send',    [ $this, 'handle_order_send' ] );
         add_action( 'wp_ajax_swi_sa_get_pdf',       [ $this, 'handle_get_pdf' ] );
         add_action( 'wp_ajax_swi_sa_load_list',     [ $this, 'handle_load_list' ] );
+        add_action( 'wp_ajax_swi_sa_connection_test', fn() => swi_ajax_connection_test( 'smartaccounts/test', 'swi_smartaccounts_license_key' ) );
         add_action( 'wp_ajax_swi_sa_mark_paid',     [ $this, 'handle_mark_paid' ] );
         add_action( 'wp_ajax_swi_sa_invoice_status', [ $this, 'handle_invoice_status' ] );
         add_action( 'wp_ajax_swi_sa_create_credit', [ $this, 'handle_create_credit' ] );

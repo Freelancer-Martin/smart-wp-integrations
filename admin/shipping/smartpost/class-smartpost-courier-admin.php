@@ -6,6 +6,9 @@ class SWI_Smartpost_Courier_Admin {
     public function __construct() {
         add_action( 'woocommerce_admin_order_data_after_shipping_address', [ $this, 'show_order_info' ] );
         add_action( 'wp_ajax_swi_spc_send',  [ $this, 'ajax_send' ] );
+        if ( get_option( 'swi_spc_enable' ) === 'yes' ) {
+            add_action( 'wp_ajax_swi_spc_connection_test', fn() => swi_ajax_connection_test( 'smartpost/test', 'swi_spc_license_key' ) );
+        }
         add_action( 'wp_ajax_swi_spc_label', [ $this, 'ajax_label' ] );
 
         if ( get_option( 'swi_spc_auto_send' ) === 'yes' ) {
