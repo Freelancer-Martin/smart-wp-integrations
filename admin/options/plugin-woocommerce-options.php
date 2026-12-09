@@ -1891,6 +1891,33 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                     </div>
                 </div>
 
+                <?php
+                // Välja lülitatud moodul on passiivne: tema nupud (AJAX) hallid + teade. Seadeid saab muuta ja salvestada.
+                $swi_off = array_filter( [
+                    'merit'         => [ ! $merit_on, 'Merit Aktiva', [ '#swi-sync-btn', '#swi-preview-btn', '#swi-load-paytypes-btn', '#swi-load-vatcodes-btn', '#swi-load-locations-btn', '#swi-sync-stock-btn', '#swi-clear-history-btn' ] ],
+                    'simplebooks'   => [ ! $sb_on, 'Simplebooks', [ '#swi-sb-load-accounts', '#swi-sb-load-vat-types', '#swi-sb-load-warehouses', '#swi-sb-sync-stock', '#swi-sb-sync-btn', '#swi-sb-manual-btn', '#swi-sb-preview-btn', '#swi-sb-clear-history-btn' ] ],
+                    'smartaccounts' => [ ! $sa_on, 'Smart Accounts', [ '.swi-sa-load', '#swi-sa-sync-stock', '#swi-sa-sync-btn', '#swi-sa-reset-btn', '#swi-sa-manual-btn', '#swi-sa-preview-btn', '#swi-sa-clear-hist-btn' ] ],
+                ], fn( $m ) => $m[0] );
+                if ( $swi_off ) : ?>
+                <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    <?php foreach ( $swi_off as $tab => [ , $label, $sels ] ) : ?>
+                    (function(tab, label, sels) {
+                        var view = document.getElementById('swi-tab-' + tab); if (!view) return;
+                        var hint = 'Lülita ' + label + ' sisse ja salvesta';
+                        view.querySelectorAll(sels.join(',')).forEach(function(b) { b.disabled = true; b.title = hint; });
+                        view.querySelectorAll('.swi-panel').forEach(function(p) {
+                            var t = p.querySelector('.swi-section-desc') || p.querySelector('.swi-section-title'); if (!t) return;
+                            var n = document.createElement('div'); n.className = 'swi-alert info';
+                            n.innerHTML = 'ℹ <div>' + label + ' on välja lülitatud — selle mooduli nupud (laadimine, kontroll, saatmine) töötavad, kui lülitad ' + label + ' Üldseadetes sisse ja salvestad.</div>';
+                            t.insertAdjacentElement('afterend', n);
+                        });
+                    })(<?php echo wp_json_encode( $tab ); ?>, <?php echo wp_json_encode( $label ); ?>, <?php echo wp_json_encode( $sels ); ?>);
+                    <?php endforeach; ?>
+                });
+                </script>
+                <?php endif; ?>
+
                 <!-- ══ TAB: STANDARD BOOKS ══ -->
                 <div class="swi-tabview" id="swi-tab-stdb">
                     <nav class="swi-sidebar">
