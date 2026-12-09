@@ -146,7 +146,7 @@ function swi_background_jobs(): array {
 	if ( get_option( 'swi_simplebooks_enable' ) === 'yes' && get_option( 'swi_sb_stock_sync' ) === 'yes' ) {
 		$jobs['swi_sb_stock_cron'] = [ 3600, 'hourly' ];
 	}
-	foreach ( [ 'swi_simplebooks_enable' => 'swi_sb_cron_send', 'swi_erply_enable' => 'swi_erply_cron_send', 'swi_stdb_enable' => 'swi_stdb_cron_send' ] as $opt => $hook ) {
+	foreach ( [ 'swi_simplebooks_enable' => 'swi_sb_cron_send', 'swi_erply_enable' => 'swi_erply_cron_send' ] as $opt => $hook ) {
 		if ( get_option( $opt ) === 'yes' ) {
 			$jobs[ $hook ] = [ 600, 'swi_10min' ];
 		}

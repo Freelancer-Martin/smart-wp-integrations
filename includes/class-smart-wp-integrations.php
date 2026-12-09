@@ -169,10 +169,6 @@ class Smart_Wp_Integrations {
 			SWI_Erply_Create_Invoices::instance();
 		}
 
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/accounting/excellent/class-standard-books-create-invoices.php';
-		if ( get_option( 'swi_stdb_enable' ) === 'yes' ) {
-			new SWI_StandardBooks_Create_Invoices();
-		}
 
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/accounting/rik/class-rik-module.php';
 		if ( get_option( 'swi_rik_enable' ) === 'yes' ) {

@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 /**
  * Ettevõtte väljad kassas — ühine kõigile raamatupidamismoodulitele (Merit, Simplebooks, Smart Accounts,
- * Erply, Standard Books). Sama lahendus mis wordpress.org Meriti pluginas (woocommerce-extra-fields.php):
+ * Erply). Sama lahendus mis wordpress.org Meriti pluginas (woocommerce-extra-fields.php):
  *
  * - Kontaktandmetes linnuke „Olen ettevõte“; selle peale aadressiplokis Ettevõtte nimi, Registrikood, KMKR
  * - Linnukesega kohustuslikud: ettevõtte nimi ja registrikood (Eesti aadressil kontrollnumbriga)
@@ -16,7 +16,7 @@ class SWI_Company_Fields {
 
     /** Kas mõni moodul, mis ettevõtte andmeid kasutab, on sees. */
     public static function active(): bool {
-        foreach ( [ 'smart_wp_integtaion_enable', 'swi_simplebooks_enable', 'swi_smartaccounts_enable', 'swi_erply_enable', 'swi_stdb_enable', 'swi_rik_enable' ] as $opt ) {
+        foreach ( [ 'smart_wp_integtaion_enable', 'swi_simplebooks_enable', 'swi_smartaccounts_enable', 'swi_erply_enable', 'swi_rik_enable' ] as $opt ) {
             if ( get_option( $opt ) === 'yes' ) return true;
         }
         return false;
