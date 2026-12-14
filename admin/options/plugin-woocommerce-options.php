@@ -2167,6 +2167,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <!-- Saatja info -->
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <p style="margin:0 0 12px;font-weight:600;font-size:13px;">Saatja andmed</p>
+                                <p class="description" style="margin:-6px 0 12px;">Smartposti pakisildil kuvatakse saatjana sinu Smartposti lepingus olevad andmed — neid välju Smartpostile ei saadeta. Väljad on hoiul juhuks, kui Smartpost lubab saatja üle kirjutada.</p>
                                 <table class="form-table">
                                     <tr>
                                         <th style="width:200px;"><label for="swi_smartpost_sender_name">Saatja nimi</label></th>
@@ -2174,7 +2175,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                     </tr>
                                     <tr>
                                         <th><label for="swi_smartpost_sender_phone">Saatja telefon</label></th>
-                                        <td><input type="text" id="swi_smartpost_sender_phone" name="swi_smartpost_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_smartpost_sender_phone', '') ); ?>" placeholder="+372…"><p class="description">Kuvatakse pakisildil saatja telefonina. WooCommerce'is poe telefoni pole — sisesta siia.</p></td>
+                                        <td><input type="text" id="swi_smartpost_sender_phone" name="swi_smartpost_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_smartpost_sender_phone', '') ); ?>" placeholder="+372…"><p class="description">WooCommerce'is poe telefoni pole — sisesta siia.</p></td>
                                     </tr>
                                     <tr>
                                         <th><label for="swi_smartpost_sender_email">Saatja email</label></th>
@@ -2337,6 +2338,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <!-- Saatja info -->
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <p style="margin:0 0 12px;font-weight:600;font-size:13px;">Saatja andmed</p>
+                                <p class="description" style="margin:-6px 0 12px;">Smartposti pakisildil kuvatakse saatjana sinu Smartposti lepingus olevad andmed — neid välju Smartpostile ei saadeta. Väljad on hoiul juhuks, kui Smartpost lubab saatja üle kirjutada.</p>
                                 <table class="form-table">
                                     <tr>
                                         <th style="width:200px;"><label for="swi_spc_sender_name">Saatja nimi</label></th>
@@ -2344,7 +2346,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                     </tr>
                                     <tr>
                                         <th><label for="swi_spc_sender_phone">Saatja telefon</label></th>
-                                        <td><input type="text" id="swi_spc_sender_phone" name="swi_spc_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_sender_phone', '') ); ?>" placeholder="+372…"><p class="description">Kuvatakse pakisildil saatja telefonina. WooCommerce'is poe telefoni pole — sisesta siia.</p></td>
+                                        <td><input type="text" id="swi_spc_sender_phone" name="swi_spc_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_sender_phone', '') ); ?>" placeholder="+372…"><p class="description">WooCommerce'is poe telefoni pole — sisesta siia.</p></td>
                                     </tr>
                                     <tr>
                                         <th><label for="swi_spc_sender_email">Saatja email</label></th>
