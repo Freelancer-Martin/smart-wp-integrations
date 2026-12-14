@@ -20,7 +20,7 @@ class SWI_Itella_EU_Courier_Admin {
 
     private function order_uses_iec( WC_Order $order ): bool {
         foreach ( $order->get_shipping_methods() as $method ) {
-            if ( strpos( $method->get_method_id(), 'swi_itella_eu_courier' ) !== false ) {
+            if ( $method->get_method_id() === 'swi_itella_eu_courier' ) {
                 return true;
             }
         }
@@ -39,7 +39,6 @@ class SWI_Itella_EU_Courier_Admin {
             return new WP_Error( 'no_license', 'Itella kuller EU litsentsi võti puudub seadistustes.' );
         }
 
-        $time      = $order->get_meta( SWI_Itella_EU_Courier_Shipping::PICKUP_TIME_META );
         $firstname = $order->get_billing_first_name();
         $lastname  = $order->get_billing_last_name();
         if ( $order->get_shipping_first_name() && $order->get_shipping_last_name() ) {
@@ -49,7 +48,6 @@ class SWI_Itella_EU_Courier_Admin {
 
         $payload = [
             'order_id'    => $order_id,
-            'pickup_time' => (int) $time,
             'sender'      => swi_shipping_sender( 'swi_iec' ),
             'recipient'   => [
                 'name'  => trim( $firstname . ' ' . $lastname ),
@@ -165,19 +163,12 @@ class SWI_Itella_EU_Courier_Admin {
     public function show_order_info( WC_Order $order ): void {
         if ( ! $this->order_uses_iec( $order ) ) return;
 
-        $time     = $order->get_meta( SWI_Itella_EU_Courier_Shipping::PICKUP_TIME_META );
         $barcode  = $order->get_meta( SWI_Itella_EU_Courier_Shipping::BARCODE_META );
-        $times    = SWI_Itella_EU_Courier_Shipping::get_pickup_times();
         $nonce    = wp_create_nonce( 'swi_iec_nonce' );
         $order_id = $order->get_id();
         ?>
         <div style="margin-top:12px;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;">
             <strong style="font-size:12px;color:#15803d;">🌍 Itella kuller EU</strong><br>
-            <?php if ( $time ) : ?>
-            <span style="font-size:13px;color:#111827;display:block;margin:4px 0;">
-                Kohaletoimetamise aeg: <?php echo esc_html( $times[ $time ] ?? $time ); ?>
-            </span>
-            <?php endif; ?>
             <?php if ( $barcode ) : ?>
             <span style="font-size:12px;color:#6b7280;">Vöötkood: <?php echo esc_html( $barcode ); ?></span>
             <div style="margin-top:8px;">
