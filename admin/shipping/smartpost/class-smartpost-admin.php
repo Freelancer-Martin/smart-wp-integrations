@@ -110,7 +110,7 @@ class SWI_Smartpost_Admin {
     }
 
     private function send_label_email( int $order_id, string $barcode, string $to, string $license_key, string $base_url ): void {
-        $size = get_option( 'swi_smartpost_label_size', 'A4' );
+        $size = get_option( 'swi_smartpost_label_size', 'A5' );
         $resp = wp_remote_get(
             $base_url . '/api/smartpost/parcel/label?barcode=' . urlencode( $barcode ) . '&order_id=' . $order_id . '&size=' . urlencode( $size ),
             [
@@ -265,7 +265,7 @@ class SWI_Smartpost_Admin {
         $license_key = get_option( 'swi_smartpost_license_key', '' );
         if ( ! $barcode || ! $license_key ) wp_die( 'Vöötkood või litsentsi võti puudub.' );
 
-        $size     = get_option( 'swi_smartpost_label_size', 'A4' );
+        $size     = get_option( 'swi_smartpost_label_size', 'A5' );
         $base_url = rtrim( get_option( 'smart_wp_integration_server_url', '' ), '/' ) ?: 'http://172.168.10.105';
         $resp = wp_remote_get(
             $base_url . '/api/smartpost/parcel/label?barcode=' . urlencode( $barcode ) . '&order_id=' . $order_id . '&size=' . urlencode( $size ),

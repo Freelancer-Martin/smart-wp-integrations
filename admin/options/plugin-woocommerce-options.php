@@ -2195,8 +2195,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                         <th style="width:230px;"><label for="swi_smartpost_label_size">Pakisildi mõõt</label></th>
                                         <td>
                                             <select id="swi_smartpost_label_size" name="swi_smartpost_label_size">
-                                                <?php foreach (['A4' => 'A4', 'A5' => 'A5', 'A6' => 'A6', 'THERMAL' => 'Thermal (102×210)'] as $v => $l) : ?>
-                                                <option value="<?php echo $v; ?>" <?php selected( get_option('swi_smartpost_label_size', 'A4'), $v ); ?>><?php echo $l; ?></option>
+                                                <?php foreach (['A5' => 'A5 (vaikimisi)', 'A6' => 'A6', 'A7' => 'A7'] as $v => $l) : ?>
+                                                <option value="<?php echo $v; ?>" <?php selected( get_option('swi_smartpost_label_size', 'A5'), $v ); ?>><?php echo $l; ?></option>
                                                 <?php endforeach; ?>
                                             </select>
                                         </td>
@@ -2364,8 +2364,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                         <th style="width:230px;"><label for="swi_spc_label_size">Pakisildi mõõt</label></th>
                                         <td>
                                             <select id="swi_spc_label_size" name="swi_spc_label_size">
-                                                <?php foreach (['A4' => 'A4', 'A5' => 'A5', 'A6' => 'A6', 'THERMAL' => 'Thermal (102×210)'] as $v => $l) : ?>
-                                                <option value="<?php echo esc_attr($v); ?>" <?php selected( get_option('swi_spc_label_size', 'A4'), $v ); ?>><?php echo esc_html($l); ?></option>
+                                                <?php foreach (['A5' => 'A5 (vaikimisi)', 'A6' => 'A6', 'A7' => 'A7'] as $v => $l) : ?>
+                                                <option value="<?php echo esc_attr($v); ?>" <?php selected( get_option('swi_spc_label_size', 'A5'), $v ); ?>><?php echo esc_html($l); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
                                         </td>
@@ -2500,8 +2500,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                         <th style="width:230px;"><label for="swi_iec_label_size">Pakisildi mõõt</label></th>
                                         <td>
                                             <select id="swi_iec_label_size" name="swi_iec_label_size">
-                                                <?php foreach (['A4' => 'A4', 'A5' => 'A5', 'A6' => 'A6', 'THERMAL' => 'Thermal (102×210)'] as $v => $l) : ?>
-                                                <option value="<?php echo esc_attr($v); ?>" <?php selected( get_option('swi_iec_label_size', 'A4'), $v ); ?>><?php echo esc_html($l); ?></option>
+                                                <?php foreach (['A5' => 'A5 (vaikimisi)', 'A6' => 'A6', 'A7' => 'A7'] as $v => $l) : ?>
+                                                <option value="<?php echo esc_attr($v); ?>" <?php selected( get_option('swi_iec_label_size', 'A5'), $v ); ?>><?php echo esc_html($l); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
                                         </td>
