@@ -60,11 +60,7 @@ class SWI_Smartpost_Admin {
         $payload = [
             'order_id' => $order_id,
             'pup_code' => $pup_code,
-            'sender'   => [
-                'name'  => get_option( 'swi_smartpost_sender_name',  '' ),
-                'phone' => get_option( 'swi_smartpost_sender_phone', '' ),
-                'email' => get_option( 'swi_smartpost_sender_email', '' ),
-            ],
+            'sender'   => swi_shipping_sender( 'swi_smartpost' ),
             'recipient' => [
                 'name'  => trim( $firstname . ' ' . $lastname ),
                 'phone' => $order->get_billing_phone(),

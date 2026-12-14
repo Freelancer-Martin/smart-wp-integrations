@@ -2170,15 +2170,15 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <table class="form-table">
                                     <tr>
                                         <th style="width:200px;"><label for="swi_smartpost_sender_name">Saatja nimi</label></th>
-                                        <td><input type="text" id="swi_smartpost_sender_name" name="swi_smartpost_sender_name" class="regular-text" value="<?php echo esc_attr( get_option('swi_smartpost_sender_name', '') ); ?>"></td>
+                                        <td><input type="text" id="swi_smartpost_sender_name" name="swi_smartpost_sender_name" class="regular-text" value="<?php echo esc_attr( get_option('swi_smartpost_sender_name', '') ); ?>" placeholder="<?php echo esc_attr( 'Tühjaks jättes: ' . swi_woo_sender_defaults()['name'] ); ?>"></td>
                                     </tr>
                                     <tr>
                                         <th><label for="swi_smartpost_sender_phone">Saatja telefon</label></th>
-                                        <td><input type="text" id="swi_smartpost_sender_phone" name="swi_smartpost_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_smartpost_sender_phone', '') ); ?>"></td>
+                                        <td><input type="text" id="swi_smartpost_sender_phone" name="swi_smartpost_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_smartpost_sender_phone', '') ); ?>" placeholder="+372…"><p class="description">Kuvatakse pakisildil saatja telefonina. WooCommerce'is poe telefoni pole — sisesta siia.</p></td>
                                     </tr>
                                     <tr>
                                         <th><label for="swi_smartpost_sender_email">Saatja email</label></th>
-                                        <td><input type="email" id="swi_smartpost_sender_email" name="swi_smartpost_sender_email" class="regular-text" value="<?php echo esc_attr( get_option('swi_smartpost_sender_email', '') ); ?>"></td>
+                                        <td><input type="email" id="swi_smartpost_sender_email" name="swi_smartpost_sender_email" class="regular-text" value="<?php echo esc_attr( get_option('swi_smartpost_sender_email', '') ); ?>" placeholder="<?php echo esc_attr( 'Tühjaks jättes: ' . swi_woo_sender_defaults()['email'] ); ?>"></td>
                                     </tr>
                                 </table>
                             </div>
@@ -2340,15 +2340,15 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <table class="form-table">
                                     <tr>
                                         <th style="width:200px;"><label for="swi_spc_sender_name">Saatja nimi</label></th>
-                                        <td><input type="text" id="swi_spc_sender_name" name="swi_spc_sender_name" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_sender_name', '') ); ?>"></td>
+                                        <td><input type="text" id="swi_spc_sender_name" name="swi_spc_sender_name" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_sender_name', '') ); ?>" placeholder="<?php echo esc_attr( 'Tühjaks jättes: ' . swi_woo_sender_defaults()['name'] ); ?>"></td>
                                     </tr>
                                     <tr>
                                         <th><label for="swi_spc_sender_phone">Saatja telefon</label></th>
-                                        <td><input type="text" id="swi_spc_sender_phone" name="swi_spc_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_sender_phone', '') ); ?>"></td>
+                                        <td><input type="text" id="swi_spc_sender_phone" name="swi_spc_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_sender_phone', '') ); ?>" placeholder="+372…"><p class="description">Kuvatakse pakisildil saatja telefonina. WooCommerce'is poe telefoni pole — sisesta siia.</p></td>
                                     </tr>
                                     <tr>
                                         <th><label for="swi_spc_sender_email">Saatja email</label></th>
-                                        <td><input type="email" id="swi_spc_sender_email" name="swi_spc_sender_email" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_sender_email', '') ); ?>"></td>
+                                        <td><input type="email" id="swi_spc_sender_email" name="swi_spc_sender_email" class="regular-text" value="<?php echo esc_attr( get_option('swi_spc_sender_email', '') ); ?>" placeholder="<?php echo esc_attr( 'Tühjaks jättes: ' . swi_woo_sender_defaults()['email'] ); ?>"></td>
                                     </tr>
                                 </table>
                             </div>
@@ -2477,15 +2477,15 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <table class="form-table">
                                     <tr>
                                         <th style="width:200px;"><label for="swi_iec_sender_name">Saatja nimi</label></th>
-                                        <td><input type="text" id="swi_iec_sender_name" name="swi_iec_sender_name" class="regular-text" value="<?php echo esc_attr( get_option('swi_iec_sender_name', '') ); ?>"></td>
+                                        <td><input type="text" id="swi_iec_sender_name" name="swi_iec_sender_name" class="regular-text" value="<?php echo esc_attr( get_option('swi_iec_sender_name', '') ); ?>" placeholder="<?php echo esc_attr( 'Tühjaks jättes: ' . swi_woo_sender_defaults()['name'] ); ?>"></td>
                                     </tr>
                                     <tr>
                                         <th><label for="swi_iec_sender_phone">Saatja telefon</label></th>
-                                        <td><input type="text" id="swi_iec_sender_phone" name="swi_iec_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_iec_sender_phone', '') ); ?>"></td>
+                                        <td><input type="text" id="swi_iec_sender_phone" name="swi_iec_sender_phone" class="regular-text" value="<?php echo esc_attr( get_option('swi_iec_sender_phone', '') ); ?>" placeholder="+372…"><p class="description">Kuvatakse pakisildil saatja telefonina. WooCommerce'is poe telefoni pole — sisesta siia.</p></td>
                                     </tr>
                                     <tr>
                                         <th><label for="swi_iec_sender_email">Saatja email</label></th>
-                                        <td><input type="email" id="swi_iec_sender_email" name="swi_iec_sender_email" class="regular-text" value="<?php echo esc_attr( get_option('swi_iec_sender_email', '') ); ?>"></td>
+                                        <td><input type="email" id="swi_iec_sender_email" name="swi_iec_sender_email" class="regular-text" value="<?php echo esc_attr( get_option('swi_iec_sender_email', '') ); ?>" placeholder="<?php echo esc_attr( 'Tühjaks jättes: ' . swi_woo_sender_defaults()['email'] ); ?>"></td>
                                     </tr>
                                 </table>
                             </div>

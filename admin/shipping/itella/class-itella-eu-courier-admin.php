@@ -50,11 +50,7 @@ class SWI_Itella_EU_Courier_Admin {
         $payload = [
             'order_id'    => $order_id,
             'pickup_time' => (int) $time,
-            'sender'      => [
-                'name'  => get_option( 'swi_iec_sender_name',  '' ),
-                'phone' => get_option( 'swi_iec_sender_phone', '' ),
-                'email' => get_option( 'swi_iec_sender_email', '' ),
-            ],
+            'sender'      => swi_shipping_sender( 'swi_iec' ),
             'recipient'   => [
                 'name'  => trim( $firstname . ' ' . $lastname ),
                 'phone' => $order->get_billing_phone(),

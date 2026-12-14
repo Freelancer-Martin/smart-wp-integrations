@@ -247,3 +247,25 @@ class SWI_Carriers {
         return $keys;
     }
 }
+
+if ( ! function_exists( 'swi_woo_sender_defaults' ) ) {
+    /** Saatja vaikeväärtused WooCommerce'ist: nimi = e-kirjade saatja nimi / saidi nimi, e-post = e-kirjade saatja / admin. Telefoni WooCommerce'is pole. */
+    function swi_woo_sender_defaults(): array {
+        return [
+            'name'  => trim( (string) get_option( 'woocommerce_email_from_name', '' ) ) ?: (string) get_bloginfo( 'name' ),
+            'email' => trim( (string) get_option( 'woocommerce_email_from_address', '' ) ) ?: (string) get_option( 'admin_email', '' ),
+        ];
+    }
+}
+
+if ( ! function_exists( 'swi_shipping_sender' ) ) {
+    /** Saatja andmed saadetisele: plugina seade, tühja korral WooCommerce'i väärtus (nimi, e-post). */
+    function swi_shipping_sender( string $prefix ): array {
+        $d = swi_woo_sender_defaults();
+        return [
+            'name'  => trim( (string) get_option( $prefix . '_sender_name', '' ) )  ?: $d['name'],
+            'phone' => trim( (string) get_option( $prefix . '_sender_phone', '' ) ),
+            'email' => trim( (string) get_option( $prefix . '_sender_email', '' ) ) ?: $d['email'],
+        ];
+    }
+}
