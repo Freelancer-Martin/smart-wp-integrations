@@ -217,6 +217,11 @@ class Smart_Wp_Integrations {
 			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/class-swi-pickup-shipping.php';
 			SWI_Pickup_Checkout::init();
 			SWI_Shipment_Admin::init();
+			// Smartposti kassa konksud (pakiautomaadi valik, kulleri aeg) — alati, ka admin-ajax ja Store API päringutes
+			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-shipping.php';
+			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-courier-shipping.php';
+			SWI_Smartpost_Shipping::register_hooks();
+			SWI_Smartpost_Courier_Shipping::register_hooks();
 		}, 5 );
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-admin.php';
 		new SWI_Smartpost_Admin();

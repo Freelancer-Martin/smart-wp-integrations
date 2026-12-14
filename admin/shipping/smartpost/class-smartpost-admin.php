@@ -26,7 +26,7 @@ class SWI_Smartpost_Admin {
 
     private function order_uses_smartpost( WC_Order $order ): bool {
         foreach ( $order->get_shipping_methods() as $method ) {
-            if ( strpos( $method->get_method_id(), 'swi_smartpost' ) !== false ) {
+            if ( $method->get_method_id() === 'swi_smartpost' ) {
                 return true;
             }
         }

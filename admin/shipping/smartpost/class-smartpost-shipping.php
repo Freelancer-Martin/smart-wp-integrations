@@ -16,17 +16,24 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
         $this->supports           = [ 'shipping-zones' ];
         $this->title              = get_option( 'swi_smartpost_title', 'Smartpost pakiautomaat' ) ?: 'Smartpost pakiautomaat';
 
-        $this->init();
     }
 
-    public function init(): void {
-        add_action( 'woocommerce_after_shipping_rate',        [ $this, 'render_parcel_select' ], 10, 2 );
-        add_action( 'woocommerce_checkout_process',           [ $this, 'validate_parcel_selection' ] );
-        add_action( 'woocommerce_checkout_update_order_meta', [ $this, 'save_parcel_selection' ] );
-        add_action( 'wp_footer',                              [ $this, 'enqueue_scripts' ] );
-        add_action( 'wp_ajax_swi_sp_set_pup',                [ $this, 'ajax_set_pup' ] );
-        add_action( 'wp_ajax_nopriv_swi_sp_set_pup',         [ $this, 'ajax_set_pup' ] );
-        add_action( 'woocommerce_store_api_checkout_update_order_from_request', [ $this, 'save_block_parcel_selection' ], 10, 2 );
+    /**
+     * Kassa konksud registreeritakse ÜKS kord plugina käivitamisel (init), mitte konstruktoris —
+     * tarneviisi klassi ei looda admin-ajax päringus, mistõttu pakiautomaadi valik jäi salvestamata.
+     */
+    public static function register_hooks(): void {
+        static $done = false;
+        if ( $done ) return;
+        $done = true;
+        $i = new self();
+        add_action( 'woocommerce_after_shipping_rate',        [ $i, 'render_parcel_select' ], 10, 2 );
+        add_action( 'woocommerce_checkout_process',           [ $i, 'validate_parcel_selection' ] );
+        add_action( 'woocommerce_checkout_update_order_meta', [ $i, 'save_parcel_selection' ] );
+        add_action( 'wp_footer',                              [ $i, 'enqueue_scripts' ] );
+        add_action( 'wp_ajax_swi_sp_set_pup',                [ $i, 'ajax_set_pup' ] );
+        add_action( 'wp_ajax_nopriv_swi_sp_set_pup',         [ $i, 'ajax_set_pup' ] );
+        add_action( 'woocommerce_store_api_checkout_update_order_from_request', [ $i, 'save_block_parcel_selection' ], 10, 2 );
     }
 
     public function calculate_shipping( $package = [] ): void {
@@ -153,7 +160,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
         $chosen = WC()->session ? WC()->session->get( 'chosen_shipping_methods', [] ) : [];
         $using  = false;
         foreach ( $chosen as $method ) {
-            if ( strpos( $method, $this->id ) !== false ) { $using = true; break; }
+            if ( explode( ':', (string) $method )[0] === $this->id ) { $using = true; break; }
         }
         if ( ! $using ) return;
 
@@ -185,8 +192,22 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
     }
 
     public function save_block_parcel_selection( \WC_Order $order, \WP_REST_Request $request ): void {
+        $uses = false;
+        foreach ( $order->get_shipping_methods() as $m ) {
+            if ( $m->get_method_id() === $this->id ) { $uses = true; break; }
+        }
+        if ( ! $uses ) {
+            $order->delete_meta_data( '_swi_smartpost_pup_code' );
+            $order->delete_meta_data( '_swi_smartpost_location_name' );
+            return;
+        }
         $pup  = WC()->session ? sanitize_text_field( WC()->session->get( 'swi_smartpost_pup_code', '' ) ) : '';
         $name = WC()->session ? sanitize_text_field( WC()->session->get( 'swi_smartpost_location_name', '' ) ) : '';
+        // Esitamine (POST) ilma pakiautomaadita → viga kassas; vahesalvestus (PUT) laseb läbi
+        if ( $pup === '' && strtoupper( $request->get_method() ) === 'POST'
+            && class_exists( '\Automattic\WooCommerce\StoreApi\Exceptions\RouteException' ) ) {
+            throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'swi_smartpost_missing', __( 'Palun vali Smartpost pakiautomaat.', 'smart-wp-integrations' ), 400 );
+        }
         if ( $pup ) {
             $order->update_meta_data( '_swi_smartpost_pup_code',      $pup );
             $order->update_meta_data( '_swi_smartpost_location_name', $name );

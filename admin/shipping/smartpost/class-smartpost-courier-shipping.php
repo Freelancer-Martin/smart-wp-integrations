@@ -13,14 +13,21 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
         $this->method_description = __( 'Itella Smartpost kulleriteenus. Seadista Smart WP Integration seadetes.', 'smart-wp-integrations' );
         $this->supports           = [ 'shipping-zones' ];
         $this->title              = get_option( 'swi_spc_title', 'Smartpost kuller' ) ?: 'Smartpost kuller';
-        $this->init();
     }
 
-    public function init(): void {
-        add_action( 'woocommerce_review_order_after_shipping',        [ $this, 'render_pickup_time' ] );
-        add_action( 'woocommerce_after_checkout_validation',          [ $this, 'validate_pickup_time' ] );
-        add_action( 'woocommerce_checkout_update_order_meta',         [ $this, 'save_pickup_time' ] );
-        add_action( 'woocommerce_store_api_checkout_update_order_from_request', [ $this, 'save_block_pickup_time' ], 10, 2 );
+    /** Kassa konksud registreeritakse ÜKS kord plugina käivitamisel (init), mitte konstruktoris. */
+    public static function register_hooks(): void {
+        static $done = false;
+        if ( $done ) return;
+        $done = true;
+        $i = new self();
+        add_action( 'woocommerce_review_order_after_shipping',        [ $i, 'render_pickup_time' ] );
+        add_action( 'woocommerce_after_checkout_validation',          [ $i, 'validate_pickup_time' ] );
+        add_action( 'woocommerce_checkout_update_order_meta',         [ $i, 'save_pickup_time' ] );
+        add_action( 'woocommerce_store_api_checkout_update_order_from_request', [ $i, 'save_block_pickup_time' ], 10, 2 );
+        add_action( 'wp_ajax_swi_spc_set_time',                       [ $i, 'ajax_set_time' ] );
+        add_action( 'wp_ajax_nopriv_swi_spc_set_time',                [ $i, 'ajax_set_time' ] );
+        add_action( 'wp_footer',                                      [ $i, 'block_script' ] );
     }
 
     public function calculate_shipping( $package = [] ): void {
@@ -71,7 +78,7 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
         $chosen = WC()->session ? (array) WC()->session->get( 'chosen_shipping_methods', [] ) : [];
         $active = false;
         foreach ( $chosen as $method ) {
-            if ( strpos( $method, $this->id ) !== false ) { $active = true; break; }
+            if ( explode( ':', (string) $method )[0] === $this->id ) { $active = true; break; }
         }
         if ( ! $active ) return;
 
@@ -96,7 +103,7 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
         $chosen = (array) ( $_POST['shipping_method'] ?? [] );
         $using  = false;
         foreach ( $chosen as $method ) {
-            if ( strpos( (string) $method, $this->id ) !== false ) { $using = true; break; }
+            if ( explode( ':', (string) $method )[0] === $this->id ) { $using = true; break; }
         }
         if ( ! $using ) return;
 
@@ -116,9 +123,71 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
     }
 
     public function save_block_pickup_time( \WC_Order $order, \WP_REST_Request $request ): void {
-        $time = WC()->session ? sanitize_text_field( WC()->session->get( 'swi_spc_pickup_time', '' ) ) : '';
-        if ( $time ) {
-            $order->update_meta_data( self::PICKUP_TIME_META, $time );
+        $uses = false;
+        foreach ( $order->get_shipping_methods() as $m ) {
+            if ( $m->get_method_id() === $this->id ) { $uses = true; break; }
         }
+        if ( ! $uses ) {
+            $order->delete_meta_data( self::PICKUP_TIME_META );
+            return;
+        }
+        $time = WC()->session ? sanitize_text_field( WC()->session->get( 'swi_spc_pickup_time', '' ) ) : '';
+        if ( ! isset( self::get_pickup_times()[ $time ] ) ) $time = '1';   // plokk-kassa vaikimisi „Igal ajal“
+        $order->update_meta_data( self::PICKUP_TIME_META, $time );
+    }
+
+    public function ajax_set_time(): void {
+        $time = sanitize_text_field( wp_unslash( $_POST['time'] ?? '' ) );
+        if ( ! isset( self::get_pickup_times()[ $time ] ) ) wp_send_json_error( null, 400 );
+        if ( WC()->session ) WC()->session->set( 'swi_spc_pickup_time', $time );
+        wp_send_json_success();
+    }
+
+    /** Plokk-kassa: ajavahemiku valik Smartpost kulleri tarneviisi alla. */
+    public function block_script(): void {
+        if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || get_option( 'swi_spc_enable' ) !== 'yes' ) return;
+        $current = WC()->session ? (string) WC()->session->get( 'swi_spc_pickup_time', '' ) : '';
+        if ( ! isset( self::get_pickup_times()[ $current ] ) ) $current = '1';
+        ?>
+        <script>
+        (function(){
+            if (!document.querySelector('.wp-block-woocommerce-checkout, .wc-block-checkout')) return;
+            var TIMES = <?php echo wp_json_encode( self::get_pickup_times() ); ?>;
+            var CUR   = <?php echo wp_json_encode( $current ); ?>;
+            var AJAX  = <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>;
+            function save(v){
+                var fd = new FormData(); fd.append('action','swi_spc_set_time'); fd.append('time', v);
+                fetch(AJAX, { method:'POST', body:fd, credentials:'same-origin' });
+            }
+            function sync(){
+                var inp = document.querySelector('input[type="radio"][value^="swi_smartpost_courier:"]');
+                if (!inp) return;
+                var wrap = document.getElementById('swi-spc-block-wrap');
+                if (!wrap) {
+                    wrap = document.createElement('div');
+                    wrap.id = 'swi-spc-block-wrap';
+                    wrap.style.cssText = 'margin:10px 0 4px;padding:10px;background:#f9f9f9;border:1px solid #e5e7eb;border-radius:4px;';
+                    var lbl = document.createElement('label');
+                    lbl.textContent = 'Sobiv kohaletoimetamise aeg';
+                    lbl.style.cssText = 'display:block;font-weight:600;margin-bottom:6px;font-size:13px;';
+                    var sel = document.createElement('select');
+                    sel.id = 'swi-spc-block-sel';
+                    sel.style.cssText = 'width:100%;max-width:420px;padding:6px 8px;border:1px solid #ccc;border-radius:3px;font-size:13px;';
+                    Object.keys(TIMES).forEach(function(k){
+                        var o = document.createElement('option'); o.value = k; o.textContent = TIMES[k];
+                        if (k === CUR) o.selected = true; sel.appendChild(o);
+                    });
+                    sel.addEventListener('change', function(){ CUR = sel.value; save(sel.value); });
+                    wrap.appendChild(lbl); wrap.appendChild(sel);
+                    (inp.closest('.wc-block-components-radio-control__option') || inp.parentElement).appendChild(wrap);
+                }
+                wrap.style.display = inp.checked ? 'block' : 'none';
+            }
+            new MutationObserver(sync).observe(document.body, { childList:true, subtree:true });
+            document.addEventListener('change', function(){ setTimeout(sync, 50); });
+            sync();
+        })();
+        </script>
+        <?php
     }
 }
