@@ -6,9 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SWI_Rik_Module {
 
     public function __construct() {
-        // Checkout fields
-        add_filter( 'woocommerce_checkout_fields', [ $this, 'register_checkout_fields' ] );
-        add_action( 'woocommerce_checkout_update_order_meta', [ $this, 'save_checkout_fields' ] );
+        // Kassa väljad: ühine SWI_Company_Fields („Olen ettevõte“); siin ainult automaatne täitmine
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_rik_script' ] );
 
         // AJAX — priority 5 nii et see käivitub enne Erply versiooni kui mõlemad aktiivsed
@@ -17,47 +15,6 @@ class SWI_Rik_Module {
 
         // Admin: ühenduse test
         add_action( 'wp_ajax_swi_rik_test', [ $this, 'handle_test' ] );
-    }
-
-    public function register_checkout_fields( array $fields ): array {
-        $reg_label    = get_option( 'swi_rik_reg_label', 'Registrikood' ) ?: 'Registrikood';
-        $vat_label    = get_option( 'swi_rik_vat_label', 'KMKR nr' ) ?: 'KMKR nr';
-        $reg_required = get_option( 'swi_rik_reg_required', 'no' ) === 'yes';
-        $show_vat     = get_option( 'swi_rik_show_vat', 'yes' ) !== 'no';
-
-        $fields['billing']['billing_reg_no'] = [
-            'label'       => __( $reg_label, 'smart-wp-integrations' ),
-            'type'        => 'text',
-            'required'    => false,
-            'class'       => [ $show_vat ? 'form-row-first' : 'form-row-wide' ],
-            'priority'    => 110,
-            'placeholder' => __( 'Näit. 12345678', 'smart-wp-integrations' ),
-            'custom_attributes' => $reg_required ? [ 'data-rik-required' => '1' ] : [],
-        ];
-
-        if ( $show_vat ) {
-            $fields['billing']['billing_vat_no'] = [
-                'label'    => __( $vat_label, 'smart-wp-integrations' ),
-                'type'     => 'text',
-                'required' => false,
-                'class'    => [ 'form-row-last' ],
-                'priority' => 120,
-            ];
-        }
-
-        return $fields;
-    }
-
-    public function save_checkout_fields( int $order_id ): void {
-        $order = wc_get_order( $order_id );
-        if ( ! $order ) return;
-        if ( ! empty( $_POST['billing_reg_no'] ) ) {
-            $order->update_meta_data( '_billing_reg_no', sanitize_text_field( wp_unslash( $_POST['billing_reg_no'] ) ) );
-        }
-        if ( ! empty( $_POST['billing_vat_no'] ) ) {
-            $order->update_meta_data( '_billing_vat_no', sanitize_text_field( wp_unslash( $_POST['billing_vat_no'] ) ) );
-        }
-        $order->save();
     }
 
     public function enqueue_rik_script(): void {
@@ -75,8 +32,8 @@ class SWI_Rik_Module {
         wp_localize_script( 'swi-rik-checkout', 'swiRik', [
             'ajaxurl'         => admin_url( 'admin-ajax.php' ),
             'nonce'           => wp_create_nonce( 'swi_rik_nonce' ),
-            'autofillAddress' => get_option( 'swi_rik_autofill_address', 'yes' ) !== 'no' ? '1' : '0',
-            'regRequired'     => get_option( 'swi_rik_reg_required', 'no' ) === 'yes' ? '1' : '0',
+            'autofillAddress' => '0',   // tasuta Äriregistri päring aadressi ei anna
+            'regRequired'     => '0',   // kohustuslikkus: SWI_Company_Fields
         ] );
     }
 

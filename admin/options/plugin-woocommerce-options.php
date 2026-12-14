@@ -1983,6 +1983,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 $swi_off = array_filter( [
                     'merit'         => [ ! $merit_on, 'Merit Aktiva', [ '#swi-merit-test-btn', '#swi-sync-btn', '#swi-preview-btn', '#swi-load-paytypes-btn', '#swi-load-vatcodes-btn', '#swi-load-locations-btn', '#swi-sync-stock-btn', '#swi-clear-history-btn' ] ],
                     'simplebooks'   => [ ! $sb_on, 'Simplebooks', [ '#swi-sb-test-btn', '#swi-sb-load-accounts', '#swi-sb-load-vat-types', '#swi-sb-load-warehouses', '#swi-sb-sync-stock', '#swi-sb-sync-btn', '#swi-sb-manual-btn', '#swi-sb-preview-btn', '#swi-sb-clear-history-btn' ] ],
+                    'rik'           => [ ! $rik_on, 'Äriregistri moodul', [ '#swi-rik-test-btn' ] ],
                     'smartaccounts' => [ ! $sa_on, 'Smart Accounts', [ '#swi-sa-test-btn', '.swi-sa-load', '#swi-sa-sync-stock', '#swi-sa-sync-btn', '#swi-sa-reset-btn', '#swi-sa-manual-btn', '#swi-sa-preview-btn', '#swi-sa-clear-hist-btn' ] ],
                 ], fn( $m ) => $m[0] );
                 if ( $swi_off ) : ?>
@@ -2026,9 +2027,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         <div class="swi-nav-item active" data-panel="rik-general" onclick="swiPanel('rik-general', this, 'rik')">
                             <span class="swi-nav-icon">⚙</span> Üldseaded
                         </div>
-                        <div class="swi-nav-item" data-panel="rik-fields" onclick="swiPanel('rik-fields', this, 'rik')">
-                            <span class="swi-nav-icon">📋</span> Kassaväljad
-                        </div>
                     </nav>
                     <div class="swi-content">
 
@@ -2036,7 +2034,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                         <div class="swi-panel active" id="swi-panel-rik-general">
                             <div class="swi-section-title">Äriregistri moodul – Üldseaded</div>
                             <div class="swi-section-desc">
-                                Lisab kassasse registrikoodi välja. Kui ostja sisestab registrikoodi, täidetakse automaatselt ettevõtte nimi, KMKR nr ja aadress Eesti äriregistrist.
+                                Kui klient paneb kassas linnukese „Olen ettevõte“ ja sisestab registrikoodi, täidetakse ettevõtte nimi automaatselt Eesti äriregistrist (töötab plokk- ja tavakassas).
                             </div>
                             <input type="hidden" id="swi_rik_nonce" value="<?php echo wp_create_nonce('my_nonce'); ?>">
                             <div class="swi-card" style="margin-bottom:20px;">
@@ -2094,70 +2092,25 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 });
                                 </script>
                             </div>
-                            <div class="swi-alert info" style="max-width:680px;">
-                                ℹ <div>
-                                    <strong>Kuidas töötab:</strong><br>
-                                    Kassas ilmub "Registrikood" väli. Kui ostja sisestab ettevõtte registrikoodi (7–8 numbrit), päritakse automaatselt Eesti äriregistrist:<br>
-                                    <ul style="margin:8px 0 0 16px;">
-                                        <li>Ettevõtte nimi → täidab "Ettevõte" välja</li>
-                                        <li>KMKR number → täidab "KMKR nr" välja</li>
-                                        <li>Registreeritud aadress → täidab "Aadress" välja</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- ── Kassaväljad ── -->
-                        <div class="swi-panel" id="swi-panel-rik-fields">
-                            <div class="swi-section-title">Äriregistri moodul – Kassaväljad</div>
-                            <div class="swi-section-desc">Seadista kuidas registrikoodi ja KMKR väljad kassas käituvad.</div>
                             <div class="swi-card">
+                                <p style="margin:0 0 6px;font-weight:600;font-size:12.5px;">Kassa väljade sildid</p>
                                 <table class="form-table">
                                     <tr>
                                         <th style="width:200px;"><label for="swi_rik_reg_label">Registrikoodi välja silt</label></th>
-                                        <td>
-                                            <input type="text" id="swi_rik_reg_label" name="swi_rik_reg_label"
-                                                   class="regular-text"
-                                                   value="<?php echo esc_attr( get_option('swi_rik_reg_label', 'Registrikood') ); ?>"
-                                                   placeholder="Registrikood">
-                                            <p class="description">Vaikimisi "Registrikood". Kuvatakse kassas välja pealkirjana.</p>
-                                        </td>
+                                        <td><input type="text" id="swi_rik_reg_label" name="swi_rik_reg_label" class="regular-text" value="<?php echo esc_attr( get_option('swi_rik_reg_label', 'Registrikood') ); ?>" placeholder="Registrikood"></td>
                                     </tr>
                                     <tr>
-                                        <th><label for="swi_rik_vat_label">KMKR nr välja silt</label></th>
-                                        <td>
-                                            <input type="text" id="swi_rik_vat_label" name="swi_rik_vat_label"
-                                                   class="regular-text"
-                                                   value="<?php echo esc_attr( get_option('swi_rik_vat_label', 'KMKR nr') ); ?>"
-                                                   placeholder="KMKR nr">
-                                            <p class="description">Vaikimisi "KMKR nr".</p>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th>Kuva KMKR nr väli</th>
-                                        <td>
-                                            <?php $this->render_toggle('swi_rik_show_vat', 'Näita KMKR nr välja kassas', get_option('swi_rik_show_vat', 'yes') === 'yes'); ?>
-                                            <p class="description" style="margin-top:6px;">Lülita välja kui e-pood müüb ainult eraisikutele.</p>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th>Registrikood kohustuslik B2B korral</th>
-                                        <td>
-                                            <?php $this->render_toggle('swi_rik_reg_required', 'Nõua registrikoodi kui "Ettevõte" väli on täidetud', get_option('swi_rik_reg_required', 'no') === 'yes'); ?>
-                                            <p class="description" style="margin-top:6px;">Kui sisse lülitatud, on registrikood kohustuslik äriklientidele.</p>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th>Täida aadress automaatselt</th>
-                                        <td>
-                                            <?php $this->render_toggle('swi_rik_autofill_address', 'Täida arvelduaadress äriregistrist automaatselt', get_option('swi_rik_autofill_address', 'yes') === 'yes'); ?>
-                                            <p class="description" style="margin-top:6px;">Lülita välja kui kliendid tahavad aadressi ise sisestada.</p>
-                                        </td>
+                                        <th><label for="swi_rik_vat_label">KMKR välja silt</label></th>
+                                        <td><input type="text" id="swi_rik_vat_label" name="swi_rik_vat_label" class="regular-text" value="<?php echo esc_attr( get_option('swi_rik_vat_label', 'KMKR number') ); ?>" placeholder="KMKR number"></td>
                                     </tr>
                                 </table>
                             </div>
+                            <div class="swi-alert info" style="max-width:680px;">
+                                ℹ <div>
+                                    <strong>Kuidas töötab:</strong> klient paneb kassas linnukese „Olen ettevõte“ → ilmuvad väljad Ettevõtte nimi, Registrikood ja KMKR number. Kui registrikoodis on 7–8 numbrit, küsitakse Eesti äriregistrist ärinimi ja täidetakse „Ettevõtte nimi“. KMKR-i ja aadressi Äriregistri tasuta päring ei anna — need sisestab klient ise.
+                                </div>
+                            </div>
                         </div>
-
                     </div>
                 </div>
 
@@ -3863,9 +3816,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_smartaccounts_enable',
                 'swi_erply_enable',
                 'swi_rik_enable',
-                'swi_rik_show_vat',
-                'swi_rik_reg_required',
-                'swi_rik_autofill_address',
                 'swi_smartpost_enable',
                 'swi_spc_enable',
                 'swi_iec_enable',
@@ -4096,9 +4046,6 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_rik_enable',
                 'swi_rik_license_key',
                 'swi_rik_crypto_key',
-                'swi_rik_show_vat',
-                'swi_rik_reg_required',
-                'swi_rik_autofill_address',
                 'swi_smartpost_license_key',
                 'swi_smartpost_crypto_key',
                 'swi_smartpost_title',
