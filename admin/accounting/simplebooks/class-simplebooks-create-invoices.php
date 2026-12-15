@@ -102,7 +102,7 @@ class SWI_Simplebooks_Create_Invoices {
 
     public function add_cron_interval( array $schedules ): array {
         if ( ! isset( $schedules['swi_10min'] ) ) {
-            $schedules['swi_10min'] = [ 'interval' => 600, 'display' => 'Iga 10 minuti järel' ];
+            $schedules['swi_10min'] = [ 'interval' => 600, 'display' => __( 'Every 10 minutes', 'smart-wp-integrations' ) ];
         }
         return $schedules;
     }
@@ -181,11 +181,11 @@ class SWI_Simplebooks_Create_Invoices {
         $nonce = wp_create_nonce( 'swi_sb_order_send' );
         if ( $sent ) {
             $label = esc_attr( date( 'd.m.Y H:i', strtotime( $sent ) ) );
-            echo '<span title="Saadetud: ' . $label . '" style="color:#16a34a;font-size:13px;cursor:default;">✓ ' . date( 'd.m.y', strtotime( $sent ) ) . '</span>';
+            echo '<span title="' . esc_attr__( 'Sent:', 'smart-wp-integrations' ) . ' ' . $label . '" style="color:#16a34a;font-size:13px;cursor:default;">✓ ' . date( 'd.m.y', strtotime( $sent ) ) . '</span>';
         } elseif ( $retry >= 3 ) {
-            echo '<button class="button button-small swi-sb-col-send" data-id="' . esc_attr( $order->get_id() ) . '" data-nonce="' . $nonce . '" style="color:#dc2626;" title="Ebaõnnestus — proovi uuesti">↺ Saada</button>';
+            echo '<button class="button button-small swi-sb-col-send" data-id="' . esc_attr( $order->get_id() ) . '" data-nonce="' . $nonce . '" style="color:#dc2626;" title="' . esc_attr__( 'Failed — try again', 'smart-wp-integrations' ) . '">' . esc_html__( '↺ Send', 'smart-wp-integrations' ) . '</button>';
         } else {
-            echo '<button class="button button-small swi-sb-col-send" data-id="' . esc_attr( $order->get_id() ) . '" data-nonce="' . $nonce . '">Saada</button>';
+            echo '<button class="button button-small swi-sb-col-send" data-id="' . esc_attr( $order->get_id() ) . '" data-nonce="' . $nonce . '">' . esc_html__( 'Send', 'smart-wp-integrations' ) . '</button>';
         }
     }
 
@@ -202,8 +202,8 @@ class SWI_Simplebooks_Create_Invoices {
                     if (r.success) {
                         btn.replaceWith('<span style="color:#16a34a;font-size:13px;">✓ ' + (new Date().toLocaleDateString('et-EE',{day:'2-digit',month:'2-digit',year:'2-digit'})) + '</span>');
                     } else {
-                        btn.prop('disabled', false).text('↺ Viga').css('color','#dc2626');
-                        alert(r.data && r.data.message ? r.data.message : 'Viga');
+                        btn.prop('disabled', false).text(<?php echo wp_json_encode( __( '↺ Error', 'smart-wp-integrations' ) ); ?>).css('color','#dc2626');
+                        alert(r.data && r.data.message ? r.data.message : <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>);
                     }
                 });
             });
@@ -241,17 +241,17 @@ class SWI_Simplebooks_Create_Invoices {
         ?>
         <div id="swi-sb-metabox-<?php echo $order_id; ?>" style="font-size:12.5px;line-height:1.6;">
         <?php if ( $sent ) : ?>
-            <p style="margin:0 0 6px;color:#16a34a;">✓ <strong>Saadetud</strong></p>
-            <p style="margin:0 0 8px;color:#6b7280;">Arve: <?php echo esc_html( $inv_no ); ?><br>
-               Aeg: <?php echo esc_html( date( 'd.m.Y H:i', strtotime( $sent ) ) ); ?></p>
+            <p style="margin:0 0 6px;color:#16a34a;">✓ <strong><?php esc_html_e( 'Sent', 'smart-wp-integrations' ); ?></strong></p>
+            <p style="margin:0 0 8px;color:#6b7280;"><?php esc_html_e( 'Invoice:', 'smart-wp-integrations' ); ?> <?php echo esc_html( $inv_no ); ?><br>
+               <?php esc_html_e( 'Time:', 'smart-wp-integrations' ); ?> <?php echo esc_html( date( 'd.m.Y H:i', strtotime( $sent ) ) ); ?></p>
         <?php elseif ( $retry >= 3 ) : ?>
-            <p style="margin:0 0 6px;color:#dc2626;">✗ <strong>Saatmine ebaõnnestus</strong></p>
-            <p style="margin:0 0 8px;color:#6b7280;"><?php echo $retry; ?>/3 katset tehtud</p>
+            <p style="margin:0 0 6px;color:#dc2626;">✗ <strong><?php esc_html_e( 'Sending failed', 'smart-wp-integrations' ); ?></strong></p>
+            <p style="margin:0 0 8px;color:#6b7280;"><?php echo $retry; ?><?php esc_html_e( '/3 attempts made', 'smart-wp-integrations' ); ?></p>
         <?php elseif ( $retry_on ) : ?>
-            <p style="margin:0 0 6px;color:#d97706;">⟳ <strong>Järjekorras</strong></p>
-            <p style="margin:0 0 8px;color:#6b7280;">Katse <?php echo $retry; ?>/3 — proovitakse uuesti</p>
+            <p style="margin:0 0 6px;color:#d97706;">⟳ <strong><?php esc_html_e( 'Queued', 'smart-wp-integrations' ); ?></strong></p>
+            <p style="margin:0 0 8px;color:#6b7280;"><?php esc_html_e( 'Attempt', 'smart-wp-integrations' ); ?> <?php echo $retry; ?><?php esc_html_e( '/3 — will retry', 'smart-wp-integrations' ); ?></p>
         <?php else : ?>
-            <p style="margin:0 0 8px;color:#6b7280;">Pole saadetud</p>
+            <p style="margin:0 0 8px;color:#6b7280;"><?php esc_html_e( 'Not sent', 'smart-wp-integrations' ); ?></p>
         <?php endif; ?>
         <?php if ( get_option( 'swi_simplebooks_enable' ) === 'yes' ) : ?>
             <button type="button"
@@ -259,7 +259,7 @@ class SWI_Simplebooks_Create_Invoices {
                     data-id="<?php echo $order_id; ?>"
                     data-nonce="<?php echo $nonce; ?>"
                     style="width:100%;">
-                <?php echo $sent ? 'Saada uuesti' : 'Saada Simplebooks\'i'; ?>
+                <?php echo $sent ? __( 'Send again', 'smart-wp-integrations' ) : __( 'Send to Simplebooks', 'smart-wp-integrations' ); ?>
             </button>
             <span id="swi-sb-order-result-<?php echo $order_id; ?>" style="display:block;margin-top:6px;font-size:11.5px;"></span>
         <?php endif; ?>
@@ -269,7 +269,7 @@ class SWI_Simplebooks_Create_Invoices {
             var btn = document.querySelector('.swi-sb-order-send-btn[data-id="<?php echo $order_id; ?>"]');
             if (!btn) return;
             btn.addEventListener('click', function(){
-                btn.disabled = true; btn.textContent = 'Saadan...';
+                btn.disabled = true; btn.textContent = <?php echo wp_json_encode( __( 'Sending...', 'smart-wp-integrations' ) ); ?>;
                 var res = document.getElementById('swi-sb-order-result-<?php echo $order_id; ?>');
                 jQuery.post(ajaxurl, {
                     action: 'swi_sb_order_send',
@@ -278,13 +278,13 @@ class SWI_Simplebooks_Create_Invoices {
                 }, function(r){
                     btn.disabled = false;
                     if (r.success) {
-                        btn.textContent = 'Saada uuesti';
-                        res.innerHTML = '<span style="color:#16a34a">✓ ' + (r.data.message||'Saadetud') + '</span>';
+                        btn.textContent = <?php echo wp_json_encode( __( 'Send again', 'smart-wp-integrations' ) ); ?>;
+                        res.innerHTML = '<span style="color:#16a34a">✓ ' + (r.data.message||<?php echo wp_json_encode( __( 'Sent', 'smart-wp-integrations' ) ); ?>) + '</span>';
                     } else {
-                        btn.textContent = 'Proovi uuesti';
-                        res.innerHTML = '<span style="color:#dc2626">⚠ ' + ((r.data&&r.data.error)||'Viga') + '</span>';
+                        btn.textContent = <?php echo wp_json_encode( __( 'Try again', 'smart-wp-integrations' ) ); ?>;
+                        res.innerHTML = '<span style="color:#dc2626">⚠ ' + ((r.data&&r.data.error)||<?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>) + '</span>';
                     }
-                }).fail(function(){ btn.disabled=false; btn.textContent='Proovi uuesti'; res.textContent='Ühendus katkes.'; });
+                }).fail(function(){ btn.disabled=false; btn.textContent=<?php echo wp_json_encode( __( 'Try again', 'smart-wp-integrations' ) ); ?>; res.textContent=<?php echo wp_json_encode( __( 'Connection lost.', 'smart-wp-integrations' ) ); ?>; });
             });
         })();
         </script>
@@ -318,7 +318,7 @@ class SWI_Simplebooks_Create_Invoices {
 
         $items = [];
         foreach ( $stuck as $o ) {
-            $why = (string) ( $o->get_meta( '_swi_simplebooks_build_error' ) ?: $o->get_meta( '_swi_simplebooks_send_error' ) ?: 'Automaatne uuesti saatmine ebaõnnestus 3 korda.' );
+            $why = (string) ( $o->get_meta( '_swi_simplebooks_build_error' ) ?: $o->get_meta( '_swi_simplebooks_send_error' ) ?: __( 'Automatic retry failed 3 times.', 'smart-wp-integrations' ) );
             // Vanemad versioonid salvestasid vastuse toore JSON-ina
             if ( str_starts_with( $why, '{' ) && is_array( $raw = json_decode( $why, true ) ) ) {
                 $why = self::humanize_error( $raw );
@@ -328,8 +328,8 @@ class SWI_Simplebooks_Create_Invoices {
         }
         $url = admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' );
         echo '<div class="notice notice-error"><p><strong>Simplebooks:</strong> '
-            . count( $stuck ) . ' tellimust ei saanud saata. Paranda põhjus ja saada uuesti (tellimuse kastist või '
-            . '<a href="' . esc_url( $url ) . '">Simplebooks → Tööriistad</a>).</p>'
+            . count( $stuck ) . __( ' orders could not be sent. Fix the cause and send again (from the order box or ', 'smart-wp-integrations' )
+            . '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Simplebooks → Tools', 'smart-wp-integrations' ) . '</a>).</p>'
             . '<ul style="margin:0 0 8px 18px;list-style:disc;">' . implode( '', $items ) . '</ul></div>';
     }
 
@@ -375,12 +375,12 @@ class SWI_Simplebooks_Create_Invoices {
             $o = wc_get_order( $id );
             if ( $o ) $links[] = '<a href="' . esc_url( $o->get_edit_order_url() ) . '">#' . (int) $id . '</a>';
         }
-        $more    = count( $ids ) > 10 ? ' … ja veel ' . ( count( $ids ) - 10 ) : '';
+        $more    = count( $ids ) > 10 ? __( ' … and more ', 'smart-wp-integrations' ) . ( count( $ids ) - 10 ) : '';
         $dismiss = wp_nonce_url( add_query_arg( 'swi_sb_paused_dismiss', '1' ), 'swi_sb_paused_dismiss' );
         echo '<div class="notice notice-warning"><p><strong>Simplebooks:</strong> '
-            . count( $ids ) . ' tellimust tehti ajal, kui Simplebooks oli välja lülitatud, ja neid automaatselt ei saadeta: '
-            . implode( ', ', $links ) . $more . '.</p><p>Kui arveid pole SimplBooksi käsitsi sisestatud, saada need tellimuse kastist või Simplebooks → Tööriistad. '
-            . '<a href="' . esc_url( $dismiss ) . '">Peida teade</a></p></div>';
+            . count( $ids ) . __( ' orders were placed while Simplebooks was disabled and will not be sent automatically: ', 'smart-wp-integrations' )
+            . implode( ', ', $links ) . $more . '.</p><p>' . esc_html__( 'If the invoices have not been entered into SimplBooks manually, send them from the order box or Simplebooks → Tools.', 'smart-wp-integrations' ) . ' '
+            . '<a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Hide notice', 'smart-wp-integrations' ) . '</a></p></div>';
     }
 
     public function dismiss_paused_notice(): void {
@@ -396,26 +396,26 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_order_send(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
 
         $order_id = (int) ( $_POST['order_id'] ?? 0 );
         $order    = $order_id ? wc_get_order( $order_id ) : null;
-        if ( ! $order ) wp_send_json_error( [ 'error' => 'Orderit ei leitud.' ] );
+        if ( ! $order ) wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
 
         $order->delete_meta_data( '_swi_sent_simplebooks' );
         $order->save();
 
         $payload = $this->build_payload( $order );
-        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Payload ehitamine ebaõnnestus.' ] );
+        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: __( 'Failed to build the payload.', 'smart-wp-integrations' ) ] );
 
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
         if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-            self::record_success( $order, $res, $payload, 'tellimuse lehelt' );
-            wp_send_json_success( [ 'message' => $payload['number'] . ' edastatud.' ] );
+            self::record_success( $order, $res, $payload, __( 'from the order page', 'smart-wp-integrations' ) );
+            wp_send_json_success( [ 'message' => $payload['number'] . __( ' sent.', 'smart-wp-integrations' ) ] );
         } else {
-            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, 'tellimuse lehelt' ) ] );
+            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, __( 'from the order page', 'smart-wp-integrations' ) ) ] );
         }
     }
 
@@ -452,10 +452,10 @@ class SWI_Simplebooks_Create_Invoices {
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
         if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-            self::record_success( $order, $res, $payload, 'automaatne' );
+            self::record_success( $order, $res, $payload, __( 'automatic', 'smart-wp-integrations' ) );
         } else {
             error_log( 'SWI Simplebooks auto-send failed order ' . $order_id . ': ' . wp_json_encode( $res ) );
-            self::record_failure( $order, $res, 'automaatne' );
+            self::record_failure( $order, $res, __( 'automatic', 'smart-wp-integrations' ) );
         }
     }
 
@@ -470,7 +470,7 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_sync_check(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
 
         $sb_nos = [];
@@ -486,13 +486,13 @@ class SWI_Simplebooks_Create_Invoices {
         ] );
 
         if ( is_wp_error( $resp ) ) {
-            wp_send_json_error( [ 'error' => 'Vaheserveri ühendus ebaõnnestus: ' . $resp->get_error_message() ] );
+            wp_send_json_error( [ 'error' => __( 'Proxy server connection failed: ', 'smart-wp-integrations' ) . $resp->get_error_message() ] );
         }
 
         $code = wp_remote_retrieve_response_code( $resp );
         if ( $code >= 400 ) {
             $body = json_decode( wp_remote_retrieve_body( $resp ), true );
-            wp_send_json_error( [ 'error' => $body['error'] ?? 'Vaheserveri viga HTTP ' . $code ] );
+            wp_send_json_error( [ 'error' => $body['error'] ?? __( 'Proxy server error HTTP ', 'smart-wp-integrations' ) . $code ] );
         }
 
         $body     = json_decode( wp_remote_retrieve_body( $resp ), true );
@@ -534,13 +534,13 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_sync_resend(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
 
         $order_id = (int) ( $_POST['order_id'] ?? 0 );
         $order    = $order_id ? wc_get_order( $order_id ) : null;
         if ( ! $order ) {
-            wp_send_json_error( [ 'error' => 'Orderit ei leitud.' ] );
+            wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
 
         $order->delete_meta_data( '_swi_sent_simplebooks' );
@@ -548,16 +548,16 @@ class SWI_Simplebooks_Create_Invoices {
 
         $payload = $this->build_payload( $order );
         if ( ! $payload ) {
-            wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Payload ehitamine ebaõnnestus.' ] );
+            wp_send_json_error( [ 'error' => $this->last_build_error ?: __( 'Failed to build the payload.', 'smart-wp-integrations' ) ] );
         }
 
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
         if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-            self::record_success( $order, $res, $payload, 'sünkroniseerimisest' );
-            wp_send_json_success( [ 'message' => 'Arve ' . esc_html( $payload['number'] ) . ' edastatud.' ] );
+            self::record_success( $order, $res, $payload, __( 'from sync', 'smart-wp-integrations' ) );
+            wp_send_json_success( [ 'message' => __( 'Invoice ', 'smart-wp-integrations' ) . esc_html( $payload['number'] ) . __( ' sent.', 'smart-wp-integrations' ) ] );
         } else {
-            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, 'sünkroniseerimisest' ) ] );
+            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, __( 'from sync', 'smart-wp-integrations' ) ) ] );
         }
     }
 
@@ -567,19 +567,19 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_manual_send(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
 
         $order_id    = (int) ( $_POST['order_id'] ?? 0 );
         $preview_only = ! empty( $_POST['preview_only'] );
         $order       = $order_id ? wc_get_order( $order_id ) : null;
         if ( ! $order ) {
-            wp_send_json_error( [ 'error' => 'Orderit ei leitud.' ] );
+            wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
 
         $payload = $this->build_payload( $order, $preview_only );
         if ( ! $payload ) {
-            wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Payload ehitamine ebaõnnestus.' ] );
+            wp_send_json_error( [ 'error' => $this->last_build_error ?: __( 'Failed to build the payload.', 'smart-wp-integrations' ) ] );
         }
 
         // Eelvaate režiimis tagasta payload ilma saatmata
@@ -593,10 +593,10 @@ class SWI_Simplebooks_Create_Invoices {
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
 
         if ( isset( $res['status'] ) && in_array( $res['status'], [ 'ok', 'queued' ], true ) ) {
-            self::record_success( $order, $res, $payload, 'Tööriistad' );
-            wp_send_json_success( [ 'message' => 'Arve ' . esc_html( $payload['number'] ) . ' edastatud edukalt.' ] );
+            self::record_success( $order, $res, $payload, __( 'Tools', 'smart-wp-integrations' ) );
+            wp_send_json_success( [ 'message' => __( 'Invoice ', 'smart-wp-integrations' ) . esc_html( $payload['number'] ) . __( ' sent successfully.', 'smart-wp-integrations' ) ] );
         } else {
-            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, 'Tööriistad' ) ] );
+            wp_send_json_error( [ 'error' => self::record_failure( $order, $res, __( 'Tools', 'smart-wp-integrations' ) ) ] );
         }
     }
 
@@ -606,10 +606,10 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_clear_history(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         delete_option( 'swi_sb_send_history' );
-        wp_send_json_success( [ 'message' => 'Ajalugu kustutatud.' ] );
+        wp_send_json_success( [ 'message' => __( 'History cleared.', 'smart-wp-integrations' ) ] );
     }
 
     /* ─── Payload builder ─── */
@@ -738,11 +738,11 @@ class SWI_Simplebooks_Create_Invoices {
         $order->save();
         wp_mail(
             get_option( 'admin_email' ),
-            'Simplebooks: arve saatmine ebaõnnestus #' . $order->get_id(),
-            'Tellimuse #' . $order->get_id() . ' arvet ei saadetud SimplBooksi.' . "\n\n"
-            . 'Põhjus: ' . $message . "\n\n"
-            . 'Tellimus: ' . $order->get_edit_order_url() . "\n"
-            . 'Seaded: ' . admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' )
+            __( 'Simplebooks: invoice sending failed #', 'smart-wp-integrations' ) . $order->get_id(),
+            __( 'For order #', 'smart-wp-integrations' ) . $order->get_id() . __( ' the invoice was not sent to SimplBooks.', 'smart-wp-integrations' ) . "\n\n"
+            . __( 'Reason: ', 'smart-wp-integrations' ) . $message . "\n\n"
+            . __( 'Order: ', 'smart-wp-integrations' ) . $order->get_edit_order_url() . "\n"
+            . __( 'Settings: ', 'smart-wp-integrations' ) . admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' )
         );
     }
 
@@ -757,7 +757,7 @@ class SWI_Simplebooks_Create_Invoices {
         if ( $order->get_meta( '_swi_simplebooks_build_error' ) !== $message ) {
             $order->update_meta_data( '_swi_simplebooks_build_error', $message );
             $order->save();
-            $order->add_order_note( 'Simplebooks: arvet ei saadetud — ' . $message );
+            $order->add_order_note( __( 'Simplebooks: invoice not sent — ', 'smart-wp-integrations' ) . $message );
             swi_sb_log_send_history( $order->get_id(), 'error', $message );
             self::notify_failure( $order, $message );
         }
@@ -799,11 +799,11 @@ class SWI_Simplebooks_Create_Invoices {
         $is_company = $company !== '' || $reg_no !== '';
         $name       = $company !== '' ? $company : self::clean_name( $billing['first_name'] . ' ' . $billing['last_name'] );
         if ( $name === '' ) {
-            return $this->fail_build( $order, 'Kliendi nimi puudub — lisa tellimusele arve saaja nimi või ettevõtte nimi.', $dry );
+            return $this->fail_build( $order, __( 'Customer name is missing — add the billing name or company name to the order.', 'smart-wp-integrations' ), $dry );
         }
         // SimplBooks ei loo kliendikaarti ilma tänavaaadressita ("street address is mandatory")
         if ( trim( (string) $billing['address'] ) === '' ) {
-            return $this->fail_build( $order, 'Arveaadress (tänav) puudub — SimplBooks nõuab kliendikaardil aadressi. Lisa tellimusele arveaadress.', $dry );
+            return $this->fail_build( $order, __( 'Billing address (street) is missing — SimplBooks requires an address on the customer card. Add a billing address to the order.', 'smart-wp-integrations' ), $dry );
         }
 
         $new_as_inventory = get_option( 'swi_sb_new_inventory' ) === 'yes' && (int) get_option( 'swi_sb_warehouse_id', 0 ) > 0;
@@ -874,7 +874,7 @@ class SWI_Simplebooks_Create_Invoices {
         }
 
         if ( empty( $items ) ) {
-            return $this->fail_build( $order, 'Tellimusel pole ühtegi arverida.', $dry );
+            return $this->fail_build( $order, __( 'The order has no invoice lines.', 'smart-wp-integrations' ), $dry );
         }
 
         // Kaitse 1: ridade netosumma = tellimuse summa ilma KM-ita (vahe läheb SimplBooksi ümardusse)
@@ -889,7 +889,7 @@ class SWI_Simplebooks_Create_Invoices {
         $rounding = round( $order_net - $rows_net, 2 );
         if ( abs( $rounding ) > self::MAX_ROUNDING ) {
             return $this->fail_build( $order, sprintf(
-                'Arveridade summa (%s) ei võrdu tellimuse summaga ilma KM-ita (%s), vahe %s. Mõni tellimuse osa ei jõudnud arveridadele.',
+                __( 'The invoice line total (%s) does not equal the order total excl. VAT (%s), difference %s. Part of the order did not make it onto the invoice lines.', 'smart-wp-integrations' ),
                 number_format( $rows_net, 2, ',', '' ), number_format( $order_net, 2, ',', '' ), number_format( $rounding, 2, ',', '' )
             ), $dry );
         }
@@ -897,7 +897,7 @@ class SWI_Simplebooks_Create_Invoices {
         // Kaitse 2: SimplBooks arvutab KM-i rea määra järgi — see peab klappima tellimuse KM-iga
         if ( abs( round( $rows_tax, 2 ) - $order_tax ) > self::MAX_ROUNDING ) {
             return $this->fail_build( $order, sprintf(
-                'Tellimusel on KM %s €, aga ridade KM määrade järgi tuleks arvele KM %s € — arve summa ei klapiks tellimusega. Kontrolli WooCommerce\'i maksuseadeid.',
+                __( 'The order has VAT %s €, but the line VAT rates would give VAT %s € on the invoice — the invoice total would not match the order. Check the WooCommerce tax settings.', 'smart-wp-integrations' ),
                 number_format( $order_tax, 2, ',', '' ), number_format( $rows_tax, 2, ',', '' )
             ), $dry );
         }
@@ -908,7 +908,7 @@ class SWI_Simplebooks_Create_Invoices {
             foreach ( $items as $it ) {
                 if ( (float) $it['vat'] == 0.0 ) {
                     return $this->fail_build( $order, sprintf(
-                        'KM 0%% eraisikule riigis %s (rida „%s“) — kontrolli WooCommerce\'i maksuseadeid (poe asukoht ja selle riigi maksumäär).',
+                        __( '0%% VAT for a private customer in %s (line “%s”) — check the WooCommerce tax settings (store location and that country\'s tax rate).', 'smart-wp-integrations' ),
                         $country, $it['name']
                     ), $dry );
                 }
@@ -992,12 +992,12 @@ class SWI_Simplebooks_Create_Invoices {
         }
         $resp = wp_remote_request( $url, $args );
         if ( is_wp_error( $resp ) ) {
-            return [ 'ok' => false, 'code' => 0, 'data' => [], 'error' => 'Vaheserveriga ei saa ühendust: ' . $resp->get_error_message() ];
+            return [ 'ok' => false, 'code' => 0, 'data' => [], 'error' => __( 'Cannot connect to the proxy server: ', 'smart-wp-integrations' ) . $resp->get_error_message() ];
         }
         $code = (int) wp_remote_retrieve_response_code( $resp );
         $data = json_decode( wp_remote_retrieve_body( $resp ), true );
         if ( ! is_array( $data ) ) {
-            return [ 'ok' => false, 'code' => $code, 'data' => [], 'error' => 'Vaheserver ei vasta (HTTP ' . $code . ').' ];
+            return [ 'ok' => false, 'code' => $code, 'data' => [], 'error' => __( 'The proxy server is not responding (HTTP ', 'smart-wp-integrations' ) . $code . ').' ];
         }
         $ok = $code >= 200 && $code < 300 && ( $data['ok'] ?? true );
         return [ 'ok' => (bool) $ok, 'code' => $code, 'data' => $data, 'error' => $ok ? '' : (string) ( $data['error'] ?? $data['message'] ?? 'HTTP ' . $code ) ];
@@ -1007,7 +1007,7 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_load_accounts(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $r = self::proxy( 'GET', 'bank-accounts' );
         if ( ! $r['ok'] ) {
@@ -1027,17 +1027,17 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_mark_paid(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
-        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        if ( ! $order ) wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         if ( ! $order->get_meta( '_swi_sent_simplebooks' ) ) {
-            wp_send_json_error( [ 'error' => 'Arvet pole veel SimplBooksi saadetud.' ] );
+            wp_send_json_error( [ 'error' => __( 'The invoice has not been sent to SimplBooks yet.', 'smart-wp-integrations' ) ] );
         }
         $map        = (array) get_option( 'swi_sb_payment_map', [] );
         $account_id = (int) ( $map[ $order->get_payment_method() ] ?? 0 ) ?: (int) get_option( 'swi_sb_payment_account', 0 );
         if ( ! $account_id ) {
-            wp_send_json_error( [ 'error' => 'Vali Simplebooks → Maksed → „Märgi makstuks“ konto.' ] );
+            wp_send_json_error( [ 'error' => __( 'Choose the account under Simplebooks → Payments → “Mark as paid”.', 'smart-wp-integrations' ) ] );
         }
         $prefix = get_option( 'swi_simplebooks_prefix', 'SB' );
         $r = self::proxy( 'POST', 'payment', [
@@ -1049,7 +1049,7 @@ class SWI_Simplebooks_Create_Invoices {
         if ( ! $r['ok'] ) {
             wp_send_json_error( [ 'error' => $r['error'] ] );
         }
-        $msg = (string) ( $r['data']['message'] ?? 'Makse registreeritud.' );
+        $msg = (string) ( $r['data']['message'] ?? __( 'Payment registered.', 'smart-wp-integrations' ) );
         if ( empty( $r['data']['already_paid'] ) ) {
             $order->update_meta_data( '_swi_simplebooks_payment_sent', current_time( 'mysql' ) );
             $order->save();
@@ -1060,15 +1060,15 @@ class SWI_Simplebooks_Create_Invoices {
 
     /** Tellimuse kasti lisanupud: arve PDF, kreeditarve (kui on krediteerimata refund). */
     public function metabox_buttons( array $buttons, \WC_Order $order ): array {
-        array_unshift( $buttons, [ 'swi_sb_invoice_status', 'Vaata SimplBooksi staatust', '' ] );
-        $buttons[] = [ 'swi_sb_get_pdf', 'Laadi arve PDF', 'pdf' ];
+        array_unshift( $buttons, [ 'swi_sb_invoice_status', __( 'Check SimplBooks status', 'smart-wp-integrations' ), '' ] );
+        $buttons[] = [ 'swi_sb_get_pdf', __( 'Download invoice PDF', 'smart-wp-integrations' ), 'pdf' ];
         foreach ( $order->get_refunds() as $refund ) {
             if ( ! $refund->get_meta( '_swi_simplebooks_credit_sent' ) ) {
-                $buttons[] = [ 'swi_sb_create_credit', 'Loo kreeditarve (refund #' . $refund->get_id() . ')', 'confirm' ];
+                $buttons[] = [ 'swi_sb_create_credit', __( 'Create credit invoice (refund #', 'smart-wp-integrations' ) . $refund->get_id() . ')', 'confirm' ];
                 break;
             }
         }
-        $buttons[] = [ 'swi_sb_delete_invoice', 'Kustuta SimplBooksi arve', 'danger' ];
+        $buttons[] = [ 'swi_sb_delete_invoice', __( 'Delete SimplBooks invoice', 'smart-wp-integrations' ), 'danger' ];
         return $buttons;
     }
 
@@ -1135,7 +1135,7 @@ class SWI_Simplebooks_Create_Invoices {
         if ( empty( $items ) ) {
             // Ainult summaga refund: jaga algse arve ridade KM määrade kaupa (neto osakaal)
             if ( $gross <= 0 ) {
-                $this->last_build_error = 'Refundi summa on 0.';
+                $this->last_build_error = __( 'The refund amount is 0.', 'smart-wp-integrations' );
                 return null;
             }
             $by_rate = [];
@@ -1150,7 +1150,7 @@ class SWI_Simplebooks_Create_Invoices {
             }
         }
         if ( empty( $items ) ) {
-            $this->last_build_error = 'Refundil pole krediteeritavaid ridu.';
+            $this->last_build_error = __( 'The refund has no lines to credit.', 'smart-wp-integrations' );
             return null;
         }
 
@@ -1162,7 +1162,7 @@ class SWI_Simplebooks_Create_Invoices {
         }
         $rounding = round( -$gross - $calc, 2 );
         if ( abs( $rounding ) > self::MAX_ROUNDING ) {
-            $this->last_build_error = sprintf( 'Kreeditarve ridade summa (%s) ei klapi refundi summaga (%s).', number_format( -$calc, 2, ',', '' ), number_format( $gross, 2, ',', '' ) );
+            $this->last_build_error = sprintf( __( 'The credit invoice line total (%s) does not match the refund amount (%s).', 'smart-wp-integrations' ), number_format( -$calc, 2, ',', '' ), number_format( $gross, 2, ',', '' ) );
             return null;
         }
 
@@ -1193,7 +1193,7 @@ class SWI_Simplebooks_Create_Invoices {
         }
         $content = base64_decode( (string) ( $r['data']['pdf_base64'] ?? '' ), true );
         if ( ! $content ) {
-            return [ 'error' => 'SimplBooks ei tagastanud PDF-i.' ];
+            return [ 'error' => __( 'SimplBooks did not return a PDF.', 'smart-wp-integrations' ) ];
         }
         return [ 'content' => $content, 'filename' => sanitize_file_name( (string) ( $r['data']['filename'] ?? '' ) ) ?: 'arve-' . $number . '.pdf' ];
     }
@@ -1202,11 +1202,11 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_get_pdf(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
         if ( ! $order || ! $order->get_meta( '_swi_sent_simplebooks' ) ) {
-            wp_send_json_error( [ 'error' => 'Arvet pole SimplBooksi saadetud.' ] );
+            wp_send_json_error( [ 'error' => __( 'The invoice has not been sent to SimplBooks.', 'smart-wp-integrations' ) ] );
         }
         $pdf = $this->fetch_pdf( $order );
         if ( isset( $pdf['error'] ) ) {
@@ -1235,7 +1235,7 @@ class SWI_Simplebooks_Create_Invoices {
         }
         $pdf = $this->fetch_pdf( $order );
         if ( isset( $pdf['error'] ) ) {
-            $order->add_order_note( 'Simplebooks: arve PDF-i ei õnnestunud e-kirjale lisada — ' . $pdf['error'] );
+            $order->add_order_note( __( 'Simplebooks: could not attach the invoice PDF to the email — ', 'smart-wp-integrations' ) . $pdf['error'] );
             return $attachments;
         }
         $dir = trailingslashit( get_temp_dir() ) . 'swi-sb-' . wp_generate_password( 12, false );
@@ -1254,7 +1254,7 @@ class SWI_Simplebooks_Create_Invoices {
 
     public function add_bulk_action( $actions ) {
         if ( get_option( 'swi_simplebooks_enable' ) === 'yes' ) {
-            $actions['swi_sb_send'] = 'Saada Simplebooksi';
+            $actions['swi_sb_send'] = __( 'Send to Simplebooks', 'smart-wp-integrations' );
         }
         return $actions;
     }
@@ -1278,10 +1278,10 @@ class SWI_Simplebooks_Create_Invoices {
 
             $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
             if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
-                self::record_success( $order, $res, $payload, 'massiline saatmine' );
+                self::record_success( $order, $res, $payload, __( 'bulk send', 'smart-wp-integrations' ) );
                 $ok++;
             } else {
-                self::record_failure( $order, $res, 'massiline saatmine' );
+                self::record_failure( $order, $res, __( 'bulk send', 'smart-wp-integrations' ) );
                 $fail++;
             }
             usleep( 300000 ); // SimplBooksi limiit 60 päringut minutis
@@ -1296,9 +1296,9 @@ class SWI_Simplebooks_Create_Invoices {
         $parts = array_map( 'absint', explode( '-', sanitize_text_field( wp_unslash( $_GET['swi_sb_bulk'] ) ) ) );
         [ $ok, $fail, $skip ] = array_pad( $parts, 3, 0 );
         printf(
-            '<div class="notice %s is-dismissible"><p>Simplebooks: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s</p></div>',
+            '<div class="notice %s is-dismissible"><p>' . esc_html__( 'Simplebooks: sent %d, failed %d, already sent %d.%s', 'smart-wp-integrations' ) . '</p></div>',
             esc_attr( $fail ? 'notice-warning' : 'notice-success' ), $ok, $fail, $skip,
-            $fail ? ' Põhjused leiad tellimuse märkustest.' : ''
+            $fail ? __( ' You\'ll find the reasons in the order notes.', 'smart-wp-integrations' ) : ''
         );
     }
 
@@ -1314,24 +1314,24 @@ class SWI_Simplebooks_Create_Invoices {
     /** AJAX: "Vaata SimplBooksi staatust" — ainult lugemine. */
     public function handle_invoice_status(): void {
         check_ajax_referer( 'my_nonce', 'security' );
-        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
-        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        if ( ! $order ) wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         $r = self::proxy( 'GET', 'invoice/status', self::invoice_ref( $order ) );
         if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
         $d     = $r['data'];
         $money = fn( $v ) => number_format( (float) $v, 2, ',', ' ' ) . ' €';
-        $state = $d['paid_date'] ? '✓ Tasutud ' . date_i18n( 'd.m.Y', strtotime( $d['paid_date'] ) )
-            : ( (float) $d['remnant'] < 0 ? 'Kreeditarve, tagastamata ' . $money( abs( $d['remnant'] ) ) : 'Tasumata, jääk ' . $money( $d['remnant'] ) );
-        wp_send_json_success( [ 'message' => 'Arve ' . $d['number'] . ' · ' . $money( $d['total'] ) . ' · ' . $state ] );
+        $state = $d['paid_date'] ? __( '✓ Paid ', 'smart-wp-integrations' ) . date_i18n( 'd.m.Y', strtotime( $d['paid_date'] ) )
+            : ( (float) $d['remnant'] < 0 ? __( 'Credit invoice, not refunded ', 'smart-wp-integrations' ) . $money( abs( $d['remnant'] ) ) : __( 'Unpaid, balance ', 'smart-wp-integrations' ) . $money( $d['remnant'] ) );
+        wp_send_json_success( [ 'message' => __( 'Invoice ', 'smart-wp-integrations' ) . $d['number'] . ' · ' . $money( $d['total'] ) . ' · ' . $state ] );
     }
 
     /** AJAX: "Kustuta SimplBooksi arve" — tellimus märgitakse, et seda automaatselt uuesti ei saadetaks. */
     public function handle_delete_invoice(): void {
         check_ajax_referer( 'my_nonce', 'security' );
-        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
-        if ( ! $order || ! $order->get_meta( '_swi_sent_simplebooks' ) ) wp_send_json_error( [ 'error' => 'Arvet pole SimplBooksi saadetud.' ] );
+        if ( ! $order || ! $order->get_meta( '_swi_sent_simplebooks' ) ) wp_send_json_error( [ 'error' => __( 'The invoice has not been sent to SimplBooks.', 'smart-wp-integrations' ) ] );
         $ref = self::invoice_ref( $order );
         $r   = self::proxy( 'POST', 'invoice/delete', $ref );
         if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
@@ -1340,16 +1340,16 @@ class SWI_Simplebooks_Create_Invoices {
         }
         $order->update_meta_data( '_swi_simplebooks_deleted', current_time( 'mysql' ) );
         $order->save();
-        $msg = 'Arve ' . $ref['number'] . ' kustutatud SimplBooksist. Automaatselt uuesti ei saadeta — vajadusel „Saada“ loob sama numbriga uue.';
+        $msg = __( 'Invoice ', 'smart-wp-integrations' ) . $ref['number'] . __( ' deleted from SimplBooks. It will not be resent automatically — if needed, “Send” creates a new one with the same number.', 'smart-wp-integrations' );
         $order->add_order_note( 'Simplebooks: ' . $msg );
-        swi_sb_log_send_history( $order->get_id(), 'ok', 'Kustutatud: ' . $ref['number'] );
+        swi_sb_log_send_history( $order->get_id(), 'ok', __( 'Deleted: ', 'smart-wp-integrations' ) . $ref['number'] );
         wp_send_json_success( [ 'message' => $msg ] );
     }
 
     /** AJAX: laadib SimplBooksi müügi KM tüübid vahemällu (Riigid paneel). */
     public function handle_load_vat_types(): void {
         check_ajax_referer( 'my_nonce', 'security' );
-        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         $r = self::proxy( 'GET', 'vat-types' );
         if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
         $list = [];
@@ -1365,15 +1365,15 @@ class SWI_Simplebooks_Create_Invoices {
         global $product_object;
         $wh = (array) get_option( 'swi_sb_warehouses_cache', [] );
         if ( ! $wh ) return;
-        $options = [ '' => '— kategooria / vaikeladu —' ] + array_map( 'strval', $wh );
+        $options = [ '' => __( '— category / default warehouse —', 'smart-wp-integrations' ) ] + array_map( 'strval', $wh );
         $value   = $product_object ? (string) $product_object->get_meta( '_swi_sb_warehouse_id' ) : '';
         woocommerce_wp_select( [
             'id'          => '_swi_sb_warehouse_id',
-            'label'       => 'SimplBooksi ladu',
+            'label'       => __( 'SimplBooks warehouse', 'smart-wp-integrations' ),
             'options'     => $options,
             'value'       => $value,
             'desc_tip'    => true,
-            'description' => 'Laoartikli arverea ladu ja laoseisu sünk. Tühi = kategooria või vaikeladu (Simplebooks → Laod).',
+            'description' => __( 'Warehouse for stock item invoice lines and stock sync. Empty = category or default warehouse (Simplebooks → Warehouses).', 'smart-wp-integrations' ),
         ] );
     }
 
@@ -1391,7 +1391,7 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_load_warehouses(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $r = self::proxy( 'GET', 'warehouses' );
         if ( ! $r['ok'] ) {
@@ -1409,7 +1409,7 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_sync_stock(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $res = $this->sync_stock();
         if ( ! empty( $res['error'] ) ) {
@@ -1435,7 +1435,7 @@ class SWI_Simplebooks_Create_Invoices {
             if ( ! isset( $stocks[ $wid ] ) ) {
                 $r = self::proxy( 'GET', 'stock', [ 'warehouse_id' => $wid ], 60 );
                 if ( ! $r['ok'] ) {
-                    update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . ' — viga: ' . $r['error'], false );
+                    update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . __( ' — error: ', 'smart-wp-integrations' ) . $r['error'], false );
                     return [ 'updated' => $updated, 'checked' => $checked, 'error' => $r['error'] ];
                 }
                 $stocks[ $wid ] = (array) ( $r['data']['stock'] ?? [] );
@@ -1450,10 +1450,10 @@ class SWI_Simplebooks_Create_Invoices {
             }
         }
         if ( ! $stocks && ! (int) get_option( 'swi_sb_warehouse_id', 0 ) ) {
-            return [ 'updated' => 0, 'checked' => 0, 'error' => 'Ladu valimata — Simplebooks → Laod.' ];
+            return [ 'updated' => 0, 'checked' => 0, 'error' => __( 'No warehouse selected — Simplebooks → Warehouses.', 'smart-wp-integrations' ) ];
         }
         $in_wh = array_sum( array_map( 'count', $stocks ) );
-        update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . ' — ' . count( $stocks ) . " ladu, laos {$in_wh} artiklit, kontrollitud {$checked}, uuendatud {$updated}", false );
+        update_option( 'swi_sb_stock_last_sync', current_time( 'mysql' ) . ' — ' . sprintf( __( '%1$d warehouses, %2$d items in stock, checked %3$d, updated %4$d', 'smart-wp-integrations' ), count( $stocks ), $in_wh, $checked, $updated ), false );
         return [ 'updated' => $updated, 'checked' => $checked, 'in_warehouse' => $in_wh, 'error' => null ];
     }
 
@@ -1461,21 +1461,21 @@ class SWI_Simplebooks_Create_Invoices {
     public function handle_create_credit(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
-        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        if ( ! $order ) wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         if ( ! $order->get_meta( '_swi_sent_simplebooks' ) ) {
-            wp_send_json_error( [ 'error' => 'Algne arve pole veel SimplBooksi saadetud.' ] );
+            wp_send_json_error( [ 'error' => __( 'The original invoice has not been sent to SimplBooks yet.', 'smart-wp-integrations' ) ] );
         }
         $refund = null;
         foreach ( array_reverse( $order->get_refunds() ) as $candidate ) {
             if ( ! $candidate->get_meta( '_swi_simplebooks_credit_sent' ) ) { $refund = $candidate; break; }
         }
-        if ( ! $refund ) wp_send_json_error( [ 'error' => 'Ühtegi krediteerimata refundi ei leitud.' ] );
+        if ( ! $refund ) wp_send_json_error( [ 'error' => __( 'No uncredited refunds found.', 'smart-wp-integrations' ) ] );
 
         $payload = $this->build_credit_payload( $order, $refund );
-        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Kreeditarve koostamine ebaõnnestus.' ] );
+        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: __( 'Failed to build the credit invoice.', 'smart-wp-integrations' ) ] );
 
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'simplebooks' );
         if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
@@ -1483,13 +1483,13 @@ class SWI_Simplebooks_Create_Invoices {
             $refund->update_meta_data( '_swi_simplebooks_credit_no', $payload['number'] );
             $refund->save();
             $existed = str_contains( (string) ( $res['response']['result']['message'] ?? '' ), 'juba olemas' );
-            $order->add_order_note( 'Simplebooks: kreeditarve ' . $payload['number'] . ( $existed ? ' oli SimplBooksis juba olemas.' : ' loodud.' ) );
-            swi_sb_log_send_history( $order->get_id(), 'ok', 'Kreeditarve ' . $payload['number'] );
-            wp_send_json_success( [ 'message' => 'Kreeditarve ' . $payload['number'] . ( $existed ? ' oli juba olemas.' : ' loodud.' ) ] );
+            $order->add_order_note( __( 'Simplebooks: credit invoice ', 'smart-wp-integrations' ) . $payload['number'] . ( $existed ? __( ' already existed in SimplBooks.', 'smart-wp-integrations' ) : __( ' created.', 'smart-wp-integrations' ) ) );
+            swi_sb_log_send_history( $order->get_id(), 'ok', __( 'Credit invoice ', 'smart-wp-integrations' ) . $payload['number'] );
+            wp_send_json_success( [ 'message' => __( 'Credit invoice ', 'smart-wp-integrations' ) . $payload['number'] . ( $existed ? __( ' already existed.', 'smart-wp-integrations' ) : __( ' created.', 'smart-wp-integrations' ) ) ] );
         }
         $msg = self::humanize_error( $res );
-        $order->add_order_note( 'Simplebooks: kreeditarve ' . $payload['number'] . ' loomine ebaõnnestus — ' . $msg );
-        swi_sb_log_send_history( $order->get_id(), 'error', 'Kreeditarve ' . $payload['number'] . ': ' . $msg );
+        $order->add_order_note( __( 'Simplebooks: credit invoice ', 'smart-wp-integrations' ) . $payload['number'] . __( ' creation failed — ', 'smart-wp-integrations' ) . $msg );
+        swi_sb_log_send_history( $order->get_id(), 'error', __( 'Credit invoice ', 'smart-wp-integrations' ) . $payload['number'] . ': ' . $msg );
         wp_send_json_error( [ 'error' => $msg ] );
     }
 
@@ -1507,31 +1507,31 @@ class SWI_Simplebooks_Create_Invoices {
         }
         $transient = self::transient_summary( $res );
         if ( $transient !== null && empty( $res['response']['result'] ) ) {
-            return $transient . ' — proovitakse automaatselt uuesti.';
+            return $transient . __( ' — will be retried automatically.', 'smart-wp-integrations' );
         }
         if ( $msg === '' ) {
             // Vanema vaheserveri vastus: ainult SimplBooksi HTTP staatus
             $sb = (int) ( $res['response']['result']['status'] ?? 0 );
-            if ( $sb === 401 || $sb === 403 ) $msg = 'SimplBooksi API token on vale või aegunud, või API kasutajal pole õigusi.';
-            elseif ( $sb === 404 )            $msg = 'SimplBooksi konto ID (URL hash) on vale või konto/API kasutaja on kustutatud.';
+            if ( $sb === 401 || $sb === 403 ) $msg = __( 'The SimplBooks API token is wrong or expired, or the API user lacks permissions.', 'smart-wp-integrations' );
+            elseif ( $sb === 404 )            $msg = __( 'The SimplBooks account ID (URL hash) is wrong or the account/API user has been deleted.', 'smart-wp-integrations' );
         }
-        return $msg !== '' ? $msg : 'Tundmatu viga SimplBooksi saatmisel (HTTP ' . ( $res['http_code'] ?? '?' ) . ').';
+        return $msg !== '' ? $msg : __( 'Unknown error sending to SimplBooks (HTTP ', 'smart-wp-integrations' ) . ( $res['http_code'] ?? '?' ) . ').';
     }
 
     /** Ajutise vea lühikirjeldus (vaheserver maas, timeout, SimplBooksi 5xx/429) või null püsiva vea korral. */
     public static function transient_summary( array $res ): ?string {
         $result = $res['response']['result'] ?? null;
         if ( is_array( $result ) ) {
-            return ! empty( $result['transient'] ) ? 'SimplBooks ajutiselt kättesaamatu' : null;
+            return ! empty( $result['transient'] ) ? __( 'SimplBooks temporarily unavailable', 'smart-wp-integrations' ) : null;
         }
         $code = (int) ( $res['http_code'] ?? 0 );
         $text = (string) ( $res['message'] ?? '' ) . ' ' . (string) ( $res['raw'] ?? '' );
         if ( $code >= 500 && empty( $res['response'] ) ) {
-            return 'Vaheserver ei vasta (HTTP ' . $code . ')';
+            return __( 'The proxy server is not responding (HTTP ', 'smart-wp-integrations' ) . $code . ')';
         }
-        foreach ( [ 'cURL error', 'timed out', 'Connection refused', 'Could not resolve', 'Failed to connect', 'ERR_NGROK', 'vigane JSON' ] as $needle ) {
+        foreach ( [ 'cURL error', 'timed out', 'Connection refused', 'Could not resolve', 'Failed to connect', 'ERR_NGROK', 'vigane JSON', 'invalid JSON' ] as $needle ) {
             if ( stripos( $text, $needle ) !== false ) {
-                return 'Vaheserveriga ei saa ühendust';
+                return __( 'Cannot connect to the proxy server', 'smart-wp-integrations' );
             }
         }
         return null;
@@ -1550,7 +1550,7 @@ class SWI_Simplebooks_Create_Invoices {
         }
         $order->save();
         $note = (string) ( $result['message'] ?? '' );
-        $order->add_order_note( 'Simplebooks: arve ' . ( $payload['number'] ?? '' ) . ' edastatud (' . $how . ')' . ( str_contains( $note, 'juba olemas' ) ? ' — oli SimplBooksis juba olemas' : '' ) . '.' );
+        $order->add_order_note( __( 'Simplebooks: invoice ', 'smart-wp-integrations' ) . ( $payload['number'] ?? '' ) . __( ' sent (', 'smart-wp-integrations' ) . $how . ')' . ( str_contains( $note, 'juba olemas' ) ? __( ' — already existed in SimplBooks', 'smart-wp-integrations' ) : '' ) . '.' );
         swi_sb_log_send_history( $order->get_id(), 'ok', $how . ': ' . ( $payload['number'] ?? '' ) );
 
         // Laekumine (makstud tellimus) — arve on igal juhul loodud, makse viga ainult märkusesse
@@ -1558,9 +1558,9 @@ class SWI_Simplebooks_Create_Invoices {
             if ( ! empty( $result['payment']['success'] ) ) {
                 $order->update_meta_data( '_swi_simplebooks_payment_sent', current_time( 'mysql' ) );
                 $order->save();
-                $order->add_order_note( 'Simplebooks: ' . ( $result['payment']['message'] ?? 'makse registreeritud.' ) );
+                $order->add_order_note( 'Simplebooks: ' . ( $result['payment']['message'] ?? __( 'payment registered.', 'smart-wp-integrations' ) ) );
             } else {
-                $order->add_order_note( 'Simplebooks: arve loodi, aga makset ei õnnestunud registreerida — ' . ( $result['payment']['message'] ?? '' ) . ' Kasuta tellimuse kastis „Märgi makstuks SimplBooksis“.' );
+                $order->add_order_note( __( 'Simplebooks: invoice created, but the payment could not be registered — ', 'smart-wp-integrations' ) . ( $result['payment']['message'] ?? '' ) . __( ' Use “Mark as paid in SimplBooks” in the order box.', 'smart-wp-integrations' ) );
             }
         }
     }
@@ -1587,7 +1587,7 @@ class SWI_Simplebooks_Create_Invoices {
         if ( ! empty( $notify ) ) {
             self::notify_failure( $order, $msg );
         }
-        $order->add_order_note( 'Simplebooks: edastamine ebaõnnestus (' . $how . ( $transient ? ', katse ' . ( $count + 1 ) : '' ) . ') — ' . $msg );
+        $order->add_order_note( __( 'Simplebooks: sending failed (', 'smart-wp-integrations' ) . $how . ( $transient ? __( ', attempt ', 'smart-wp-integrations' ) . ( $count + 1 ) : '' ) . ') — ' . $msg );
         swi_sb_log_send_history( $order->get_id(), 'error', $how . ': ' . $msg );
         return $msg;
     }

@@ -37,17 +37,17 @@ class SWI_Smartpost_Admin {
         $order_id = $order->get_id();
 
         if ( $order->get_meta( self::BARCODE_META ) ) {
-            return new WP_Error( 'already_sent', 'Pakiandmed on juba saadetud.' );
+            return new WP_Error( 'already_sent', __( 'Parcel data has already been sent.', 'smart-wp-integrations' ) );
         }
 
         $pup_code = $order->get_meta( '_swi_smartpost_pup_code' );
         if ( ! $pup_code ) {
-            return new WP_Error( 'no_pup', 'Pakiautomaat pole valitud.' );
+            return new WP_Error( 'no_pup', __( 'No parcel locker selected.', 'smart-wp-integrations' ) );
         }
 
         $license_key = get_option( 'swi_smartpost_license_key', '' );
         if ( ! $license_key ) {
-            return new WP_Error( 'no_license', 'Smartpost litsentsi võti puudub seadistustes.' );
+            return new WP_Error( 'no_license', __( 'Smartpost license key is missing in settings.', 'smart-wp-integrations' ) );
         }
 
         $firstname = $order->get_billing_first_name();
@@ -87,7 +87,7 @@ class SWI_Smartpost_Admin {
         $body = json_decode( wp_remote_retrieve_body( $resp ), true );
 
         if ( $code !== 200 || empty( $body['barcode'] ) ) {
-            $msg = $body['error'] ?? ( 'Smartpost API viga (HTTP ' . $code . ')' );
+            $msg = $body['error'] ?? ( __( 'Smartpost API error (HTTP ', 'smart-wp-integrations' ) . $code . ')' );
             return new WP_Error( 'api_error', $msg );
         }
 
@@ -128,8 +128,8 @@ class SWI_Smartpost_Admin {
 
         wp_mail(
             $to,
-            'Pakisilt tellimusele #' . $order_id,
-            'Lisatud on pakisilt tellimusele #' . $order_id . '. Jälgimiskood: ' . $barcode,
+            __( 'Parcel label for order #', 'smart-wp-integrations' ) . $order_id,
+            __( 'Attached is the parcel label for order #', 'smart-wp-integrations' ) . $order_id . __( '. Tracking code: ', 'smart-wp-integrations' ) . $barcode,
             [],
             [ $dest ]
         );
@@ -144,7 +144,7 @@ class SWI_Smartpost_Admin {
 
         $result = $this->do_send( $order );
         if ( is_wp_error( $result ) ) {
-            $order->add_order_note( 'Smartpost pakiautomaat — automaatne saatmine ebaõnnestus: ' . $result->get_error_message() );
+            $order->add_order_note( __( 'Smartpost parcel locker — automatic sending failed: ', 'smart-wp-integrations' ) . $result->get_error_message() );
         }
     }
 
@@ -157,11 +157,13 @@ class SWI_Smartpost_Admin {
         $url = 'https://itella.ee/en/private-customer/parcel-tracking/?trackingCode=' . rawurlencode( $barcode );
 
         if ( $plain_text ) {
-            echo "\nSinu pakk on teel. Jälgimiskood: " . $barcode . "\nJälgi pakki: " . $url . "\n";
+            echo __( '
+Your parcel is on its way. Tracking code: ', 'smart-wp-integrations' ) . $barcode . __( '
+Track parcel: ', 'smart-wp-integrations' ) . $url . "\n";
         } else {
-            echo '<p style="margin:16px 0;">Sinu pakk on teel — <strong>Smartpost pakiautomaat</strong>.<br>'
-                . 'Jälgimiskood: <strong>' . esc_html( $barcode ) . '</strong> &mdash; '
-                . '<a href="' . esc_url( $url ) . '">Jälgi pakki</a></p>';
+            echo '<p style="margin:16px 0;">' . esc_html__( 'Your parcel is on its way —', 'smart-wp-integrations' ) . ' <strong>' . esc_html__( 'Smartpost parcel locker', 'smart-wp-integrations' ) . '</strong>.<br>'
+                . esc_html__( 'Tracking code:', 'smart-wp-integrations' ) . ' <strong>' . esc_html( $barcode ) . '</strong> &mdash; '
+                . '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Track parcel', 'smart-wp-integrations' ) . '</a></p>';
         }
     }
 
@@ -175,47 +177,47 @@ class SWI_Smartpost_Admin {
         $nonce    = wp_create_nonce( 'swi_sp_admin_nonce' );
         ?>
         <div style="margin-top:12px;padding:10px 12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;">
-            <strong style="font-size:12px;color:#15803d;">📦 Smartpost pakiautomaat</strong><br>
+            <strong style="font-size:12px;color:#15803d;"><?php esc_html_e( '📦 Smartpost parcel locker', 'smart-wp-integrations' ); ?></strong><br>
             <span style="font-size:13px;color:#111827;"><?php echo esc_html( $loc_name ?: $pup_code ); ?></span>
             <span style="font-size:11px;color:#6b7280;margin-left:6px;">(<?php echo esc_html( $pup_code ); ?>)</span>
             <?php if ( $barcode ) : ?>
             <div style="margin-top:6px;">
-                <span style="font-size:12px;color:#6b7280;">Vöötkood: <?php echo esc_html( $barcode ); ?></span>
+                <span style="font-size:12px;color:#6b7280;"><?php esc_html_e( 'Barcode:', 'smart-wp-integrations' ); ?> <?php echo esc_html( $barcode ); ?></span>
                 &nbsp;
                 <a href="<?php echo esc_url( admin_url( 'admin-ajax.php?action=swi_sp_get_label&order_id=' . $order_id . '&nonce=' . $nonce ) ); ?>"
-                   target="_blank" class="button button-small">📄 Prindi pakisilt</a>
+                   target="_blank" class="button button-small"><?php esc_html_e( '📄 Print parcel label', 'smart-wp-integrations' ); ?></a>
             </div>
             <?php else : ?>
             <div style="margin-top:6px;">
                 <button type="button" class="button button-small"
                         id="swi-sp-send-btn-<?php echo esc_attr( $order_id ); ?>"
                         onclick="swiSpSend(<?php echo (int) $order_id; ?>, '<?php echo esc_js( $nonce ); ?>')">
-                    📤 Saada serverisse
+                    <?php esc_html_e( '📤 Send to server', 'smart-wp-integrations' ); ?>
                 </button>
                 <span id="swi-sp-send-result-<?php echo esc_attr( $order_id ); ?>" style="margin-left:8px;font-size:13px;"></span>
             </div>
             <script>
             function swiSpSend(orderId, nonce) {
-                if ( ! confirm('Saata pakiandmed Smartpost serverisse?') ) return;
+                if ( ! confirm(<?php echo wp_json_encode( __( 'Send parcel data to the Smartpost server?', 'smart-wp-integrations' ) ); ?>) ) return;
                 var btn = document.getElementById('swi-sp-send-btn-' + orderId);
                 var res = document.getElementById('swi-sp-send-result-' + orderId);
                 btn.disabled = true;
-                res.textContent = 'Saadan...';
+                res.textContent = <?php echo wp_json_encode( __( 'Sending...', 'smart-wp-integrations' ) ); ?>;
                 res.style.color = '#6b7280';
                 jQuery.post(ajaxurl, {action: 'swi_sp_manual_send', order_id: orderId, nonce: nonce}, function(r) {
                     btn.disabled = false;
                     if (r.success) {
                         res.style.color = '#16a34a';
-                        res.textContent = '✓ Saadetud. Vöötkood: ' + (r.data.barcode || '');
+                        res.textContent = <?php echo wp_json_encode( __( '✓ Sent. Barcode: ', 'smart-wp-integrations' ) ); ?> + (r.data.barcode || '');
                         setTimeout(function(){ location.reload(); }, 1500);
                     } else {
                         res.style.color = '#dc2626';
-                        res.textContent = '✗ ' + (r.data && r.data.error ? r.data.error : 'Viga');
+                        res.textContent = '✗ ' + (r.data && r.data.error ? r.data.error : <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>);
                     }
                 }).fail(function() {
                     btn.disabled = false;
                     res.style.color = '#dc2626';
-                    res.textContent = '✗ Serveri viga';
+                    res.textContent = <?php echo wp_json_encode( __( '✗ Server error', 'smart-wp-integrations' ) ); ?>;
                 });
             }
             </script>
@@ -227,13 +229,13 @@ class SWI_Smartpost_Admin {
     public function ajax_send(): void {
         check_ajax_referer( 'swi_sp_admin_nonce', 'nonce' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
 
         $order_id = absint( $_POST['order_id'] ?? 0 );
         $order    = wc_get_order( $order_id );
         if ( ! $order ) {
-            wp_send_json_error( [ 'error' => 'Tellimus ei leitud.' ] );
+            wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
 
         $result = $this->do_send( $order );
@@ -247,19 +249,19 @@ class SWI_Smartpost_Admin {
 
     public function ajax_label(): void {
         if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['nonce'] ?? '' ) ), 'swi_sp_admin_nonce' ) ) {
-            wp_die( 'Vigane nonce.' );
+            wp_die( __( 'Invalid nonce.', 'smart-wp-integrations' ) );
         }
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_die( 'Puuduvad õigused.' );
+            wp_die( __( 'Insufficient permissions.', 'smart-wp-integrations' ) );
         }
 
         $order_id = absint( $_GET['order_id'] ?? 0 );
         $order    = wc_get_order( $order_id );
-        if ( ! $order ) wp_die( 'Tellimus ei leitud.' );
+        if ( ! $order ) wp_die( __( 'Order not found.', 'smart-wp-integrations' ) );
 
         $barcode     = $order->get_meta( self::BARCODE_META );
         $license_key = get_option( 'swi_smartpost_license_key', '' );
-        if ( ! $barcode || ! $license_key ) wp_die( 'Vöötkood või litsentsi võti puudub.' );
+        if ( ! $barcode || ! $license_key ) wp_die( __( 'Barcode or license key is missing.', 'smart-wp-integrations' ) );
 
         $size     = get_option( 'swi_smartpost_label_size', 'A5' );
         $base_url = rtrim( get_option( 'smart_wp_integration_server_url', '' ), '/' ) ?: 'http://172.168.10.105';
@@ -282,7 +284,7 @@ class SWI_Smartpost_Admin {
         $code = wp_remote_retrieve_response_code( $resp );
 
         if ( $code !== 200 || empty( $pdf ) ) {
-            wp_die( 'Pakisildi laadimine ebaõnnestus (HTTP ' . $code . ').' );
+            wp_die( __( 'Failed to load the parcel label (HTTP ', 'smart-wp-integrations' ) . $code . ').' );
         }
 
         $new_status = get_option( 'swi_smartpost_status_after_label', '' );
@@ -300,9 +302,9 @@ class SWI_Smartpost_Admin {
     public function handle_flush_cache(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         SWI_Smartpost_Shipping::flush_cache();
-        wp_send_json_success( [ 'message' => 'Pakiautomaatide cache tühjendatud.' ] );
+        wp_send_json_success( [ 'message' => __( 'Parcel locker cache cleared.', 'smart-wp-integrations' ) ] );
     }
 }

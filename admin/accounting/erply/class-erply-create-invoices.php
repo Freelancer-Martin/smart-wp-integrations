@@ -76,17 +76,17 @@ class SWI_Erply_Create_Invoices {
         $order = wc_get_order( $order_id );
         if ( ! $order || $order->get_type() !== 'shop_order' ) return;
         if ( $order->get_meta( '_swi_sent_erply' ) || $order->get_meta( '_swi_erply_deleted' ) ) return;
-        $this->send( $order, 'automaatne' );
+        $this->send( $order, __( 'automatic', 'smart-wp-integrations' ) );
     }
 
     /** Saada tellimus; tagastab [ok, teade]. */
     private function send( \WC_Order $order, string $how ): array {
         $payload = $this->build_payload( $order );
-        if ( ! $payload ) return [ false, $this->last_build_error ?: 'Arve koostamine ebaõnnestus.' ];
+        if ( ! $payload ) return [ false, $this->last_build_error ?: __( 'Failed to build the invoice.', 'smart-wp-integrations' ) ];
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'erply' );
         if ( self::sent_ok( $res ) ) {
             self::record_success( $order, $res, $payload, $how );
-            return [ true, 'Arve edastatud Erplysse (tellimus ' . $payload['number'] . ').' ];
+            return [ true, __( 'Invoice sent to Erply (order ', 'smart-wp-integrations' ) . $payload['number'] . ').' ];
         }
         return [ false, self::record_failure( $order, $res, $how ) ];
     }
@@ -94,10 +94,10 @@ class SWI_Erply_Create_Invoices {
     public function handle_order_send(): void {
         self::ajax_guard();
         $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
-        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        if ( ! $order ) wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         foreach ( [ '_swi_sent_erply', '_swi_erply_retry', '_swi_erply_retry_count' ] as $k ) $order->delete_meta_data( $k );
         $order->save();
-        [ $ok, $msg ] = $this->send( $order, wp_doing_ajax() && ( $_POST['action'] ?? '' ) === 'swi_erply_sync_resend' ? 'sünkroniseerimisest' : 'tellimuse lehelt' );
+        [ $ok, $msg ] = $this->send( $order, wp_doing_ajax() && ( $_POST['action'] ?? '' ) === 'swi_erply_sync_resend' ? __( 'from sync', 'smart-wp-integrations' ) : __( 'from the order page', 'smart-wp-integrations' ) );
         $ok ? wp_send_json_success( [ 'message' => $msg ] ) : wp_send_json_error( [ 'error' => $msg ] );
     }
 
@@ -105,14 +105,14 @@ class SWI_Erply_Create_Invoices {
         self::ajax_guard();
         $order   = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
         $preview = ! empty( $_POST['preview_only'] );
-        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
+        if ( ! $order ) wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         if ( $preview ) {
             $payload = $this->build_payload( $order, true );
             $payload ? wp_send_json_success( [ 'payload' => $payload ] ) : wp_send_json_error( [ 'error' => $this->last_build_error ] );
         }
         $order->delete_meta_data( '_swi_sent_erply' );
         $order->save();
-        [ $ok, $msg ] = $this->send( $order, 'Tööriistad' );
+        [ $ok, $msg ] = $this->send( $order, __( 'Tools', 'smart-wp-integrations' ) );
         $ok ? wp_send_json_success( [ 'message' => $msg ] ) : wp_send_json_error( [ 'error' => $msg ] );
     }
 
@@ -147,7 +147,7 @@ class SWI_Erply_Create_Invoices {
         if ( $order->get_meta( '_swi_erply_build_error' ) !== $message ) {
             $order->update_meta_data( '_swi_erply_build_error', $message );
             $order->save();
-            $order->add_order_note( 'Erply: arvet ei saadetud — ' . $message );
+            $order->add_order_note( __( 'Erply: invoice not sent — ', 'smart-wp-integrations' ) . $message );
             swi_erply_log_history( $order->get_id(), 'error', $message );
             self::notify_failure( $order, $message );
         }
@@ -169,7 +169,7 @@ class SWI_Erply_Create_Invoices {
         $last    = self::clean_name( (string) $order->get_billing_last_name() );
         $is_company = $company !== '' || $reg_no !== '';
         if ( ( $company !== '' ? $company : trim( $first . ' ' . $last ) ) === '' ) {
-            return $this->fail_build( $order, 'Kliendi nimi puudub — lisa tellimusele arve saaja nimi või ettevõtte nimi.', $dry );
+            return $this->fail_build( $order, __( 'Customer name is missing — add the billing name or company name to the order.', 'smart-wp-integrations' ), $dry );
         }
 
         $items = [];
@@ -193,25 +193,25 @@ class SWI_Erply_Create_Invoices {
             $net = (float) $fee->get_total(); if ( $net == 0.0 ) continue;
             $add( 'FEE', $fee->get_name() ?: 'Tasu', 1, $net, self::line_vat_rate( $fee, $net, (float) $fee->get_total_tax() ) );
         }
-        if ( ! $items ) return $this->fail_build( $order, 'Tellimusel pole ühtegi arverida.', $dry );
+        if ( ! $items ) return $this->fail_build( $order, __( 'The order has no invoice lines.', 'smart-wp-integrations' ), $dry );
 
         $order_tax = round( (float) $order->get_total_tax(), 2 );
         $order_net = round( (float) $order->get_total() - $order_tax, 2 );
         $rows_net = 0.0; $rows_tax = 0.0;
         foreach ( $items as $it ) { $rows_net += round( $it['quantity'] * $it['price'], 2 ); $rows_tax += $it['_net'] * $it['vat'] / 100; }
         if ( abs( $order_net - $rows_net ) > self::MAX_ROUNDING ) {
-            return $this->fail_build( $order, sprintf( 'Arveridade summa (%s) ei võrdu tellimuse summaga ilma KM-ita (%s). Mõni tellimuse osa ei jõudnud arveridadele.',
+            return $this->fail_build( $order, sprintf( __( 'The invoice line total (%s) does not equal the order total excl. VAT (%s). Part of the order did not make it onto the invoice lines.', 'smart-wp-integrations' ),
                 number_format( $rows_net, 2, ',', '' ), number_format( $order_net, 2, ',', '' ) ), $dry );
         }
         if ( abs( round( $rows_tax, 2 ) - $order_tax ) > self::MAX_ROUNDING ) {
-            return $this->fail_build( $order, sprintf( 'Tellimusel on KM %s €, aga ridade KM määrade järgi tuleks arvele KM %s € — kontrolli WooCommerce\'i maksuseadeid.',
+            return $this->fail_build( $order, sprintf( __( 'The order has VAT %s €, but the line VAT rates would give VAT %s € on the invoice — check the WooCommerce tax settings.', 'smart-wp-integrations' ),
                 number_format( $order_tax, 2, ',', '' ), number_format( $rows_tax, 2, ',', '' ) ), $dry );
         }
         $eu = WC()->countries ? WC()->countries->get_european_union_countries() : [];
         if ( ! ( $is_company && $vat_no !== '' ) && in_array( $country, $eu, true ) ) {
             foreach ( $items as $it ) {
                 if ( (float) $it['vat'] == 0.0 ) {
-                    return $this->fail_build( $order, sprintf( 'KM 0%% eraisikule riigis %s (rida „%s“) — kontrolli WooCommerce\'i maksuseadeid (poe asukoht ja selle riigi maksumäär).', $country, $it['name'] ), $dry );
+                    return $this->fail_build( $order, sprintf( __( '0%% VAT for a private customer in %s (line “%s”) — check the WooCommerce tax settings (store location and that country\'s tax rate).', 'smart-wp-integrations' ), $country, $it['name'] ), $dry );
                 }
             }
         }
@@ -279,23 +279,23 @@ class SWI_Erply_Create_Invoices {
             'X-License-Token' => (string) get_option( 'swi_erply_license_key', '' ), 'Accept' => 'application/json', 'Content-Type' => 'application/json' ] ];
         if ( $method === 'GET' ) $url = add_query_arg( $body, $url ); else $args['body'] = wp_json_encode( $body );
         $resp = wp_remote_request( $url, $args );
-        if ( is_wp_error( $resp ) ) return [ 'ok' => false, 'code' => 0, 'data' => [], 'error' => 'Vaheserveriga ei saa ühendust: ' . $resp->get_error_message() ];
+        if ( is_wp_error( $resp ) ) return [ 'ok' => false, 'code' => 0, 'data' => [], 'error' => __( 'Cannot connect to the proxy server: ', 'smart-wp-integrations' ) . $resp->get_error_message() ];
         $code = (int) wp_remote_retrieve_response_code( $resp );
         $data = json_decode( wp_remote_retrieve_body( $resp ), true );
-        if ( ! is_array( $data ) ) return [ 'ok' => false, 'code' => $code, 'data' => [], 'error' => 'Vaheserver ei vasta (HTTP ' . $code . ').' ];
+        if ( ! is_array( $data ) ) return [ 'ok' => false, 'code' => $code, 'data' => [], 'error' => __( 'The proxy server is not responding (HTTP ', 'smart-wp-integrations' ) . $code . ').' ];
         $ok = $code >= 200 && $code < 300 && ( $data['ok'] ?? true );
         return [ 'ok' => (bool) $ok, 'code' => $code, 'data' => $data, 'error' => $ok ? '' : (string) ( $data['error'] ?? $data['message'] ?? 'HTTP ' . $code ) ];
     }
 
     private static function ajax_guard(): void {
         check_ajax_referer( 'my_nonce', 'security' );
-        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+        if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
     }
 
     private static function order_from_post( bool $must_be_sent = true ): \WC_Order {
         $order = wc_get_order( (int) ( $_POST['order_id'] ?? 0 ) );
-        if ( ! $order ) wp_send_json_error( [ 'error' => 'Tellimust ei leitud.' ] );
-        if ( $must_be_sent && ! $order->get_meta( '_swi_erply_invoice_id' ) ) wp_send_json_error( [ 'error' => 'Arvet pole Erplysse saadetud.' ] );
+        if ( ! $order ) wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
+        if ( $must_be_sent && ! $order->get_meta( '_swi_erply_invoice_id' ) ) wp_send_json_error( [ 'error' => __( 'The invoice has not been sent to Erply.', 'smart-wp-integrations' ) ] );
         return $order;
     }
 
@@ -304,7 +304,7 @@ class SWI_Erply_Create_Invoices {
     public function handle_connection_test(): void {
         self::ajax_guard();
         $r = self::proxy( 'GET', 'test', [], 15 );
-        $r['ok'] ? wp_send_json_success( [ 'message' => $r['data']['message'] ?? 'Ühendus toimib.' ] ) : wp_send_json_error( [ 'error' => $r['error'] ] );
+        $r['ok'] ? wp_send_json_success( [ 'message' => $r['data']['message'] ?? __( 'Connection works.', 'smart-wp-integrations' ) ] ) : wp_send_json_error( [ 'error' => $r['error'] ] );
     }
 
     /** AJAX: Erply nimekiri vahemällu — payment_types | vatrates | projects | warehouses. */
@@ -318,7 +318,7 @@ class SWI_Erply_Create_Invoices {
             $r = self::proxy( 'GET', 'lists', [ 'what' => $what ] );
             $rows = (array) ( $r['data']['list'] ?? [] );
         } else {
-            wp_send_json_error( [ 'error' => 'Tundmatu nimekiri.' ] );
+            wp_send_json_error( [ 'error' => __( 'Unknown list.', 'smart-wp-integrations' ) ] );
         }
         if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
         $list = [];
@@ -341,7 +341,7 @@ class SWI_Erply_Create_Invoices {
         $r = self::proxy( 'POST', 'stock', [ 'codes' => array_values( array_map( fn( $p ) => trim( $p->get_sku() ), $products ) ),
             'warehouse_id' => (int) get_option( 'swi_erply_warehouse_id', 0 ) ], 90 );
         if ( ! $r['ok'] ) {
-            update_option( 'swi_erply_stock_last_sync', current_time( 'mysql' ) . ' — viga: ' . $r['error'], false );
+            update_option( 'swi_erply_stock_last_sync', current_time( 'mysql' ) . __( ' — error: ', 'smart-wp-integrations' ) . $r['error'], false );
             return [ 'updated' => 0, 'checked' => 0, 'error' => $r['error'] ];
         }
         $stock = (array) ( $r['data']['stock'] ?? [] ); $updated = $checked = 0;
@@ -352,7 +352,7 @@ class SWI_Erply_Create_Invoices {
             $qty = max( 0, (int) floor( (float) $stock[ $sku ] ) );
             if ( (int) $p->get_stock_quantity() !== $qty ) { wc_update_product_stock( $p, $qty, 'set' ); $updated++; }
         }
-        update_option( 'swi_erply_stock_last_sync', current_time( 'mysql' ) . ' — Erplys ' . count( $stock ) . " toodet, kontrollitud {$checked}, uuendatud {$updated}", false );
+        update_option( 'swi_erply_stock_last_sync', current_time( 'mysql' ) . ' — ' . sprintf( __( 'in Erply %1$d products, checked %2$d, updated %3$d', 'smart-wp-integrations' ), count( $stock ), $checked, $updated ), false );
         return [ 'updated' => $updated, 'checked' => $checked, 'in_warehouse' => count( $stock ), 'error' => null ];
     }
 
@@ -388,9 +388,11 @@ class SWI_Erply_Create_Invoices {
         if ( $order->get_meta( '_swi_erply_notified' ) === $hash ) return;
         $order->update_meta_data( '_swi_erply_notified', $hash );
         $order->save();
-        wp_mail( get_option( 'admin_email' ), 'Erply: arve saatmine ebaõnnestus #' . $order->get_id(),
-            'Tellimuse #' . $order->get_id() . ' arvet ei saadetud Erplysse.' . "\n\nPõhjus: " . $message . "\n\n"
-            . 'Tellimus: ' . $order->get_edit_order_url() . "\n" . 'Seaded: ' . admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' ) );
+        wp_mail( get_option( 'admin_email' ), __( 'Erply: invoice sending failed #', 'smart-wp-integrations' ) . $order->get_id(),
+            __( 'For order #', 'smart-wp-integrations' ) . $order->get_id() . __( ' the invoice was not sent to Erply.', 'smart-wp-integrations' ) . __( '
+
+Reason: ', 'smart-wp-integrations' ) . $message . "\n\n"
+            . __( 'Order: ', 'smart-wp-integrations' ) . $order->get_edit_order_url() . "\n" . __( 'Settings: ', 'smart-wp-integrations' ) . admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' ) );
     }
 
     public function handle_sync_check(): void {
@@ -423,7 +425,7 @@ class SWI_Erply_Create_Invoices {
             foreach ( [ '_swi_sent_erply', '_swi_erply_invoice_id', '_swi_erply_invoice_no', '_swi_erply_payment_sent' ] as $k ) $o->delete_meta_data( $k );
             $o->save(); $n++;
         }
-        wp_send_json_success( [ 'message' => $n . ' tellimuse saatmise märge eemaldatud.' ] );
+        wp_send_json_success( [ 'message' => $n . __( ' order sent markers removed.', 'smart-wp-integrations' ) ] );
     }
 
     public function handle_reset_single(): void {
@@ -432,13 +434,13 @@ class SWI_Erply_Create_Invoices {
         foreach ( [ '_swi_sent_erply', '_swi_erply_invoice_id', '_swi_erply_invoice_no', '_swi_erply_payment_sent' ] as $k ) $order->delete_meta_data( $k );
         $order->save();
         self::proxy( 'POST', 'reset-reference', [ 'reference_no' => (string) $order->get_order_number() ], 10 );
-        wp_send_json_success( [ 'message' => 'Tellimus #' . $order->get_order_number() . ' märgitud puuduvaks.' ] );
+        wp_send_json_success( [ 'message' => __( 'Order #', 'smart-wp-integrations' ) . $order->get_order_number() . __( ' marked as missing.', 'smart-wp-integrations' ) ] );
     }
 
     public function handle_clear_history(): void {
         self::ajax_guard();
         delete_option( 'swi_erply_send_history' );
-        wp_send_json_success( [ 'message' => 'Ajalugu kustutatud.' ] );
+        wp_send_json_success( [ 'message' => __( 'History cleared.', 'smart-wp-integrations' ) ] );
     }
 
     /* ─── Tellimuse kast ─── */
@@ -446,16 +448,16 @@ class SWI_Erply_Create_Invoices {
     public function metabox_buttons( array $buttons, \WC_Order $order ): array {
         $paid = $order->get_meta( '_swi_erply_payment_sent' );
         $buttons = [
-            [ 'swi_erply_invoice_status', 'Vaata Erply arve seisu', '' ],
-            [ 'swi_erply_mark_paid', $paid ? '✓ Makse registreeritud (' . date( 'd.m.y', strtotime( $paid ) ) . ') — kontrolli uuesti' : 'Märgi makstuks Erplys', '' ],
+            [ 'swi_erply_invoice_status', __( 'Check Erply invoice status', 'smart-wp-integrations' ), '' ],
+            [ 'swi_erply_mark_paid', $paid ? __( '✓ Payment registered (', 'smart-wp-integrations' ) . date( 'd.m.y', strtotime( $paid ) ) . __( ') — check again', 'smart-wp-integrations' ) : __( 'Mark as paid in Erply', 'smart-wp-integrations' ), '' ],
         ];
         foreach ( $order->get_refunds() as $refund ) {
             if ( ! $refund->get_meta( '_swi_erply_credit_sent' ) ) {
-                $buttons[] = [ 'swi_erply_create_credit', 'Loo kreeditarve (refund #' . $refund->get_id() . ')', 'confirm' ];
+                $buttons[] = [ 'swi_erply_create_credit', __( 'Create credit invoice (refund #', 'smart-wp-integrations' ) . $refund->get_id() . ')', 'confirm' ];
                 break;
             }
         }
-        $buttons[] = [ 'swi_erply_delete_invoice', 'Kustuta Erply arve', 'danger' ];
+        $buttons[] = [ 'swi_erply_delete_invoice', __( 'Delete Erply invoice', 'smart-wp-integrations' ), 'danger' ];
         return $buttons;
     }
 
@@ -465,20 +467,20 @@ class SWI_Erply_Create_Invoices {
         $r = self::proxy( 'GET', 'invoice/status', [ 'invoice_id' => (int) $order->get_meta( '_swi_erply_invoice_id' ) ] );
         if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
         $d = $r['data']; $money = fn( $v ) => number_format( (float) $v, 2, ',', ' ' ) . ' €';
-        $state = (float) $d['outstanding'] <= 0.004 ? '✓ Tasutud' : 'Tasumata, jääk ' . $money( $d['outstanding'] );
-        wp_send_json_success( [ 'message' => 'Erply arve ' . $d['number'] . ' · ' . $money( $d['total'] ) . ' · ' . $state ] );
+        $state = (float) $d['outstanding'] <= 0.004 ? __( '✓ Paid', 'smart-wp-integrations' ) : __( 'Unpaid, balance ', 'smart-wp-integrations' ) . $money( $d['outstanding'] );
+        wp_send_json_success( [ 'message' => __( 'Erply invoice ', 'smart-wp-integrations' ) . $d['number'] . ' · ' . $money( $d['total'] ) . ' · ' . $state ] );
     }
 
     public function handle_mark_paid(): void {
         self::ajax_guard();
         $order = self::order_from_post();
         $type  = (int) ( ( (array) get_option( 'swi_erply_payment_map', [] ) )[ $order->get_payment_method() ] ?? 0 ) ?: (int) get_option( 'swi_erply_payment_type', 0 );
-        if ( ! $type ) wp_send_json_error( [ 'error' => 'Vali Erply → Maksed → „Märgi makstuks“ makseviis.' ] );
+        if ( ! $type ) wp_send_json_error( [ 'error' => __( 'Choose the payment method under Erply → Payments → “Mark as paid”.', 'smart-wp-integrations' ) ] );
         $paid = $order->get_date_paid();
         $r = self::proxy( 'POST', 'payment', [ 'invoice_id' => (int) $order->get_meta( '_swi_erply_invoice_id' ), 'type_id' => $type,
             'date' => $paid ? $paid->date( 'Y-m-d' ) : current_time( 'Y-m-d' ) ] );
         if ( ! $r['ok'] ) wp_send_json_error( [ 'error' => $r['error'] ] );
-        $msg = (string) ( $r['data']['message'] ?? 'Makse registreeritud.' );
+        $msg = (string) ( $r['data']['message'] ?? __( 'Payment registered.', 'smart-wp-integrations' ) );
         if ( empty( $r['data']['already_paid'] ) ) {
             $order->update_meta_data( '_swi_erply_payment_sent', current_time( 'mysql' ) );
             $order->save();
@@ -496,9 +498,9 @@ class SWI_Erply_Create_Invoices {
         foreach ( [ '_swi_sent_erply', '_swi_erply_invoice_id', '_swi_erply_invoice_no', '_swi_erply_payment_sent', '_swi_erply_retry', '_swi_erply_retry_count' ] as $k ) $order->delete_meta_data( $k );
         $order->update_meta_data( '_swi_erply_deleted', current_time( 'mysql' ) );
         $order->save();
-        $msg = 'Arve ' . $no . ' kustutatud Erplyst. Automaatselt uuesti ei saadeta — vajadusel „Saada“ loob uue.';
+        $msg = __( 'Invoice ', 'smart-wp-integrations' ) . $no . __( ' deleted from Erply. It will not be resent automatically — if needed, “Send” creates a new one.', 'smart-wp-integrations' );
         $order->add_order_note( 'Erply: ' . $msg );
-        swi_erply_log_history( $order->get_id(), 'ok', 'Kustutatud: ' . $no );
+        swi_erply_log_history( $order->get_id(), 'ok', __( 'Deleted: ', 'smart-wp-integrations' ) . $no );
         wp_send_json_success( [ 'message' => $msg ] );
     }
 
@@ -527,13 +529,13 @@ class SWI_Erply_Create_Invoices {
         foreach ( $refund->get_items( 'fee' ) as $it ) { [ $n, $r ] = $line( $it ); $add( 'FEE', $it->get_name() ?: 'Tasu', 0, $n, $r ); }
         $gross = round( abs( (float) $refund->get_amount() ), 2 );
         if ( ! $items ) {
-            if ( $gross <= 0 ) { $this->last_build_error = 'Refundi summa on 0.'; return null; }
+            if ( $gross <= 0 ) { $this->last_build_error = __( 'The refund amount is 0.', 'smart-wp-integrations' ); return null; }
             $by = [];
             foreach ( $base['items'] as $it ) $by[ (string) $it['vat'] ] = ( $by[ (string) $it['vat'] ] ?? 0 ) + $it['quantity'] * $it['price'];
             $share = (float) $order->get_total() > 0 ? $gross / (float) $order->get_total() : 0;
             foreach ( $by as $r => $net ) $add( 'REFUND', 'Tagastus' . ( $reason !== '' ? ': ' . $reason : '' ), -1, -round( $net * $share, 2 ), (float) $r );
         }
-        if ( ! $items ) { $this->last_build_error = 'Refundil pole krediteeritavaid ridu.'; return null; }
+        if ( ! $items ) { $this->last_build_error = __( 'The refund has no lines to credit.', 'smart-wp-integrations' ); return null; }
         $date = $refund->get_date_created() ? $refund->get_date_created()->date( 'Y-m-d' ) : current_time( 'Y-m-d' );
         return array_merge( $base, [ 'number' => $base['number'] . '-C' . $refund->get_id(), 'credit_for' => (int) $order->get_meta( '_swi_erply_invoice_id' ),
             'date' => $date, 'due' => $date, 'total' => -$gross, 'items' => $items, 'payment' => null ] );
@@ -544,28 +546,28 @@ class SWI_Erply_Create_Invoices {
         $order  = self::order_from_post();
         $refund = null;
         foreach ( array_reverse( $order->get_refunds() ) as $c ) { if ( ! $c->get_meta( '_swi_erply_credit_sent' ) ) { $refund = $c; break; } }
-        if ( ! $refund ) wp_send_json_error( [ 'error' => 'Ühtegi krediteerimata refundi ei leitud.' ] );
+        if ( ! $refund ) wp_send_json_error( [ 'error' => __( 'No uncredited refunds found.', 'smart-wp-integrations' ) ] );
         $payload = $this->build_credit_payload( $order, $refund );
-        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: 'Kreeditarve koostamine ebaõnnestus.' ] );
+        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_build_error ?: __( 'Failed to build the credit invoice.', 'smart-wp-integrations' ) ] );
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'erply' );
         if ( self::sent_ok( $res ) ) {
             $no = (string) ( $res['response']['result']['number'] ?? $payload['number'] );
             $refund->update_meta_data( '_swi_erply_credit_sent', current_time( 'mysql' ) );
             $refund->update_meta_data( '_swi_erply_credit_no', $no );
             $refund->save();
-            $order->add_order_note( 'Erply: kreeditarve ' . $no . ' loodud.' );
-            swi_erply_log_history( $order->get_id(), 'ok', 'Kreeditarve ' . $no );
-            wp_send_json_success( [ 'message' => 'Kreeditarve ' . $no . ' loodud.' ] );
+            $order->add_order_note( __( 'Erply: credit invoice ', 'smart-wp-integrations' ) . $no . __( ' created.', 'smart-wp-integrations' ) );
+            swi_erply_log_history( $order->get_id(), 'ok', __( 'Credit invoice ', 'smart-wp-integrations' ) . $no );
+            wp_send_json_success( [ 'message' => __( 'Credit invoice ', 'smart-wp-integrations' ) . $no . __( ' created.', 'smart-wp-integrations' ) ] );
         }
         $msg = self::humanize_error( $res );
-        $order->add_order_note( 'Erply: kreeditarve loomine ebaõnnestus — ' . $msg );
+        $order->add_order_note( __( 'Erply: credit invoice creation failed — ', 'smart-wp-integrations' ) . $msg );
         wp_send_json_error( [ 'error' => $msg ] );
     }
 
     /* ─── Massiline toiming, saatmata tellimuste kontroll, välja/sisse ─── */
 
     public function add_bulk_action( $actions ) {
-        if ( get_option( 'swi_erply_enable' ) === 'yes' ) $actions['swi_erply_send'] = 'Saada Erplysse';
+        if ( get_option( 'swi_erply_enable' ) === 'yes' ) $actions['swi_erply_send'] = __( 'Send to Erply', 'smart-wp-integrations' );
         return $actions;
     }
 
@@ -576,7 +578,7 @@ class SWI_Erply_Create_Invoices {
             $order = wc_get_order( $id );
             if ( ! $order ) continue;
             if ( $order->get_meta( '_swi_sent_erply' ) ) { $skip++; continue; }
-            [ $sent ] = $this->send( $order, 'massiline saatmine' );
+            [ $sent ] = $this->send( $order, __( 'bulk send', 'smart-wp-integrations' ) );
             $sent ? $ok++ : $fail++;
             usleep( 300000 );
         }
@@ -586,8 +588,8 @@ class SWI_Erply_Create_Invoices {
     public function show_list_bulk_notice(): void {
         if ( empty( $_GET['swi_erply_bulk'] ) ) return;
         [ $ok, $fail, $skip ] = array_pad( array_map( 'absint', explode( '-', sanitize_text_field( wp_unslash( $_GET['swi_erply_bulk'] ) ) ) ), 3, 0 );
-        printf( '<div class="notice %s is-dismissible"><p>Erply: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s</p></div>',
-            esc_attr( $fail ? 'notice-warning' : 'notice-success' ), $ok, $fail, $skip, $fail ? ' Põhjused leiad tellimuse märkustest.' : '' );
+        printf( '<div class="notice %s is-dismissible"><p>' . esc_html__( 'Erply: sent %d, failed %d, already sent %d.%s', 'smart-wp-integrations' ) . '</p></div>',
+            esc_attr( $fail ? 'notice-warning' : 'notice-success' ), $ok, $fail, $skip, $fail ? __( ' You\'ll find the reasons in the order notes.', 'smart-wp-integrations' ) : '' );
     }
 
     /** Saatmata tellimuste kontroll (iga 10 min): ainult pärast kontrolli algust loodud, mitte kustutatud/vigased. */
@@ -635,8 +637,8 @@ class SWI_Erply_Create_Invoices {
         $links = [];
         foreach ( array_slice( $ids, 0, 10 ) as $id ) { $o = wc_get_order( $id ); if ( $o ) $links[] = '<a href="' . esc_url( $o->get_edit_order_url() ) . '">#' . (int) $id . '</a>'; }
         $dismiss = wp_nonce_url( add_query_arg( 'swi_erply_paused_dismiss', '1' ), 'swi_erply_paused_dismiss' );
-        echo '<div class="notice notice-warning"><p><strong>Erply:</strong> ' . count( $ids ) . ' tellimust tehti ajal, kui Erply oli välja lülitatud, ja neid automaatselt ei saadeta: '
-            . implode( ', ', $links ) . ( count( $ids ) > 10 ? ' …' : '' ) . '.</p><p>Kui arveid pole käsitsi sisestatud, saada need tellimuse kastist või Tööriistadest. <a href="' . esc_url( $dismiss ) . '">Peida teade</a></p></div>';
+        echo '<div class="notice notice-warning"><p><strong>Erply:</strong> ' . count( $ids ) . __( ' orders were placed while Erply was disabled and will not be sent automatically: ', 'smart-wp-integrations' )
+            . implode( ', ', $links ) . ( count( $ids ) > 10 ? ' …' : '' ) . '.</p><p>' . esc_html__( 'If the invoices have not been entered manually, send them from the order box or from Tools.', 'smart-wp-integrations' ) . ' <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Hide notice', 'smart-wp-integrations' ) . '</a></p></div>';
     }
 
     public function dismiss_paused_notice(): void {
@@ -661,7 +663,7 @@ class SWI_Erply_Create_Invoices {
             $why = (string) ( $o->get_meta( '_swi_erply_build_error' ) ?: $o->get_meta( '_swi_erply_send_error' ) );
             $items[] = '<li><a href="' . esc_url( $o->get_edit_order_url() ) . '">#' . (int) $o->get_id() . '</a> — ' . esc_html( $why ) . '</li>';
         }
-        echo '<div class="notice notice-error"><p><strong>Erply:</strong> ' . count( $stuck ) . ' tellimust ei saanud saata. Paranda põhjus ja saada uuesti (tellimuse kastist või Erply → Tööriistad).</p>'
+        echo '<div class="notice notice-error"><p><strong>Erply:</strong> ' . count( $stuck ) . ' ' . esc_html__( 'orders could not be sent. Fix the cause and send again (from the order box or Erply → Tools).', 'smart-wp-integrations' ) . '</p>'
             . '<ul style="margin:0 0 8px 18px;list-style:disc;">' . implode( '', $items ) . '</ul></div>';
     }
 
@@ -669,12 +671,12 @@ class SWI_Erply_Create_Invoices {
 
     public static function transient_summary( array $res ): ?string {
         $result = $res['response']['result'] ?? null;
-        if ( is_array( $result ) ) return ! empty( $result['transient'] ) ? 'Erply ajutiselt kättesaamatu' : null;
+        if ( is_array( $result ) ) return ! empty( $result['transient'] ) ? __( 'Erply temporarily unavailable', 'smart-wp-integrations' ) : null;
         $code = (int) ( $res['http_code'] ?? 0 );
         $text = (string) ( $res['message'] ?? '' ) . ' ' . (string) ( $res['raw'] ?? '' );
-        if ( $code >= 500 && empty( $res['response'] ) ) return 'Vaheserver ei vasta (HTTP ' . $code . ')';
-        foreach ( [ 'cURL error', 'timed out', 'Connection refused', 'Could not resolve', 'Failed to connect', 'ERR_NGROK', 'vigane JSON' ] as $n ) {
-            if ( stripos( $text, $n ) !== false ) return 'Vaheserveriga ei saa ühendust';
+        if ( $code >= 500 && empty( $res['response'] ) ) return __( 'The proxy server is not responding (HTTP ', 'smart-wp-integrations' ) . $code . ')';
+        foreach ( [ 'cURL error', 'timed out', 'Connection refused', 'Could not resolve', 'Failed to connect', 'ERR_NGROK', 'vigane JSON', 'invalid JSON' ] as $n ) {
+            if ( stripos( $text, $n ) !== false ) return __( 'Cannot connect to the proxy server', 'smart-wp-integrations' );
         }
         return null;
     }
@@ -684,8 +686,8 @@ class SWI_Erply_Create_Invoices {
         if ( $msg === '' ) $msg = (string) ( $res['response']['message'] ?? $res['message'] ?? '' );
         if ( $msg === 'Handler returned failure' ) $msg = '';
         $t = self::transient_summary( $res );
-        if ( $t !== null && empty( $res['response']['result'] ) ) return $t . ' — proovitakse automaatselt uuesti.';
-        return $msg !== '' ? $msg : 'Tundmatu viga Erplysse saatmisel (HTTP ' . ( $res['http_code'] ?? '?' ) . ').';
+        if ( $t !== null && empty( $res['response']['result'] ) ) return $t . __( ' — will be retried automatically.', 'smart-wp-integrations' );
+        return $msg !== '' ? $msg : __( 'Unknown error sending to Erply (HTTP ', 'smart-wp-integrations' ) . ( $res['http_code'] ?? '?' ) . ').';
     }
 
     public static function record_success( \WC_Order $order, array $res, array $payload, string $how ): void {
@@ -696,16 +698,16 @@ class SWI_Erply_Create_Invoices {
         foreach ( [ '_swi_erply_send_error', '_swi_erply_build_error', '_swi_erply_retry', '_swi_erply_retry_count', '_swi_erply_deleted' ] as $k ) $order->delete_meta_data( $k );
         $order->save();
         $no = (string) ( $result['number'] ?? '' );
-        $order->add_order_note( 'Erply: arve ' . $no . ' edastatud (' . $how . ')' . ( ! empty( $result['existed'] ) ? ' — oli Erplys juba olemas' : '' ) . '.' );
+        $order->add_order_note( __( 'Erply: invoice ', 'smart-wp-integrations' ) . $no . __( ' sent (', 'smart-wp-integrations' ) . $how . ')' . ( ! empty( $result['existed'] ) ? __( ' — already existed in Erply', 'smart-wp-integrations' ) : '' ) . '.' );
         if ( ! empty( $result['warning'] ) ) $order->add_order_note( 'Erply: ' . $result['warning'] );
-        swi_erply_log_history( $order->get_id(), 'ok', $how . ': arve ' . $no );
+        swi_erply_log_history( $order->get_id(), 'ok', $how . __( ': invoice ', 'smart-wp-integrations' ) . $no );
         if ( ! empty( $result['payment'] ) ) {
             if ( ! empty( $result['payment']['success'] ) ) {
                 $order->update_meta_data( '_swi_erply_payment_sent', current_time( 'mysql' ) );
                 $order->save();
-                $order->add_order_note( 'Erply: ' . ( $result['payment']['message'] ?? 'makse registreeritud.' ) );
+                $order->add_order_note( 'Erply: ' . ( $result['payment']['message'] ?? __( 'payment registered.', 'smart-wp-integrations' ) ) );
             } else {
-                $order->add_order_note( 'Erply: arve loodi, aga makset ei õnnestunud registreerida — ' . ( $result['payment']['message'] ?? '' ) . ' Kasuta tellimuse kastis „Märgi makstuks Erplys“.' );
+                $order->add_order_note( __( 'Erply: invoice created, but the payment could not be registered — ', 'smart-wp-integrations' ) . ( $result['payment']['message'] ?? '' ) . __( ' Use “Mark as paid in Erply” in the order box.', 'smart-wp-integrations' ) );
             }
         }
     }
@@ -726,7 +728,7 @@ class SWI_Erply_Create_Invoices {
             self::notify_failure( $order, $msg );
         }
         $order->save();
-        $order->add_order_note( 'Erply: edastamine ebaõnnestus (' . $how . ( $transient ? ', katse ' . ( $count + 1 ) : '' ) . ') — ' . $msg );
+        $order->add_order_note( __( 'Erply: sending failed (', 'smart-wp-integrations' ) . $how . ( $transient ? __( ', attempt ', 'smart-wp-integrations' ) . ( $count + 1 ) : '' ) . ') — ' . $msg );
         swi_erply_log_history( $order->get_id(), 'error', $how . ': ' . $msg );
         return $msg;
     }

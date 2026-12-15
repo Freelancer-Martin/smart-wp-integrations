@@ -9,10 +9,10 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
     public function __construct( $instance_id = 0 ) {
         $this->id                 = 'swi_smartpost_courier';
         $this->instance_id        = absint( $instance_id );
-        $this->method_title       = __( 'Smartpost kuller', 'smart-wp-integrations' );
-        $this->method_description = __( 'Itella Smartpost kulleriteenus. Seadista Smart WP Integration seadetes.', 'smart-wp-integrations' );
+        $this->method_title       = __( 'Smartpost courier', 'smart-wp-integrations' );
+        $this->method_description = __( 'Itella Smartpost courier service. Configure in Smart WP Integration settings.', 'smart-wp-integrations' );
         $this->supports           = [ 'shipping-zones' ];
-        $this->title              = get_option( 'swi_spc_title', 'Smartpost kuller' ) ?: 'Smartpost kuller';
+        $this->title              = get_option( 'swi_spc_title', __( 'Smartpost courier', 'smart-wp-integrations' ) ) ?: __( 'Smartpost courier', 'smart-wp-integrations' );
     }
 
     /** Kassa konksud registreeritakse ÜKS kord plugina käivitamisel (init), mitte konstruktoris. */
@@ -61,14 +61,14 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
 
         $this->add_rate( [
             'id'    => $this->get_rate_id(),
-            'label' => get_option( 'swi_spc_title', 'Smartpost kuller' ) ?: 'Smartpost kuller',
+            'label' => get_option( 'swi_spc_title', __( 'Smartpost courier', 'smart-wp-integrations' ) ) ?: __( 'Smartpost courier', 'smart-wp-integrations' ),
             'cost'  => $cost,
         ] );
     }
 
     public static function get_pickup_times(): array {
         return [
-            '1' => __( 'Igal ajal', 'smart-wp-integrations' ),
+            '1' => __( 'Any time', 'smart-wp-integrations' ),
             '2' => __( '09:00 – 17:00', 'smart-wp-integrations' ),
             '3' => __( '17:00 – 21:00', 'smart-wp-integrations' ),
         ];
@@ -86,10 +86,10 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
         $times   = self::get_pickup_times();
         ?>
         <tr class="swi-spc-time-row">
-            <th><?php esc_html_e( 'Sobiv kohaletoimetamise aeg', 'smart-wp-integrations' ); ?></th>
+            <th><?php esc_html_e( 'Preferred delivery time', 'smart-wp-integrations' ); ?></th>
             <td>
                 <select name="swi_spc_pickup_time" id="swi_spc_pickup_time">
-                    <option value=""><?php esc_html_e( '— Vali ajavahemik —', 'smart-wp-integrations' ); ?></option>
+                    <option value=""><?php esc_html_e( '— Choose a time slot —', 'smart-wp-integrations' ); ?></option>
                     <?php foreach ( $times as $k => $v ) : ?>
                     <option value="<?php echo esc_attr( $k ); ?>" <?php selected( $current, $k ); ?>><?php echo esc_html( $v ); ?></option>
                     <?php endforeach; ?>
@@ -109,7 +109,7 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
 
         $time = sanitize_text_field( wp_unslash( $_POST['swi_spc_pickup_time'] ?? '' ) );
         if ( ! $time ) {
-            wc_add_notice( __( 'Palun vali sobiv kohaletoimetamise ajavahemik.', 'smart-wp-integrations' ), 'error' );
+            wc_add_notice( __( 'Please choose a delivery time slot.', 'smart-wp-integrations' ), 'error' );
         } else {
             if ( WC()->session ) WC()->session->set( 'swi_spc_pickup_time', $time );
         }
@@ -168,7 +168,7 @@ class SWI_Smartpost_Courier_Shipping extends WC_Shipping_Method {
                     wrap.id = 'swi-spc-block-wrap';
                     wrap.style.cssText = 'margin:10px 0 4px;padding:10px;background:#f9f9f9;border:1px solid #e5e7eb;border-radius:4px;';
                     var lbl = document.createElement('label');
-                    lbl.textContent = 'Sobiv kohaletoimetamise aeg';
+                    lbl.textContent = <?php echo wp_json_encode( __( 'Preferred delivery time', 'smart-wp-integrations' ) ); ?>;
                     lbl.style.cssText = 'display:block;font-weight:600;margin-bottom:6px;font-size:13px;';
                     var sel = document.createElement('select');
                     sel.id = 'swi-spc-block-sel';

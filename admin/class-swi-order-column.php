@@ -68,12 +68,12 @@ class SWI_Order_Column {
         foreach ( $cols as $key => $label ) {
             $new[ $key ] = $label;
             if ( $key === 'order_status' ) {
-                $new['swi_integrations'] = 'Saada';
+                $new['swi_integrations'] = __( 'Send', 'smart-wp-integrations' );
                 $added = true;
             }
         }
         if ( ! $added ) {
-            $new['swi_integrations'] = 'Saada';
+            $new['swi_integrations'] = __( 'Send', 'smart-wp-integrations' );
         }
         return $new;
     }
@@ -115,7 +115,7 @@ class SWI_Order_Column {
             : 'background:#f9fafb;border-color:#d1d5db;color:#374151;';
 
         echo '<div class="swi-dd-wrap" style="position:relative;display:inline-block;">'
-            . '<button class="swi-dd-toggle button button-small" style="' . $btn_style . 'min-width:32px;" title="Integratsioonide staatus">'
+            . '<button class="swi-dd-toggle button button-small" style="' . $btn_style . 'min-width:32px;" title="' . esc_attr__( 'Integration status', 'smart-wp-integrations' ) . '">'
             . $btn_label . ' <span style="font-size:9px;">▾</span></button>'
             . '<div class="swi-dd-menu" style="display:none;position:absolute;z-index:9999;left:0;top:100%;margin-top:2px;background:#fff;border:1px solid #d1d5db;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.12);padding:6px 0;min-width:170px;">'
             . implode( '', $rows )
@@ -165,7 +165,7 @@ class SWI_Order_Column {
                         }
                     } else {
                         btn.prop('disabled', false).text('!').css('color','#dc2626');
-                        btn.attr('title', (r.data && (r.data.error || r.data.message)) || 'Viga');
+                        btn.attr('title', (r.data && (r.data.error || r.data.message)) || <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>);
                     }
                 }).fail(function(){
                     btn.prop('disabled', false).text('!');

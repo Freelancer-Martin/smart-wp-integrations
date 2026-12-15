@@ -18,8 +18,8 @@ abstract class SWI_Pickup_Shipping extends WC_Shipping_Method {
         $this->instance_id        = absint( $instance_id );
         $this->method_title       = $c['label'];
         $this->method_description = SWI_Carriers::is_pickup( $c )
-            ? sprintf( '%s — klient valib kassas %si. Hinnad: Smart WP Integration → %s.', $c['label'], $c['point'], $c['label'] )
-            : sprintf( '%s — kohaletoimetamine aadressile. Hinnad: Smart WP Integration → %s.', $c['label'], $c['label'] );
+            ? sprintf( __( '%s — the customer chooses a %s at checkout. Prices: Smart WP Integration → %s.', 'smart-wp-integrations' ), $c['label'], $c['point'], $c['label'] )
+            : sprintf( __( '%s — delivery to address. Prices: Smart WP Integration → %s.', 'smart-wp-integrations' ), $c['label'], $c['label'] );
         $this->supports           = [ 'shipping-zones' ];
         $this->title              = SWI_Carriers::opt( $c, 'title', $c['label'] ) ?: $c['label'];
     }
@@ -118,10 +118,10 @@ class SWI_Pickup_Checkout {
         $points  = call_user_func( [ $c['class'], 'points' ], $country );
         $sel     = self::session_point( $c['key'] );
         echo '<div class="swi-pickup-classic" style="margin:8px 0 4px;">';
-        if ( ! $points ) { echo '<em style="font-size:13px;">' . esc_html( ucfirst( $c['point'] ) ) . 'e nimekirja ei õnnestunud laadida.</em></div>'; return; }
-        echo '<input type="search" class="swi-pickup-filter input-text" placeholder="Otsi ' . esc_attr( $c['point'] ) . 'i…" style="width:100%;max-width:420px;margin-bottom:6px;">';
+        if ( ! $points ) { echo '<em style="font-size:13px;">' . esc_html( ucfirst( sprintf( __( 'Could not load the %s list.', 'smart-wp-integrations' ), $c['point'] ) ) ) . '</em></div>'; return; }
+        echo '<input type="search" class="swi-pickup-filter input-text" placeholder="' . esc_attr( sprintf( __( 'Search %s…', 'smart-wp-integrations' ), $c['point'] ) ) . '" style="width:100%;max-width:420px;margin-bottom:6px;">';
         echo '<select name="swi_pickup_code[' . esc_attr( $c['key'] ) . ']" class="swi-pickup-select" data-carrier="' . esc_attr( $c['key'] ) . '" style="width:100%;max-width:420px;">';
-        echo '<option value="">— Vali ' . esc_html( $c['point'] ) . ' —</option>';
+        echo '<option value="">' . esc_html( sprintf( __( '— Choose %s —', 'smart-wp-integrations' ), $c['point'] ) ) . '</option>';
         foreach ( $points as $p ) echo '<option value="' . esc_attr( $p['code'] ) . '"' . selected( $sel, (string) $p['code'], false ) . '>' . esc_html( call_user_func( [ $c['class'], 'point_label' ], $p ) ) . '</option>';
         echo '</select></div>';
     }
@@ -129,7 +129,7 @@ class SWI_Pickup_Checkout {
     public static function classic_validate(): void {
         if ( ! ( $c = self::chosen_carrier() ) ) return;
         $code = sanitize_text_field( wp_unslash( $_POST['swi_pickup_code'][ $c['key'] ] ?? '' ) ) ?: self::session_point( $c['key'] );
-        if ( $code === '' ) wc_add_notice( sprintf( 'Palun vali %s (%s).', $c['point'], $c['label'] ), 'error' );
+        if ( $code === '' ) wc_add_notice( sprintf( __( 'Please choose a %s (%s).', 'smart-wp-integrations' ), $c['point'], $c['label'] ), 'error' );
     }
 
     public static function classic_save( WC_Order $order, $data ): void {
@@ -149,7 +149,7 @@ class SWI_Pickup_Checkout {
         $code = self::session_point( $c['key'] );
         if ( $code === '' && $request instanceof WP_REST_Request && strtoupper( $request->get_method() ) === 'POST'
             && class_exists( '\Automattic\WooCommerce\StoreApi\Exceptions\RouteException' ) ) {
-            throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'swi_pickup_missing', sprintf( 'Palun vali %s (%s).', $c['point'], $c['label'] ), 400 );
+            throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'swi_pickup_missing', sprintf( __( 'Please choose a %s (%s).', 'smart-wp-integrations' ), $c['point'], $c['label'] ), 400 );
         }
         self::store( $order, $c, $code );
     }
@@ -185,9 +185,12 @@ class SWI_Pickup_Checkout {
     public static function enqueue(): void {
         if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || ! ( $active = self::active() ) ) return;
         $carriers = [];
-        foreach ( $active as $method => $c ) $carriers[ $method ] = [ 'key' => $c['key'], 'point' => $c['point'], 'label' => $c['label'] ];
-        wp_enqueue_script( 'swi-pickup', plugin_dir_url( __FILE__ ) . 'swi-pickup.js', [ 'jquery' ], '1.0.0', true );
-        wp_localize_script( 'swi-pickup', 'swiPickup', [ 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'swi_pickup' ), 'carriers' => $carriers ] );
+        foreach ( $active as $method => $c ) $carriers[ $method ] = [ 'key' => $c['key'], 'point' => $c['point'], 'label' => $c['label'],
+            'choose' => sprintf( __( 'Choose %s', 'smart-wp-integrations' ), $c['point'] ),
+            'search' => sprintf( __( 'Search %s (city, name)…', 'smart-wp-integrations' ), $c['point'] ),
+            'placeholder' => sprintf( __( '— Choose %s —', 'smart-wp-integrations' ), $c['point'] ) ];
+        wp_enqueue_script( 'swi-pickup', plugin_dir_url( __FILE__ ) . 'swi-pickup.js', [ 'jquery' ], '1.0.1', true );
+        wp_localize_script( 'swi-pickup', 'swiPickup', [ 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'swi_pickup' ), 'carriers' => $carriers, 'loading' => __( 'Loading…', 'smart-wp-integrations' ) ] );
     }
 
     public static function show_point( $order ): void {

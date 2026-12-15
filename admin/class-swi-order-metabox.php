@@ -55,7 +55,7 @@ class SWI_Order_Metabox {
         foreach ( [ 'shop_order', 'wc-order', 'woocommerce_page_wc-orders' ] as $screen ) {
             add_meta_box(
                 'swi_integrations',
-                'Integratsioonid',
+                __( 'Integrations', 'smart-wp-integrations' ),
                 [ $this, 'render' ],
                 $screen,
                 'side',
@@ -104,7 +104,7 @@ class SWI_Order_Metabox {
                     <?php endforeach; ?>
                 </select>
                 <button id="swi-mb-send" class="button button-primary" style="height:28px;padding:0 10px;font-size:12px;" data-id="<?php echo esc_attr( $order_id ); ?>">
-                    Saada
+                    <?php esc_html_e( 'Send', 'smart-wp-integrations' ); ?>
                 </button>
             </div>
 
@@ -164,24 +164,24 @@ class SWI_Order_Metabox {
                     <button id="swi-mb-merit-status-btn" class="button" style="height:26px;font-size:11px;"
                             data-id="<?php echo esc_attr( $order_id ); ?>"
                             data-nonce="<?php echo esc_attr( wp_create_nonce( 'swi_merit_invoice_status' ) ); ?>">
-                        Vaata Meriti staatust
+                        <?php esc_html_e( 'Check Merit status', 'smart-wp-integrations' ); ?>
                     </button>
                     <button id="swi-mb-merit-payment-btn" class="button" style="height:26px;font-size:11px;"
                             data-id="<?php echo esc_attr( $order_id ); ?>"
                             data-nonce="<?php echo esc_attr( wp_create_nonce( 'swi_merit_send_payment' ) ); ?>">
-                        <?php echo $payment_sent ? '✓ Makse saadetud (' . esc_html( date( 'd.m.y', strtotime( $payment_sent ) ) ) . ') — saada uuesti' : 'Märgi makstuks Meritis'; ?>
+                        <?php echo $payment_sent ? __( '✓ Payment sent (', 'smart-wp-integrations' ) . esc_html( date( 'd.m.y', strtotime( $payment_sent ) ) ) . __( ') — send again', 'smart-wp-integrations' ) : __( 'Mark as paid in Merit', 'smart-wp-integrations' ); ?>
                     </button>
                     <?php if ( $has_open_refund ) : ?>
                     <button id="swi-mb-merit-credit-btn" class="button" style="height:26px;font-size:11px;"
                             data-id="<?php echo esc_attr( $order_id ); ?>"
                             data-nonce="<?php echo esc_attr( wp_create_nonce( 'swi_merit_create_credit' ) ); ?>">
-                        Loo kreediitarve
+                        <?php esc_html_e( 'Create credit invoice', 'smart-wp-integrations' ); ?>
                     </button>
                     <?php endif; ?>
                     <button id="swi-mb-merit-delete-btn" class="button" style="height:26px;font-size:11px;color:#dc2626;"
                             data-id="<?php echo esc_attr( $order_id ); ?>"
                             data-nonce="<?php echo esc_attr( wp_create_nonce( 'swi_merit_delete_invoice' ) ); ?>">
-                        Kustuta Meriti arve
+                        <?php esc_html_e( 'Delete Merit invoice', 'smart-wp-integrations' ); ?>
                     </button>
                 </div>
             </div>
@@ -193,7 +193,7 @@ class SWI_Order_Metabox {
                 $sb_paid  = $order->get_meta( '_swi_simplebooks_payment_sent' );
                 $sb_nonce = wp_create_nonce( 'my_nonce' );
                 $sb_btns  = [
-                    [ 'swi_sb_mark_paid', $sb_paid ? '✓ Makse registreeritud (' . date( 'd.m.y', strtotime( $sb_paid ) ) . ') — kontrolli uuesti' : 'Märgi makstuks SimplBooksis', '' ],
+                    [ 'swi_sb_mark_paid', $sb_paid ? __( '✓ Payment registered (', 'smart-wp-integrations' ) . date( 'd.m.y', strtotime( $sb_paid ) ) . __( ') — check again', 'smart-wp-integrations' ) : __( 'Mark as paid in SimplBooks', 'smart-wp-integrations' ), '' ],
                 ];
                 $sb_btns = apply_filters( 'swi_sb_metabox_buttons', $sb_btns, $order );
             ?>
@@ -253,12 +253,12 @@ class SWI_Order_Metabox {
                 postData[nonceField] = nonce;
 
                 btn.prop('disabled', true).text('…');
-                msg.css('color','#6b7280').text('Saadan ' + label + '…');
+                msg.css('color','#6b7280').text(<?php echo wp_json_encode( __( 'Sending ', 'smart-wp-integrations' ) ); ?> + label + '…');
 
                 $.post(ajaxurl, postData, function(r){
-                    btn.prop('disabled', false).text('Saada');
+                    btn.prop('disabled', false).text(<?php echo wp_json_encode( __( 'Send', 'smart-wp-integrations' ) ); ?>);
                     if (r.success) {
-                        msg.css('color','#16a34a').text('✓ ' + label + ' saadetud');
+                        msg.css('color','#16a34a').text('✓ ' + label + <?php echo wp_json_encode( __( ' sent', 'smart-wp-integrations' ) ); ?>);
                         // uuenda staatuse rida
                         var today = new Date().toLocaleDateString('et-EE',{day:'2-digit',month:'2-digit',year:'2-digit'});
                         var rows  = $('#swi-mb-wrap .swi-mb-row');
@@ -272,12 +272,12 @@ class SWI_Order_Metabox {
                             row.append('<span style="color:#9ca3af;font-size:11px;">' + today + '</span>');
                         }
                     } else {
-                        var err = (r.data && (r.data.message || r.data.error)) || 'Saatmine ebaõnnestus';
+                        var err = (r.data && (r.data.message || r.data.error)) || <?php echo wp_json_encode( __( 'Sending failed', 'smart-wp-integrations' ) ); ?>;
                         msg.css('color','#dc2626').text('✗ ' + err);
                     }
                 }).fail(function(xhr){
-                    btn.prop('disabled', false).text('Saada');
-                    msg.css('color','#dc2626').text('✗ HTTP ' + xhr.status + ': ' + (xhr.responseText || 'Ühenduse viga').substring(0,120));
+                    btn.prop('disabled', false).text(<?php echo wp_json_encode( __( 'Send', 'smart-wp-integrations' ) ); ?>);
+                    msg.css('color','#dc2626').text(<?php echo wp_json_encode( __( '✗ HTTP ', 'smart-wp-integrations' ) ); ?> + xhr.status + ': ' + (xhr.responseText || <?php echo wp_json_encode( __( 'Connection error', 'smart-wp-integrations' ) ); ?>).substring(0,120));
                 });
             });
 
@@ -285,13 +285,13 @@ class SWI_Order_Metabox {
             $('.swi-mb-sb-btn').on('click', function(){
                 var btn = $(this), msg = $('#swi-mb-msg'), label = btn.data('label');
                 if (btn.data('kind') === 'confirm' && !window.confirm(label + '?')) return;
-                if (btn.data('kind') === 'danger' && !window.confirm(label + '? Seda ei saa tagasi võtta.')) return;
+                if (btn.data('kind') === 'danger' && !window.confirm(label + <?php echo wp_json_encode( __( '? This cannot be undone.', 'smart-wp-integrations' ) ); ?>)) return;
                 btn.prop('disabled', true).text('…');
                 msg.css('color','#6b7280').text('');
                 $.post(ajaxurl, { action: btn.data('action'), security: btn.data('nonce'), order_id: btn.data('id') }, function(r){
                     btn.prop('disabled', false).text(label);
                     if (!r.success) {
-                        msg.css('color','#dc2626').text('✗ ' + ((r.data && (r.data.error || r.data.message)) || 'Viga'));
+                        msg.css('color','#dc2626').text('✗ ' + ((r.data && (r.data.error || r.data.message)) || <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>));
                         return;
                     }
                     if (btn.data('kind') === 'pdf' && r.data.pdf_base64) {
@@ -300,20 +300,20 @@ class SWI_Order_Metabox {
                         var url = URL.createObjectURL(new Blob([arr], {type:'application/pdf'}));
                         var a = document.createElement('a'); a.href = url; a.download = r.data.filename || 'arve.pdf';
                         document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-                        msg.css('color','#16a34a').text('✓ PDF alla laaditud');
+                        msg.css('color','#16a34a').text(<?php echo wp_json_encode( __( '✓ PDF downloaded', 'smart-wp-integrations' ) ); ?>);
                         return;
                     }
-                    msg.css('color','#16a34a').text('✓ ' + (r.data.message || 'Tehtud'));
+                    msg.css('color','#16a34a').text('✓ ' + (r.data.message || <?php echo wp_json_encode( __( 'Done', 'smart-wp-integrations' ) ); ?>));
                 }).fail(function(xhr){
                     btn.prop('disabled', false).text(label);
-                    msg.css('color','#dc2626').text('✗ Ühenduse viga (HTTP ' + xhr.status + ')');
+                    msg.css('color','#dc2626').text(<?php echo wp_json_encode( __( '✗ Connection error (HTTP ', 'smart-wp-integrations' ) ); ?> + xhr.status + ')');
                 });
             });
 
             $('#swi-mb-merit-status-btn').on('click', function(){
                 var btn = $(this), msg = $('#swi-mb-msg');
                 btn.prop('disabled', true);
-                msg.css('color','#6b7280').text('Küsin Meritist…');
+                msg.css('color','#6b7280').text(<?php echo wp_json_encode( __( 'Querying Merit…', 'smart-wp-integrations' ) ); ?>);
                 $.post(ajaxurl, {
                     action: 'swi_merit_invoice_status',
                     nonce:  btn.data('nonce'),
@@ -322,21 +322,21 @@ class SWI_Order_Metabox {
                     btn.prop('disabled', false);
                     if (r.success) {
                         var d = r.data;
-                        var status = d.paid ? '✓ Tasutud' : '– Makset pole Meritis registreeritud';
+                        var status = d.paid ? <?php echo wp_json_encode( __( '✓ Paid', 'smart-wp-integrations' ) ); ?> : <?php echo wp_json_encode( __( '– No payment registered in Merit', 'smart-wp-integrations' ) ); ?>;
                         msg.css('color', d.paid ? '#16a34a' : '#b45309')
-                           .text('Arve ' + (d.invoice_no || '') + ' leitud Meritis | ' + status + ' | Summa: ' + d.total + ' (makstud: ' + (d.paidAmount ?? 0) + ')');
+                           .text(<?php echo wp_json_encode( __( 'Invoice ', 'smart-wp-integrations' ) ); ?> + (d.invoice_no || '') + <?php echo wp_json_encode( __( ' found in Merit | ', 'smart-wp-integrations' ) ); ?> + status + <?php echo wp_json_encode( __( ' | Amount: ', 'smart-wp-integrations' ) ); ?> + d.total + <?php echo wp_json_encode( __( ' (paid: ', 'smart-wp-integrations' ) ); ?> + (d.paidAmount ?? 0) + ')');
                     } else {
-                        msg.css('color','#dc2626').text('✗ ' + ((r.data && r.data.message) || 'Viga'));
+                        msg.css('color','#dc2626').text('✗ ' + ((r.data && r.data.message) || <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>));
                     }
                 }).fail(function(){
                     btn.prop('disabled', false);
-                    msg.css('color','#dc2626').text('✗ Ühenduse viga');
+                    msg.css('color','#dc2626').text(<?php echo wp_json_encode( __( '✗ Connection error', 'smart-wp-integrations' ) ); ?>);
                 });
             });
 
             $('#swi-mb-merit-payment-btn').on('click', function(){
                 var btn = $(this), msg = $('#swi-mb-msg');
-                btn.prop('disabled', true).text('Saadan…');
+                btn.prop('disabled', true).text(<?php echo wp_json_encode( __( 'Sending…', 'smart-wp-integrations' ) ); ?>);
                 $.post(ajaxurl, {
                     action: 'swi_merit_send_payment',
                     nonce:  btn.data('nonce'),
@@ -345,58 +345,58 @@ class SWI_Order_Metabox {
                     btn.prop('disabled', false);
                     if (r.success) {
                         msg.css('color','#16a34a').text('✓ ' + r.data.message);
-                        btn.text('✓ Makse saadetud — saada uuesti');
+                        btn.text(<?php echo wp_json_encode( __( '✓ Payment sent — send again', 'smart-wp-integrations' ) ); ?>);
                     } else {
-                        btn.text('Märgi makstuks Meritis');
-                        msg.css('color','#dc2626').text('✗ ' + ((r.data && r.data.message) || 'Viga'));
+                        btn.text(<?php echo wp_json_encode( __( 'Mark as paid in Merit', 'smart-wp-integrations' ) ); ?>);
+                        msg.css('color','#dc2626').text('✗ ' + ((r.data && r.data.message) || <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>));
                     }
                 }).fail(function(){
-                    btn.prop('disabled', false).text('Märgi makstuks Meritis');
-                    msg.css('color','#dc2626').text('✗ Ühenduse viga');
+                    btn.prop('disabled', false).text(<?php echo wp_json_encode( __( 'Mark as paid in Merit', 'smart-wp-integrations' ) ); ?>);
+                    msg.css('color','#dc2626').text(<?php echo wp_json_encode( __( '✗ Connection error', 'smart-wp-integrations' ) ); ?>);
                 });
             });
 
             $('#swi-mb-merit-credit-btn').on('click', function(){
                 var btn = $(this), msg = $('#swi-mb-msg');
-                btn.prop('disabled', true).text('Loon…');
+                btn.prop('disabled', true).text(<?php echo wp_json_encode( __( 'Creating…', 'smart-wp-integrations' ) ); ?>);
                 $.post(ajaxurl, {
                     action: 'swi_merit_create_credit',
                     nonce:  btn.data('nonce'),
                     order_id: btn.data('id')
                 }, function(r){
-                    btn.prop('disabled', false).text('Loo kreediitarve');
+                    btn.prop('disabled', false).text(<?php echo wp_json_encode( __( 'Create credit invoice', 'smart-wp-integrations' ) ); ?>);
                     if (r.success) {
                         msg.css('color','#16a34a').text('✓ ' + r.data.message);
                         btn.prop('disabled', true);
                     } else {
-                        msg.css('color','#dc2626').text('✗ ' + ((r.data && r.data.message) || 'Viga'));
+                        msg.css('color','#dc2626').text('✗ ' + ((r.data && r.data.message) || <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>));
                     }
                 }).fail(function(){
-                    btn.prop('disabled', false).text('Loo kreediitarve');
-                    msg.css('color','#dc2626').text('✗ Ühenduse viga');
+                    btn.prop('disabled', false).text(<?php echo wp_json_encode( __( 'Create credit invoice', 'smart-wp-integrations' ) ); ?>);
+                    msg.css('color','#dc2626').text(<?php echo wp_json_encode( __( '✗ Connection error', 'smart-wp-integrations' ) ); ?>);
                 });
             });
 
             $('#swi-mb-merit-delete-btn').on('click', function(){
-                if (!window.confirm('Kustutada see arve päriselt Merit Aktivast? Seda ei saa tagasi võtta.')) {
+                if (!window.confirm(<?php echo wp_json_encode( __( 'Really delete this invoice from Merit Aktiva? This cannot be undone.', 'smart-wp-integrations' ) ); ?>)) {
                     return;
                 }
                 var btn = $(this), msg = $('#swi-mb-msg');
-                btn.prop('disabled', true).text('Kustutan…');
+                btn.prop('disabled', true).text(<?php echo wp_json_encode( __( 'Deleting…', 'smart-wp-integrations' ) ); ?>);
                 $.post(ajaxurl, {
                     action: 'swi_merit_delete_invoice',
                     nonce:  btn.data('nonce'),
                     order_id: btn.data('id')
                 }, function(r){
-                    btn.prop('disabled', false).text('Kustuta Meriti arve');
+                    btn.prop('disabled', false).text(<?php echo wp_json_encode( __( 'Delete Merit invoice', 'smart-wp-integrations' ) ); ?>);
                     if (r.success) {
                         msg.css('color','#16a34a').text('✓ ' + r.data.message);
                     } else {
-                        msg.css('color','#dc2626').text('✗ ' + ((r.data && r.data.message) || 'Viga'));
+                        msg.css('color','#dc2626').text('✗ ' + ((r.data && r.data.message) || <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>));
                     }
                 }).fail(function(){
-                    btn.prop('disabled', false).text('Kustuta Meriti arve');
-                    msg.css('color','#dc2626').text('✗ Ühenduse viga');
+                    btn.prop('disabled', false).text(<?php echo wp_json_encode( __( 'Delete Merit invoice', 'smart-wp-integrations' ) ); ?>);
+                    msg.css('color','#dc2626').text(<?php echo wp_json_encode( __( '✗ Connection error', 'smart-wp-integrations' ) ); ?>);
                 });
             });
         });

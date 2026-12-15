@@ -142,7 +142,7 @@ class MeritServersDataClient {
     public function merit_send_invoice_by_email( string $invoiceGuid ): void {
         // E-maili saatmine käib läbi Laravel-i — praegu mitte implementeeritud.
         // Kui vaja, lisa POST /api/merit/send-invoice-email endpoint.
-        throw new RuntimeException( 'merit_send_invoice_by_email pole veel proxy kaudu implementeeritud.' );
+        throw new RuntimeException( __( 'merit_send_invoice_by_email is not implemented via the proxy yet.', 'smart-wp-integrations' ) );
     }
 
     /**

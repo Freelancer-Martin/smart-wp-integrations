@@ -32,19 +32,19 @@
     }
 
     function lookup( type, code ) {
-        if ( cache[ code ] ) { apply( type, cache[ code ] ); note( type, '✓ Äriregister: ' + cache[ code ], true ); return; }
-        note( type, 'Otsin äriregistrist…', true );
+        if ( cache[ code ] ) { apply( type, cache[ code ] ); note( type, swiRik.i18n.found + ' ' + cache[ code ], true ); return; }
+        note( type, swiRik.i18n.searching, true );
         var body = new URLSearchParams( { action: 'swi_rik_lookup', security: swiRik.nonce, reg_code: code } );
         fetch( swiRik.ajaxurl, { method: 'POST', credentials: 'same-origin', body: body } )
             .then( function ( r ) { return r.json(); } )
             .then( function ( r ) {
                 if ( last[ type ] !== code ) return;               // vahepeal muudeti
-                if ( ! r || ! r.success ) { note( type, ( r && r.data && r.data.error ) || 'Ettevõtet ei leitud.', false ); return; }
+                if ( ! r || ! r.success ) { note( type, ( r && r.data && r.data.error ) || swiRik.i18n.notFound, false ); return; }
                 cache[ code ] = r.data.name;
                 apply( type, r.data.name );
-                note( type, '✓ Äriregister: ' + r.data.name, true );
+                note( type, swiRik.i18n.found + ' ' + r.data.name, true );
             } )
-            .catch( function () { note( type, 'Äriregistri päring ebaõnnestus — sisesta ettevõtte nimi käsitsi.', false ); } );
+            .catch( function () { note( type, swiRik.i18n.failedManual, false ); } );
     }
 
     wp.data.subscribe( function () {

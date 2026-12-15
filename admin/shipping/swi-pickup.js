@@ -38,9 +38,10 @@
         box.className = 'swi-pickup-box';
         box.setAttribute( 'data-method', method );
         box.style.cssText = 'margin:8px 0 4px;padding:10px;border:1px solid #e5e7eb;border-radius:6px;background:#fafafa;';
-        box.innerHTML = '<label style="display:block;font-weight:600;font-size:13px;margin-bottom:6px;">Vali ' + c.point + '</label>'
-            + '<input type="search" class="swi-pickup-q" placeholder="Otsi ' + c.point + 'i (linn, nimi)…" style="width:100%;padding:7px 9px;margin-bottom:6px;border:1px solid #ccc;border-radius:4px;font-size:14px;">'
-            + '<select class="swi-pickup-sel" style="width:100%;padding:7px 9px;border:1px solid #ccc;border-radius:4px;font-size:14px;"><option value="">Laadin…</option></select>';
+        var h = function ( t ) { return String( t ).replace( /[&<>"]/g, function ( ch ) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ ch ]; } ); };
+        box.innerHTML = '<label style="display:block;font-weight:600;font-size:13px;margin-bottom:6px;">' + h( c.choose ) + '</label>'
+            + '<input type="search" class="swi-pickup-q" placeholder="' + h( c.search ) + '" style="width:100%;padding:7px 9px;margin-bottom:6px;border:1px solid #ccc;border-radius:4px;font-size:14px;">'
+            + '<select class="swi-pickup-sel" style="width:100%;padding:7px 9px;border:1px solid #ccc;border-radius:4px;font-size:14px;"><option value="">' + h( swiPickup.loading ) + '</option></select>';
         var sel = box.querySelector( 'select' ), q = box.querySelector( 'input' );
         q.addEventListener( 'input', function () { filter( sel, q.value ); } );
         sel.addEventListener( 'change', function () { save( c.key, sel.value ); } );
@@ -52,7 +53,8 @@
         box.setAttribute( 'data-country', country );
         points( c.key, country ).then( function ( d ) {
             var keep = sel.value || d.selected || '';
-            sel.innerHTML = '<option value="">— Vali ' + c.point + ' —</option>';
+            sel.innerHTML = '';
+            var ph = document.createElement( 'option' ); ph.value = ''; ph.text = c.placeholder; sel.appendChild( ph );
             d.points.forEach( function ( p ) {
                 var o = document.createElement( 'option' ); o.value = p.code; o.text = p.label;
                 if ( p.code === keep ) o.selected = true;

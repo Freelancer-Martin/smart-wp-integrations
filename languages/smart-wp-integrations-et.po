@@ -1,0 +1,3882 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Smart WP Integrations 1.0.0\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: smart-wp-integrations\n"
+
+#: admin/API/make-api-request.php:189
+msgid "License key or crypto key is missing in settings."
+msgstr "Litsentsi võti või krüptovõti puudub seadistustes."
+
+#: admin/API/make-api-request.php:197
+msgid "Invalid crypto key (must be a 64-character HEX)."
+msgstr "Vigane krüptovõti (peab olema 64-märgiline HEX)."
+
+#: admin/API/make-api-request.php:204
+msgid "Payload JSON encoding failed."
+msgstr "Payload JSON encode ebaõnnestus."
+
+#: admin/API/make-api-request.php:211
+msgid "aes-256-gcm is not supported by this PHP/OpenSSL version."
+msgstr "aes-256-gcm ei ole selle PHP/OpenSSL versiooniga toetatud."
+
+#: admin/API/make-api-request.php:224
+msgid "Encryption failed."
+msgstr "Krüpteerimine ebaõnnestus."
+
+#: admin/API/make-api-request.php:264
+msgid "The server returned invalid JSON."
+msgstr "Serverilt tuli vigane JSON."
+
+#: admin/API/make-api-request.php:269
+msgid "Added to queue"
+msgstr "Järjekorda lisatud"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:150
+msgid "Erply: invoice not sent — "
+msgstr "Erply: arvet ei saadetud — "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:298
+msgid "The invoice has not been sent to Erply."
+msgstr "Arvet pole Erplysse saadetud."
+
+#: admin/accounting/erply/class-erply-create-invoices.php:355
+#, php-format
+msgid "in Erply %1$d products, checked %2$d, updated %3$d"
+msgstr "Erplys %1$d toodet, kontrollitud %2$d, uuendatud %3$d"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:391
+msgid "Erply: invoice sending failed #"
+msgstr "Erply: arve saatmine ebaõnnestus #"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:392
+msgid " the invoice was not sent to Erply."
+msgstr " arvet ei saadetud Erplysse."
+
+#: admin/accounting/erply/class-erply-create-invoices.php:392
+msgid "\n\nReason: "
+msgstr "\n\nPõhjus: "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:428
+msgid " order sent markers removed."
+msgstr " tellimuse saatmise märge eemaldatud."
+
+#: admin/accounting/erply/class-erply-create-invoices.php:451
+msgid "Check Erply invoice status"
+msgstr "Vaata Erply arve seisu"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:452
+msgid "Mark as paid in Erply"
+msgstr "Märgi makstuks Erplys"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:460
+msgid "Delete Erply invoice"
+msgstr "Kustuta Erply arve"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:471
+msgid "Erply invoice "
+msgstr "Erply arve "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:478
+msgid "Choose the payment method under Erply → Payments → “Mark as paid”."
+msgstr "Vali Erply → Maksed → „Märgi makstuks“ makseviis."
+
+#: admin/accounting/erply/class-erply-create-invoices.php:501
+msgid " deleted from Erply. It will not be resent automatically — if needed, “Send” creates a new one."
+msgstr " kustutatud Erplyst. Automaatselt uuesti ei saadeta — vajadusel „Saada“ loob uue."
+
+#: admin/accounting/erply/class-erply-create-invoices.php:558
+msgid "Erply: credit invoice "
+msgstr "Erply: kreeditarve "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:563
+msgid "Erply: credit invoice creation failed — "
+msgstr "Erply: kreeditarve loomine ebaõnnestus — "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:570
+msgid "Send to Erply"
+msgstr "Saada Erplysse"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:591
+#, php-format
+msgid "Erply: sent %d, failed %d, already sent %d.%s"
+msgstr "Erply: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:640
+msgid " orders were placed while Erply was disabled and will not be sent automatically: "
+msgstr " tellimust tehti ajal, kui Erply oli välja lülitatud, ja neid automaatselt ei saadeta: "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:666
+msgid "orders could not be sent. Fix the cause and send again (from the order box or Erply → Tools)."
+msgstr "tellimust ei saanud saata. Paranda põhjus ja saada uuesti (tellimuse kastist või Erply → Tööriistad)."
+
+#: admin/accounting/erply/class-erply-create-invoices.php:674
+msgid "Erply temporarily unavailable"
+msgstr "Erply ajutiselt kättesaamatu"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:690
+msgid "Unknown error sending to Erply (HTTP "
+msgstr "Tundmatu viga Erplysse saatmisel (HTTP "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:701
+msgid "Erply: invoice "
+msgstr "Erply: arve "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:701
+msgid " — already existed in Erply"
+msgstr " — oli Erplys juba olemas"
+
+#: admin/accounting/erply/class-erply-create-invoices.php:703
+msgid ": invoice "
+msgstr ": arve "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:710
+msgid "Erply: invoice created, but the payment could not be registered — "
+msgstr "Erply: arve loodi, aga makset ei õnnestunud registreerida — "
+
+#: admin/accounting/erply/class-erply-create-invoices.php:710
+msgid " Use “Mark as paid in Erply” in the order box."
+msgstr " Kasuta tellimuse kastis „Märgi makstuks Erplys“."
+
+#: admin/accounting/erply/class-erply-create-invoices.php:731
+msgid "Erply: sending failed ("
+msgstr "Erply: edastamine ebaõnnestus ("
+
+#: admin/accounting/erply/class-erply-create-invoices.php:85
+msgid "Failed to build the invoice."
+msgstr "Arve koostamine ebaõnnestus."
+
+#: admin/accounting/erply/class-erply-create-invoices.php:89
+msgid "Invoice sent to Erply (order "
+msgstr "Arve edastatud Erplysse (tellimus "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1003
+msgid "No new orders found."
+msgstr "Ühtegi uut orderit ei leitud."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1281 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1322 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1373 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1423
+msgid "Invalid nonce."
+msgstr "Vigane nonce."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1284 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1325 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1376 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1426
+msgid "Not allowed."
+msgstr "Pole luba."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1301 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1488
+msgid "Merit Aktiva: invoice "
+msgstr "Merit Aktiva: arve "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1301
+msgid " sent manually (from the order box)."
+msgstr " edastatud käsitsi (tellimuse kastist)."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1302 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1308
+msgid "Manual send: "
+msgstr "Käsitsi saatmine: "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1306 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1526
+msgid "Merit Aktiva: manual send failed — "
+msgstr "Merit Aktiva: käsitsi edastamine ebaõnnestus — "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1333
+msgid "The invoice has not been sent to Merit yet."
+msgstr "Arve pole veel Meritisse saadetud."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1337
+msgid "The invoice was sent to Merit already paid (payment method \""
+msgstr "Arve saadeti Meritisse juba tasutuna (makseviis \""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1337
+msgid "\") — no separate payment needed."
+msgstr "\") — eraldi makset pole vaja."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1342
+msgid "In the Merit settings (Departments → Payment bank account), choose the bank account where the payment is registered."
+msgstr "Vali Meriti seadetes (Osakonnad → Makse pangakonto) pangakonto, kuhu makse registreeritakse."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1361
+msgid "Merit Aktiva: payment registered on invoice "
+msgstr "Merit Aktiva: makse märgitud arvele "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1384
+msgid "The original invoice has not been sent to Merit yet."
+msgstr "Algne arve pole veel Meritisse saadetud."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1400
+msgid "Failed to build the credit invoice payload."
+msgstr "Kreediitarve payloadi loomine ebaõnnestus."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1407 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1412
+msgid "Merit Aktiva: credit invoice "
+msgstr "Merit Aktiva: kreediitarve "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1408
+msgid "Credit invoice created ("
+msgstr "Kreediitarve loodud ("
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1445
+msgid "Invoice not found in Merit."
+msgstr "Arvet ei leitud Meritist."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1488
+msgid " deleted from Merit. It will not be resent automatically — send manually if needed."
+msgstr " kustutatud Meritist. Automaatselt uuesti ei saadeta — vajadusel saada käsitsi."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1491
+msgid "Invoice deleted from Merit."
+msgstr "Arve kustutatud Meritist."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1499 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2103
+msgid "The Merit Aktiva integration is disabled."
+msgstr "Merit Aktiva integratsioon on keelatud."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1505
+msgid "No unsent orders found."
+msgstr "Ühtegi saatmata orderit ei leitud."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1521
+msgid "Merit Aktiva: invoice sent manually ("
+msgstr "Merit Aktiva: arve edastatud käsitsi ("
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1536
+msgid "Some orders could not be sent"
+msgstr "Mõned orderid ei õnnestunud saata"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1559 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1600
+msgid "Merit API error: "
+msgstr "Merit API viga: "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1571
+msgid "Emails have been sent"
+msgstr "Emailid on saadetud"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1693
+msgid "No active warehouses found in Merit."
+msgstr "Meritis ei leitud ühtegi aktiivset ladu."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1701
+msgid "— category or default warehouse —"
+msgstr "— kategooria või vaikeladu —"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1712
+msgid "Merit Aktiva warehouse"
+msgstr "Merit Aktiva ladu"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1716
+msgid "Warehouse this product is deducted from on the Merit invoice. Used only for stock items."
+msgstr "Ladu, kust see toode Meriti arvel maha läheb. Kasutatakse ainult laokauba puhul."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1745
+msgid "No sales payment methods found in Merit."
+msgstr "Meritis ei leitud ühtegi müügi makseviisi."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1776
+msgid "Merit Aktiva: could not attach the invoice PDF to the email — "
+msgstr "Merit Aktiva: arve PDF-i ei õnnestunud e-kirjale lisada — "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1805
+msgid "Send to Merit Aktiva"
+msgstr "Saada Merit Aktivasse"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1833
+msgid "Merit Aktiva: invoice sent by bulk send ("
+msgstr "Merit Aktiva: arve edastatud massilise saatmisega ("
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1834 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1840
+msgid "Bulk send: "
+msgstr "Massiline saatmine: "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1884
+msgid "… and more"
+msgstr "… ja veel"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1888
+msgid " orders could not be sent. Fix the cause and send again (from the order's Merit box, with the bulk action or "
+msgstr " tellimust ei saanud saata. Paranda põhjus ja saada uuesti (tellimuse Meriti kastist, massilise toiminguga või "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1889
+msgid "Merit Aktiva → General → Sync"
+msgstr "Merit Aktiva → Üldseaded → Sünkroniseerimine"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:193
+msgid "Merit Aktiva: invoice not sent — "
+msgstr "Merit Aktiva: arvet ei saadetud — "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1963
+msgid " orders were placed while Merit Aktiva was disabled and will not be sent automatically: "
+msgstr " tellimust tehti ajal, kui Merit Aktiva oli välja lülitatud, ja neid automaatselt ei saadeta: "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1965
+msgid "If the invoices have not been entered into Merit manually, send them from the order's Merit box, with the bulk action or "
+msgstr "Kui arveid pole Meritisse käsitsi sisestatud, saada need tellimuse Meriti kastist, massilise toiminguga või "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1966
+msgid "Merit Aktiva → General → Check sync"
+msgstr "Merit Aktiva → Üldseaded → Kontrolli sünkroniseerimist"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1988
+#, php-format
+msgid "Merit Aktiva: sent %d, failed %d, already sent %d.%s"
+msgstr "Merit Aktiva: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2047
+#, php-format
+msgid "checked %1$d, updated %2$d"
+msgstr "kontrollitud %1$d, uuendatud %2$d"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2058 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2107
+msgid "Order ID is missing."
+msgstr "Order ID puudub."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2123
+msgid "Merit Aktiva: invoice resent (sync)."
+msgstr "Merit Aktiva: arve uuesti edastatud (sync)."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2126
+msgid "Merit Aktiva: resend failed — "
+msgstr "Merit Aktiva: uuesti edastamine ebaõnnestus — "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2155
+msgid "The invoice already exists in Merit (duplicate number)."
+msgstr "Arve on Meriti juba olemas (korduvnumber)."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2156
+msgid "The invoice line total does not match the invoice total — check the product prices."
+msgstr "Arve ridade summa ei klapi arvesummaga — kontrolli toodete hindasid."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2157
+msgid "The selected period is too long (Merit allows max 3 months)."
+msgstr "Valitud ajaperiood on liiga pikk (Merit lubab max 3 kuud)."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2158
+msgid "The product SKU is too long (max 20 characters)."
+msgstr "Toote SKU kood on liiga pikk (max 20 tähemärki)."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2159
+msgid "Merit refused to accept the invoice."
+msgstr "Merit keeldus arvet vastu võtmast."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2160
+msgid "Merit refused to accept the invoice (data error)."
+msgstr "Merit keeldus arvet vastu võtmast (andmeviga)."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2161
+msgid "Merit returned bad request (400)."
+msgstr "Merit tagastas vigase päringu (400)."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2162
+msgid "Merit server error — try again later."
+msgstr "Merit server viga — proovi hiljem uuesti."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2163
+msgid "Connection to the Merit server timed out — try again."
+msgstr "Ühendus Merit serveriga aegus — proovi uuesti."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2164
+msgid "Network error connecting to the Merit server."
+msgstr "Võrguühenduse viga Merit serveriga."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2173
+msgid "Unknown error from the Merit API."
+msgstr "Tundmatu viga Merit API-lt."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:423
+msgid "Merit did not return a customer ID."
+msgstr "Merit ei tagastanud kliendi ID-d."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:429
+msgid "Merit Aktiva: new customer card created ("
+msgstr "Merit Aktiva: loodi uus kliendikaart ("
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:488
+msgid "Merit Aktiva: invoice sent by cron ("
+msgstr "Merit Aktiva: arve edastatud cron-iga ("
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:496
+msgid "Cron failed (attempt "
+msgstr "Cron ebaõnnestus (katse "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:534
+msgid "Merit Aktiva is not enabled"
+msgstr "Merit Aktiva pole lubatud"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:546
+msgid "order not found"
+msgstr "tellimust ei leitud"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:552
+msgid "already sent"
+msgstr "juba saadetud"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:558
+msgid "payload missing — "
+msgstr "payload puudub — "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:558
+msgid "unknown reason"
+msgstr "tundmatu põhjus"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:569
+msgid "Merit Aktiva: invoice sent ("
+msgstr "Merit Aktiva: arve edastatud ("
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:573 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1838
+msgid "Merit Aktiva: sending failed — "
+msgstr "Merit Aktiva: edastamine ebaõnnestus — "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:585
+msgid "Merit Aktiva: invoice sending failed #"
+msgstr "Merit Aktiva: arve saatmine ebaõnnestus #"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:586 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:580 admin/accounting/erply/class-erply-create-invoices.php:437
+msgid "Order #"
+msgstr "Tellimus #"
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:586
+msgid " sending to Merit Aktiva failed."
+msgstr " edastamine Merit Aktivasse ebaõnnestus."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:586
+msgid "\n\nCheck: "
+msgstr "\n\nKontrolli: "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:785
+msgid "Customer name is missing — add the billing first and last name or company name to the order."
+msgstr "Kliendi nimi puudub — lisa tellimusele arve saaja ees- ja perekonnanimi või ettevõtte nimi."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:808
+msgid "Finding/creating the customer in Merit failed — "
+msgstr "Kliendi leidmine/loomine Meritis ebaõnnestus — "
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:824
+#, php-format
+msgid "The invoice line total (%s) does not equal the order total excl. VAT (%s), difference %s. Part of the order (product, fee, shipping or discount) did not make it onto the invoice lines."
+msgstr "Arveridade summa (%s) ei võrdu tellimuse summaga ilma KM-ita (%s), vahe %s. Mõni tellimuse osa (toode, tasu, transport või allahindlus) ei jõudnud arveridadele."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:837
+#, php-format
+msgid "The order has VAT %s €, but the Merit tax (%s) would give VAT %s € on the invoice — the invoice total would not match the order. Check the WooCommerce tax settings and the plugin's Tax mapping (or \"Tax for lines without VAT\")."
+msgstr "Tellimusel on KM %s €, aga Meriti maks (%s) annaks arvele KM %s € — arve summa ei klapiks tellimusega. Kontrolli WooCommerce'i maksuseadeid ja plugina Maksude kaardistust (või \"Maks KM-ita ridadele\")."
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:998 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1496 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1552
+msgid "WooCommerce is not active!"
+msgstr "WooCommerce ei ole aktiivne!"
+
+#: admin/accounting/merit/class-merit-aktiva-get-data-from-merit-server.php:145
+msgid "merit_send_invoice_by_email is not implemented via the proxy yet."
+msgstr "merit_send_invoice_by_email pole veel proxy kaudu implementeeritud."
+
+#: admin/accounting/rik/class-rik-module.php:108
+msgid "No response from the Business Register."
+msgstr "Äriregistrist ei saadud vastust."
+
+#: admin/accounting/rik/class-rik-module.php:32 admin/accounting/rik/class-rik-module.php:74
+msgid "Company not found."
+msgstr "Ettevõtet ei leitud."
+
+#: admin/accounting/rik/class-rik-module.php:33
+msgid "Business Register lookup failed. Please try again."
+msgstr "Äriregistri päring ebaõnnestus. Proovi uuesti."
+
+#: admin/accounting/rik/class-rik-module.php:34
+msgid "Business Register lookup failed — enter the company name manually."
+msgstr "Äriregistri päring ebaõnnestus — sisesta ettevõtte nimi käsitsi."
+
+#: admin/accounting/rik/class-rik-module.php:35
+msgid "A registry code is required when ordering as a business customer."
+msgstr "Ärikliendina tellides on registrikood kohustuslik."
+
+#: admin/accounting/rik/class-rik-module.php:36
+msgid "Searching the Business Register…"
+msgstr "Otsin äriregistrist…"
+
+#: admin/accounting/rik/class-rik-module.php:37
+msgid "✓ Business Register:"
+msgstr "✓ Äriregister:"
+
+#: admin/accounting/rik/class-rik-module.php:53
+msgid "Invalid registry code."
+msgstr "Vigane registrikood."
+
+#: admin/accounting/rik/class-rik-module.php:60
+msgid "Business Register module license key is missing in settings."
+msgstr "Äriregistri mooduli litsentsi võti puudub seadistustes."
+
+#: admin/accounting/rik/class-rik-module.php:94
+msgid "License key is missing in settings."
+msgstr "Litsentsi võti puudub seadistustest."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1035
+msgid "The invoice has not been sent to SimplBooks yet."
+msgstr "Arvet pole veel SimplBooksi saadetud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1040
+msgid "Choose the account under Simplebooks → Payments → “Mark as paid”."
+msgstr "Vali Simplebooks → Maksed → „Märgi makstuks“ konto."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1052 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1364 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:853 admin/accounting/erply/class-erply-create-invoices.php:483
+msgid "Payment registered."
+msgstr "Makse registreeritud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1063
+msgid "Check SimplBooks status"
+msgstr "Vaata SimplBooksi staatust"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1064 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:192 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:231 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:246
+msgid "Download invoice PDF"
+msgstr "Laadi arve PDF"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1067 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:824 admin/accounting/erply/class-erply-create-invoices.php:456
+msgid "Create credit invoice (refund #"
+msgstr "Loo kreeditarve (refund #"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1071
+msgid "Delete SimplBooks invoice"
+msgstr "Kustuta SimplBooksi arve"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1138 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:903 admin/accounting/erply/class-erply-create-invoices.php:532
+msgid "The refund amount is 0."
+msgstr "Refundi summa on 0."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1153 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:909 admin/accounting/erply/class-erply-create-invoices.php:538
+msgid "The refund has no lines to credit."
+msgstr "Refundil pole krediteeritavaid ridu."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1165
+#, php-format
+msgid "The credit invoice line total (%s) does not match the refund amount (%s)."
+msgstr "Kreeditarve ridade summa (%s) ei klapi refundi summaga (%s)."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1196
+msgid "SimplBooks did not return a PDF."
+msgstr "SimplBooks ei tagastanud PDF-i."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1209 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1334
+msgid "The invoice has not been sent to SimplBooks."
+msgstr "Arvet pole SimplBooksi saadetud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1238
+msgid "Simplebooks: could not attach the invoice PDF to the email — "
+msgstr "Simplebooks: arve PDF-i ei õnnestunud e-kirjale lisada — "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1281 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1284 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:984 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:985
+msgid "bulk send"
+msgstr "massiline saatmine"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1299
+#, php-format
+msgid "Simplebooks: sent %d, failed %d, already sent %d.%s"
+msgstr "Simplebooks: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1301 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1990 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:995 admin/accounting/erply/class-erply-create-invoices.php:592
+msgid " You'll find the reasons in the order notes."
+msgstr " Põhjused leiad tellimuse märkustest."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1324
+msgid "✓ Paid "
+msgstr "✓ Tasutud "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1325
+msgid "Credit invoice, not refunded "
+msgstr "Kreeditarve, tagastamata "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1325 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:839 admin/accounting/erply/class-erply-create-invoices.php:470
+msgid "Unpaid, balance "
+msgstr "Tasumata, jääk "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1343
+msgid " deleted from SimplBooks. It will not be resent automatically — if needed, “Send” creates a new one with the same number."
+msgstr " kustutatud SimplBooksist. Automaatselt uuesti ei saadeta — vajadusel „Saada“ loob sama numbriga uue."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1345 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:874 admin/accounting/erply/class-erply-create-invoices.php:503
+msgid "Deleted: "
+msgstr "Kustutatud: "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1368
+msgid "— category / default warehouse —"
+msgstr "— kategooria / vaikeladu —"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1372
+msgid "SimplBooks warehouse"
+msgstr "SimplBooksi ladu"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1376
+msgid "Warehouse for stock item invoice lines and stock sync. Empty = category or default warehouse (Simplebooks → Warehouses)."
+msgstr "Laoartikli arverea ladu ja laoseisu sünk. Tühi = kategooria või vaikeladu (Simplebooks → Laod)."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1438 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2030 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:945 admin/accounting/erply/class-erply-create-invoices.php:344
+msgid " — error: "
+msgstr " — viga: "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1453
+msgid "No warehouse selected — Simplebooks → Warehouses."
+msgstr "Ladu valimata — Simplebooks → Laod."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1456
+#, php-format
+msgid "%1$d warehouses, %2$d items in stock, checked %3$d, updated %4$d"
+msgstr "%1$d ladu, laos %2$d artiklit, kontrollitud %3$d, uuendatud %4$d"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1469
+msgid "The original invoice has not been sent to SimplBooks yet."
+msgstr "Algne arve pole veel SimplBooksi saadetud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1475 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1395 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:921 admin/accounting/erply/class-erply-create-invoices.php:549
+msgid "No uncredited refunds found."
+msgstr "Ühtegi krediteerimata refundi ei leitud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1478 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:923 admin/accounting/erply/class-erply-create-invoices.php:551
+msgid "Failed to build the credit invoice."
+msgstr "Kreeditarve koostamine ebaõnnestus."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1486 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1491
+msgid "Simplebooks: credit invoice "
+msgstr "Simplebooks: kreeditarve "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1486
+msgid " already existed in SimplBooks."
+msgstr " oli SimplBooksis juba olemas."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1486 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1488 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1407 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:929
+msgid " created."
+msgstr " loodud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1487 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1488 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1492 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:930
+msgid "Credit invoice "
+msgstr "Kreeditarve "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1488
+msgid " already existed."
+msgstr " oli juba olemas."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1491 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1412 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:934
+msgid " creation failed — "
+msgstr " loomine ebaõnnestus — "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1510 admin/accounting/merit/class-merit-aktiva-create-invoices.php:806 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1081 admin/accounting/erply/class-erply-create-invoices.php:689
+msgid " — will be retried automatically."
+msgstr " — proovitakse automaatselt uuesti."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1515
+msgid "The SimplBooks API token is wrong or expired, or the API user lacks permissions."
+msgstr "SimplBooksi API token on vale või aegunud, või API kasutajal pole õigusi."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1516
+msgid "The SimplBooks account ID (URL hash) is wrong or the account/API user has been deleted."
+msgstr "SimplBooksi konto ID (URL hash) on vale või konto/API kasutaja on kustutatud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1518
+msgid "Unknown error sending to SimplBooks (HTTP "
+msgstr "Tundmatu viga SimplBooksi saatmisel (HTTP "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1525
+msgid "SimplBooks temporarily unavailable"
+msgstr "SimplBooks ajutiselt kättesaamatu"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1534 admin/accounting/merit/class-merit-aktiva-create-invoices.php:209 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1071 admin/accounting/erply/class-erply-create-invoices.php:679
+msgid "Cannot connect to the proxy server"
+msgstr "Vaheserveriga ei saa ühendust"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1553
+msgid "Simplebooks: invoice "
+msgstr "Simplebooks: arve "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1553 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1095 admin/accounting/erply/class-erply-create-invoices.php:701
+msgid " sent ("
+msgstr " edastatud ("
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1553
+msgid " — already existed in SimplBooks"
+msgstr " — oli SimplBooksis juba olemas"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1561 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1101 admin/accounting/erply/class-erply-create-invoices.php:708
+msgid "payment registered."
+msgstr "makse registreeritud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1563
+msgid "Simplebooks: invoice created, but the payment could not be registered — "
+msgstr "Simplebooks: arve loodi, aga makset ei õnnestunud registreerida — "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1563
+msgid " Use “Mark as paid in SimplBooks” in the order box."
+msgstr " Kasuta tellimuse kastis „Märgi makstuks SimplBooksis“."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1590
+msgid "Simplebooks: sending failed ("
+msgstr "Simplebooks: edastamine ebaõnnestus ("
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1590 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1123 admin/accounting/erply/class-erply-create-invoices.php:731
+msgid ", attempt "
+msgstr ", katse "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:184 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:106
+msgid "Sent:"
+msgstr "Saadetud:"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:186 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:108
+msgid "Failed — try again"
+msgstr "Ebaõnnestus — proovi uuesti"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:186 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:108
+msgid "↺ Send"
+msgstr "↺ Saada"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:205 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:127
+msgid "↺ Error"
+msgstr "↺ Viga"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:245 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:167
+msgid "Invoice:"
+msgstr "Arve:"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:246 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:168
+msgid "Time:"
+msgstr "Aeg:"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:249 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:171
+msgid "/3 attempts made"
+msgstr "/3 katset tehtud"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:251 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:173
+msgid "Queued"
+msgstr "Järjekorras"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:252 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:174
+msgid "Attempt"
+msgstr "Katse"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:252 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:174
+msgid "/3 — will retry"
+msgstr "/3 — proovitakse uuesti"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:254 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:176
+msgid "Not sent"
+msgstr "Pole saadetud"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:284 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:287 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:215 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:218
+msgid "Try again"
+msgstr "Proovi uuesti"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:287 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:218 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:246
+msgid "Connection lost."
+msgstr "Ühendus katkes."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:321 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:279
+msgid "Automatic retry failed 3 times."
+msgstr "Automaatne uuesti saatmine ebaõnnestus 3 korda."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:331 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:285
+msgid " orders could not be sent. Fix the cause and send again (from the order box or "
+msgstr " tellimust ei saanud saata. Paranda põhjus ja saada uuesti (tellimuse kastist või "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:332
+msgid "Simplebooks → Tools"
+msgstr "Simplebooks → Tööriistad"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:378 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1958
+msgid " … and more "
+msgstr " … ja veel "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:381
+msgid " orders were placed while Simplebooks was disabled and will not be sent automatically: "
+msgstr " tellimust tehti ajal, kui Simplebooks oli välja lülitatud, ja neid automaatselt ei saadeta: "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:382
+msgid "If the invoices have not been entered into SimplBooks manually, send them from the order box or Simplebooks → Tools."
+msgstr "Kui arveid pole SimplBooksi käsitsi sisestatud, saada need tellimuse kastist või Simplebooks → Tööriistad."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:383 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1967 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1048 admin/accounting/erply/class-erply-create-invoices.php:641
+msgid "Hide notice"
+msgstr "Peida teade"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:410 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:551 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:582 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1293
+msgid "Failed to build the payload."
+msgstr "Payload ehitamine ebaõnnestus."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:415 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:418 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:340 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:343
+msgid "from the order page"
+msgstr "tellimuse lehelt"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:416 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:558 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:341 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:485
+msgid " sent."
+msgstr " edastatud."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:455 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:458 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:307 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:309
+msgid "automatic"
+msgstr "automaatne"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:489
+msgid "Proxy server connection failed: "
+msgstr "Vaheserveri ühendus ebaõnnestus: "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:495
+msgid "Proxy server error HTTP "
+msgstr "Vaheserveri viga HTTP "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:557 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:560 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:484 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:487
+msgid "from sync"
+msgstr "sünkroniseerimisest"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:597 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:522
+msgid " sent successfully."
+msgstr " edastatud edukalt."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:741
+msgid "Simplebooks: invoice sending failed #"
+msgstr "Simplebooks: arve saatmine ebaõnnestus #"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:742 admin/accounting/erply/class-erply-create-invoices.php:392
+msgid "For order #"
+msgstr "Tellimuse #"
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:742
+msgid " the invoice was not sent to SimplBooks."
+msgstr " arvet ei saadetud SimplBooksi."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:743
+msgid "Reason: "
+msgstr "Põhjus: "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:744 admin/accounting/erply/class-erply-create-invoices.php:395
+msgid "Order: "
+msgstr "Tellimus: "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:745 admin/accounting/erply/class-erply-create-invoices.php:395
+msgid "Settings: "
+msgstr "Seaded: "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:760
+msgid "Simplebooks: invoice not sent — "
+msgstr "Simplebooks: arvet ei saadetud — "
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:802 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:642 admin/accounting/erply/class-erply-create-invoices.php:172
+msgid "Customer name is missing — add the billing name or company name to the order."
+msgstr "Kliendi nimi puudub — lisa tellimusele arve saaja nimi või ettevõtte nimi."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:806
+msgid "Billing address (street) is missing — SimplBooks requires an address on the customer card. Add a billing address to the order."
+msgstr "Arveaadress (tänav) puudub — SimplBooks nõuab kliendikaardil aadressi. Lisa tellimusele arveaadress."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:877 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:671 admin/accounting/erply/class-erply-create-invoices.php:196
+msgid "The order has no invoice lines."
+msgstr "Tellimusel pole ühtegi arverida."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:892
+#, php-format
+msgid "The invoice line total (%s) does not equal the order total excl. VAT (%s), difference %s. Part of the order did not make it onto the invoice lines."
+msgstr "Arveridade summa (%s) ei võrdu tellimuse summaga ilma KM-ita (%s), vahe %s. Mõni tellimuse osa ei jõudnud arveridadele."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:900
+#, php-format
+msgid "The order has VAT %s €, but the line VAT rates would give VAT %s € on the invoice — the invoice total would not match the order. Check the WooCommerce tax settings."
+msgstr "Tellimusel on KM %s €, aga ridade KM määrade järgi tuleks arvele KM %s € — arve summa ei klapiks tellimusega. Kontrolli WooCommerce'i maksuseadeid."
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:911 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:694 admin/accounting/erply/class-erply-create-invoices.php:214
+#, php-format
+msgid "0%% VAT for a private customer in %s (line “%s”) — check the WooCommerce tax settings (store location and that country's tax rate)."
+msgstr "KM 0%% eraisikule riigis %s (rida „%s“) — kontrolli WooCommerce'i maksuseadeid (poe asukoht ja selle riigi maksumäär)."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1047
+msgid " orders were placed while Smart Accounts was disabled and will not be sent automatically: "
+msgstr " tellimust tehti ajal, kui Smart Accounts oli välja lülitatud, ja neid automaatselt ei saadeta: "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1048 admin/accounting/erply/class-erply-create-invoices.php:641
+msgid "If the invoices have not been entered manually, send them from the order box or from Tools."
+msgstr "Kui arveid pole käsitsi sisestatud, saada need tellimuse kastist või Tööriistadest."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1065
+msgid "Smart Accounts temporarily unavailable"
+msgstr "Smart Accounts ajutiselt kättesaamatu"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1082
+msgid "Unknown error sending to Smart Accounts (HTTP "
+msgstr "Tundmatu viga Smart Accountsi saatmisel (HTTP "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1095
+msgid "Smart Accounts: invoice "
+msgstr "Smart Accounts: arve "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1095
+msgid " — already existed in Smart Accounts"
+msgstr " — oli Smart Accountsis juba olemas"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1103
+msgid "Smart Accounts: invoice created, but the payment could not be registered — "
+msgstr "Smart Accounts: arve loodi, aga makset ei õnnestunud registreerida — "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1103
+msgid " Use “Mark as paid in Smart Accounts” in the order box."
+msgstr " Kasuta tellimuse kastis „Märgi makstuks Smart Accountsis“."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1123
+msgid "Smart Accounts: sending failed ("
+msgstr "Smart Accounts: edastamine ebaõnnestus ("
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:184 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:970
+msgid "Send to Smart Accounts"
+msgstr "Saada Smart Accountsi"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:244
+msgid "PDF error"
+msgstr "PDF viga"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:286
+msgid "Smart Accounts → Tools"
+msgstr "Smart Accounts → Tööriistad"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:371
+msgid "API URL or SA license is missing in settings."
+msgstr "API URL või SA litsents puudub seadetest."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:385
+msgid "SA PDF request returned HTTP "
+msgstr "SA PDF päring tagastas HTTP "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:547
+msgid " entries removed."
+msgstr " kirjet eemaldatud."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:557
+msgid "order_id is missing."
+msgstr "order_id puudub."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:580 admin/accounting/erply/class-erply-create-invoices.php:437
+msgid " marked as missing."
+msgstr " märgitud puuduvaks."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:621
+msgid "Smart Accounts: invoice not sent — "
+msgstr "Smart Accounts: arvet ei saadetud — "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:683 admin/accounting/erply/class-erply-create-invoices.php:203
+#, php-format
+msgid "The invoice line total (%s) does not equal the order total excl. VAT (%s). Part of the order did not make it onto the invoice lines."
+msgstr "Arveridade summa (%s) ei võrdu tellimuse summaga ilma KM-ita (%s). Mõni tellimuse osa ei jõudnud arveridadele."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:687 admin/accounting/erply/class-erply-create-invoices.php:207
+#, php-format
+msgid "The order has VAT %s €, but the line VAT rates would give VAT %s € on the invoice — check the WooCommerce tax settings."
+msgstr "Tellimusel on KM %s €, aga ridade KM määrade järgi tuleks arvele KM %s € — kontrolli WooCommerce'i maksuseadeid."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:802 admin/accounting/erply/class-erply-create-invoices.php:321
+msgid "Unknown list."
+msgstr "Tundmatu nimekiri."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:807
+msgid "Cash desk: "
+msgstr "Kassa: "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:807
+msgid "Bank: "
+msgstr "Pank: "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:818
+msgid "Check Smart Accounts status"
+msgstr "Vaata Smart Accountsi staatust"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:819
+msgid "Mark as paid in Smart Accounts"
+msgstr "Märgi makstuks Smart Accountsis"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:828
+msgid "Delete Smart Accounts invoice"
+msgstr "Kustuta Smart Accountsi arve"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:846 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:865
+msgid "The invoice has not been sent to Smart Accounts."
+msgstr "Arvet pole Smart Accountsi saadetud."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:848
+msgid "Choose the account under Smart Accounts → Payments → “Mark as paid”."
+msgstr "Vali Smart Accounts → Maksed → „Märgi makstuks“ konto."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:872
+msgid " deleted from Smart Accounts. It will not be resent automatically — if needed, “Send” creates a new one with the same number."
+msgstr " kustutatud Smart Accountsist. Automaatselt uuesti ei saadeta — vajadusel „Saada“ loob sama numbriga uue."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:918
+msgid "The original invoice has not been sent to Smart Accounts yet."
+msgstr "Algne arve pole veel Smart Accountsi saadetud."
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:929 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:934
+msgid "Smart Accounts: credit invoice "
+msgstr "Smart Accounts: kreeditarve "
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:956
+#, php-format
+msgid "in stock %1$d items, checked %2$d, updated %3$d"
+msgstr "laos %1$d artiklit, kontrollitud %2$d, uuendatud %3$d"
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:994
+#, php-format
+msgid "Smart Accounts: sent %d, failed %d, already sent %d.%s"
+msgstr "Smart Accounts: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s"
+
+#: admin/class-swi-company-fields.php:119 admin/class-swi-company-fields.php:254
+msgid "I am a company"
+msgstr "Olen ettevõte"
+
+#: admin/class-swi-company-fields.php:125 admin/class-swi-company-fields.php:210 admin/class-swi-company-fields.php:290
+msgid "Company name"
+msgstr "Ettevõtte nimi"
+
+#: admin/class-swi-company-fields.php:212 admin/class-swi-company-fields.php:293
+msgid "To order as a company, fill in: "
+msgstr "Ettevõttena tellimiseks täida: "
+
+#: admin/class-swi-company-fields.php:214 admin/class-swi-company-fields.php:295
+msgid " is not a valid Estonian business registry code."
+msgstr " ei ole kehtiv Eesti äriregistri kood."
+
+#: admin/class-swi-company-fields.php:262
+msgid "E.g. 12345678"
+msgstr "Näit. 12345678"
+
+#: admin/class-swi-company-fields.php:67 admin/class-swi-company-fields.php:67 admin/options/plugin-woocommerce-options.php:2110 admin/options/plugin-woocommerce-options.php:2110
+msgid "Registry code"
+msgstr "Registrikood"
+
+#: admin/class-swi-company-fields.php:71 admin/class-swi-company-fields.php:71 admin/options/plugin-woocommerce-options.php:2114 admin/options/plugin-woocommerce-options.php:2114
+msgid "VAT number"
+msgstr "KMKR number"
+
+#: admin/class-swi-order-column.php:118
+msgid "Integration status"
+msgstr "Integratsioonide staatus"
+
+#: admin/class-swi-order-metabox.php:107 admin/class-swi-order-metabox.php:259 admin/class-swi-order-metabox.php:279 admin/class-swi-order-column.php:71
+msgid "Send"
+msgstr "Saada"
+
+#: admin/class-swi-order-metabox.php:167
+msgid "Check Merit status"
+msgstr "Vaata Meriti staatust"
+
+#: admin/class-swi-order-metabox.php:172
+msgid "✓ Payment sent ("
+msgstr "✓ Makse saadetud ("
+
+#: admin/class-swi-order-metabox.php:172
+msgid ") — send again"
+msgstr ") — saada uuesti"
+
+#: admin/class-swi-order-metabox.php:172 admin/class-swi-order-metabox.php:350 admin/class-swi-order-metabox.php:354
+msgid "Mark as paid in Merit"
+msgstr "Märgi makstuks Meritis"
+
+#: admin/class-swi-order-metabox.php:178 admin/class-swi-order-metabox.php:367 admin/class-swi-order-metabox.php:375
+msgid "Create credit invoice"
+msgstr "Loo kreediitarve"
+
+#: admin/class-swi-order-metabox.php:184 admin/class-swi-order-metabox.php:391 admin/class-swi-order-metabox.php:398
+msgid "Delete Merit invoice"
+msgstr "Kustuta Meriti arve"
+
+#: admin/class-swi-order-metabox.php:196 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:819 admin/accounting/erply/class-erply-create-invoices.php:452
+msgid "✓ Payment registered ("
+msgstr "✓ Makse registreeritud ("
+
+#: admin/class-swi-order-metabox.php:196 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:819 admin/accounting/erply/class-erply-create-invoices.php:452
+msgid ") — check again"
+msgstr ") — kontrolli uuesti"
+
+#: admin/class-swi-order-metabox.php:196
+msgid "Mark as paid in SimplBooks"
+msgstr "Märgi makstuks SimplBooksis"
+
+#: admin/class-swi-order-metabox.php:256 admin/options/plugin-woocommerce-options.php:3036 admin/options/plugin-woocommerce-options.php:3526
+msgid "Sending "
+msgstr "Saadan "
+
+#: admin/class-swi-order-metabox.php:261
+msgid " sent"
+msgstr " saadetud"
+
+#: admin/class-swi-order-metabox.php:275 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:248 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:170
+msgid "Sending failed"
+msgstr "Saatmine ebaõnnestus"
+
+#: admin/class-swi-order-metabox.php:280
+msgid "✗ HTTP "
+msgstr "✗ HTTP "
+
+#: admin/class-swi-order-metabox.php:280 admin/options/plugin-woocommerce-options.php:3498
+msgid "Connection error"
+msgstr "Ühenduse viga"
+
+#: admin/class-swi-order-metabox.php:288
+msgid "? This cannot be undone."
+msgstr "? Seda ei saa tagasi võtta."
+
+#: admin/class-swi-order-metabox.php:294 admin/class-swi-order-metabox.php:329 admin/class-swi-order-metabox.php:351 admin/class-swi-order-metabox.php:372
+msgid "Error"
+msgstr "Viga"
+
+#: admin/class-swi-order-metabox.php:303 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:242
+msgid "✓ PDF downloaded"
+msgstr "✓ PDF alla laaditud"
+
+#: admin/class-swi-order-metabox.php:306 admin/options/plugin-woocommerce-options.php:1499 admin/options/plugin-woocommerce-options.php:1956
+msgid "Done"
+msgstr "Valmis"
+
+#: admin/class-swi-order-metabox.php:309
+msgid "✗ Connection error (HTTP "
+msgstr "✗ Ühenduse viga (HTTP "
+
+#: admin/class-swi-order-metabox.php:316
+msgid "Querying Merit…"
+msgstr "Küsin Meritist…"
+
+#: admin/class-swi-order-metabox.php:325 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:839 admin/accounting/erply/class-erply-create-invoices.php:470
+msgid "✓ Paid"
+msgstr "✓ Tasutud"
+
+#: admin/class-swi-order-metabox.php:325
+msgid "– No payment registered in Merit"
+msgstr "– Makset pole Meritis registreeritud"
+
+#: admin/class-swi-order-metabox.php:327 admin/options/plugin-woocommerce-options.php:3015 admin/options/plugin-woocommerce-options.php:3015 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:558
+msgid "Invoice "
+msgstr "Arve "
+
+#: admin/class-swi-order-metabox.php:327
+msgid " found in Merit | "
+msgstr " leitud Meritis | "
+
+#: admin/class-swi-order-metabox.php:327
+msgid " | Amount: "
+msgstr " | Summa: "
+
+#: admin/class-swi-order-metabox.php:327
+msgid " (paid: "
+msgstr " (makstud: "
+
+#: admin/class-swi-order-metabox.php:333 admin/class-swi-order-metabox.php:355 admin/class-swi-order-metabox.php:376 admin/class-swi-order-metabox.php:399
+msgid "✗ Connection error"
+msgstr "✗ Ühenduse viga"
+
+#: admin/class-swi-order-metabox.php:339
+msgid "Sending…"
+msgstr "Saadan…"
+
+#: admin/class-swi-order-metabox.php:348
+msgid "✓ Payment sent — send again"
+msgstr "✓ Makse saadetud — saada uuesti"
+
+#: admin/class-swi-order-metabox.php:361
+msgid "Creating…"
+msgstr "Loon…"
+
+#: admin/class-swi-order-metabox.php:381
+msgid "Really delete this invoice from Merit Aktiva? This cannot be undone."
+msgstr "Kustutada see arve päriselt Merit Aktivast? Seda ei saa tagasi võtta."
+
+#: admin/class-swi-order-metabox.php:385
+msgid "Deleting…"
+msgstr "Kustutan…"
+
+#: admin/class-swi-order-metabox.php:58
+msgid "Integrations"
+msgstr "Integratsioonid"
+
+#: admin/options/plugin-woocommerce-options.php:1004 admin/options/plugin-woocommerce-options.php:4234
+msgid "— don't mark as paid —"
+msgstr "— ära märgi makstuks —"
+
+#: admin/options/plugin-woocommerce-options.php:1011 admin/options/plugin-woocommerce-options.php:1372
+msgid "“Mark as paid” account"
+msgstr "„Märgi makstuks“ konto"
+
+#: admin/options/plugin-woocommerce-options.php:1013 admin/options/plugin-woocommerce-options.php:1373
+msgid "— choose account —"
+msgstr "— vali konto —"
+
+#: admin/options/plugin-woocommerce-options.php:1014
+msgid "Used by the “Mark as paid in SimplBooks” button in the order box when the payment method is not linked above."
+msgstr "Kasutatakse tellimuse kasti nupul „Märgi makstuks SimplBooksis“, kui makseviis pole ülal seotud."
+
+#: admin/options/plugin-woocommerce-options.php:1019 admin/options/plugin-woocommerce-options.php:1376 admin/options/plugin-woocommerce-options.php:1749
+msgid "A receipt is created only for orders that have a payment date in WooCommerce (paid). Cash on delivery and bank transfer orders stay unpaid until you mark them as paid manually."
+msgstr "Laekumine luuakse ainult tellimusele, millel on WooCommerce'is makse kuupäev (makstud). Sisse nõudmisega ja ülekandega tellimused jäävad tasumata, kuni märgid need käsitsi makstuks."
+
+#: admin/options/plugin-woocommerce-options.php:1028 admin/options/plugin-woocommerce-options.php:1389 admin/options/plugin-woocommerce-options.php:1762
+msgid "Rest of the world"
+msgstr "Ülejäänud maailm"
+
+#: admin/options/plugin-woocommerce-options.php:1037
+msgid "Simplebooks – Shipping"
+msgstr "Simplebooks – Tarne"
+
+#: admin/options/plugin-woocommerce-options.php:1038
+msgid "A separate SimplBooks item (service) for each shipping method. Empty = shared item TRANSPORT. A missing item is created automatically."
+msgstr "Igale tarneviisile oma SimplBooksi artikkel (teenus). Tühi = ühine artikkel TRANSPORT. Puuduv artikkel luuakse automaatselt."
+
+#: admin/options/plugin-woocommerce-options.php:1041
+msgid "No shipping methods are set up in the store (WooCommerce → Settings → Shipping)."
+msgstr "Poes pole tarneviise seadistatud (WooCommerce → Settings → Shipping)."
+
+#: admin/options/plugin-woocommerce-options.php:1044 admin/options/plugin-woocommerce-options.php:1384 admin/options/plugin-woocommerce-options.php:1757
+msgid "Zone"
+msgstr "Tsoon"
+
+#: admin/options/plugin-woocommerce-options.php:1044 admin/options/plugin-woocommerce-options.php:1384 admin/options/plugin-woocommerce-options.php:1757
+msgid "Shipping method"
+msgstr "Tarneviis"
+
+#: admin/options/plugin-woocommerce-options.php:1044
+msgid "SimplBooks item code"
+msgstr "SimplBooksi artikli kood"
+
+#: admin/options/plugin-woocommerce-options.php:105
+msgid "Erply license key — copy it from the app's license page"
+msgstr "Erply litsentsi võti — kopeeri rakenduse litsentsi lehelt"
+
+#: admin/options/plugin-woocommerce-options.php:1065 admin/options/plugin-woocommerce-options.php:1350 admin/options/plugin-woocommerce-options.php:1799
+msgid "— automatic —"
+msgstr "— automaatne —"
+
+#: admin/options/plugin-woocommerce-options.php:1067 admin/options/plugin-woocommerce-options.php:1085
+msgid "VAT type"
+msgstr "KM tüüp"
+
+#: admin/options/plugin-woocommerce-options.php:1071 admin/options/plugin-woocommerce-options.php:4203
+msgid "— country —"
+msgstr "— riik —"
+
+#: admin/options/plugin-woocommerce-options.php:1077
+msgid "Simplebooks – Countries"
+msgstr "Simplebooks – Riigid"
+
+#: admin/options/plugin-woocommerce-options.php:1078
+#, php-format
+msgid "A fixed SimplBooks VAT type for a country's order lines (e.g. OSS: “25.5% Finland” — create the type in SimplBooks). Unmapped countries: the VAT type is chosen automatically by rate."
+msgstr "Riigi tellimuse ridadele kindel SimplBooksi KM tüüp (nt OSS: „25,5% Soome“ — loo tüüp SimplBooksis). Kaardistamata riigid: KM tüüp valitakse määra järgi automaatselt."
+
+#: admin/options/plugin-woocommerce-options.php:1081
+msgid "Load SimplBooks VAT types"
+msgstr "Lae SimplBooksi KM tüübid"
+
+#: admin/options/plugin-woocommerce-options.php:1082
+msgid " VAT types loaded"
+msgstr " KM tüüpi laaditud"
+
+#: admin/options/plugin-woocommerce-options.php:1082
+msgid "VAT types not loaded"
+msgstr "KM tüübid laadimata"
+
+#: admin/options/plugin-woocommerce-options.php:1085 admin/options/plugin-woocommerce-options.php:1341 admin/options/plugin-woocommerce-options.php:1790 admin/options/plugin-woocommerce-options.php:2240
+msgid "Country"
+msgstr "Riik"
+
+#: admin/options/plugin-woocommerce-options.php:1095
+msgid "To remove a row, set the country to “— country —” and save. Two empty rows are added after saving."
+msgstr "Rea eemaldamiseks vali riigiks „— riik —“ ja salvesta. Pärast salvestamist tuleb juurde kaks tühja rida."
+
+#: admin/options/plugin-woocommerce-options.php:1106
+msgid "Simplebooks – Projects"
+msgstr "Simplebooks – Projektid"
+
+#: admin/options/plugin-woocommerce-options.php:1107
+msgid "Invoice lines are linked to a SimplBooks project (cost centre). Enter the project code exactly as in SimplBooks. Empty = no project."
+msgstr "Arveread seotakse SimplBooksi projektiga (kulukoht). Sisesta projekti kood täpselt nagu SimplBooksis. Tühi = projekti ei lisata."
+
+#: admin/options/plugin-woocommerce-options.php:1111 admin/options/plugin-woocommerce-options.php:1812
+msgid "Default project"
+msgstr "Vaikimisi projekt"
+
+#: admin/options/plugin-woocommerce-options.php:1112
+msgid "e.g. EPOOD"
+msgstr "nt EPOOD"
+
+#: admin/options/plugin-woocommerce-options.php:1113
+msgid "For all lines (including shipping and fees) when the category has no project of its own."
+msgstr "Kõigile ridadele (ka transport ja tasud), kui kategoorial pole oma projekti."
+
+#: admin/options/plugin-woocommerce-options.php:1118
+msgid "Project code"
+msgstr "Projekti kood"
+
+#: admin/options/plugin-woocommerce-options.php:1126
+msgid "A subcategory inherits the parent category's project."
+msgstr "Alamkategooria pärib ülemkategooria projekti."
+
+#: admin/options/plugin-woocommerce-options.php:1138
+msgid "Simplebooks – Warehouses"
+msgstr "Simplebooks – Laod"
+
+#: admin/options/plugin-woocommerce-options.php:1139
+msgid "The selected warehouse is added to stock item invoice lines and the shop's stock is read from it."
+msgstr "Valitud ladu lisatakse laoartiklite arveridadele ja sealt loetakse e-poe laoseis."
+
+#: admin/options/plugin-woocommerce-options.php:1142
+msgid "Load SimplBooks warehouses"
+msgstr "Lae SimplBooksi laod"
+
+#: admin/options/plugin-woocommerce-options.php:1143
+msgid " warehouses loaded"
+msgstr " ladu laaditud"
+
+#: admin/options/plugin-woocommerce-options.php:1143
+msgid "Warehouses not loaded"
+msgstr "Laod laadimata"
+
+#: admin/options/plugin-woocommerce-options.php:1150
+msgid "— don't use a warehouse —"
+msgstr "— ära kasuta ladu —"
+
+#: admin/options/plugin-woocommerce-options.php:1164
+msgid "Category → warehouse"
+msgstr "Kategooria → ladu"
+
+#: admin/options/plugin-woocommerce-options.php:1165
+msgid "The product's own warehouse (Product data → Inventory → “SimplBooks warehouse”) takes priority, then the category (including parent category), then the warehouse selected above."
+msgstr "Toote enda ladu (Toote andmed → Inventory → „SimplBooksi ladu“) on eelisjärjekorras, seejärel kategooria (ka ülemkategooria), siis ülal valitud ladu."
+
+#: admin/options/plugin-woocommerce-options.php:1181
+msgid "New items as stock items"
+msgstr "Uued artiklid laoartiklitena"
+
+#: admin/options/plugin-woocommerce-options.php:1182
+msgid "If the item (product SKU) doesn't exist in SimplBooks yet, it is created for a stock-managed (“Manage stock”) product"
+msgstr "Kui SimplBooksis artiklit (toote SKU) veel pole, luuakse see laoarvestusega („Manage stock“) tootele"
+
+#: admin/options/plugin-woocommerce-options.php:1182
+msgid "in the selected warehouse; other products, shipping and fees as a service. Requires a selected warehouse. ⚠ SimplBooks doesn't allow changing the type of an item in use later — enable this before the first invoices."
+msgstr "valitud lattu; muud tooted, transport ja tasud teenusena. Vajab valitud ladu. ⚠ SimplBooks ei luba kasutusel oleva artikli tüüpi hiljem muuta — lülita sisse enne esimesi arveid."
+
+#: admin/options/plugin-woocommerce-options.php:1185
+msgid "Stock sync from SimplBooks"
+msgstr "Laoseisu sünkroonimine SimplBooksist"
+
+#: admin/options/plugin-woocommerce-options.php:1186
+msgid "Every hour the stock of stock-managed (“Manage stock”) products is updated from the selected warehouse. Product SKU = SimplBooks item code; SimplBooks stock items only. Negative stock → 0."
+msgstr "Iga tunni järel uuendatakse laoarvestusega („Manage stock“) toodete laoseis valitud lao järgi. Toote SKU = SimplBooksi artikli kood; ainult SimplBooksi laoartiklid. Negatiivne laoseis → 0."
+
+#: admin/options/plugin-woocommerce-options.php:1197
+msgid "Simplebooks – Tools"
+msgstr "Simplebooks – Tööriistad"
+
+#: admin/options/plugin-woocommerce-options.php:1198
+msgid "Sync check, manual sending, invoice preview and send history."
+msgstr "Sünkroniseerimise kontroll, käsitsi saatmine, arve eelvaade ja saatmise ajalugu."
+
+#: admin/options/plugin-woocommerce-options.php:1201
+msgid "Compares WooCommerce orders with the actual SimplBooks invoices — also finds invoices marked as sent but missing in SimplBooks. You can send the missing ones from here one by one or all at once."
+msgstr "Võrdleb WooCommerce'i tellimusi SimplBooksi tegelike arvetega — leiab ka arved, mis on märgitud saadetuks, aga SimplBooksis puuduvad. Puuduvaid saad siit ükshaaval või kõik korraga saata."
+
+#: admin/options/plugin-woocommerce-options.php:1209 admin/options/plugin-woocommerce-options.php:1553 admin/options/plugin-woocommerce-options.php:1854
+msgid "Manual send"
+msgstr "Käsitsi saatmine"
+
+#: admin/options/plugin-woocommerce-options.php:1210
+msgid "Send an order to Simplebooks, whether or not it has already been sent."
+msgstr "Saada tellimus Simplebooks'i, olenemata kas see on juba saadetud."
+
+#: admin/options/plugin-woocommerce-options.php:1211 admin/options/plugin-woocommerce-options.php:1219
+msgid "Order ID (e.g. 42)"
+msgstr "Tellimuse ID (nt 42)"
+
+#: admin/options/plugin-woocommerce-options.php:1212 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:262 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1257
+msgid "Send to Simplebooks"
+msgstr "Saada Simplebooks'i"
+
+#: admin/options/plugin-woocommerce-options.php:1218
+msgid "Show what data goes to Simplebooks before actually sending."
+msgstr "Kuva mis andmed Simplebooks'i lähevad enne päris saatmist."
+
+#: admin/options/plugin-woocommerce-options.php:1227
+msgid "Last 50 Simplebooks send attempts."
+msgstr "Viimased 50 Simplebooksi saatmiskatset."
+
+#: admin/options/plugin-woocommerce-options.php:1282
+msgid "Objects"
+msgstr "Objektid"
+
+#: admin/options/plugin-woocommerce-options.php:1302
+msgid "Smart Accounts – General"
+msgstr "Smart Accounts – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:1303
+msgid "License, send status, invoice prefix and payment term. The Smart Accounts API keys are entered in the app:"
+msgstr "Litsents, saatmise staatus, arve eesliide ja maksetähtaeg. Smart Accountsi API võtmed sisestatakse rakenduses:"
+
+#: admin/options/plugin-woocommerce-options.php:1303
+msgid "My licenses → Configure → Smart Accounts"
+msgstr "Minu litsentsid → Seadista → Smart Accounts"
+
+#: admin/options/plugin-woocommerce-options.php:1305
+msgid "Enable Smart Accounts"
+msgstr "Luba Smart Accounts"
+
+#: admin/options/plugin-woocommerce-options.php:1310
+msgid "Checks the connection to Smart Accounts via the proxy server (using the API keys entered in the app)."
+msgstr "Kontrollib vaheserveri kaudu ühendust Smart Accountsga (rakenduses sisestatud API võtmetega)."
+
+#: admin/options/plugin-woocommerce-options.php:1314
+msgid "The Smart Accounts API key and secret are entered in the app's license settings, not here."
+msgstr "Smart Accountsi API võti ja salajane võti sisestatakse rakenduse litsentsi seadetes, mitte siia."
+
+#: admin/options/plugin-woocommerce-options.php:1325 admin/options/plugin-woocommerce-options.php:1704
+msgid "(reload list)"
+msgstr "(laadi nimekiri uuesti)"
+
+#: admin/options/plugin-woocommerce-options.php:1330 admin/options/plugin-woocommerce-options.php:1779
+msgid "loaded"
+msgstr "laaditud"
+
+#: admin/options/plugin-woocommerce-options.php:1330 admin/options/plugin-woocommerce-options.php:1735 admin/options/plugin-woocommerce-options.php:1779
+msgid "not loaded yet"
+msgstr "pole veel laaditud"
+
+#: admin/options/plugin-woocommerce-options.php:1337
+msgid "Smart Accounts – Countries"
+msgstr "Smart Accounts – Riigid"
+
+#: admin/options/plugin-woocommerce-options.php:1338
+msgid "A fixed Smart Accounts VAT code for a country's orders (e.g. OSS sales). For unmapped countries the VAT code is chosen automatically by rate."
+msgstr "Riigi tellimustele kindel Smart Accountsi KM kood (nt OSS müük). Kaardistamata riikidel valitakse KM kood määra järgi automaatselt."
+
+#: admin/options/plugin-woocommerce-options.php:1340
+msgid "Load Smart Accounts VAT codes"
+msgstr "Lae Smart Accountsi KM koodid"
+
+#: admin/options/plugin-woocommerce-options.php:1340
+msgid "codes"
+msgstr "koodi"
+
+#: admin/options/plugin-woocommerce-options.php:1341
+msgid "VAT code"
+msgstr "KM kood"
+
+#: admin/options/plugin-woocommerce-options.php:1349 admin/options/plugin-woocommerce-options.php:1798
+msgid "— choose country —"
+msgstr "— vali riik —"
+
+#: admin/options/plugin-woocommerce-options.php:1353 admin/options/plugin-woocommerce-options.php:1802
+msgid "To add a country, fill in the empty row and save. To remove a row, choose “— automatic —”."
+msgstr "Uue riigi lisamiseks täida tühi rida ja salvesta. Rea eemaldamiseks vali „— automaatne —“."
+
+#: admin/options/plugin-woocommerce-options.php:1359
+msgid "Smart Accounts – Payments"
+msgstr "Smart Accounts – Maksed"
+
+#: admin/options/plugin-woocommerce-options.php:1360
+msgid "For a paid order's invoice, a receipt is also registered in Smart Accounts right away — to the bank account or cash desk chosen per payment method."
+msgstr "Makstud tellimuse arvele registreeritakse Smart Accountsis kohe ka laekumine — makseviisi järgi valitud pangakontole või kassasse."
+
+#: admin/options/plugin-woocommerce-options.php:1362
+msgid "Load Smart Accounts bank accounts and cash desks"
+msgstr "Lae Smart Accountsi pangakontod ja kassad"
+
+#: admin/options/plugin-woocommerce-options.php:1362
+msgid "accounts"
+msgstr "kontot"
+
+#: admin/options/plugin-woocommerce-options.php:1363
+msgid "Smart Accounts account"
+msgstr "Smart Accountsi konto"
+
+#: admin/options/plugin-woocommerce-options.php:1369 admin/options/plugin-woocommerce-options.php:1742
+msgid "— don't register a receipt —"
+msgstr "— ära registreeri laekumist —"
+
+#: admin/options/plugin-woocommerce-options.php:1374
+msgid "The “Mark as paid” button in the order box uses this account when the payment method is not linked above."
+msgstr "Tellimuse kasti nupp „Märgi makstuks“ kasutab seda kontot, kui makseviis pole ülal seotud."
+
+#: admin/options/plugin-woocommerce-options.php:1381
+msgid "Smart Accounts – Shipping"
+msgstr "Smart Accounts – Tarne"
+
+#: admin/options/plugin-woocommerce-options.php:1382
+msgid "A separate Smart Accounts item (service) for each shipping method. Empty = TRANSPORT."
+msgstr "Igale tarneviisile oma Smart Accountsi artikkel (teenus). Tühi = TRANSPORT."
+
+#: admin/options/plugin-woocommerce-options.php:1384
+msgid "Item code"
+msgstr "Artikli kood"
+
+#: admin/options/plugin-woocommerce-options.php:1396
+msgid "A missing item is created automatically in Smart Accounts as a service."
+msgstr "Puuduv artikkel luuakse Smart Accountsis automaatselt teenusena."
+
+#: admin/options/plugin-woocommerce-options.php:1402
+msgid "Smart Accounts – Objects"
+msgstr "Smart Accounts – Objektid"
+
+#: admin/options/plugin-woocommerce-options.php:1403
+msgid "The invoice and its lines are linked to a Smart Accounts object (cost centre, project) — same as a Merit department."
+msgstr "Arve ja arveread seotakse Smart Accountsi objektiga (kulukoht, projekt) — sama mis Meriti osakond."
+
+#: admin/options/plugin-woocommerce-options.php:1405
+msgid "Load Smart Accounts objects"
+msgstr "Lae Smart Accountsi objektid"
+
+#: admin/options/plugin-woocommerce-options.php:1405
+msgid "objects"
+msgstr "objekti"
+
+#: admin/options/plugin-woocommerce-options.php:1406
+msgid "Default object"
+msgstr "Vaikimisi objekt"
+
+#: admin/options/plugin-woocommerce-options.php:1406
+msgid "— no object —"
+msgstr "— objekti pole —"
+
+#: admin/options/plugin-woocommerce-options.php:1408 admin/options/plugin-woocommerce-options.php:1814
+msgid "Product category"
+msgstr "Tootekategooria"
+
+#: admin/options/plugin-woocommerce-options.php:1408
+msgid "Object"
+msgstr "Objekt"
+
+#: admin/options/plugin-woocommerce-options.php:1411 admin/options/plugin-woocommerce-options.php:1817
+msgid "— default —"
+msgstr "— vaikimisi —"
+
+#: admin/options/plugin-woocommerce-options.php:1414
+msgid "A subcategory inherits the parent category's object."
+msgstr "Alamkategooria pärib ülemkategooria objekti."
+
+#: admin/options/plugin-woocommerce-options.php:1421
+msgid "Smart Accounts – Warehouses"
+msgstr "Smart Accounts – Laod"
+
+#: admin/options/plugin-woocommerce-options.php:1422
+msgid "Stock comes from Smart Accounts (product SKU = item code, stock items only)."
+msgstr "Laoseis tuleb Smart Accountsist (toote SKU = artikli kood, ainult laoartiklid)."
+
+#: admin/options/plugin-woocommerce-options.php:1424
+msgid "Stock sync from Smart Accounts"
+msgstr "Laoseisu sünkroonimine Smart Accountsist"
+
+#: admin/options/plugin-woocommerce-options.php:1425
+msgid "Once an hour the stock of stock-managed (“Manage stock”) products is updated. Negative stock → 0."
+msgstr "Kord tunnis uuendatakse laoarvestusega („Manage stock“) toodete laoseis. Negatiivne laoseis → 0."
+
+#: admin/options/plugin-woocommerce-options.php:1433
+msgid "Smart Accounts – Tools"
+msgstr "Smart Accounts – Tööriistad"
+
+#: admin/options/plugin-woocommerce-options.php:1434 admin/options/plugin-woocommerce-options.php:1842
+msgid "Sync check, manual sending, preview and send history."
+msgstr "Sünkroniseerimise kontroll, käsitsi saatmine, eelvaade ja saatmise ajalugu."
+
+#: admin/options/plugin-woocommerce-options.php:1437
+msgid "Compares WooCommerce orders with the actual Smart Accounts invoices. You can send the missing ones from here."
+msgstr "Võrdleb WooCommerce'i tellimusi Smart Accountsi tegelike arvetega. Puuduvaid saad siit saata."
+
+#: admin/options/plugin-woocommerce-options.php:1441 admin/options/plugin-woocommerce-options.php:1849
+msgid "⏳ Checking..."
+msgstr "⏳ Kontrollin..."
+
+#: admin/options/plugin-woocommerce-options.php:1469
+msgid "WC order"
+msgstr "WC tellimus"
+
+#: admin/options/plugin-woocommerce-options.php:1469
+msgid "SA invoice no."
+msgstr "SA arvenr"
+
+#: admin/options/plugin-woocommerce-options.php:1469 admin/options/plugin-woocommerce-options.php:1933 admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+msgid "Amount"
+msgstr "Summa"
+
+#: admin/options/plugin-woocommerce-options.php:1469 admin/options/plugin-woocommerce-options.php:1508 admin/options/plugin-woocommerce-options.php:1933 admin/options/plugin-woocommerce-options.php:1950
+msgid "Sent"
+msgstr "Saadetud"
+
+#: admin/options/plugin-woocommerce-options.php:1473
+msgid "✓ sent"
+msgstr "✓ saadetud"
+
+#: admin/options/plugin-woocommerce-options.php:1473 admin/options/plugin-woocommerce-options.php:1937
+msgid "— missing"
+msgstr "— puudub"
+
+#: admin/options/plugin-woocommerce-options.php:1484 admin/options/plugin-woocommerce-options.php:1528 admin/options/plugin-woocommerce-options.php:1940
+msgid "Undo"
+msgstr "Tühista"
+
+#: admin/options/plugin-woocommerce-options.php:1491
+msgid "invoices missing"
+msgstr "arvet puudub"
+
+#: admin/options/plugin-woocommerce-options.php:1491 admin/options/plugin-woocommerce-options.php:1930
+msgid "Send all missing"
+msgstr "Saada kõik puuduvad"
+
+#: admin/options/plugin-woocommerce-options.php:1492
+msgid "All invoices are in sync."
+msgstr "Kõik arved on sünkroniseeritud."
+
+#: admin/options/plugin-woocommerce-options.php:1509 admin/options/plugin-woocommerce-options.php:1951
+msgid "Again"
+msgstr "Uuesti"
+
+#: admin/options/plugin-woocommerce-options.php:1525 admin/options/plugin-woocommerce-options.php:1962
+msgid "marked as missing"
+msgstr "märgitud puuduvaks"
+
+#: admin/options/plugin-woocommerce-options.php:1529 admin/options/plugin-woocommerce-options.php:1624 admin/options/plugin-woocommerce-options.php:1651 admin/options/plugin-woocommerce-options.php:1882
+msgid "✗ Error"
+msgstr "✗ Viga"
+
+#: admin/options/plugin-woocommerce-options.php:1537
+msgid "AJAX request failed."
+msgstr "AJAX päring ebaõnnestus."
+
+#: admin/options/plugin-woocommerce-options.php:1544 admin/options/plugin-woocommerce-options.php:1866
+msgid "Clear sent markers"
+msgstr "Tühista saatmise märgid"
+
+#: admin/options/plugin-woocommerce-options.php:1545
+msgid "Removes the Smart Accounts sent markers from all orders — useful if you deleted the invoices in Smart Accounts and want to send them again."
+msgstr "Eemaldab kõigilt tellimustelt Smart Accountsi saatmise märke — kasulik, kui kustutasid arved Smart Accountsis ja soovid need uuesti saata."
+
+#: admin/options/plugin-woocommerce-options.php:1546
+msgid "You are deleting all sent markers. Continue?"
+msgstr "Kustutad kõik saatmise märgid. Jätka?"
+
+#: admin/options/plugin-woocommerce-options.php:1547 admin/options/plugin-woocommerce-options.php:1868
+msgid "Clear all sent markers"
+msgstr "Tühista kõik saatmise märgid"
+
+#: admin/options/plugin-woocommerce-options.php:1554
+msgid "Send one specific order by order ID."
+msgstr "Saada üks konkreetne tellimus tellimuse ID järgi."
+
+#: admin/options/plugin-woocommerce-options.php:1556 admin/options/plugin-woocommerce-options.php:1857
+msgid "Order ID"
+msgstr "Tellimuse ID"
+
+#: admin/options/plugin-woocommerce-options.php:1558 admin/options/plugin-woocommerce-options.php:1859
+msgid "Preview (JSON)"
+msgstr "Eelvaade (JSON)"
+
+#: admin/options/plugin-woocommerce-options.php:1571
+msgid "Enter the order ID"
+msgstr "Sisesta tellimuse ID"
+
+#: admin/options/plugin-woocommerce-options.php:1574
+msgid "⏳ Sending..."
+msgstr "⏳ Saadan..."
+
+#: admin/options/plugin-woocommerce-options.php:1596
+msgid "Last 50 Smart Accounts send attempts (newest first)."
+msgstr "Viimased 50 Smart Accountsi saatmiskatset (uusim üleval)."
+
+#: admin/options/plugin-woocommerce-options.php:1600
+msgid "No send attempts yet."
+msgstr "Ühtegi saatmiskatset veel pole."
+
+#: admin/options/plugin-woocommerce-options.php:1624 admin/options/plugin-woocommerce-options.php:1651 admin/options/plugin-woocommerce-options.php:1882
+msgid "✓ OK"
+msgstr "✓ OK"
+
+#: admin/options/plugin-woocommerce-options.php:1635
+msgid "‹ Previous"
+msgstr "‹ Eelmine"
+
+#: admin/options/plugin-woocommerce-options.php:1637
+msgid "Next ›"
+msgstr "Järgmine ›"
+
+#: admin/options/plugin-woocommerce-options.php:1662
+msgid "Delete the entire history?"
+msgstr "Kustuta kogu ajalugu?"
+
+#: admin/options/plugin-woocommerce-options.php:1662 admin/options/plugin-woocommerce-options.php:3402 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:612 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2087
+msgid "History cleared."
+msgstr "Ajalugu kustutatud."
+
+#: admin/options/plugin-woocommerce-options.php:1699
+msgid "Enable Erply and save"
+msgstr "Lülita Erply sisse ja salvesta"
+
+#: admin/options/plugin-woocommerce-options.php:17
+msgid "Smart WP"
+msgstr "Smart WP"
+
+#: admin/options/plugin-woocommerce-options.php:1700
+msgid "Enable Erply and save."
+msgstr "Lülita Erply sisse ja salvesta."
+
+#: admin/options/plugin-woocommerce-options.php:1711
+msgid "Erply – General"
+msgstr "Erply – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:1712
+msgid "License, send status and payment term. The Erply API URL, username and password are entered in the app:"
+msgstr "Litsents, saatmise staatus ja maksetähtaeg. Erply API URL, kasutajanimi ja parool sisestatakse rakenduses:"
+
+#: admin/options/plugin-woocommerce-options.php:1712
+msgid "My licenses → Configure → Erply"
+msgstr "Minu litsentsid → Seadista → Erply"
+
+#: admin/options/plugin-woocommerce-options.php:1714
+msgid "Enable Erply"
+msgstr "Luba Erply"
+
+#: admin/options/plugin-woocommerce-options.php:1718
+msgid "Added to the Erply invoice notes after the order number."
+msgstr "Lisatakse Erply arve märkustesse tellimuse numbri järele."
+
+#: admin/options/plugin-woocommerce-options.php:1723
+msgid "Logs in to Erply via the proxy server and shows the result."
+msgstr "Logib vaheserveri kaudu Erplysse sisse ja annab tulemuse."
+
+#: admin/options/plugin-woocommerce-options.php:1731
+msgid "Erply – Payments"
+msgstr "Erply – Maksed"
+
+#: admin/options/plugin-woocommerce-options.php:1732
+msgid "For a paid order's invoice, a payment is also registered in Erply right away — with the Erply payment method chosen per payment method."
+msgstr "Makstud tellimuse arvele registreeritakse Erplys kohe ka laekumine — makseviisi järgi valitud Erply makseviisiga."
+
+#: admin/options/plugin-woocommerce-options.php:1734
+msgid "Load Erply payment methods"
+msgstr "Lae Erply makseviisid"
+
+#: admin/options/plugin-woocommerce-options.php:1735
+msgid " payment methods loaded"
+msgstr " makseviisi laaditud"
+
+#: admin/options/plugin-woocommerce-options.php:1736
+msgid "Erply payment method"
+msgstr "Erply makseviis"
+
+#: admin/options/plugin-woocommerce-options.php:1745
+msgid "“Mark as paid” payment method"
+msgstr "„Märgi makstuks“ makseviis"
+
+#: admin/options/plugin-woocommerce-options.php:1746
+msgid "— choose payment method —"
+msgstr "— vali makseviis —"
+
+#: admin/options/plugin-woocommerce-options.php:1747
+msgid "The “Mark as paid in Erply” button in the order box uses this when the payment method is not linked above."
+msgstr "Tellimuse kasti nupp „Märgi makstuks Erplys“ kasutab seda, kui makseviis pole ülal seotud."
+
+#: admin/options/plugin-woocommerce-options.php:1754
+msgid "Erply – Shipping"
+msgstr "Erply – Tarne"
+
+#: admin/options/plugin-woocommerce-options.php:1755
+msgid "Erply product code (service) for a shipping method. Empty = shipping goes on the invoice as a text line “Transport”."
+msgstr "Tarneviisile Erply toote kood (teenus). Tühi = transport läheb arvele tekstireana „Transport“."
+
+#: admin/options/plugin-woocommerce-options.php:1757
+msgid "Erply product code"
+msgstr "Erply toote kood"
+
+#: admin/options/plugin-woocommerce-options.php:1769
+msgid "The product must exist in Erply with this code; otherwise the line goes as a text line. Products are linked the same way: WooCommerce SKU = Erply product code."
+msgstr "Toode peab Erplys selle koodiga olemas olema; muidu läheb rida tekstireana. Tooted seotakse samamoodi: WooCommerce'i SKU = Erply toote kood."
+
+#: admin/options/plugin-woocommerce-options.php:1786
+msgid "Erply – Countries"
+msgstr "Erply – Riigid"
+
+#: admin/options/plugin-woocommerce-options.php:1787
+msgid "A fixed Erply VAT rate for a country's orders (e.g. OSS sales or reverse charge). For unmapped countries the VAT rate is chosen automatically by the line percentage."
+msgstr "Riigi tellimustele kindel Erply KM määr (nt OSS müük või pöördmaks). Kaardistamata riikidel valitakse KM määr rea protsendi järgi automaatselt."
+
+#: admin/options/plugin-woocommerce-options.php:1789
+msgid "Load Erply VAT rates"
+msgstr "Lae Erply KM määrad"
+
+#: admin/options/plugin-woocommerce-options.php:1789
+msgid "rates"
+msgstr "määra"
+
+#: admin/options/plugin-woocommerce-options.php:1790
+msgid "Erply VAT rate"
+msgstr "Erply KM määr"
+
+#: admin/options/plugin-woocommerce-options.php:1808
+msgid "Erply – Projects"
+msgstr "Erply – Projektid"
+
+#: admin/options/plugin-woocommerce-options.php:1809
+msgid "The invoice is linked to an Erply project — the default project or by the order products' category (same as a Merit department)."
+msgstr "Arve seotakse Erply projektiga — vaikimisi projekt või tellimuse toodete kategooria järgi (sama mis Meriti osakond)."
+
+#: admin/options/plugin-woocommerce-options.php:1811
+msgid "Load Erply projects"
+msgstr "Lae Erply projektid"
+
+#: admin/options/plugin-woocommerce-options.php:1811
+msgid "projects"
+msgstr "projekti"
+
+#: admin/options/plugin-woocommerce-options.php:1812
+msgid "— no project —"
+msgstr "— projekti pole —"
+
+#: admin/options/plugin-woocommerce-options.php:1814
+msgid "Project"
+msgstr "Projekt"
+
+#: admin/options/plugin-woocommerce-options.php:1820
+msgid "The project of the first product with a linked category is used; a subcategory inherits the parent category's project."
+msgstr "Kasutatakse esimese kategooriaga seotud toote projekti; alamkategooria pärib ülemkategooria projekti."
+
+#: admin/options/plugin-woocommerce-options.php:1827
+msgid "Erply – Warehouses"
+msgstr "Erply – Laod"
+
+#: admin/options/plugin-woocommerce-options.php:1828
+msgid "The warehouse the invoice goods are issued from, and stock sync from Erply (product SKU = Erply product code)."
+msgstr "Ladu, kust arve kaup väljastatakse, ja laoseisu sünkroonimine Erplyst (toote SKU = Erply toote kood)."
+
+#: admin/options/plugin-woocommerce-options.php:1830
+msgid "Load Erply warehouses"
+msgstr "Lae Erply laod"
+
+#: admin/options/plugin-woocommerce-options.php:1830
+msgid "warehouses"
+msgstr "ladu"
+
+#: admin/options/plugin-woocommerce-options.php:1831
+msgid "— Erply default warehouse —"
+msgstr "— Erply vaikimisi ladu —"
+
+#: admin/options/plugin-woocommerce-options.php:1832
+msgid "Stock sync from Erply"
+msgstr "Laoseisu sünkroonimine Erplyst"
+
+#: admin/options/plugin-woocommerce-options.php:1833
+msgid "Once an hour the stock of stock-managed (“Manage stock”) products is updated from the selected warehouse's free quantity (no warehouse selected: all warehouses combined). Negative → 0."
+msgstr "Kord tunnis uuendatakse laoarvestusega („Manage stock“) toodete laoseis valitud lao vaba koguse järgi (lao valimata: kõigi ladude kokku). Negatiivne → 0."
+
+#: admin/options/plugin-woocommerce-options.php:1841
+msgid "Erply – Tools"
+msgstr "Erply – Tööriistad"
+
+#: admin/options/plugin-woocommerce-options.php:1843
+msgid "Erply is disabled — the tools work once you enable Erply in General and save."
+msgstr "Erply on välja lülitatud — tööriistad töötavad, kui lülitad Erply Üldseadetes sisse ja salvestad."
+
+#: admin/options/plugin-woocommerce-options.php:1847
+msgid "Compares WooCommerce orders with the actual Erply invoices. You can send the missing ones from here."
+msgstr "Võrdleb WooCommerce'i tellimusi Erply tegelike arvetega. Puuduvaid saad siit saata."
+
+#: admin/options/plugin-woocommerce-options.php:1855
+msgid "Send one order by order ID or preview the invoice data first."
+msgstr "Saada üks tellimus tellimuse ID järgi või vaata enne arve andmeid."
+
+#: admin/options/plugin-woocommerce-options.php:1867
+msgid "Removes the Erply sent markers from all orders — useful if you deleted the invoices in Erply and want to send them again."
+msgstr "Eemaldab kõigilt tellimustelt Erply saatmise märke — kasulik, kui kustutasid arved Erplys ja soovid need uuesti saata."
+
+#: admin/options/plugin-woocommerce-options.php:1875
+msgid "Last 50 Erply send attempts (newest first)."
+msgstr "Viimased 50 Erply saatmiskatset (uusim üleval)."
+
+#: admin/options/plugin-woocommerce-options.php:1877
+msgid "No history."
+msgstr "Ajalugu puudub."
+
+#: admin/options/plugin-woocommerce-options.php:1898 admin/options/plugin-woocommerce-options.php:2024 admin/options/plugin-woocommerce-options.php:2083
+msgid "Checking..."
+msgstr "Kontrollin..."
+
+#: admin/options/plugin-woocommerce-options.php:1901 admin/options/plugin-woocommerce-options.php:1919 admin/options/plugin-woocommerce-options.php:1945 admin/options/plugin-woocommerce-options.php:1972
+msgid "Server error."
+msgstr "Serveri viga."
+
+#: admin/options/plugin-woocommerce-options.php:1908 admin/options/plugin-woocommerce-options.php:3260
+msgid "Loading failed"
+msgstr "Laadimine ebaõnnestus"
+
+#: admin/options/plugin-woocommerce-options.php:1909 admin/options/plugin-woocommerce-options.php:3261
+msgid " entries loaded. Reloading the page…"
+msgstr " kirjet laaditud. Leht laeb uuesti…"
+
+#: admin/options/plugin-woocommerce-options.php:1911 admin/options/plugin-woocommerce-options.php:3263
+msgid "Server error while loading."
+msgstr "Serveri viga laadimisel."
+
+#: admin/options/plugin-woocommerce-options.php:1917 admin/options/plugin-woocommerce-options.php:3272 admin/options/plugin-woocommerce-options.php:3285
+msgid "Stock sync failed"
+msgstr "Laoseisu sünk ebaõnnestus"
+
+#: admin/options/plugin-woocommerce-options.php:1918
+msgid "in Erply "
+msgstr "Erplys "
+
+#: admin/options/plugin-woocommerce-options.php:1918
+msgid " products, checked "
+msgstr " toodet, kontrollitud "
+
+#: admin/options/plugin-woocommerce-options.php:1918 admin/options/plugin-woocommerce-options.php:3105 admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+msgid ", updated "
+msgstr ", uuendatud "
+
+#: admin/options/plugin-woocommerce-options.php:1930
+msgid "invoices missing in Erply"
+msgstr "arvet puudub Erplys"
+
+#: admin/options/plugin-woocommerce-options.php:1931
+msgid "All invoices are in Erply."
+msgstr "Kõik arved on Erplys."
+
+#: admin/options/plugin-woocommerce-options.php:1932
+msgid "Could not connect to Erply — status shown based on the plugin's markers."
+msgstr "Erplyga ei saanud ühendust — seis näidatud plugina märgete järgi."
+
+#: admin/options/plugin-woocommerce-options.php:1933
+msgid "Erply invoice"
+msgstr "Erply arve"
+
+#: admin/options/plugin-woocommerce-options.php:1935
+msgid "✓ In Erply"
+msgstr "✓ Erplys"
+
+#: admin/options/plugin-woocommerce-options.php:1936
+msgid "deleted"
+msgstr "kustutatud"
+
+#: admin/options/plugin-woocommerce-options.php:1959
+msgid "You are removing this order's Erply sent markers (the invoice stays in Erply). Continue?"
+msgstr "Eemaldad selle tellimuse Erply saatmise märke (arve jääb Erplysse alles). Jätka?"
+
+#: admin/options/plugin-woocommerce-options.php:1978
+msgid "You are deleting all Erply sent markers. Continue?"
+msgstr "Kustutad kõik Erply saatmise märgid. Jätka?"
+
+#: admin/options/plugin-woocommerce-options.php:1983
+msgid "Delete the entire Erply send history?"
+msgstr "Kustuta kogu Erply saatmise ajalugu?"
+
+#: admin/options/plugin-woocommerce-options.php:1996 admin/options/plugin-woocommerce-options.php:2036
+msgid "Business Register module"
+msgstr "Äriregistri moodul"
+
+#: admin/options/plugin-woocommerce-options.php:2005
+msgid "Enable "
+msgstr "Lülita "
+
+#: admin/options/plugin-woocommerce-options.php:2005
+msgid " and save"
+msgstr " sisse ja salvesta"
+
+#: admin/options/plugin-woocommerce-options.php:2010
+msgid " is disabled — this module's buttons (loading, checking, sending) work once you enable it in "
+msgstr " on välja lülitatud — selle mooduli nupud (laadimine, kontroll, saatmine) töötavad, kui lülitad "
+
+#: admin/options/plugin-woocommerce-options.php:2010
+msgid "General and save."
+msgstr "Üldseadetes sisse ja salvestad."
+
+#: admin/options/plugin-woocommerce-options.php:2027
+msgid "The module is disabled — enable it and save."
+msgstr "Moodul on välja lülitatud — lülita sisse ja salvesta."
+
+#: admin/options/plugin-woocommerce-options.php:2045
+msgid "Business Register module – General"
+msgstr "Äriregistri moodul – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:2047
+msgid "When the customer ticks “I am a company” at checkout and enters a registry code, the company name is filled in automatically from the Estonian Business Register (works in both block and classic checkout)."
+msgstr "Kui klient paneb kassas linnukese „Olen ettevõte“ ja sisestab registrikoodi, täidetakse ettevõtte nimi automaatselt Eesti äriregistrist (töötab plokk- ja tavakassas)."
+
+#: admin/options/plugin-woocommerce-options.php:2051
+msgid "Enable Business Register module"
+msgstr "Luba Äriregistri moodul"
+
+#: admin/options/plugin-woocommerce-options.php:2059 admin/options/plugin-woocommerce-options.php:2158 admin/options/plugin-woocommerce-options.php:2329 admin/options/plugin-woocommerce-options.php:2474
+msgid "Copy from the app's license page"
+msgstr "Kopeeri rakenduse litsentsi lehelt"
+
+#: admin/options/plugin-woocommerce-options.php:2060
+msgid "Business Register module license key from the Smart WP app."
+msgstr "Äriregistri mooduli litsentsi võti Smart WP rakendusest."
+
+#: admin/options/plugin-woocommerce-options.php:2069 admin/options/plugin-woocommerce-options.php:2162 admin/options/plugin-woocommerce-options.php:2333 admin/options/plugin-woocommerce-options.php:2478
+msgid "64-character HEX"
+msgstr "64-märgiline HEX"
+
+#: admin/options/plugin-woocommerce-options.php:2070
+msgid "64-character HEX — copy it from the app's license page."
+msgstr "64-märgiline HEX — kopeeri rakenduse litsentsi lehelt."
+
+#: admin/options/plugin-woocommerce-options.php:2075
+msgid "🔌 Test connection"
+msgstr "🔌 Testi ühendust"
+
+#: admin/options/plugin-woocommerce-options.php:2091
+msgid "✓ Connection works — found: "
+msgstr "✓ Ühendus töötab — leitud: "
+
+#: admin/options/plugin-woocommerce-options.php:2099 admin/options/plugin-woocommerce-options.php:2291 admin/options/plugin-woocommerce-options.php:3005 admin/shipping/class-swi-shipment-admin.php:165
+msgid "✗ Server error"
+msgstr "✗ Serveri viga"
+
+#: admin/options/plugin-woocommerce-options.php:2106
+msgid "Checkout field labels"
+msgstr "Kassa väljade sildid"
+
+#: admin/options/plugin-woocommerce-options.php:2109
+msgid "Registry code field label"
+msgstr "Registrikoodi välja silt"
+
+#: admin/options/plugin-woocommerce-options.php:2113
+msgid "VAT number field label"
+msgstr "KMKR välja silt"
+
+#: admin/options/plugin-woocommerce-options.php:2120
+msgid "How it works:"
+msgstr "Kuidas töötab:"
+
+#: admin/options/plugin-woocommerce-options.php:2120
+msgid "the customer ticks “I am a company” at checkout → the fields Company name, Registry code and VAT number appear. When the registry code has 7–8 digits, the business name is fetched from the Estonian Business Register and “Company name” is filled in. The free Business Register query doesn't return the VAT number or address — the customer enters those."
+msgstr "klient paneb kassas linnukese „Olen ettevõte“ → ilmuvad väljad Ettevõtte nimi, Registrikood ja KMKR number. Kui registrikoodis on 7–8 numbrit, küsitakse Eesti äriregistrist ärinimi ja täidetakse „Ettevõtte nimi“. KMKR-i ja aadressi Äriregistri tasuta päring ei anna — need sisestab klient ise."
+
+#: admin/options/plugin-woocommerce-options.php:2142
+msgid "Smartpost – General"
+msgstr "Smartpost – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:2143
+msgid "Itella Smartpost parcel lockers in the WooCommerce checkout."
+msgstr "Itella Smartpost pakiautomaadid WooCommerce kassas."
+
+#: admin/options/plugin-woocommerce-options.php:2148 admin/options/plugin-woocommerce-options.php:2318 admin/shipping/class-swi-carriers.php:33 admin/shipping/class-swi-carriers.php:46
+msgid "Estonia"
+msgstr "Eesti"
+
+#: admin/options/plugin-woocommerce-options.php:2148
+msgid "Finland"
+msgstr "Soome"
+
+#: admin/options/plugin-woocommerce-options.php:2148 admin/shipping/class-swi-carriers.php:33 admin/shipping/class-swi-carriers.php:59 admin/shipping/class-swi-carriers.php:73
+msgid "Latvia"
+msgstr "Läti"
+
+#: admin/options/plugin-woocommerce-options.php:2148 admin/shipping/class-swi-carriers.php:33 admin/shipping/class-swi-carriers.php:59 admin/shipping/class-swi-carriers.php:73
+msgid "Lithuania"
+msgstr "Leedu"
+
+#: admin/options/plugin-woocommerce-options.php:2148
+msgid "Sweden"
+msgstr "Rootsi"
+
+#: admin/options/plugin-woocommerce-options.php:2154
+msgid "Enable Smartpost parcel lockers"
+msgstr "Luba Smartpost pakiautomaadid"
+
+#: admin/options/plugin-woocommerce-options.php:2165 admin/options/plugin-woocommerce-options.php:2336 admin/options/plugin-woocommerce-options.php:2481 admin/options/plugin-woocommerce-options.php:2698
+msgid "Name shown at checkout"
+msgstr "Kuvatav nimi kassas"
+
+#: admin/options/plugin-woocommerce-options.php:2166 admin/shipping/smartpost/class-smartpost-shipping.php:14 admin/shipping/smartpost/class-smartpost-shipping.php:17 admin/shipping/smartpost/class-smartpost-shipping.php:17
+msgid "Smartpost parcel locker"
+msgstr "Smartpost pakiautomaat"
+
+#: admin/options/plugin-woocommerce-options.php:2172 admin/options/plugin-woocommerce-options.php:2343
+msgid "Checks the connection to Smartpost via the proxy server (using the API keys entered in the app)."
+msgstr "Kontrollib vaheserveri kaudu ühendust Smartpostiga (rakenduses sisestatud API võtmetega)."
+
+#: admin/options/plugin-woocommerce-options.php:2173
+msgid "Enable Smartpost and save"
+msgstr "Lülita Smartpost sisse ja salvesta"
+
+#: admin/options/plugin-woocommerce-options.php:2179 admin/options/plugin-woocommerce-options.php:2350 admin/options/plugin-woocommerce-options.php:2488 admin/options/plugin-woocommerce-options.php:2705
+msgid "Sender details"
+msgstr "Saatja andmed"
+
+#: admin/options/plugin-woocommerce-options.php:2180 admin/options/plugin-woocommerce-options.php:2351
+msgid "The Smartpost parcel label shows the details from your Smartpost contract as the sender — these fields are not sent to Smartpost. They are kept in case Smartpost allows overriding the sender."
+msgstr "Smartposti pakisildil kuvatakse saatjana sinu Smartposti lepingus olevad andmed — neid välju Smartpostile ei saadeta. Väljad on hoiul juhuks, kui Smartpost lubab saatja üle kirjutada."
+
+#: admin/options/plugin-woocommerce-options.php:2183 admin/options/plugin-woocommerce-options.php:2354 admin/options/plugin-woocommerce-options.php:2491 admin/options/plugin-woocommerce-options.php:2708
+msgid "Sender name"
+msgstr "Saatja nimi"
+
+#: admin/options/plugin-woocommerce-options.php:2184 admin/options/plugin-woocommerce-options.php:2192 admin/options/plugin-woocommerce-options.php:2355 admin/options/plugin-woocommerce-options.php:2363
+msgid "If left empty: "
+msgstr "Tühjaks jättes: "
+
+#: admin/options/plugin-woocommerce-options.php:2187 admin/options/plugin-woocommerce-options.php:2358 admin/options/plugin-woocommerce-options.php:2495 admin/options/plugin-woocommerce-options.php:2712
+msgid "Sender phone"
+msgstr "Saatja telefon"
+
+#: admin/options/plugin-woocommerce-options.php:2188 admin/options/plugin-woocommerce-options.php:2359
+msgid "WooCommerce has no store phone — enter it here."
+msgstr "WooCommerce'is poe telefoni pole — sisesta siia."
+
+#: admin/options/plugin-woocommerce-options.php:2191 admin/options/plugin-woocommerce-options.php:2362 admin/options/plugin-woocommerce-options.php:2499 admin/options/plugin-woocommerce-options.php:2716
+msgid "Sender email"
+msgstr "Saatja email"
+
+#: admin/options/plugin-woocommerce-options.php:2199 admin/options/plugin-woocommerce-options.php:2370 admin/options/plugin-woocommerce-options.php:2506 admin/options/plugin-woocommerce-options.php:2723
+msgid "Parcel label settings"
+msgstr "Pakisildi seaded"
+
+#: admin/options/plugin-woocommerce-options.php:2200 admin/options/plugin-woocommerce-options.php:2371 admin/options/plugin-woocommerce-options.php:2507 admin/options/plugin-woocommerce-options.php:2724
+msgid "Parcel data is sent automatically"
+msgstr "Paki andmed saadetakse automaatselt"
+
+#: admin/options/plugin-woocommerce-options.php:2201 admin/options/plugin-woocommerce-options.php:2372 admin/options/plugin-woocommerce-options.php:2508 admin/options/plugin-woocommerce-options.php:2725
+msgid "Add the tracking code to the completed order email"
+msgstr "Lisa jälgimiskood täidetud tellimuse e-mailile"
+
+#: admin/options/plugin-woocommerce-options.php:2202 admin/options/plugin-woocommerce-options.php:2373 admin/options/plugin-woocommerce-options.php:2509 admin/options/plugin-woocommerce-options.php:2726
+msgid "Send a copy of the parcel label by email"
+msgstr "Saada pakisildi koopia e-mailile"
+
+#: admin/options/plugin-woocommerce-options.php:2203
+msgid "Show the classic parcel locker selector on mobile"
+msgstr "Kuva telefonis klassikalist pakiautomaadi valikut"
+
+#: admin/options/plugin-woocommerce-options.php:2206 admin/options/plugin-woocommerce-options.php:2376 admin/options/plugin-woocommerce-options.php:2512 admin/options/plugin-woocommerce-options.php:2729
+msgid "Parcel label size"
+msgstr "Pakisildi mõõt"
+
+#: admin/options/plugin-woocommerce-options.php:2209 admin/options/plugin-woocommerce-options.php:2379 admin/options/plugin-woocommerce-options.php:2515
+msgid "A5 (default)"
+msgstr "A5 (vaikimisi)"
+
+#: admin/options/plugin-woocommerce-options.php:2216 admin/options/plugin-woocommerce-options.php:2386 admin/options/plugin-woocommerce-options.php:2522 admin/options/plugin-woocommerce-options.php:2739
+msgid "Status after printing"
+msgstr "Olek peale printimist"
+
+#: admin/options/plugin-woocommerce-options.php:2219 admin/options/plugin-woocommerce-options.php:2389 admin/options/plugin-woocommerce-options.php:2525 admin/options/plugin-woocommerce-options.php:2742
+msgid "— Don't change —"
+msgstr "— Ära muuda —"
+
+#: admin/options/plugin-woocommerce-options.php:2227 admin/options/plugin-woocommerce-options.php:2397 admin/options/plugin-woocommerce-options.php:2533 admin/options/plugin-woocommerce-options.php:2750
+msgid "Copy email address"
+msgstr "Koopia e-mail aadress"
+
+#: admin/options/plugin-woocommerce-options.php:2228 admin/options/plugin-woocommerce-options.php:2398 admin/options/plugin-woocommerce-options.php:2534 admin/options/plugin-woocommerce-options.php:2751
+msgid "email@example.com"
+msgstr "email@näide.ee"
+
+#: admin/options/plugin-woocommerce-options.php:2235 admin/options/plugin-woocommerce-options.php:2405
+msgid "Allowed countries and prices"
+msgstr "Lubatud riigid ja hinnad"
+
+#: admin/options/plugin-woocommerce-options.php:2236 admin/options/plugin-woocommerce-options.php:2406
+msgid "Mark a country as active and enter the prices (€, excl. VAT). Free from: the cart total from which shipping is free."
+msgstr "Märgi riik aktiivseks ja sisesta hinnad (€, km-ta). Tasuta alates: ostukorvi summa millest alates saatmine on tasuta."
+
+#: admin/options/plugin-woocommerce-options.php:2244 admin/options/plugin-woocommerce-options.php:2414 admin/options/plugin-woocommerce-options.php:2553 admin/options/plugin-woocommerce-options.php:2770
+msgid "Free from"
+msgstr "Tasuta alates"
+
+#: admin/options/plugin-woocommerce-options.php:2272 admin/options/plugin-woocommerce-options.php:2442 admin/options/plugin-woocommerce-options.php:2631 admin/options/plugin-woocommerce-options.php:2846
+msgid "XS ≤ 2 kg &nbsp;|&nbsp; S ≤ 5 kg &nbsp;|&nbsp; M ≤ 10 kg &nbsp;|&nbsp; L ≤ 20 kg &nbsp;|&nbsp; XL ≤ 35 kg"
+msgstr "XS ≤ 2 kg &nbsp;|&nbsp; S ≤ 5 kg &nbsp;|&nbsp; M ≤ 10 kg &nbsp;|&nbsp; L ≤ 20 kg &nbsp;|&nbsp; XL ≤ 35 kg"
+
+#: admin/options/plugin-woocommerce-options.php:2277
+msgid "Smartpost – Tools"
+msgstr "Smartpost – Tööriistad"
+
+#: admin/options/plugin-woocommerce-options.php:2278
+msgid "The parcel locker list is loaded from the Itella server and cached for 12 hours."
+msgstr "Pakiautomaatide nimekiri laetakse Itella serverist ja salvestatakse 12 tunniks vahemällu."
+
+#: admin/options/plugin-woocommerce-options.php:2280
+msgid "Clear parcel locker cache"
+msgstr "Tühjenda pakiautomaatide cache"
+
+#: admin/options/plugin-woocommerce-options.php:2281
+msgid "🔄 Clear cache"
+msgstr "🔄 Tühjenda cache"
+
+#: admin/options/plugin-woocommerce-options.php:2286
+msgid "Clearing..."
+msgstr "Tühjendab..."
+
+#: admin/options/plugin-woocommerce-options.php:2304
+msgid "Smartpost Courier"
+msgstr "Smartpost Kuller"
+
+#: admin/options/plugin-woocommerce-options.php:2312
+msgid "Smartpost Courier – General"
+msgstr "Smartpost Kuller – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:2313
+msgid "Itella Smartpost courier service (delivery to address) in the WooCommerce checkout."
+msgstr "Itella Smartpost kullerteenus (kohaletoimetamine aadressile) WooCommerce kassas."
+
+#: admin/options/plugin-woocommerce-options.php:2325
+msgid "Enable Smartpost courier"
+msgstr "Luba Smartpost kuller"
+
+#: admin/options/plugin-woocommerce-options.php:2337 admin/shipping/smartpost/class-smartpost-courier-admin.php:175 admin/shipping/smartpost/class-smartpost-courier-shipping.php:12 admin/shipping/smartpost/class-smartpost-courier-shipping.php:15
+msgid "Smartpost courier"
+msgstr "Smartpost kuller"
+
+#: admin/options/plugin-woocommerce-options.php:2344
+msgid "Enable Smartpost courier and save"
+msgstr "Lülita Smartpost kuller sisse ja salvesta"
+
+#: admin/options/plugin-woocommerce-options.php:2451 admin/options/plugin-woocommerce-options.php:2482 admin/shipping/itella/class-itella-eu-courier-shipping.php:11 admin/shipping/itella/class-itella-eu-courier-shipping.php:14
+msgid "Itella courier EU"
+msgstr "Itella kuller EU"
+
+#: admin/options/plugin-woocommerce-options.php:2459
+msgid "Itella courier EU – General"
+msgstr "Itella kuller EU – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:2460
+msgid "Itella courier service to European countries. Delivery to address."
+msgstr "Itella kullerteenus Euroopa riikidesse. Kohaletoimetamine aadressile."
+
+#: admin/options/plugin-woocommerce-options.php:2470
+msgid "Enable Itella courier EU"
+msgstr "Luba Itella kuller EU"
+
+#: admin/options/plugin-woocommerce-options.php:2496
+msgid "Shown on the parcel label as the sender phone. WooCommerce has no store phone — enter it here."
+msgstr "Kuvatakse pakisildil saatja telefonina. WooCommerce'is poe telefoni pole — sisesta siia."
+
+#: admin/options/plugin-woocommerce-options.php:2540 admin/options/plugin-woocommerce-options.php:2757 admin/shipping/class-swi-carriers.php:166 admin/shipping/class-swi-carriers.php:194
+msgid "Prices"
+msgstr "Hinnad"
+
+#: admin/options/plugin-woocommerce-options.php:2541 admin/options/plugin-woocommerce-options.php:2758
+msgid "Enter the prices (€, excl. VAT). A specific country row takes priority over \"All other countries\". Free from: cart total."
+msgstr "Sisesta hinnad (€, km-ta). Konkreetne riigi rida on tähtsam kui \"Kõik ülejäänud riigid\". Tasuta alates: ostukorvi summa."
+
+#: admin/options/plugin-woocommerce-options.php:2568 admin/options/plugin-woocommerce-options.php:2784
+msgid "All other countries"
+msgstr "Kõik ülejäänud riigid"
+
+#: admin/options/plugin-woocommerce-options.php:2613 admin/options/plugin-woocommerce-options.php:2653 admin/options/plugin-woocommerce-options.php:2829 admin/options/plugin-woocommerce-options.php:2868
+msgid "Remove"
+msgstr "Eemalda"
+
+#: admin/options/plugin-woocommerce-options.php:2624 admin/options/plugin-woocommerce-options.php:2839
+msgid "— Choose country —"
+msgstr "— Vali riik —"
+
+#: admin/options/plugin-woocommerce-options.php:2629 admin/options/plugin-woocommerce-options.php:2844
+msgid "+ Add country"
+msgstr "+ Lisa riik"
+
+#: admin/options/plugin-woocommerce-options.php:2640 admin/options/plugin-woocommerce-options.php:2855
+msgid " is already added."
+msgstr " on juba lisatud."
+
+#: admin/options/plugin-woocommerce-options.php:2668 admin/options/plugin-woocommerce-options.php:2699 admin/shipping/omniva/class-omniva-admin.php:163 admin/shipping/omniva/class-omniva-shipping.php:11
+msgid "Omniva courier"
+msgstr "Omniva kuller"
+
+#: admin/options/plugin-woocommerce-options.php:2676
+msgid "Omniva courier – General"
+msgstr "Omniva kuller – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:2677
+msgid "Omniva courier service. Delivery to address."
+msgstr "Omniva kullerteenus. Kohaletoimetamine aadressile."
+
+#: admin/options/plugin-woocommerce-options.php:2687
+msgid "Enable Omniva courier"
+msgstr "Luba Omniva kuller"
+
+#: admin/options/plugin-woocommerce-options.php:2942
+msgid "All invoices are in sync with Merit Aktiva ✓"
+msgstr "Kõik arved on Merit Aktivaga sünkroniseeritud ✓"
+
+#: admin/options/plugin-woocommerce-options.php:2947 admin/options/plugin-woocommerce-options.php:3466
+msgid "invoices"
+msgstr "arvet"
+
+#: admin/options/plugin-woocommerce-options.php:2947
+msgid "missing from Merit"
+msgstr "puudub Meritist"
+
+#: admin/options/plugin-woocommerce-options.php:2948 admin/options/plugin-woocommerce-options.php:3467
+msgid "Send all missing ("
+msgstr "Saada kõik puuduvad ("
+
+#: admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+msgid "Invoice no."
+msgstr "Arve nr"
+
+#: admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+msgid "Date"
+msgstr "Kuupäev"
+
+#: admin/options/plugin-woocommerce-options.php:2958 admin/options/plugin-woocommerce-options.php:2997 admin/options/plugin-woocommerce-options.php:3003 admin/options/plugin-woocommerce-options.php:3475
+msgid "Send again"
+msgstr "Saada uuesti"
+
+#: admin/options/plugin-woocommerce-options.php:2965
+msgid "This invoice already exists in Merit. To send it again, first delete the invoice in Merit Aktiva."
+msgstr "See arve on Meriti juba olemas. Kui soovid uuesti saata, kustuta arve esmalt Merit Aktivas."
+
+#: admin/options/plugin-woocommerce-options.php:2966
+msgid "The invoice line total does not match the amount on the invoice. Check the product prices in WooCommerce."
+msgstr "Arve ridade kogusumma ei klapi arvele märgitud summaga. Kontrolli toodete hindu WooCommerce-is."
+
+#: admin/options/plugin-woocommerce-options.php:2967
+msgid "The period selected in the request is too long — Merit allows max 3 months at a time."
+msgstr "Päringus valitud ajaperiood on liiga pikk — Merit lubab korraga max 3 kuud."
+
+#: admin/options/plugin-woocommerce-options.php:2968
+msgid "The product SKU is too long (max 20 characters). Shorten the SKU in the WooCommerce product settings."
+msgstr "Toote SKU kood on liiga pikk (max 20 tähemärki). Lühenda SKU-d WooCommerce toote seadetes."
+
+#: admin/options/plugin-woocommerce-options.php:2977
+msgid "Merit Aktiva returned an error: "
+msgstr "Merit Aktiva tagastas vea: "
+
+#: admin/options/plugin-woocommerce-options.php:2977
+msgid "unknown error"
+msgstr "tundmatu viga"
+
+#: admin/options/plugin-woocommerce-options.php:2986 admin/options/plugin-woocommerce-options.php:3485 admin/options/plugin-woocommerce-options.php:3546 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:272
+msgid "Sending..."
+msgstr "Saadan..."
+
+#: admin/options/plugin-woocommerce-options.php:2993 admin/options/plugin-woocommerce-options.php:3488
+msgid "✓ Sent"
+msgstr "✓ Saadetud"
+
+#: admin/options/plugin-woocommerce-options.php:3015
+msgid " sent to Merit Aktiva."
+msgstr " edastatud Merit Aktivasse."
+
+#: admin/options/plugin-woocommerce-options.php:3015
+msgid " sending failed — the reason is in the table."
+msgstr " saatmine ebaõnnestus — põhjus on tabelis."
+
+#: admin/options/plugin-woocommerce-options.php:3030 admin/options/plugin-woocommerce-options.php:3520
+msgid "Done: sent "
+msgstr "Valmis: saadetud "
+
+#: admin/options/plugin-woocommerce-options.php:3030 admin/options/plugin-woocommerce-options.php:3033 admin/options/plugin-woocommerce-options.php:3520 admin/options/plugin-woocommerce-options.php:3523
+msgid ", failed "
+msgstr ", ebaõnnestus "
+
+#: admin/options/plugin-woocommerce-options.php:3032 admin/options/plugin-woocommerce-options.php:3522
+msgid "Retry failed ("
+msgstr "Proovi ebaõnnestunuid uuesti ("
+
+#: admin/options/plugin-woocommerce-options.php:3033
+msgid "Sent "
+msgstr "Saadetud "
+
+#: admin/options/plugin-woocommerce-options.php:3054 admin/options/plugin-woocommerce-options.php:4171 admin/shipping/class-swi-carriers.php:153
+msgid "Enabled"
+msgstr "Lubatud"
+
+#: admin/options/plugin-woocommerce-options.php:3054 admin/options/plugin-woocommerce-options.php:4171 admin/shipping/class-swi-carriers.php:153
+msgid "Disabled"
+msgstr "Keelatud"
+
+#: admin/options/plugin-woocommerce-options.php:3089
+msgid "Request failed"
+msgstr "Päring ebaõnnestus"
+
+#: admin/options/plugin-woocommerce-options.php:3096
+msgid "Server error"
+msgstr "Serveri viga"
+
+#: admin/options/plugin-woocommerce-options.php:3101
+msgid " payment methods loaded."
+msgstr " makseviisi laaditud."
+
+#: admin/options/plugin-woocommerce-options.php:3105
+msgid "Stock: checked "
+msgstr "Laoseis: kontrollitud "
+
+#: admin/options/plugin-woocommerce-options.php:3121 admin/options/plugin-woocommerce-options.php:3129 admin/options/plugin-woocommerce-options.php:3236
+msgid "Failed to load warehouses"
+msgstr "Ladude laadimine ebaõnnestus"
+
+#: admin/options/plugin-woocommerce-options.php:3124 admin/options/plugin-woocommerce-options.php:3237
+msgid " warehouses loaded."
+msgstr " ladu laaditud."
+
+#: admin/options/plugin-woocommerce-options.php:3149
+msgid "Failed to load VAT codes"
+msgstr "VAT koodide laadimine ebaõnnestus"
+
+#: admin/options/plugin-woocommerce-options.php:3154
+msgid "No VAT codes found."
+msgstr "Ühtegi VAT koodi ei leitud."
+
+#: admin/options/plugin-woocommerce-options.php:3160
+msgid "Tax table not found."
+msgstr "Maksude tabelit ei leitud."
+
+#: admin/options/plugin-woocommerce-options.php:3175
+msgid " VAT"
+msgstr " käibemaks"
+
+#: admin/options/plugin-woocommerce-options.php:3180 admin/options/plugin-woocommerce-options.php:4286
+msgid "— choose Merit tax —"
+msgstr "— vali Meriti maks —"
+
+#: admin/options/plugin-woocommerce-options.php:3198 admin/options/plugin-woocommerce-options.php:4209 admin/options/plugin-woocommerce-options.php:4217 admin/options/plugin-woocommerce-options.php:4258
+msgid "No"
+msgstr "Ei"
+
+#: admin/options/plugin-woocommerce-options.php:3198 admin/options/plugin-woocommerce-options.php:4209 admin/options/plugin-woocommerce-options.php:4217 admin/options/plugin-woocommerce-options.php:4258
+msgid "Yes"
+msgstr "Jah"
+
+#: admin/options/plugin-woocommerce-options.php:3202
+msgid " tax rates added to the table. Mark one as default and save the settings."
+msgstr " maksumäära lisatud tabelisse. Märgi üks vaikimisi ja salvesta seaded."
+
+#: admin/options/plugin-woocommerce-options.php:3206
+msgid "Server error while loading VAT codes."
+msgstr "Serveri viga VAT koodide laadimisel."
+
+#: admin/options/plugin-woocommerce-options.php:3219
+msgid "Failed to load accounts"
+msgstr "Kontode laadimine ebaõnnestus"
+
+#: admin/options/plugin-woocommerce-options.php:3220
+msgid " accounts loaded."
+msgstr " kontot laaditud."
+
+#: admin/options/plugin-woocommerce-options.php:3224
+msgid "Server error while loading accounts."
+msgstr "Serveri viga kontode laadimisel."
+
+#: admin/options/plugin-woocommerce-options.php:3239
+msgid "Server error while loading warehouses."
+msgstr "Serveri viga ladude laadimisel."
+
+#: admin/options/plugin-woocommerce-options.php:3248
+msgid "Failed to load VAT types"
+msgstr "KM tüüpide laadimine ebaõnnestus"
+
+#: admin/options/plugin-woocommerce-options.php:3249
+msgid " VAT types loaded."
+msgstr " KM tüüpi laaditud."
+
+#: admin/options/plugin-woocommerce-options.php:3251
+msgid "Server error while loading VAT types."
+msgstr "Serveri viga KM tüüpide laadimisel."
+
+#: admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+msgid "In stock "
+msgstr "Laos "
+
+#: admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+msgid " items, checked "
+msgstr " artiklit, kontrollitud "
+
+#: admin/options/plugin-woocommerce-options.php:3275 admin/options/plugin-woocommerce-options.php:3288
+msgid "Server error during stock sync."
+msgstr "Serveri viga laoseisu sünkil."
+
+#: admin/options/plugin-woocommerce-options.php:3298 admin/options/plugin-woocommerce-options.php:3544 admin/options/plugin-woocommerce-options.php:3573
+msgid "Enter the order ID."
+msgstr "Sisesta tellimuse ID."
+
+#: admin/options/plugin-woocommerce-options.php:3309
+msgid "Preview failed."
+msgstr "Eelvaade ebaõnnestus."
+
+#: admin/options/plugin-woocommerce-options.php:3317
+msgid "Server error while loading the preview."
+msgstr "Serveri viga eelvaate laadimisel."
+
+#: admin/options/plugin-woocommerce-options.php:3333
+msgid "Export failed."
+msgstr "Eksport ebaõnnestus."
+
+#: admin/options/plugin-woocommerce-options.php:3344
+msgid "Settings exported."
+msgstr "Seaded eksporditud."
+
+#: admin/options/plugin-woocommerce-options.php:3347
+msgid "Server error during export."
+msgstr "Serveri viga ekspordil."
+
+#: admin/options/plugin-woocommerce-options.php:3359
+msgid "Choose a JSON file first."
+msgstr "Vali esmalt JSON fail."
+
+#: admin/options/plugin-woocommerce-options.php:3374 admin/options/plugin-woocommerce-options.php:4128
+msgid "Settings imported."
+msgstr "Seaded imporditud."
+
+#: admin/options/plugin-woocommerce-options.php:3375
+msgid "Settings imported. Reloading the page..."
+msgstr "Seaded imporditud. Leht laetakse uuesti..."
+
+#: admin/options/plugin-woocommerce-options.php:3379
+msgid "Import failed."
+msgstr "Import ebaõnnestus."
+
+#: admin/options/plugin-woocommerce-options.php:3384
+msgid "Server error during import."
+msgstr "Serveri viga impordil."
+
+#: admin/options/plugin-woocommerce-options.php:3395
+msgid "Delete the entire send history?"
+msgstr "Kustuta kogu saatmise ajalugu?"
+
+#: admin/options/plugin-woocommerce-options.php:3406 admin/options/plugin-woocommerce-options.php:3432
+msgid "Deletion failed."
+msgstr "Kustutamine ebaõnnestus."
+
+#: admin/options/plugin-woocommerce-options.php:3410
+msgid "Server error while deleting."
+msgstr "Serveri viga kustutamisel."
+
+#: admin/options/plugin-woocommerce-options.php:3421
+msgid "Delete the Simplebooks send history?"
+msgstr "Kustuta Simplebooks saatmise ajalugu?"
+
+#: admin/options/plugin-woocommerce-options.php:3428
+msgid "Simplebooks history cleared."
+msgstr "Simplebooks ajalugu kustutatud."
+
+#: admin/options/plugin-woocommerce-options.php:3461
+msgid "All invoices are in sync with Simplebooks ✓"
+msgstr "Kõik arved on Simplebooksiga sünkroniseeritud ✓"
+
+#: admin/options/plugin-woocommerce-options.php:3466
+msgid "missing from Simplebooks"
+msgstr "puudub Simplebooksist"
+
+#: admin/options/plugin-woocommerce-options.php:3493 admin/options/plugin-woocommerce-options.php:3557 admin/accounting/merit/class-merit-aktiva-create-invoices.php:496 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2193
+msgid "Unknown error"
+msgstr "Tundmatu viga"
+
+#: admin/options/plugin-woocommerce-options.php:3506
+msgid "Invoice sent to Simplebooks."
+msgstr "Arve edastatud Simplebooks'i."
+
+#: admin/options/plugin-woocommerce-options.php:3506
+msgid "Sending failed — the reason is in the table."
+msgstr "Saatmine ebaõnnestus — põhjus on tabelis."
+
+#: admin/options/plugin-woocommerce-options.php:3523
+msgid "Simplebooks: sent "
+msgstr "Simplebooks: saadetud "
+
+#: admin/options/plugin-woocommerce-options.php:3533
+msgid "⚠ Server connection lost."
+msgstr "⚠ Serveri ühendus katkes."
+
+#: admin/options/plugin-woocommerce-options.php:3554 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1303 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2124
+msgid "Sent."
+msgstr "Edastatud."
+
+#: admin/options/plugin-woocommerce-options.php:3555
+msgid "Invoice sent."
+msgstr "Arve edastatud."
+
+#: admin/options/plugin-woocommerce-options.php:3562 admin/options/plugin-woocommerce-options.php:3593
+msgid "Server connection lost."
+msgstr "Serveri ühendus katkes."
+
+#: admin/options/plugin-woocommerce-options.php:3586 admin/accounting/merit/class-merit-aktiva-create-invoices.php:586
+msgid "Error: "
+msgstr "Viga: "
+
+#: admin/options/plugin-woocommerce-options.php:361
+msgid "Plugin language"
+msgstr "Plugina keel"
+
+#: admin/options/plugin-woocommerce-options.php:363
+msgid "Automatic (WordPress language)"
+msgstr "Automaatne (WordPressi keel)"
+
+#: admin/options/plugin-woocommerce-options.php:370
+msgid "Server not responding"
+msgstr "Server ei vasta"
+
+#: admin/options/plugin-woocommerce-options.php:370
+msgid "Server connected"
+msgstr "Server ühendatud"
+
+#: admin/options/plugin-woocommerce-options.php:373
+msgid "Save"
+msgstr "Salvesta"
+
+#: admin/options/plugin-woocommerce-options.php:383 admin/options/plugin-woocommerce-options.php:387 admin/options/plugin-woocommerce-options.php:391 admin/options/plugin-woocommerce-options.php:395
+msgid "active"
+msgstr "aktiivne"
+
+#: admin/options/plugin-woocommerce-options.php:383 admin/options/plugin-woocommerce-options.php:387 admin/options/plugin-woocommerce-options.php:391 admin/options/plugin-woocommerce-options.php:395
+msgid "off"
+msgstr "väljas"
+
+#: admin/options/plugin-woocommerce-options.php:398
+msgid "🏢 Business Register module"
+msgstr "🏢 Äriregistri moodul"
+
+#: admin/options/plugin-woocommerce-options.php:405
+msgid "📦 Smartpost"
+msgstr "📦 Smartpost"
+
+#: admin/options/plugin-woocommerce-options.php:409
+msgid "🚚 Smartpost Courier"
+msgstr "🚚 Smartpost Kuller"
+
+#: admin/options/plugin-woocommerce-options.php:4116
+msgid "JSON is missing."
+msgstr "JSON puudub."
+
+#: admin/options/plugin-woocommerce-options.php:4120
+msgid "Invalid JSON format."
+msgstr "Vigane JSON formaat."
+
+#: admin/options/plugin-woocommerce-options.php:414 admin/shipping/itella/class-itella-eu-courier-admin.php:173
+msgid "🌍 Itella courier EU"
+msgstr "🌍 Itella kuller EU"
+
+#: admin/options/plugin-woocommerce-options.php:419 admin/shipping/omniva/class-omniva-admin.php:177
+msgid "🟠 Omniva courier"
+msgstr "🟠 Omniva kuller"
+
+#: admin/options/plugin-woocommerce-options.php:4195
+msgid "— by line rate —"
+msgstr "— rea määra järgi —"
+
+#: admin/options/plugin-woocommerce-options.php:4200 admin/options/plugin-woocommerce-options.php:4251
+msgid "Merit tax"
+msgstr "Meriti maks"
+
+#: admin/options/plugin-woocommerce-options.php:4200
+msgid "Name"
+msgstr "Nimetus"
+
+#: admin/options/plugin-woocommerce-options.php:4200 admin/options/plugin-woocommerce-options.php:4251
+msgid "Default?"
+msgstr "Vaikimisi?"
+
+#: admin/options/plugin-woocommerce-options.php:4212
+msgid "— add new —"
+msgstr "— lisa uus —"
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Bank transfer"
+msgstr "Pangaülekanne"
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Cheque"
+msgstr "Tšekk"
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Cash"
+msgstr "Sularaha"
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Montonio – bank"
+msgstr "Montonio – pank"
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Card payment"
+msgstr "Kaardimakse"
+
+#: admin/options/plugin-woocommerce-options.php:4229
+msgid "Payment method"
+msgstr "Maksemeetod"
+
+#: admin/options/plugin-woocommerce-options.php:4229
+msgid "Merit payment method"
+msgstr "Meriti makseviis"
+
+#: admin/options/plugin-woocommerce-options.php:4236
+msgid " — not found in Merit"
+msgstr " — Meritist ei leitud"
+
+#: admin/options/plugin-woocommerce-options.php:4240
+msgid "Payment methods not loaded yet — click \"Load Merit payment methods\"."
+msgstr "Makseviise pole veel laaditud — vajuta \"Lae Meriti makseviisid\"."
+
+#: admin/options/plugin-woocommerce-options.php:4250
+#, php-format
+msgid "Link a WooCommerce VAT rate (%) to a Merit tax. The default is used when the product's rate is missing from the mapping. The tax list comes from Merit (\"Load Merit tax rates\")."
+msgstr "Seo WooCommerce käibemaksumäär (%) Meriti maksuga. Vaikimisi kasutatakse kui toote määr kaardistusest puudub. Maksude nimekiri tuleb Meritist (\"Lae Merit maksumäärad\")."
+
+#: admin/options/plugin-woocommerce-options.php:4251
+#, php-format
+msgid "Rate (%)"
+msgstr "Määr (%)"
+
+#: admin/options/plugin-woocommerce-options.php:4268
+msgid "e.g. 24"
+msgstr "nt 24"
+
+#: admin/options/plugin-woocommerce-options.php:4301
+msgid "(not found in Merit — click \"Load Merit tax rates\")"
+msgstr "(Meritist ei leitud — vajuta \"Lae Merit maksumäärad\")"
+
+#: admin/options/plugin-woocommerce-options.php:4309
+msgid "Montonio – Smartpost parcel locker"
+msgstr "Montonio – Smartpost pakiautomaat"
+
+#: admin/options/plugin-woocommerce-options.php:4310
+msgid "Montonio – Omniva parcel locker"
+msgstr "Montonio – Omniva pakiautomaat"
+
+#: admin/options/plugin-woocommerce-options.php:4311
+msgid "Montonio – Omniva courier"
+msgstr "Montonio – Omniva kuller"
+
+#: admin/options/plugin-woocommerce-options.php:4312
+msgid "Montonio – DPD parcel locker"
+msgstr "Montonio – DPD pakiautomaat"
+
+#: admin/options/plugin-woocommerce-options.php:4313
+msgid "Montonio – DPD courier"
+msgstr "Montonio – DPD kuller"
+
+#: admin/options/plugin-woocommerce-options.php:4314
+msgid "Montonio – Venipak courier"
+msgstr "Montonio – Venipak kuller"
+
+#: admin/options/plugin-woocommerce-options.php:4316
+msgid "Omniva parcel"
+msgstr "Omniva pakk"
+
+#: admin/options/plugin-woocommerce-options.php:4319
+msgid "DPD parcel"
+msgstr "DPD pakk"
+
+#: admin/options/plugin-woocommerce-options.php:4320
+msgid "Local pickup"
+msgstr "Kohapeal järeletulek"
+
+#: admin/options/plugin-woocommerce-options.php:4322
+msgid "Merit item code"
+msgstr "Merit artikli kood"
+
+#: admin/options/plugin-woocommerce-options.php:4324
+msgid "e.g. TRANSPORT_01"
+msgstr "nt TRANSPORT_01"
+
+#: admin/options/plugin-woocommerce-options.php:4352
+msgid "Settings page not found (WooCommerce missing?)."
+msgstr "Seadete lehte ei leitud (WooCommerce puudub?)."
+
+#: admin/options/plugin-woocommerce-options.php:439 admin/options/plugin-woocommerce-options.php:918 admin/options/plugin-woocommerce-options.php:1278 admin/options/plugin-woocommerce-options.php:1680
+msgid "General"
+msgstr "Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:440 admin/options/plugin-woocommerce-options.php:919 admin/options/plugin-woocommerce-options.php:1279 admin/options/plugin-woocommerce-options.php:1681
+msgid "Countries"
+msgstr "Riigid"
+
+#: admin/options/plugin-woocommerce-options.php:441 admin/options/plugin-woocommerce-options.php:920 admin/options/plugin-woocommerce-options.php:1280 admin/options/plugin-woocommerce-options.php:1682
+msgid "Payments"
+msgstr "Maksed"
+
+#: admin/options/plugin-woocommerce-options.php:442
+msgid "Taxes"
+msgstr "Maksud"
+
+#: admin/options/plugin-woocommerce-options.php:443 admin/options/plugin-woocommerce-options.php:921 admin/options/plugin-woocommerce-options.php:1281 admin/options/plugin-woocommerce-options.php:1683
+msgid "Shipping"
+msgstr "Tarne"
+
+#: admin/options/plugin-woocommerce-options.php:444
+msgid "Departments"
+msgstr "Osakonnad"
+
+#: admin/options/plugin-woocommerce-options.php:445 admin/options/plugin-woocommerce-options.php:923 admin/options/plugin-woocommerce-options.php:1283 admin/options/plugin-woocommerce-options.php:1685
+msgid "Warehouses"
+msgstr "Laod"
+
+#: admin/options/plugin-woocommerce-options.php:446 admin/options/plugin-woocommerce-options.php:814 admin/options/plugin-woocommerce-options.php:924 admin/options/plugin-woocommerce-options.php:1284
+msgid "Tools"
+msgstr "Tööriistad"
+
+#: admin/options/plugin-woocommerce-options.php:460 admin/options/plugin-woocommerce-options.php:940 admin/options/plugin-woocommerce-options.php:1297
+msgid "Settings saved."
+msgstr "Seaded on salvestatud."
+
+#: admin/options/plugin-woocommerce-options.php:463 admin/options/plugin-woocommerce-options.php:943 admin/options/plugin-woocommerce-options.php:1300
+msgid "The proxy server is not available."
+msgstr "Vaheserver ei ole kättesaadav."
+
+#: admin/options/plugin-woocommerce-options.php:470
+msgid "👋 Welcome to Smart WP Integrations!"
+msgstr "👋 Tere tulemast Smart WP Integrations!"
+
+#: admin/options/plugin-woocommerce-options.php:471
+msgid "Complete 3 steps to get started:"
+msgstr "Alustamiseks täida 3 sammu:"
+
+#: admin/options/plugin-woocommerce-options.php:473
+msgid "Copy"
+msgstr "Kopeeri"
+
+#: admin/options/plugin-woocommerce-options.php:473
+msgid "and"
+msgstr "ja"
+
+#: admin/options/plugin-woocommerce-options.php:473
+msgid "Crypto key"
+msgstr "Krüptovõti"
+
+#: admin/options/plugin-woocommerce-options.php:473
+msgid "from the Laravel app"
+msgstr "Laravel rakendusest"
+
+#: admin/options/plugin-woocommerce-options.php:474
+msgid "Configure"
+msgstr "Seadista"
+
+#: admin/options/plugin-woocommerce-options.php:474
+msgid "Merit API keys"
+msgstr "Merit API võtmed"
+
+#: admin/options/plugin-woocommerce-options.php:474
+msgid "in the Laravel app: Licenses → Configure → Merit Aktiva"
+msgstr "Laravel rakenduses: Litsentsid → Seadista → Merit Aktiva"
+
+#: admin/options/plugin-woocommerce-options.php:475
+msgid "Click"
+msgstr "Vajuta"
+
+#: admin/options/plugin-woocommerce-options.php:475
+msgid "Save settings"
+msgstr "Salvesta seaded"
+
+#: admin/options/plugin-woocommerce-options.php:485
+msgid "● Server:"
+msgstr "● Server:"
+
+#: admin/options/plugin-woocommerce-options.php:486
+msgid "Last send:"
+msgstr "Viimane saatmine:"
+
+#: admin/options/plugin-woocommerce-options.php:488
+msgid "Merit Aktiva – General"
+msgstr "Merit Aktiva – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:489
+msgid "Configure the Merit Aktiva API keys (API ID + API Key) in the Laravel app under"
+msgstr "Merit Aktiva API võtmed (API ID + API Key) seadista Laravel rakenduses jaotises"
+
+#: admin/options/plugin-woocommerce-options.php:489
+msgid "Licenses → Configure → Merit Aktiva"
+msgstr "Litsentsid → Seadista → Merit Aktiva"
+
+#: admin/options/plugin-woocommerce-options.php:491
+msgid "Enable Merit Aktiva"
+msgstr "Luba Merit Aktiva"
+
+#: admin/options/plugin-woocommerce-options.php:495 admin/options/plugin-woocommerce-options.php:951 admin/options/plugin-woocommerce-options.php:1719
+msgid "Email notification on failure"
+msgstr "E-mail teavitus ebaõnnestumisel"
+
+#: admin/options/plugin-woocommerce-options.php:496 admin/options/plugin-woocommerce-options.php:950
+msgid "Invoice PDF in the completed order email"
+msgstr "Arve PDF täidetud tellimuse e-kirjale"
+
+#: admin/options/plugin-woocommerce-options.php:501 admin/options/plugin-woocommerce-options.php:964 admin/options/plugin-woocommerce-options.php:1309 admin/options/plugin-woocommerce-options.php:1722
+msgid "Connection test"
+msgstr "Ühenduse test"
+
+#: admin/options/plugin-woocommerce-options.php:502
+msgid "Checks the connection to Merit Aktiva via the proxy server (using the API keys entered in the app)."
+msgstr "Kontrollib vaheserveri kaudu ühendust Merit Aktivaga (rakenduses sisestatud API võtmetega)."
+
+#: admin/options/plugin-woocommerce-options.php:503 admin/options/plugin-woocommerce-options.php:966 admin/options/plugin-woocommerce-options.php:1311 admin/options/plugin-woocommerce-options.php:1724
+msgid "Test connection"
+msgstr "Testi ühendust"
+
+#: admin/options/plugin-woocommerce-options.php:506
+msgid "Sync"
+msgstr "Sünkroniseerimine"
+
+#: admin/options/plugin-woocommerce-options.php:507
+msgid "Compare WooCommerce orders with Merit Aktiva invoices. You can resend missing invoices from here."
+msgstr "Võrdle WooCommerce tellimusi Merit Aktiva arvetega. Puuduvaid arveid saad siit uuesti saata."
+
+#: admin/options/plugin-woocommerce-options.php:509 admin/options/plugin-woocommerce-options.php:1200 admin/options/plugin-woocommerce-options.php:1202 admin/options/plugin-woocommerce-options.php:1436
+msgid "Check sync"
+msgstr "Kontrolli sünkroniseerimist"
+
+#: admin/options/plugin-woocommerce-options.php:510 admin/options/plugin-woocommerce-options.php:533 admin/options/plugin-woocommerce-options.php:544 admin/options/plugin-woocommerce-options.php:769
+msgid "Loading..."
+msgstr "Laen..."
+
+#: admin/options/plugin-woocommerce-options.php:514 admin/options/plugin-woocommerce-options.php:1217
+msgid "Invoice preview"
+msgstr "Arve eelvaade"
+
+#: admin/options/plugin-woocommerce-options.php:515
+msgid "Check what data goes to Merit before actually sending."
+msgstr "Kontrolli mis andmed Meriti lähevad enne päris saatmist."
+
+#: admin/options/plugin-woocommerce-options.php:517
+msgid "Order ID (e.g. 34)"
+msgstr "Tellimuse ID (nt 34)"
+
+#: admin/options/plugin-woocommerce-options.php:518 admin/options/plugin-woocommerce-options.php:1220 admin/options/plugin-woocommerce-options.php:3307 admin/options/plugin-woocommerce-options.php:3316
+msgid "Show JSON"
+msgstr "Näita JSON"
+
+#: admin/options/plugin-woocommerce-options.php:523
+msgid "Merit Aktiva – Country VAT settings"
+msgstr "Merit Aktiva – Riigi VAT seadistused"
+
+#: admin/options/plugin-woocommerce-options.php:524
+msgid "Link a country to a Merit Aktiva VAT code. The default country is used when the buyer's country cannot be determined."
+msgstr "Seo riik Merit Aktiva VAT koodiga. Vaikimisi riik kasutatakse kui ostja riiki ei tuvastata."
+
+#: admin/options/plugin-woocommerce-options.php:528
+msgid "Merit Aktiva – Payment method mapping"
+msgstr "Merit Aktiva – Maksemeetodite kaardistus"
+
+#: admin/options/plugin-woocommerce-options.php:529
+msgid "Link a WooCommerce payment method to a Merit payment method — the invoice of a paid order is created in Merit as already paid. Leave empty if the payment should not be registered (e.g. a bank link that Merit reads from the bank itself)."
+msgstr "Seo WooCommerce maksemeetod Meriti makseviisiga — makstud tellimuse arve luuakse Meritis kohe tasutuna. Jäta tühjaks, kui makset ei registreerita (nt pangalink, mille Merit loeb ise pangast)."
+
+#: admin/options/plugin-woocommerce-options.php:532
+msgid "Load Merit payment methods"
+msgstr "Lae Meriti makseviisid"
+
+#: admin/options/plugin-woocommerce-options.php:539
+msgid "Merit Aktiva – Tax mapping"
+msgstr "Merit Aktiva – Maksude kaardistus"
+
+#: admin/options/plugin-woocommerce-options.php:540
+msgid "Link WooCommerce tax rates to Merit Aktiva tax IDs."
+msgstr "Seo WooCommerce maksumäärad Merit Aktiva maksu ID-dega."
+
+#: admin/options/plugin-woocommerce-options.php:543
+msgid "Load Merit tax rates"
+msgstr "Lae Merit maksumäärad"
+
+#: admin/options/plugin-woocommerce-options.php:558
+msgid "Mark one tax as default (Default? = Yes) — it is used when an invoice line's VAT rate is not found in the mapping. If needed, first click \"Load Merit tax rates\"."
+msgstr "Märgi üks maks vaikimisi (Vaikimisi? = Jah) — seda kasutatakse, kui arverea KM määra kaardistusest ei leita. Vajadusel vajuta enne \"Lae Merit maksumäärad\"."
+
+#: admin/options/plugin-woocommerce-options.php:567
+#, php-format
+msgid "Tax for lines without VAT (0%)"
+msgstr "Maks KM-ita ridadele (0%)"
+
+#: admin/options/plugin-woocommerce-options.php:567
+#, php-format
+msgid "When a line has no VAT (e.g. export outside the EU) and the 0% rate is not in the mapping."
+msgstr "Kui real pole käibemaksu (nt eksport väljapoole EL-i) ja 0% määra pole kaardistuses."
+
+#: admin/options/plugin-woocommerce-options.php:568
+msgid "EU company with VAT number"
+msgstr "EL ettevõte KMKR-iga"
+
+#: admin/options/plugin-woocommerce-options.php:568
+msgid "VAT-free order from a company with a VAT number in another EU country (reverse charge) — all lines with this tax."
+msgstr "Teise EL riigi KMKR-iga ettevõtte KM-ita tellimus (pöördmaksustamine) — kõik read selle maksuga."
+
+#: admin/options/plugin-woocommerce-options.php:578
+msgid "— not used —"
+msgstr "— ei kasutata —"
+
+#: admin/options/plugin-woocommerce-options.php:58
+msgid "— choose department —"
+msgstr "— vali osakond —"
+
+#: admin/options/plugin-woocommerce-options.php:590
+msgid "Merit Aktiva – Shipping method mapping"
+msgstr "Merit Aktiva – Tarnemeetodite kaardistus"
+
+#: admin/options/plugin-woocommerce-options.php:591
+msgid "Link shipping services to Merit Aktiva item codes."
+msgstr "Seo tarne-teenused Merit Aktiva artikli koodidega."
+
+#: admin/options/plugin-woocommerce-options.php:601
+msgid "Shipping VAT rate"
+msgstr "Transpordi käibemaksumäär"
+
+#: admin/options/plugin-woocommerce-options.php:604
+msgid "— same as products —"
+msgstr "— sama mis toodetel —"
+
+#: admin/options/plugin-woocommerce-options.php:609
+msgid "Tax type on shipping lines. The invoice VAT summary is split by tax type."
+msgstr "Maksutüüp transpordiridadel. Arve KM kokkuvõte jagatakse maksutüüpide kaupa."
+
+#: admin/options/plugin-woocommerce-options.php:618
+msgid "Merit Aktiva – Departments"
+msgstr "Merit Aktiva – Osakonnad"
+
+#: admin/options/plugin-woocommerce-options.php:619
+msgid "Link WooCommerce product categories to Merit Aktiva departments."
+msgstr "Seo WooCommerce tootekategooriad Merit Aktiva osakondadega."
+
+#: admin/options/plugin-woocommerce-options.php:62 admin/options/plugin-woocommerce-options.php:77 admin/options/plugin-woocommerce-options.php:91 admin/options/plugin-woocommerce-options.php:105
+msgid "License key"
+msgstr "Litsentsi võti"
+
+#: admin/options/plugin-woocommerce-options.php:62
+msgid "Merit Aktiva license key — copy it from the app's license page"
+msgstr "Merit Aktiva litsentsi võti — kopeeri rakenduse litsentsi lehelt"
+
+#: admin/options/plugin-woocommerce-options.php:63 admin/options/plugin-woocommerce-options.php:78 admin/options/plugin-woocommerce-options.php:92 admin/options/plugin-woocommerce-options.php:106
+msgid "Crypto key (HEX)"
+msgstr "Krüptovõti (HEX)"
+
+#: admin/options/plugin-woocommerce-options.php:63 admin/options/plugin-woocommerce-options.php:78 admin/options/plugin-woocommerce-options.php:92 admin/options/plugin-woocommerce-options.php:106
+msgid "64-character HEX — copy it from the app's license page"
+msgstr "64-märgiline HEX — kopeeri rakenduse litsentsi lehelt"
+
+#: admin/options/plugin-woocommerce-options.php:631
+msgid "No departments have been created in Merit Aktiva. You can create departments in the Merit Aktiva web app:"
+msgstr "Merit Aktivas pole ühtegi osakonda loodud. Osakondi saad luua Merit Aktiva veebikeskkonnas:"
+
+#: admin/options/plugin-woocommerce-options.php:631
+msgid "Settings → Departments"
+msgstr "Seaded → Osakonnad"
+
+#: admin/options/plugin-woocommerce-options.php:631
+msgid ". Enter the department code manually below."
+msgstr ". Sisesta osakonna kood käsitsi allpool."
+
+#: admin/options/plugin-woocommerce-options.php:635
+msgid "The Merit API did not respond:"
+msgstr "Merit API ei vastanud:"
+
+#: admin/options/plugin-woocommerce-options.php:640
+msgid "Default department"
+msgstr "Vaikimisi osakond"
+
+#: admin/options/plugin-woocommerce-options.php:644
+msgid "— use default (empty) —"
+msgstr "— kasuta vaikimisi (tühi) —"
+
+#: admin/options/plugin-woocommerce-options.php:652 admin/options/plugin-woocommerce-options.php:714 admin/options/plugin-woocommerce-options.php:733
+msgid "e.g. MYYK"
+msgstr "nt. MYYK"
+
+#: admin/options/plugin-woocommerce-options.php:655
+msgid "Enter the department code exactly as it is in Merit Aktiva (case-sensitive)."
+msgstr "Sisesta osakonna kood täpselt nii nagu see Merit Aktivas on (tõstutundlik)."
+
+#: admin/options/plugin-woocommerce-options.php:66 admin/options/plugin-woocommerce-options.php:81 admin/options/plugin-woocommerce-options.php:95
+msgid "Invoice prefix"
+msgstr "Arve eesliides"
+
+#: admin/options/plugin-woocommerce-options.php:665
+msgid "Payment bank account"
+msgstr "Makse pangakonto"
+
+#: admin/options/plugin-woocommerce-options.php:668
+msgid "— choose bank account —"
+msgstr "— vali pangakonto —"
+
+#: admin/options/plugin-woocommerce-options.php:67 admin/options/plugin-woocommerce-options.php:83 admin/options/plugin-woocommerce-options.php:97 admin/options/plugin-woocommerce-options.php:109
+msgid "Payment term (days)"
+msgstr "Maksetähtaeg (päeva)"
+
+#: admin/options/plugin-woocommerce-options.php:676
+msgid "The account where the \"Mark as paid in Merit\" payment is registered."
+msgstr "Konto, kuhu \"Märgi makstuks Meritis\" makse registreeritakse."
+
+#: admin/options/plugin-woocommerce-options.php:68 admin/options/plugin-woocommerce-options.php:82 admin/options/plugin-woocommerce-options.php:96 admin/options/plugin-woocommerce-options.php:110
+msgid "Send orders with status"
+msgstr "Saada tellimused staatuses"
+
+#: admin/options/plugin-woocommerce-options.php:686
+msgid "Category → Department mapping"
+msgstr "Kategooria → Osakond kaardistus"
+
+#: admin/options/plugin-woocommerce-options.php:687
+msgid "If the product's category is found in this table, the matching department is used (overrides the default department)."
+msgstr "Kui toote kategooria leitakse siit tabelist, kasutatakse vastavat osakonda (eirab vaikimisi osakondi)."
+
+#: admin/options/plugin-woocommerce-options.php:69
+msgid "Invoice line type"
+msgstr "Arve ridade tüüp"
+
+#: admin/options/plugin-woocommerce-options.php:69 admin/options/plugin-woocommerce-options.php:4322
+msgid "Service"
+msgstr "Teenus"
+
+#: admin/options/plugin-woocommerce-options.php:69
+msgid "Goods"
+msgstr "Kaup"
+
+#: admin/options/plugin-woocommerce-options.php:690 admin/options/plugin-woocommerce-options.php:796 admin/options/plugin-woocommerce-options.php:1118 admin/options/plugin-woocommerce-options.php:1167
+msgid "Category"
+msgstr "Kategooria"
+
+#: admin/options/plugin-woocommerce-options.php:691
+msgid "Department"
+msgstr "Osakond"
+
+#: admin/options/plugin-woocommerce-options.php:699 admin/options/plugin-woocommerce-options.php:730
+msgid "— category —"
+msgstr "— kategooria —"
+
+#: admin/options/plugin-woocommerce-options.php:708 admin/options/plugin-woocommerce-options.php:732
+msgid "— use default —"
+msgstr "— kasuta vaikimisi —"
+
+#: admin/options/plugin-woocommerce-options.php:717 admin/options/plugin-woocommerce-options.php:3199 admin/options/plugin-woocommerce-options.php:4259
+msgid "Delete"
+msgstr "Kustuta"
+
+#: admin/options/plugin-woocommerce-options.php:723
+msgid "+ Add row"
+msgstr "+ Lisa rida"
+
+#: admin/options/plugin-woocommerce-options.php:764
+msgid "Merit Aktiva – Warehouses"
+msgstr "Merit Aktiva – Laod"
+
+#: admin/options/plugin-woocommerce-options.php:765
+msgid "Choose the warehouse goods are deducted from on the Merit invoice. The warehouse is sent only when the invoice line type is LaoKaup (stock item)."
+msgstr "Vali ladu, kust kaup Meriti arvel maha läheb. Ladu saadetakse ainult siis, kui arve ridade tüüp on LaoKaup."
+
+#: admin/options/plugin-woocommerce-options.php:768
+msgid "Load warehouses from Merit"
+msgstr "Lae laod Meritist"
+
+#: admin/options/plugin-woocommerce-options.php:77
+msgid "Simplebooks license key — copy it from the app's license page"
+msgstr "Simplebooks litsentsi võti — kopeeri rakenduse litsentsi lehelt"
+
+#: admin/options/plugin-woocommerce-options.php:773
+msgid "Default warehouse"
+msgstr "Vaikeladu"
+
+#: admin/options/plugin-woocommerce-options.php:775
+msgid "— don't send warehouse —"
+msgstr "— ära saada ladu —"
+
+#: admin/options/plugin-woocommerce-options.php:776
+msgid "Used when neither the product nor its category has its own warehouse."
+msgstr "Kasutatakse, kui tootel ega selle kategoorial pole oma ladu."
+
+#: admin/options/plugin-woocommerce-options.php:776
+msgid "Warehouses not loaded yet — click \"Load warehouses from Merit\"."
+msgstr "Ladusid pole veel laaditud — vajuta \"Lae laod Meritist\"."
+
+#: admin/options/plugin-woocommerce-options.php:782
+msgid "Stock sync from Merit"
+msgstr "Laoseisu sünkroonimine Meritist"
+
+#: admin/options/plugin-woocommerce-options.php:783
+msgid "Every hour the stock of stock-managed products is updated from Merit's stock (product SKU = Merit item code, warehouse as on invoice lines)."
+msgstr "Iga tunni järel uuendatakse laoarvestusega toodete laoseis Meriti laoseisu järgi (toote SKU = Meriti kaubakood, ladu nagu arveridadel)."
+
+#: admin/options/plugin-woocommerce-options.php:785 admin/options/plugin-woocommerce-options.php:1188 admin/options/plugin-woocommerce-options.php:1426 admin/options/plugin-woocommerce-options.php:1834
+msgid "Sync stock now"
+msgstr "Sünkroniseeri laoseis kohe"
+
+#: admin/options/plugin-woocommerce-options.php:793
+msgid "Category → Warehouse mapping"
+msgstr "Kategooria → Ladu kaardistus"
+
+#: admin/options/plugin-woocommerce-options.php:794
+msgid "The product's own warehouse (Product data → Inventory) takes priority, then the category (including parent category), then the default warehouse."
+msgstr "Toote enda ladu (Toote andmed → Laoseis) on eelisjärjekorras, seejärel kategooria (ka ülemkategooria), siis vaikeladu."
+
+#: admin/options/plugin-woocommerce-options.php:796 admin/options/plugin-woocommerce-options.php:1147 admin/options/plugin-woocommerce-options.php:1155 admin/options/plugin-woocommerce-options.php:1167
+msgid "Warehouse"
+msgstr "Ladu"
+
+#: admin/options/plugin-woocommerce-options.php:801 admin/options/plugin-woocommerce-options.php:1172
+msgid "— default warehouse —"
+msgstr "— vaikeladu —"
+
+#: admin/options/plugin-woocommerce-options.php:815
+msgid "Settings export/import and send history."
+msgstr "Seadistuste eksport/import ning saatmise ajalugu."
+
+#: admin/options/plugin-woocommerce-options.php:819
+msgid "Settings export"
+msgstr "Seadistuste eksport"
+
+#: admin/options/plugin-woocommerce-options.php:820
+msgid "Download all settings as a JSON file."
+msgstr "Lae alla kõik seadistused JSON failina."
+
+#: admin/options/plugin-woocommerce-options.php:821
+msgid "Export settings"
+msgstr "Ekspordi seaded"
+
+#: admin/options/plugin-woocommerce-options.php:826
+msgid "Settings import"
+msgstr "Seadistuste import"
+
+#: admin/options/plugin-woocommerce-options.php:827
+msgid "Upload a previously exported JSON file."
+msgstr "Lae üles eelnevalt eksporditud JSON fail."
+
+#: admin/options/plugin-woocommerce-options.php:829
+msgid "Import settings"
+msgstr "Impordi seaded"
+
+#: admin/options/plugin-woocommerce-options.php:83
+msgid "How many days the customer has to pay the invoice"
+msgstr "Mitu päeva on kliendil arve tasumiseks"
+
+#: admin/options/plugin-woocommerce-options.php:834 admin/options/plugin-woocommerce-options.php:1226 admin/options/plugin-woocommerce-options.php:1595 admin/options/plugin-woocommerce-options.php:1874
+msgid "Send history"
+msgstr "Saatmise ajalugu"
+
+#: admin/options/plugin-woocommerce-options.php:835
+msgid "Last 50 send attempts."
+msgstr "Viimased 50 saatmiskatset."
+
+#: admin/options/plugin-woocommerce-options.php:838 admin/options/plugin-woocommerce-options.php:1229
+msgid "Nothing has been sent yet."
+msgstr "Saatmisi pole veel toimunud."
+
+#: admin/options/plugin-woocommerce-options.php:841 admin/options/plugin-woocommerce-options.php:1232 admin/options/plugin-woocommerce-options.php:1663 admin/options/plugin-woocommerce-options.php:1886
+msgid "Clear history"
+msgstr "Kustuta ajalugu"
+
+#: admin/options/plugin-woocommerce-options.php:842 admin/options/plugin-woocommerce-options.php:1233
+msgid "entries"
+msgstr "kirjet"
+
+#: admin/options/plugin-woocommerce-options.php:846 admin/options/plugin-woocommerce-options.php:1237 admin/options/plugin-woocommerce-options.php:1605 admin/options/plugin-woocommerce-options.php:1879
+msgid "Time"
+msgstr "Aeg"
+
+#: admin/options/plugin-woocommerce-options.php:847 admin/options/plugin-woocommerce-options.php:1237 admin/options/plugin-woocommerce-options.php:1879 admin/options/plugin-woocommerce-options.php:1933
+msgid "Order"
+msgstr "Tellimus"
+
+#: admin/options/plugin-woocommerce-options.php:848 admin/options/plugin-woocommerce-options.php:1237 admin/options/plugin-woocommerce-options.php:1469 admin/options/plugin-woocommerce-options.php:1607
+msgid "Status"
+msgstr "Staatus"
+
+#: admin/options/plugin-woocommerce-options.php:849 admin/options/plugin-woocommerce-options.php:1237 admin/options/plugin-woocommerce-options.php:1608 admin/options/plugin-woocommerce-options.php:1879
+msgid "Message"
+msgstr "Teade"
+
+#: admin/options/plugin-woocommerce-options.php:91
+msgid "Smart Accounts license key — copy it from the app's license page"
+msgstr "Smart Accounts litsentsi võti — kopeeri rakenduse litsentsi lehelt"
+
+#: admin/options/plugin-woocommerce-options.php:922 admin/options/plugin-woocommerce-options.php:1684
+msgid "Projects"
+msgstr "Projektid"
+
+#: admin/options/plugin-woocommerce-options.php:945
+msgid "Simplebooks – General"
+msgstr "Simplebooks – Üldseaded"
+
+#: admin/options/plugin-woocommerce-options.php:946
+msgid "Configure the Simplebooks API key in the Laravel app under"
+msgstr "Simplebooks API võti seadista Laravel rakenduses jaotises"
+
+#: admin/options/plugin-woocommerce-options.php:946
+msgid "Licenses → Configure → Simplebooks"
+msgstr "Litsentsid → Seadista → Simplebooks"
+
+#: admin/options/plugin-woocommerce-options.php:946
+msgid ". The plugin sends orders automatically via the proxy server."
+msgstr ". Plugin edastab tellimused automaatselt vaheserveri kaudu."
+
+#: admin/options/plugin-woocommerce-options.php:948
+msgid "Enable Simplebooks"
+msgstr "Luba Simplebooks"
+
+#: admin/options/plugin-woocommerce-options.php:955 admin/options/plugin-woocommerce-options.php:1716
+msgid "Additional text on invoice"
+msgstr "Lisatekst arvele"
+
+#: admin/options/plugin-woocommerce-options.php:957 admin/options/plugin-woocommerce-options.php:1717
+msgid "e.g. Thank you for your purchase!"
+msgstr "nt Täname ostu eest!"
+
+#: admin/options/plugin-woocommerce-options.php:958
+msgid "Shown at the bottom of the invoice. Empty = no additional text."
+msgstr "Kuvatakse arve allosas. Tühi = lisateksti pole."
+
+#: admin/options/plugin-woocommerce-options.php:965
+msgid "Checks the connection to SimplBooks via the proxy server (using the API keys entered in the app)."
+msgstr "Kontrollib vaheserveri kaudu ühendust SimplBooksiga (rakenduses sisestatud API võtmetega)."
+
+#: admin/options/plugin-woocommerce-options.php:969
+#, php-format
+msgid "Simplebooks needs no tax mapping: each line's VAT rate comes from WooCommerce and the VAT type (e.g. “24% Sale of goods”, “0% EU sale”) is chosen automatically from the SimplBooks account's VAT types."
+msgstr "Simplebooks ei vaja maksude kaardistust: iga rea KM määr tuleb WooCommerce'ist ja KM tüüp (nt „24% Sale of goods“, „0% EU sale“) valitakse SimplBooksi konto KM tüüpidest automaatselt."
+
+#: admin/options/plugin-woocommerce-options.php:97 admin/options/plugin-woocommerce-options.php:109
+msgid "days from the invoice date"
+msgstr "päeva alates arve kuupäevast"
+
+#: admin/options/plugin-woocommerce-options.php:984
+msgid "Account"
+msgstr "Konto"
+
+#: admin/options/plugin-woocommerce-options.php:984
+msgid "(reload accounts)"
+msgstr "(laadi kontod uuesti)"
+
+#: admin/options/plugin-woocommerce-options.php:990
+msgid "Simplebooks – Payments"
+msgstr "Simplebooks – Maksed"
+
+#: admin/options/plugin-woocommerce-options.php:991
+msgid "For a paid order's invoice, a receipt is registered in SimplBooks right away (the invoice is marked as paid) — to the bank account or cash desk chosen per payment method."
+msgstr "Makstud tellimuse arvele registreeritakse SimplBooksis kohe laekumine (arve märgitakse tasutuks) — makseviisi järgi valitud pangakontole või kassasse."
+
+#: admin/options/plugin-woocommerce-options.php:994
+msgid "Load SimplBooks bank accounts"
+msgstr "Lae SimplBooksi pangakontod"
+
+#: admin/options/plugin-woocommerce-options.php:995 admin/shipping/class-swi-pickup-shipping.php:193
+msgid "Loading…"
+msgstr "Laen…"
+
+#: admin/options/plugin-woocommerce-options.php:996
+msgid " accounts loaded"
+msgstr " kontot laaditud"
+
+#: admin/options/plugin-woocommerce-options.php:996
+msgid "Accounts not loaded"
+msgstr "Kontod laadimata"
+
+#: admin/options/plugin-woocommerce-options.php:999 admin/options/plugin-woocommerce-options.php:1363 admin/options/plugin-woocommerce-options.php:1736
+msgid "WooCommerce payment method"
+msgstr "WooCommerce makseviis"
+
+#: admin/options/plugin-woocommerce-options.php:999
+msgid "SimplBooks account"
+msgstr "SimplBooksi konto"
+
+#: admin/shipping/class-swi-carriers.php:141
+#, php-format
+msgid "Enable %s and save"
+msgstr "Lülita %s sisse ja salvesta"
+
+#: admin/shipping/class-swi-carriers.php:16
+msgid "XS (up to 2 kg)"
+msgstr "XS (kuni 2 kg)"
+
+#: admin/shipping/class-swi-carriers.php:169 admin/shipping/class-swi-carriers.php:209
+msgid "Shipments"
+msgstr "Saadetised"
+
+#: admin/shipping/class-swi-carriers.php:17
+msgid "S (up to 5 kg)"
+msgstr "S (kuni 5 kg)"
+
+#: admin/shipping/class-swi-carriers.php:175
+#, php-format
+msgid "At checkout the customer chooses a %s."
+msgstr "Kassas valib klient %si."
+
+#: admin/shipping/class-swi-carriers.php:175
+msgid "The courier delivers the parcel to the customer's address."
+msgstr "Kuller toob paki kliendi aadressile."
+
+#: admin/shipping/class-swi-carriers.php:175
+msgid "The courier account details are entered in the app:"
+msgstr "Kulleri konto andmed sisestatakse rakenduses:"
+
+#: admin/shipping/class-swi-carriers.php:175
+msgid "My licenses → Configure →"
+msgstr "Minu litsentsid → Seadista →"
+
+#: admin/shipping/class-swi-carriers.php:177
+#, php-format
+msgid "Enable %s"
+msgstr "Luba %s"
+
+#: admin/shipping/class-swi-carriers.php:18
+msgid "M (up to 10 kg)"
+msgstr "M (kuni 10 kg)"
+
+#: admin/shipping/class-swi-carriers.php:180
+msgid "Name at checkout"
+msgstr "Nimi kassas"
+
+#: admin/shipping/class-swi-carriers.php:185
+msgid "Checks the courier account details (entered in the app) via the proxy server."
+msgstr "Kontrollib vaheserveri kaudu kulleri konto andmeid (rakenduses sisestatud)."
+
+#: admin/shipping/class-swi-carriers.php:188
+#, php-format
+msgid "Enable %s and save."
+msgstr "Lülita %s sisse ja salvesta."
+
+#: admin/shipping/class-swi-carriers.php:19
+msgid "L (up to 20 kg)"
+msgstr "L (kuni 20 kg)"
+
+#: admin/shipping/class-swi-carriers.php:190
+msgid "Add the shipping method to a WooCommerce shipping zone:"
+msgstr "Lisa tarneviis WooCommerce'is tarnetsooni:"
+
+#: admin/shipping/class-swi-carriers.php:190
+msgid "WooCommerce → Settings → Shipping → zone → Add shipping method →"
+msgstr "WooCommerce → Seaded → Tarne → tsoon → Lisa tarneviis →"
+
+#: admin/shipping/class-swi-carriers.php:195
+msgid "Price by parcel size (cart weight). Empty price = the shipping method is not offered for that size. “Free from” = free from this cart total."
+msgstr "Hind paki suuruse järgi (korvi kaal). Tühi hind = selle suurusega tarneviisi ei pakuta. „Tasuta alates“ = ostukorvi summast alates tasuta."
+
+#: admin/shipping/class-swi-carriers.php:197
+msgid "Free from €"
+msgstr "Tasuta alates €"
+
+#: admin/shipping/class-swi-carriers.php:20
+msgid "XL (over 20 kg)"
+msgstr "XL (üle 20 kg)"
+
+#: admin/shipping/class-swi-carriers.php:204
+#, php-format
+msgid "Prices are excl. VAT — at checkout WooCommerce adds VAT according to the shipping tax class (e.g. 2.99 → 3.71 € with 24% VAT)."
+msgstr "Hinnad on ilma käibemaksuta — kassas lisab WooCommerce käibemaksu tarne maksuklassi järgi (nt 2,99 → 3,71 € 24% KM-ga)."
+
+#: admin/shipping/class-swi-carriers.php:210
+msgid "Creating the shipment in the courier system, parcel label and tracking. The order page has the buttons “Create shipment” and “Print parcel label”."
+msgstr "Saadetise loomine kulleri süsteemi, pakisilt ja jälgimine. Tellimuse lehel on nupud „Loo saadetis“ ja „Prindi pakisilt“."
+
+#: admin/shipping/class-swi-carriers.php:216
+msgid "Status after parcel label"
+msgstr "Staatus pärast pakisilti"
+
+#: admin/shipping/class-swi-carriers.php:219
+msgid "The sender address is taken from the WooCommerce store address"
+msgstr "Saatja aadress võetakse WooCommerce'i poe aadressist"
+
+#: admin/shipping/class-swi-carriers.php:219
+msgid "Settings → General"
+msgstr "Seaded → Üldine"
+
+#: admin/shipping/class-swi-carriers.php:220
+msgid "Create the shipment automatically when the order moves to “Processing” or “Completed”"
+msgstr "Loo saadetis automaatselt, kui tellimus läheb „Processing“ või „Completed“ staatusesse"
+
+#: admin/shipping/class-swi-carriers.php:221
+msgid "Add the tracking code and link to the customer email"
+msgstr "Lisa jälgimiskood ja link kliendi e-kirjale"
+
+#: admin/shipping/class-swi-carriers.php:27
+msgid "Omniva parcel locker"
+msgstr "Omniva pakiautomaat"
+
+#: admin/shipping/class-swi-carriers.php:34 admin/shipping/class-swi-carriers.php:60 admin/shipping/class-swi-carriers.php:87
+msgid "parcel locker"
+msgstr "pakiautomaat"
+
+#: admin/shipping/class-swi-carriers.php:40
+msgid "Omniva post office"
+msgstr "Omniva postipunkt"
+
+#: admin/shipping/class-swi-carriers.php:47
+msgid "post office"
+msgstr "postkontor"
+
+#: admin/shipping/class-swi-carriers.php:53
+msgid "Venipak parcel locker"
+msgstr "Venipak pakiautomaat"
+
+#: admin/shipping/class-swi-carriers.php:66
+msgid "Venipak courier"
+msgstr "Venipak kuller"
+
+#: admin/shipping/class-swi-carriers.php:80
+msgid "DPD parcel locker"
+msgstr "DPD pakiautomaat"
+
+#: admin/shipping/class-swi-pickup-shipping.php:121
+#, php-format
+msgid "Could not load the %s list."
+msgstr "%se nimekirja ei õnnestunud laadida."
+
+#: admin/shipping/class-swi-pickup-shipping.php:122
+#, php-format
+msgid "Search %s…"
+msgstr "Otsi %si…"
+
+#: admin/shipping/class-swi-pickup-shipping.php:124 admin/shipping/class-swi-pickup-shipping.php:191
+#, php-format
+msgid "— Choose %s —"
+msgstr "— Vali %s —"
+
+#: admin/shipping/class-swi-pickup-shipping.php:132 admin/shipping/class-swi-pickup-shipping.php:152
+#, php-format
+msgid "Please choose a %s (%s)."
+msgstr "Palun vali %s (%s)."
+
+#: admin/shipping/class-swi-pickup-shipping.php:189
+#, php-format
+msgid "Choose %s"
+msgstr "Vali %s"
+
+#: admin/shipping/class-swi-pickup-shipping.php:190
+#, php-format
+msgid "Search %s (city, name)…"
+msgstr "Otsi %si (linn, nimi)…"
+
+#: admin/shipping/class-swi-pickup-shipping.php:21
+#, php-format
+msgid "%s — the customer chooses a %s at checkout. Prices: Smart WP Integration → %s."
+msgstr "%s — klient valib kassas %si. Hinnad: Smart WP Integration → %s."
+
+#: admin/shipping/class-swi-pickup-shipping.php:22
+#, php-format
+msgid "%s — delivery to address. Prices: Smart WP Integration → %s."
+msgstr "%s — kohaletoimetamine aadressile. Hinnad: Smart WP Integration → %s."
+
+#: admin/shipping/class-swi-shipment-admin.php:113 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:404 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:543 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:577
+msgid "Order not found."
+msgstr "Tellimus ei leitud."
+
+#: admin/shipping/class-swi-shipment-admin.php:129
+msgid "No shipment has been created."
+msgstr "Saadetist pole loodud."
+
+#: admin/shipping/class-swi-shipment-admin.php:131
+msgid "Could not get the parcel label."
+msgstr "Pakisilti ei saadud."
+
+#: admin/shipping/class-swi-shipment-admin.php:133
+msgid ": parcel label printed."
+msgstr ": pakisilt prinditud."
+
+#: admin/shipping/class-swi-shipment-admin.php:151
+msgid "— not selected —"
+msgstr "— valimata —"
+
+#: admin/shipping/class-swi-shipment-admin.php:153 admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:160 admin/shipping/omniva/class-omniva-admin.php:164
+msgid "Tracking code:"
+msgstr "Jälgimiskood:"
+
+#: admin/shipping/class-swi-shipment-admin.php:154
+msgid "Print parcel label"
+msgstr "Prindi pakisilt"
+
+#: admin/shipping/class-swi-shipment-admin.php:157
+msgid "Create shipment"
+msgstr "Loo saadetis"
+
+#: admin/shipping/class-swi-shipment-admin.php:161
+msgid "Creating shipment…"
+msgstr "Loon saadetist…"
+
+#: admin/shipping/class-swi-shipment-admin.php:177
+msgid "\nYour parcel is on its way ("
+msgstr "\nSinu pakk on teel ("
+
+#: admin/shipping/class-swi-shipment-admin.php:178
+msgid "). Tracking code: "
+msgstr "). Jälgimiskood: "
+
+#: admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:159 admin/shipping/omniva/class-omniva-admin.php:163 admin/shipping/smartpost/class-smartpost-courier-admin.php:175
+msgid "Your parcel is on its way —"
+msgstr "Sinu pakk on teel —"
+
+#: admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:161 admin/shipping/omniva/class-omniva-admin.php:165 admin/shipping/smartpost/class-smartpost-courier-admin.php:177
+msgid "Track parcel"
+msgstr "Jälgi pakki"
+
+#: admin/shipping/class-swi-shipment-admin.php:26
+msgid ": license key is missing in settings."
+msgstr ": litsentsi võti puudub seadetest."
+
+#: admin/shipping/class-swi-shipment-admin.php:43
+msgid "The order has no pickup-point shipping method."
+msgstr "Tellimusel pole punktikulleri tarneviisi."
+
+#: admin/shipping/class-swi-shipment-admin.php:44
+msgid " is disabled."
+msgstr " on välja lülitatud."
+
+#: admin/shipping/class-swi-shipment-admin.php:49
+#, php-format
+msgid "The order has no selected %s."
+msgstr "Tellimusel pole valitud %si."
+
+#: admin/shipping/class-swi-shipment-admin.php:87
+msgid "The carrier did not return a barcode."
+msgstr "Kuller ei tagastanud vöötkoodi."
+
+#: admin/shipping/class-swi-shipment-admin.php:90
+msgid ": shipment creation failed — "
+msgstr ": saadetise loomine ebaõnnestus — "
+
+#: admin/shipping/class-swi-shipment-admin.php:98
+msgid ": shipment created, tracking code "
+msgstr ": saadetis loodud, jälgimiskood "
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:126 admin/shipping/omniva/class-omniva-admin.php:130 admin/shipping/smartpost/class-smartpost-courier-admin.php:136 admin/shipping/smartpost/class-smartpost-admin.php:131
+msgid "Parcel label for order #"
+msgstr "Pakisilt tellimusele #"
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:127 admin/shipping/omniva/class-omniva-admin.php:131 admin/shipping/smartpost/class-smartpost-courier-admin.php:137 admin/shipping/smartpost/class-smartpost-admin.php:132
+msgid "Attached is the parcel label for order #"
+msgstr "Lisatud on pakisilt tellimusele #"
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:127 admin/shipping/omniva/class-omniva-admin.php:131 admin/shipping/smartpost/class-smartpost-courier-admin.php:137 admin/shipping/smartpost/class-smartpost-admin.php:132
+msgid ". Tracking code: "
+msgstr ". Jälgimiskood: "
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:142
+msgid "Itella courier EU — automatic sending failed: "
+msgstr "Itella kuller EU — automaatne saatmine ebaõnnestus: "
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:155 admin/shipping/omniva/class-omniva-admin.php:159 admin/shipping/smartpost/class-smartpost-courier-admin.php:171 admin/shipping/smartpost/class-smartpost-admin.php:160
+msgid "\nYour parcel is on its way. Tracking code: "
+msgstr "\nSinu pakk on teel. Jälgimiskood: "
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:156 admin/shipping/omniva/class-omniva-admin.php:160 admin/shipping/smartpost/class-smartpost-courier-admin.php:172 admin/shipping/smartpost/class-smartpost-admin.php:161
+msgid "\nTrack parcel: "
+msgstr "\nJälgi pakki: "
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:175 admin/shipping/omniva/class-omniva-admin.php:179 admin/shipping/smartpost/class-smartpost-courier-admin.php:201 admin/shipping/smartpost/class-smartpost-admin.php:185
+msgid "Barcode:"
+msgstr "Vöötkood:"
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:178 admin/shipping/omniva/class-omniva-admin.php:182 admin/shipping/smartpost/class-smartpost-courier-admin.php:204 admin/shipping/smartpost/class-smartpost-admin.php:188
+msgid "📄 Print parcel label"
+msgstr "📄 Prindi pakisilt"
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:185 admin/shipping/omniva/class-omniva-admin.php:189 admin/shipping/smartpost/class-smartpost-courier-admin.php:211 admin/shipping/smartpost/class-smartpost-admin.php:195
+msgid "📤 Send to server"
+msgstr "📤 Saada serverisse"
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:191
+msgid "Send parcel data to the Itella EU server?"
+msgstr "Saata pakiandmed Itella EU serverisse?"
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:201 admin/shipping/omniva/class-omniva-admin.php:205 admin/shipping/smartpost/class-smartpost-courier-admin.php:227 admin/shipping/smartpost/class-smartpost-admin.php:211
+msgid "✓ Sent. Barcode: "
+msgstr "✓ Saadetud. Vöötkood: "
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:254 admin/shipping/omniva/class-omniva-admin.php:258 admin/shipping/smartpost/class-smartpost-courier-admin.php:286 admin/shipping/smartpost/class-smartpost-admin.php:264
+msgid "Barcode or license key is missing."
+msgstr "Vöötkood või litsentsi võti puudub."
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:277 admin/shipping/omniva/class-omniva-admin.php:281 admin/shipping/smartpost/class-smartpost-courier-admin.php:309 admin/shipping/smartpost/class-smartpost-admin.php:287
+msgid "Failed to load the parcel label (HTTP "
+msgstr "Pakisildi laadimine ebaõnnestus (HTTP "
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:34 admin/shipping/omniva/class-omniva-admin.php:34 admin/shipping/smartpost/class-smartpost-courier-admin.php:41 admin/shipping/smartpost/class-smartpost-admin.php:40
+msgid "Parcel data has already been sent."
+msgstr "Pakiandmed on juba saadetud."
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:39
+msgid "Itella courier EU license key is missing in settings."
+msgstr "Itella kuller EU litsentsi võti puudub seadistustes."
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:85
+msgid "Itella EU API error (HTTP "
+msgstr "Itella EU API viga (HTTP "
+
+#: admin/shipping/itella/class-itella-eu-courier-shipping.php:12
+msgid "Itella courier service to European countries. Configure in Smart WP Integration settings."
+msgstr "Itella kullerteenus Euroopa riikidesse. Seadista Smart WP Integration seadetes."
+
+#: admin/shipping/omniva/class-omniva-admin.php:146
+msgid "Omniva courier — automatic sending failed: "
+msgstr "Omniva kuller — automaatne saatmine ebaõnnestus: "
+
+#: admin/shipping/omniva/class-omniva-admin.php:195
+msgid "Send parcel data to the Omniva server?"
+msgstr "Saata pakiandmed Omniva serverisse?"
+
+#: admin/shipping/omniva/class-omniva-admin.php:39
+msgid "Omniva courier license key is missing in settings."
+msgstr "Omniva kulleri litsentsi võti puudub seadistustes."
+
+#: admin/shipping/omniva/class-omniva-admin.php:89
+msgid "Omniva API error (HTTP "
+msgstr "Omniva API viga (HTTP "
+
+#: admin/shipping/omniva/class-omniva-shipping.php:12
+msgid "Omniva courier service. Configure in Smart WP Integration settings."
+msgstr "Omniva kullerteenus. Seadista Smart WP Integration seadetes."
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:147
+msgid "Smartpost parcel locker — automatic sending failed: "
+msgstr "Smartpost pakiautomaat — automaatne saatmine ebaõnnestus: "
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:180
+msgid "📦 Smartpost parcel locker"
+msgstr "📦 Smartpost pakiautomaat"
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:308
+msgid "Parcel locker cache cleared."
+msgstr "Pakiautomaatide cache tühjendatud."
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:45
+msgid "No parcel locker selected."
+msgstr "Pakiautomaat pole valitud."
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:50
+msgid "Smartpost license key is missing in settings."
+msgstr "Smartpost litsentsi võti puudub seadistustes."
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:155
+msgid "Smartpost courier — automatic sending failed: "
+msgstr "Smartpost kuller — automaatne saatmine ebaõnnestus: "
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:194
+msgid "🚚 Smartpost courier"
+msgstr "🚚 Smartpost kuller"
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:197
+msgid "Delivery time:"
+msgstr "Kohaletoimetamise aeg:"
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:217 admin/shipping/smartpost/class-smartpost-admin.php:201
+msgid "Send parcel data to the Smartpost server?"
+msgstr "Saata pakiandmed Smartpost serverisse?"
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:46
+msgid "Smartpost courier license key is missing in settings."
+msgstr "Smartpost kulleri litsentsi võti puudub seadistustes."
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:94 admin/shipping/smartpost/class-smartpost-admin.php:90
+msgid "Smartpost API error (HTTP "
+msgstr "Smartpost API viga (HTTP "
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:112
+msgid "Please choose a delivery time slot."
+msgstr "Palun vali sobiv kohaletoimetamise ajavahemik."
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:13
+msgid "Itella Smartpost courier service. Configure in Smart WP Integration settings."
+msgstr "Itella Smartpost kulleriteenus. Seadista Smart WP Integration seadetes."
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:71
+msgid "Any time"
+msgstr "Igal ajal"
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:72
+msgid "09:00 – 17:00"
+msgstr "09:00 – 17:00"
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:73
+msgid "17:00 – 21:00"
+msgstr "17:00 – 21:00"
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:89 admin/shipping/smartpost/class-smartpost-courier-shipping.php:171
+msgid "Preferred delivery time"
+msgstr "Sobiv kohaletoimetamise aeg"
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:92
+msgid "— Choose a time slot —"
+msgstr "— Vali ajavahemik —"
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:112 admin/shipping/smartpost/class-smartpost-shipping.php:339 admin/shipping/smartpost/class-smartpost-shipping.php:376
+msgid "— Choose a parcel locker —"
+msgstr "— Vali pakiautomaat —"
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:126 admin/shipping/smartpost/class-smartpost-shipping.php:127 admin/shipping/smartpost/class-smartpost-shipping.php:366
+msgid "Choose a parcel locker"
+msgstr "Vali pakiautomaat"
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:131 admin/shipping/smartpost/class-smartpost-shipping.php:342
+msgid "Search parcel lockers…"
+msgstr "Otsi pakiautomaati…"
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:15
+msgid "Itella Smartpost parcel lockers. Configure in Smart WP Integration settings."
+msgstr "Itella Smartpost pakiautomaadid. Seadista Smart WP Integration seadetes."
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:169 admin/shipping/smartpost/class-smartpost-shipping.php:209
+msgid "Please choose a Smartpost parcel locker."
+msgstr "Palun vali Smartpost pakiautomaat."
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:99 admin/shipping/smartpost/class-smartpost-shipping.php:225
+msgid "Other"
+msgstr "Muu"
+
+#: public/partials/smart-wp-integrations-server-error.php:104
+msgid "Contact Support"
+msgstr "Võta ühendust toega"
+
+#: public/partials/smart-wp-integrations-server-error.php:46
+msgid "Unable to Connect to Server"
+msgstr "Serveriga ei saa ühendust"
+
+#: public/partials/smart-wp-integrations-server-error.php:51
+msgid "We are currently experiencing a connection issue with our integration service. Our team has been notified and is working to restore access as quickly as possible."
+msgstr "Meie integratsiooniteenusega on hetkel ühendusprobleem. Oleme sellest teadlikud ja taastame ühenduse nii kiiresti kui võimalik."
+
+#: public/partials/smart-wp-integrations-server-error.php:58
+msgid "This is a temporary disruption. Please try again shortly. We apologise for any inconvenience caused."
+msgstr "Tegemist on ajutise häirega. Palun proovi varsti uuesti. Vabandame ebamugavuste pärast."
+
+#: public/partials/smart-wp-integrations-server-error.php:77
+msgid "Try Again"
+msgstr "Proovi uuesti"
+
+#: public/partials/smart-wp-integrations-server-error.php:84
+msgid "Go to Dashboard"
+msgstr "Mine töölauale"
+
+#: public/partials/smart-wp-integrations-server-error.php:94
+#, php-format
+msgid "Error recorded at %s"
+msgstr "Viga registreeriti %s"
+
+#: smart-wp-integrations.php:115 admin/options/plugin-woocommerce-options.php:4096 admin/options/plugin-woocommerce-options.php:4112 admin/shipping/class-swi-shipment-admin.php:111
+msgid "Insufficient permissions."
+msgstr "Puuduvad õigused."
+
+#: smart-wp-integrations.php:117
+msgid "License key is missing — enter it and save."
+msgstr "Litsentsi võti puudub — sisesta see ja salvesta."
+
+#: smart-wp-integrations.php:122 admin/shipping/class-swi-shipment-admin.php:31 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:995 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:776
+msgid "Cannot connect to the proxy server: "
+msgstr "Vaheserveriga ei saa ühendust: "
+
+#: smart-wp-integrations.php:124 admin/shipping/class-swi-shipment-admin.php:36 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1000 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1530
+msgid "The proxy server is not responding (HTTP "
+msgstr "Vaheserver ei vasta (HTTP "
+
+#: smart-wp-integrations.php:125 admin/accounting/erply/class-erply-create-invoices.php:307
+msgid "Connection works."
+msgstr "Ühendus toimib."
+
+#: smart-wp-integrations.php:126 admin/options/plugin-woocommerce-options.php:2028
+msgid "Connection test failed."
+msgstr "Ühenduse test ebaõnnestus."
+
+#: smart-wp-integrations.php:329 smart-wp-integrations.php:434 smart-wp-integrations.php:502 smart-wp-integrations.php:554
+msgid "Automatic retry failed 3 times — see the order notes."
+msgstr "Automaatne uuesti saatmine ebaõnnestus 3 korda — vaata tellimuse märkusi."
+
+#: smart-wp-integrations.php:366
+msgid "Merit Aktiva: invoice sent by automatic retry (attempt "
+msgstr "Merit Aktiva: arve edastatud automaatse uuesti saatmisega (katse "
+
+#: smart-wp-integrations.php:368
+msgid "Automatic retry succeeded (attempt "
+msgstr "Automaatne uuesti saatmine õnnestus (katse "
+
+#: smart-wp-integrations.php:382
+msgid "Merit Aktiva: the invoice already exists in Merit — marked as sent."
+msgstr "Merit Aktiva: arve on Meriti juba olemas — märgitud saadetuna."
+
+#: smart-wp-integrations.php:389
+msgid "Merit Aktiva: automatic retry failed (attempt "
+msgstr "Merit Aktiva: automaatne uuesti saatmine ebaõnnestus (katse "
+
+#: smart-wp-integrations.php:391
+msgid "Automatic retry failed, attempt "
+msgstr "Automaatne uuesti saatmine ebaõnnestus katse "
+
+#: smart-wp-integrations.php:83
+msgid "Every 10 minutes (Smart WP Integrations)"
+msgstr "Iga 10 minuti järel (Smart WP Integrations)"
+
+#: smart-wp-integrations.php:87 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:105 admin/accounting/merit/class-merit-aktiva-create-invoices.php:442
+msgid "Every 10 minutes"
+msgstr "Iga 10 minuti järel"
+
+#: smart-wp-integrations.php:18
+msgid "Smart WP Integrations connects your WooCommerce store with Estonian accounting software (Merit Aktiva, Simplebooks, Smart Accounts, Erply) and couriers (Smartpost, Omniva, Venipak, DPD). Invoices, payments, stock and shipments are synced automatically via the Smart WP server."
+msgstr "Smart WP Integrations ühendab sinu WooCommerce'i poe Eesti raamatupidamistarkvaraga (Merit Aktiva, Simplebooks, Smart Accounts, Erply) ja kulleritega (Smartpost, Omniva, Venipak, DPD). Arved, maksed, laoseis ja saadetised sünkroniseeritakse automaatselt Smart WP serveri kaudu."

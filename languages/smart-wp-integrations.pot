@@ -1,0 +1,3880 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Smart WP Integrations 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: smart-wp-integrations\n"
+
+#: admin/API/make-api-request.php:189
+msgid "License key or crypto key is missing in settings."
+msgstr ""
+
+#: admin/API/make-api-request.php:197
+msgid "Invalid crypto key (must be a 64-character HEX)."
+msgstr ""
+
+#: admin/API/make-api-request.php:204
+msgid "Payload JSON encoding failed."
+msgstr ""
+
+#: admin/API/make-api-request.php:211
+msgid "aes-256-gcm is not supported by this PHP/OpenSSL version."
+msgstr ""
+
+#: admin/API/make-api-request.php:224
+msgid "Encryption failed."
+msgstr ""
+
+#: admin/API/make-api-request.php:264
+msgid "The server returned invalid JSON."
+msgstr ""
+
+#: admin/API/make-api-request.php:269
+msgid "Added to queue"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:150
+msgid "Erply: invoice not sent — "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:298
+msgid "The invoice has not been sent to Erply."
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:355
+#, php-format
+msgid "in Erply %1$d products, checked %2$d, updated %3$d"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:391
+msgid "Erply: invoice sending failed #"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:392
+msgid " the invoice was not sent to Erply."
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:392
+msgid "\n\nReason: "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:428
+msgid " order sent markers removed."
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:451
+msgid "Check Erply invoice status"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:452
+msgid "Mark as paid in Erply"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:460
+msgid "Delete Erply invoice"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:471
+msgid "Erply invoice "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:478
+msgid "Choose the payment method under Erply → Payments → “Mark as paid”."
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:501
+msgid " deleted from Erply. It will not be resent automatically — if needed, “Send” creates a new one."
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:558
+msgid "Erply: credit invoice "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:563
+msgid "Erply: credit invoice creation failed — "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:570
+msgid "Send to Erply"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:591
+#, php-format
+msgid "Erply: sent %d, failed %d, already sent %d.%s"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:640
+msgid " orders were placed while Erply was disabled and will not be sent automatically: "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:666
+msgid "orders could not be sent. Fix the cause and send again (from the order box or Erply → Tools)."
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:674
+msgid "Erply temporarily unavailable"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:690
+msgid "Unknown error sending to Erply (HTTP "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:701
+msgid "Erply: invoice "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:701
+msgid " — already existed in Erply"
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:703
+msgid ": invoice "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:710
+msgid "Erply: invoice created, but the payment could not be registered — "
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:710
+msgid " Use “Mark as paid in Erply” in the order box."
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:731
+msgid "Erply: sending failed ("
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:85
+msgid "Failed to build the invoice."
+msgstr ""
+
+#: admin/accounting/erply/class-erply-create-invoices.php:89
+msgid "Invoice sent to Erply (order "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1003
+msgid "No new orders found."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1281 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1322 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1373 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1423
+msgid "Invalid nonce."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1284 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1325 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1376 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1426
+msgid "Not allowed."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1301 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1488
+msgid "Merit Aktiva: invoice "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1301
+msgid " sent manually (from the order box)."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1302 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1308
+msgid "Manual send: "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1306 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1526
+msgid "Merit Aktiva: manual send failed — "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1333
+msgid "The invoice has not been sent to Merit yet."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1337
+msgid "The invoice was sent to Merit already paid (payment method \""
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1337
+msgid "\") — no separate payment needed."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1342
+msgid "In the Merit settings (Departments → Payment bank account), choose the bank account where the payment is registered."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1361
+msgid "Merit Aktiva: payment registered on invoice "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1384
+msgid "The original invoice has not been sent to Merit yet."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1400
+msgid "Failed to build the credit invoice payload."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1407 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1412
+msgid "Merit Aktiva: credit invoice "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1408
+msgid "Credit invoice created ("
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1445
+msgid "Invoice not found in Merit."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1488
+msgid " deleted from Merit. It will not be resent automatically — send manually if needed."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1491
+msgid "Invoice deleted from Merit."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1499 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2103
+msgid "The Merit Aktiva integration is disabled."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1505
+msgid "No unsent orders found."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1521
+msgid "Merit Aktiva: invoice sent manually ("
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1536
+msgid "Some orders could not be sent"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1559 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1600
+msgid "Merit API error: "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1571
+msgid "Emails have been sent"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1693
+msgid "No active warehouses found in Merit."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1701
+msgid "— category or default warehouse —"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1712
+msgid "Merit Aktiva warehouse"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1716
+msgid "Warehouse this product is deducted from on the Merit invoice. Used only for stock items."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1745
+msgid "No sales payment methods found in Merit."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1776
+msgid "Merit Aktiva: could not attach the invoice PDF to the email — "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1805
+msgid "Send to Merit Aktiva"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1833
+msgid "Merit Aktiva: invoice sent by bulk send ("
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1834 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1840
+msgid "Bulk send: "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1884
+msgid "… and more"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1888
+msgid " orders could not be sent. Fix the cause and send again (from the order's Merit box, with the bulk action or "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1889
+msgid "Merit Aktiva → General → Sync"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:193
+msgid "Merit Aktiva: invoice not sent — "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1963
+msgid " orders were placed while Merit Aktiva was disabled and will not be sent automatically: "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1965
+msgid "If the invoices have not been entered into Merit manually, send them from the order's Merit box, with the bulk action or "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1966
+msgid "Merit Aktiva → General → Check sync"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:1988
+#, php-format
+msgid "Merit Aktiva: sent %d, failed %d, already sent %d.%s"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2047
+#, php-format
+msgid "checked %1$d, updated %2$d"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2058 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2107
+msgid "Order ID is missing."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2123
+msgid "Merit Aktiva: invoice resent (sync)."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2126
+msgid "Merit Aktiva: resend failed — "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2155
+msgid "The invoice already exists in Merit (duplicate number)."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2156
+msgid "The invoice line total does not match the invoice total — check the product prices."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2157
+msgid "The selected period is too long (Merit allows max 3 months)."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2158
+msgid "The product SKU is too long (max 20 characters)."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2159
+msgid "Merit refused to accept the invoice."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2160
+msgid "Merit refused to accept the invoice (data error)."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2161
+msgid "Merit returned bad request (400)."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2162
+msgid "Merit server error — try again later."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2163
+msgid "Connection to the Merit server timed out — try again."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2164
+msgid "Network error connecting to the Merit server."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:2173
+msgid "Unknown error from the Merit API."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:423
+msgid "Merit did not return a customer ID."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:429
+msgid "Merit Aktiva: new customer card created ("
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:488
+msgid "Merit Aktiva: invoice sent by cron ("
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:496
+msgid "Cron failed (attempt "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:534
+msgid "Merit Aktiva is not enabled"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:546
+msgid "order not found"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:552
+msgid "already sent"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:558
+msgid "payload missing — "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:558
+msgid "unknown reason"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:569
+msgid "Merit Aktiva: invoice sent ("
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:573 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1838
+msgid "Merit Aktiva: sending failed — "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:585
+msgid "Merit Aktiva: invoice sending failed #"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:586 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:580 admin/accounting/erply/class-erply-create-invoices.php:437
+msgid "Order #"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:586
+msgid " sending to Merit Aktiva failed."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:586
+msgid "\n\nCheck: "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:785
+msgid "Customer name is missing — add the billing first and last name or company name to the order."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:808
+msgid "Finding/creating the customer in Merit failed — "
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:824
+#, php-format
+msgid "The invoice line total (%s) does not equal the order total excl. VAT (%s), difference %s. Part of the order (product, fee, shipping or discount) did not make it onto the invoice lines."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:837
+#, php-format
+msgid "The order has VAT %s €, but the Merit tax (%s) would give VAT %s € on the invoice — the invoice total would not match the order. Check the WooCommerce tax settings and the plugin's Tax mapping (or \"Tax for lines without VAT\")."
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-create-invoices.php:998 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1496 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1552
+msgid "WooCommerce is not active!"
+msgstr ""
+
+#: admin/accounting/merit/class-merit-aktiva-get-data-from-merit-server.php:145
+msgid "merit_send_invoice_by_email is not implemented via the proxy yet."
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:108
+msgid "No response from the Business Register."
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:32 admin/accounting/rik/class-rik-module.php:74
+msgid "Company not found."
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:33
+msgid "Business Register lookup failed. Please try again."
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:34
+msgid "Business Register lookup failed — enter the company name manually."
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:35
+msgid "A registry code is required when ordering as a business customer."
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:36
+msgid "Searching the Business Register…"
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:37
+msgid "✓ Business Register:"
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:53
+msgid "Invalid registry code."
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:60
+msgid "Business Register module license key is missing in settings."
+msgstr ""
+
+#: admin/accounting/rik/class-rik-module.php:94
+msgid "License key is missing in settings."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1035
+msgid "The invoice has not been sent to SimplBooks yet."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1040
+msgid "Choose the account under Simplebooks → Payments → “Mark as paid”."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1052 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1364 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:853 admin/accounting/erply/class-erply-create-invoices.php:483
+msgid "Payment registered."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1063
+msgid "Check SimplBooks status"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1064 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:192 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:231 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:246
+msgid "Download invoice PDF"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1067 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:824 admin/accounting/erply/class-erply-create-invoices.php:456
+msgid "Create credit invoice (refund #"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1071
+msgid "Delete SimplBooks invoice"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1138 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:903 admin/accounting/erply/class-erply-create-invoices.php:532
+msgid "The refund amount is 0."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1153 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:909 admin/accounting/erply/class-erply-create-invoices.php:538
+msgid "The refund has no lines to credit."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1165
+#, php-format
+msgid "The credit invoice line total (%s) does not match the refund amount (%s)."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1196
+msgid "SimplBooks did not return a PDF."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1209 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1334
+msgid "The invoice has not been sent to SimplBooks."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1238
+msgid "Simplebooks: could not attach the invoice PDF to the email — "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1281 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1284 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:984 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:985
+msgid "bulk send"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1299
+#, php-format
+msgid "Simplebooks: sent %d, failed %d, already sent %d.%s"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1301 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1990 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:995 admin/accounting/erply/class-erply-create-invoices.php:592
+msgid " You'll find the reasons in the order notes."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1324
+msgid "✓ Paid "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1325
+msgid "Credit invoice, not refunded "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1325 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:839 admin/accounting/erply/class-erply-create-invoices.php:470
+msgid "Unpaid, balance "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1343
+msgid " deleted from SimplBooks. It will not be resent automatically — if needed, “Send” creates a new one with the same number."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1345 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:874 admin/accounting/erply/class-erply-create-invoices.php:503
+msgid "Deleted: "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1368
+msgid "— category / default warehouse —"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1372
+msgid "SimplBooks warehouse"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1376
+msgid "Warehouse for stock item invoice lines and stock sync. Empty = category or default warehouse (Simplebooks → Warehouses)."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1438 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2030 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:945 admin/accounting/erply/class-erply-create-invoices.php:344
+msgid " — error: "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1453
+msgid "No warehouse selected — Simplebooks → Warehouses."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1456
+#, php-format
+msgid "%1$d warehouses, %2$d items in stock, checked %3$d, updated %4$d"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1469
+msgid "The original invoice has not been sent to SimplBooks yet."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1475 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1395 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:921 admin/accounting/erply/class-erply-create-invoices.php:549
+msgid "No uncredited refunds found."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1478 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:923 admin/accounting/erply/class-erply-create-invoices.php:551
+msgid "Failed to build the credit invoice."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1486 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1491
+msgid "Simplebooks: credit invoice "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1486
+msgid " already existed in SimplBooks."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1486 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1488 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1407 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:929
+msgid " created."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1487 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1488 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1492 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:930
+msgid "Credit invoice "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1488
+msgid " already existed."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1491 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1412 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:934
+msgid " creation failed — "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1510 admin/accounting/merit/class-merit-aktiva-create-invoices.php:806 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1081 admin/accounting/erply/class-erply-create-invoices.php:689
+msgid " — will be retried automatically."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1515
+msgid "The SimplBooks API token is wrong or expired, or the API user lacks permissions."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1516
+msgid "The SimplBooks account ID (URL hash) is wrong or the account/API user has been deleted."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1518
+msgid "Unknown error sending to SimplBooks (HTTP "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1525
+msgid "SimplBooks temporarily unavailable"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1534 admin/accounting/merit/class-merit-aktiva-create-invoices.php:209 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1071 admin/accounting/erply/class-erply-create-invoices.php:679
+msgid "Cannot connect to the proxy server"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1553
+msgid "Simplebooks: invoice "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1553 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1095 admin/accounting/erply/class-erply-create-invoices.php:701
+msgid " sent ("
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1553
+msgid " — already existed in SimplBooks"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1561 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1101 admin/accounting/erply/class-erply-create-invoices.php:708
+msgid "payment registered."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1563
+msgid "Simplebooks: invoice created, but the payment could not be registered — "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1563
+msgid " Use “Mark as paid in SimplBooks” in the order box."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1590
+msgid "Simplebooks: sending failed ("
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1590 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1123 admin/accounting/erply/class-erply-create-invoices.php:731
+msgid ", attempt "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:184 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:106
+msgid "Sent:"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:186 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:108
+msgid "Failed — try again"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:186 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:108
+msgid "↺ Send"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:205 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:127
+msgid "↺ Error"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:245 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:167
+msgid "Invoice:"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:246 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:168
+msgid "Time:"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:249 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:171
+msgid "/3 attempts made"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:251 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:173
+msgid "Queued"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:252 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:174
+msgid "Attempt"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:252 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:174
+msgid "/3 — will retry"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:254 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:176
+msgid "Not sent"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:284 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:287 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:215 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:218
+msgid "Try again"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:287 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:218 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:246
+msgid "Connection lost."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:321 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:279
+msgid "Automatic retry failed 3 times."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:331 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:285
+msgid " orders could not be sent. Fix the cause and send again (from the order box or "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:332
+msgid "Simplebooks → Tools"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:378 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1958
+msgid " … and more "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:381
+msgid " orders were placed while Simplebooks was disabled and will not be sent automatically: "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:382
+msgid "If the invoices have not been entered into SimplBooks manually, send them from the order box or Simplebooks → Tools."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:383 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1967 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1048 admin/accounting/erply/class-erply-create-invoices.php:641
+msgid "Hide notice"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:410 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:551 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:582 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1293
+msgid "Failed to build the payload."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:415 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:418 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:340 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:343
+msgid "from the order page"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:416 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:558 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:341 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:485
+msgid " sent."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:455 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:458 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:307 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:309
+msgid "automatic"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:489
+msgid "Proxy server connection failed: "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:495
+msgid "Proxy server error HTTP "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:557 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:560 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:484 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:487
+msgid "from sync"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:597 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:522
+msgid " sent successfully."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:741
+msgid "Simplebooks: invoice sending failed #"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:742 admin/accounting/erply/class-erply-create-invoices.php:392
+msgid "For order #"
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:742
+msgid " the invoice was not sent to SimplBooks."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:743
+msgid "Reason: "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:744 admin/accounting/erply/class-erply-create-invoices.php:395
+msgid "Order: "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:745 admin/accounting/erply/class-erply-create-invoices.php:395
+msgid "Settings: "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:760
+msgid "Simplebooks: invoice not sent — "
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:802 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:642 admin/accounting/erply/class-erply-create-invoices.php:172
+msgid "Customer name is missing — add the billing name or company name to the order."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:806
+msgid "Billing address (street) is missing — SimplBooks requires an address on the customer card. Add a billing address to the order."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:877 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:671 admin/accounting/erply/class-erply-create-invoices.php:196
+msgid "The order has no invoice lines."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:892
+#, php-format
+msgid "The invoice line total (%s) does not equal the order total excl. VAT (%s), difference %s. Part of the order did not make it onto the invoice lines."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:900
+#, php-format
+msgid "The order has VAT %s €, but the line VAT rates would give VAT %s € on the invoice — the invoice total would not match the order. Check the WooCommerce tax settings."
+msgstr ""
+
+#: admin/accounting/simplebooks/class-simplebooks-create-invoices.php:911 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:694 admin/accounting/erply/class-erply-create-invoices.php:214
+#, php-format
+msgid "0%% VAT for a private customer in %s (line “%s”) — check the WooCommerce tax settings (store location and that country's tax rate)."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1047
+msgid " orders were placed while Smart Accounts was disabled and will not be sent automatically: "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1048 admin/accounting/erply/class-erply-create-invoices.php:641
+msgid "If the invoices have not been entered manually, send them from the order box or from Tools."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1065
+msgid "Smart Accounts temporarily unavailable"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1082
+msgid "Unknown error sending to Smart Accounts (HTTP "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1095
+msgid "Smart Accounts: invoice "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1095
+msgid " — already existed in Smart Accounts"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1103
+msgid "Smart Accounts: invoice created, but the payment could not be registered — "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1103
+msgid " Use “Mark as paid in Smart Accounts” in the order box."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:1123
+msgid "Smart Accounts: sending failed ("
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:184 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:970
+msgid "Send to Smart Accounts"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:244
+msgid "PDF error"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:286
+msgid "Smart Accounts → Tools"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:371
+msgid "API URL or SA license is missing in settings."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:385
+msgid "SA PDF request returned HTTP "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:547
+msgid " entries removed."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:557
+msgid "order_id is missing."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:580 admin/accounting/erply/class-erply-create-invoices.php:437
+msgid " marked as missing."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:621
+msgid "Smart Accounts: invoice not sent — "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:683 admin/accounting/erply/class-erply-create-invoices.php:203
+#, php-format
+msgid "The invoice line total (%s) does not equal the order total excl. VAT (%s). Part of the order did not make it onto the invoice lines."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:687 admin/accounting/erply/class-erply-create-invoices.php:207
+#, php-format
+msgid "The order has VAT %s €, but the line VAT rates would give VAT %s € on the invoice — check the WooCommerce tax settings."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:802 admin/accounting/erply/class-erply-create-invoices.php:321
+msgid "Unknown list."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:807
+msgid "Cash desk: "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:807
+msgid "Bank: "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:818
+msgid "Check Smart Accounts status"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:819
+msgid "Mark as paid in Smart Accounts"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:828
+msgid "Delete Smart Accounts invoice"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:846 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:865
+msgid "The invoice has not been sent to Smart Accounts."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:848
+msgid "Choose the account under Smart Accounts → Payments → “Mark as paid”."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:872
+msgid " deleted from Smart Accounts. It will not be resent automatically — if needed, “Send” creates a new one with the same number."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:918
+msgid "The original invoice has not been sent to Smart Accounts yet."
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:929 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:934
+msgid "Smart Accounts: credit invoice "
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:956
+#, php-format
+msgid "in stock %1$d items, checked %2$d, updated %3$d"
+msgstr ""
+
+#: admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:994
+#, php-format
+msgid "Smart Accounts: sent %d, failed %d, already sent %d.%s"
+msgstr ""
+
+#: admin/class-swi-company-fields.php:119 admin/class-swi-company-fields.php:254
+msgid "I am a company"
+msgstr ""
+
+#: admin/class-swi-company-fields.php:125 admin/class-swi-company-fields.php:210 admin/class-swi-company-fields.php:290
+msgid "Company name"
+msgstr ""
+
+#: admin/class-swi-company-fields.php:212 admin/class-swi-company-fields.php:293
+msgid "To order as a company, fill in: "
+msgstr ""
+
+#: admin/class-swi-company-fields.php:214 admin/class-swi-company-fields.php:295
+msgid " is not a valid Estonian business registry code."
+msgstr ""
+
+#: admin/class-swi-company-fields.php:262
+msgid "E.g. 12345678"
+msgstr ""
+
+#: admin/class-swi-company-fields.php:67 admin/class-swi-company-fields.php:67 admin/options/plugin-woocommerce-options.php:2110 admin/options/plugin-woocommerce-options.php:2110
+msgid "Registry code"
+msgstr ""
+
+#: admin/class-swi-company-fields.php:71 admin/class-swi-company-fields.php:71 admin/options/plugin-woocommerce-options.php:2114 admin/options/plugin-woocommerce-options.php:2114
+msgid "VAT number"
+msgstr ""
+
+#: admin/class-swi-order-column.php:118
+msgid "Integration status"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:107 admin/class-swi-order-metabox.php:259 admin/class-swi-order-metabox.php:279 admin/class-swi-order-column.php:71
+msgid "Send"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:167
+msgid "Check Merit status"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:172
+msgid "✓ Payment sent ("
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:172
+msgid ") — send again"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:172 admin/class-swi-order-metabox.php:350 admin/class-swi-order-metabox.php:354
+msgid "Mark as paid in Merit"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:178 admin/class-swi-order-metabox.php:367 admin/class-swi-order-metabox.php:375
+msgid "Create credit invoice"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:184 admin/class-swi-order-metabox.php:391 admin/class-swi-order-metabox.php:398
+msgid "Delete Merit invoice"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:196 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:819 admin/accounting/erply/class-erply-create-invoices.php:452
+msgid "✓ Payment registered ("
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:196 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:819 admin/accounting/erply/class-erply-create-invoices.php:452
+msgid ") — check again"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:196
+msgid "Mark as paid in SimplBooks"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:256 admin/options/plugin-woocommerce-options.php:3036 admin/options/plugin-woocommerce-options.php:3526
+msgid "Sending "
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:261
+msgid " sent"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:275 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:248 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:170
+msgid "Sending failed"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:280
+msgid "✗ HTTP "
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:280 admin/options/plugin-woocommerce-options.php:3498
+msgid "Connection error"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:288
+msgid "? This cannot be undone."
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:294 admin/class-swi-order-metabox.php:329 admin/class-swi-order-metabox.php:351 admin/class-swi-order-metabox.php:372
+msgid "Error"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:303 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:242
+msgid "✓ PDF downloaded"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:306 admin/options/plugin-woocommerce-options.php:1499 admin/options/plugin-woocommerce-options.php:1956
+msgid "Done"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:309
+msgid "✗ Connection error (HTTP "
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:316
+msgid "Querying Merit…"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:325 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:839 admin/accounting/erply/class-erply-create-invoices.php:470
+msgid "✓ Paid"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:325
+msgid "– No payment registered in Merit"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:327 admin/options/plugin-woocommerce-options.php:3015 admin/options/plugin-woocommerce-options.php:3015 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:558
+msgid "Invoice "
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:327
+msgid " found in Merit | "
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:327
+msgid " | Amount: "
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:327
+msgid " (paid: "
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:333 admin/class-swi-order-metabox.php:355 admin/class-swi-order-metabox.php:376 admin/class-swi-order-metabox.php:399
+msgid "✗ Connection error"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:339
+msgid "Sending…"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:348
+msgid "✓ Payment sent — send again"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:361
+msgid "Creating…"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:381
+msgid "Really delete this invoice from Merit Aktiva? This cannot be undone."
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:385
+msgid "Deleting…"
+msgstr ""
+
+#: admin/class-swi-order-metabox.php:58
+msgid "Integrations"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1004 admin/options/plugin-woocommerce-options.php:4234
+msgid "— don't mark as paid —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1011 admin/options/plugin-woocommerce-options.php:1372
+msgid "“Mark as paid” account"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1013 admin/options/plugin-woocommerce-options.php:1373
+msgid "— choose account —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1014
+msgid "Used by the “Mark as paid in SimplBooks” button in the order box when the payment method is not linked above."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1019 admin/options/plugin-woocommerce-options.php:1376 admin/options/plugin-woocommerce-options.php:1749
+msgid "A receipt is created only for orders that have a payment date in WooCommerce (paid). Cash on delivery and bank transfer orders stay unpaid until you mark them as paid manually."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1028 admin/options/plugin-woocommerce-options.php:1389 admin/options/plugin-woocommerce-options.php:1762
+msgid "Rest of the world"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1037
+msgid "Simplebooks – Shipping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1038
+msgid "A separate SimplBooks item (service) for each shipping method. Empty = shared item TRANSPORT. A missing item is created automatically."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1041
+msgid "No shipping methods are set up in the store (WooCommerce → Settings → Shipping)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1044 admin/options/plugin-woocommerce-options.php:1384 admin/options/plugin-woocommerce-options.php:1757
+msgid "Zone"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1044 admin/options/plugin-woocommerce-options.php:1384 admin/options/plugin-woocommerce-options.php:1757
+msgid "Shipping method"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1044
+msgid "SimplBooks item code"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:105
+msgid "Erply license key — copy it from the app's license page"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1065 admin/options/plugin-woocommerce-options.php:1350 admin/options/plugin-woocommerce-options.php:1799
+msgid "— automatic —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1067 admin/options/plugin-woocommerce-options.php:1085
+msgid "VAT type"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1071 admin/options/plugin-woocommerce-options.php:4203
+msgid "— country —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1077
+msgid "Simplebooks – Countries"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1078
+#, php-format
+msgid "A fixed SimplBooks VAT type for a country's order lines (e.g. OSS: “25.5% Finland” — create the type in SimplBooks). Unmapped countries: the VAT type is chosen automatically by rate."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1081
+msgid "Load SimplBooks VAT types"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1082
+msgid " VAT types loaded"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1082
+msgid "VAT types not loaded"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1085 admin/options/plugin-woocommerce-options.php:1341 admin/options/plugin-woocommerce-options.php:1790 admin/options/plugin-woocommerce-options.php:2240
+msgid "Country"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1095
+msgid "To remove a row, set the country to “— country —” and save. Two empty rows are added after saving."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1106
+msgid "Simplebooks – Projects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1107
+msgid "Invoice lines are linked to a SimplBooks project (cost centre). Enter the project code exactly as in SimplBooks. Empty = no project."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1111 admin/options/plugin-woocommerce-options.php:1812
+msgid "Default project"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1112
+msgid "e.g. EPOOD"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1113
+msgid "For all lines (including shipping and fees) when the category has no project of its own."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1118
+msgid "Project code"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1126
+msgid "A subcategory inherits the parent category's project."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1138
+msgid "Simplebooks – Warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1139
+msgid "The selected warehouse is added to stock item invoice lines and the shop's stock is read from it."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1142
+msgid "Load SimplBooks warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1143
+msgid " warehouses loaded"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1143
+msgid "Warehouses not loaded"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1150
+msgid "— don't use a warehouse —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1164
+msgid "Category → warehouse"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1165
+msgid "The product's own warehouse (Product data → Inventory → “SimplBooks warehouse”) takes priority, then the category (including parent category), then the warehouse selected above."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1181
+msgid "New items as stock items"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1182
+msgid "If the item (product SKU) doesn't exist in SimplBooks yet, it is created for a stock-managed (“Manage stock”) product"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1182
+msgid "in the selected warehouse; other products, shipping and fees as a service. Requires a selected warehouse. ⚠ SimplBooks doesn't allow changing the type of an item in use later — enable this before the first invoices."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1185
+msgid "Stock sync from SimplBooks"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1186
+msgid "Every hour the stock of stock-managed (“Manage stock”) products is updated from the selected warehouse. Product SKU = SimplBooks item code; SimplBooks stock items only. Negative stock → 0."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1197
+msgid "Simplebooks – Tools"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1198
+msgid "Sync check, manual sending, invoice preview and send history."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1201
+msgid "Compares WooCommerce orders with the actual SimplBooks invoices — also finds invoices marked as sent but missing in SimplBooks. You can send the missing ones from here one by one or all at once."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1209 admin/options/plugin-woocommerce-options.php:1553 admin/options/plugin-woocommerce-options.php:1854
+msgid "Manual send"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1210
+msgid "Send an order to Simplebooks, whether or not it has already been sent."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1211 admin/options/plugin-woocommerce-options.php:1219
+msgid "Order ID (e.g. 42)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1212 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:262 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1257
+msgid "Send to Simplebooks"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1218
+msgid "Show what data goes to Simplebooks before actually sending."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1227
+msgid "Last 50 Simplebooks send attempts."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1282
+msgid "Objects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1302
+msgid "Smart Accounts – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1303
+msgid "License, send status, invoice prefix and payment term. The Smart Accounts API keys are entered in the app:"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1303
+msgid "My licenses → Configure → Smart Accounts"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1305
+msgid "Enable Smart Accounts"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1310
+msgid "Checks the connection to Smart Accounts via the proxy server (using the API keys entered in the app)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1314
+msgid "The Smart Accounts API key and secret are entered in the app's license settings, not here."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1325 admin/options/plugin-woocommerce-options.php:1704
+msgid "(reload list)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1330 admin/options/plugin-woocommerce-options.php:1779
+msgid "loaded"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1330 admin/options/plugin-woocommerce-options.php:1735 admin/options/plugin-woocommerce-options.php:1779
+msgid "not loaded yet"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1337
+msgid "Smart Accounts – Countries"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1338
+msgid "A fixed Smart Accounts VAT code for a country's orders (e.g. OSS sales). For unmapped countries the VAT code is chosen automatically by rate."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1340
+msgid "Load Smart Accounts VAT codes"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1340
+msgid "codes"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1341
+msgid "VAT code"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1349 admin/options/plugin-woocommerce-options.php:1798
+msgid "— choose country —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1353 admin/options/plugin-woocommerce-options.php:1802
+msgid "To add a country, fill in the empty row and save. To remove a row, choose “— automatic —”."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1359
+msgid "Smart Accounts – Payments"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1360
+msgid "For a paid order's invoice, a receipt is also registered in Smart Accounts right away — to the bank account or cash desk chosen per payment method."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1362
+msgid "Load Smart Accounts bank accounts and cash desks"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1362
+msgid "accounts"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1363
+msgid "Smart Accounts account"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1369 admin/options/plugin-woocommerce-options.php:1742
+msgid "— don't register a receipt —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1374
+msgid "The “Mark as paid” button in the order box uses this account when the payment method is not linked above."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1381
+msgid "Smart Accounts – Shipping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1382
+msgid "A separate Smart Accounts item (service) for each shipping method. Empty = TRANSPORT."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1384
+msgid "Item code"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1396
+msgid "A missing item is created automatically in Smart Accounts as a service."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1402
+msgid "Smart Accounts – Objects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1403
+msgid "The invoice and its lines are linked to a Smart Accounts object (cost centre, project) — same as a Merit department."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1405
+msgid "Load Smart Accounts objects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1405
+msgid "objects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1406
+msgid "Default object"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1406
+msgid "— no object —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1408 admin/options/plugin-woocommerce-options.php:1814
+msgid "Product category"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1408
+msgid "Object"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1411 admin/options/plugin-woocommerce-options.php:1817
+msgid "— default —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1414
+msgid "A subcategory inherits the parent category's object."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1421
+msgid "Smart Accounts – Warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1422
+msgid "Stock comes from Smart Accounts (product SKU = item code, stock items only)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1424
+msgid "Stock sync from Smart Accounts"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1425
+msgid "Once an hour the stock of stock-managed (“Manage stock”) products is updated. Negative stock → 0."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1433
+msgid "Smart Accounts – Tools"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1434 admin/options/plugin-woocommerce-options.php:1842
+msgid "Sync check, manual sending, preview and send history."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1437
+msgid "Compares WooCommerce orders with the actual Smart Accounts invoices. You can send the missing ones from here."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1441 admin/options/plugin-woocommerce-options.php:1849
+msgid "⏳ Checking..."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1469
+msgid "WC order"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1469
+msgid "SA invoice no."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1469 admin/options/plugin-woocommerce-options.php:1933 admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+msgid "Amount"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1469 admin/options/plugin-woocommerce-options.php:1508 admin/options/plugin-woocommerce-options.php:1933 admin/options/plugin-woocommerce-options.php:1950
+msgid "Sent"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1473
+msgid "✓ sent"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1473 admin/options/plugin-woocommerce-options.php:1937
+msgid "— missing"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1484 admin/options/plugin-woocommerce-options.php:1528 admin/options/plugin-woocommerce-options.php:1940
+msgid "Undo"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1491
+msgid "invoices missing"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1491 admin/options/plugin-woocommerce-options.php:1930
+msgid "Send all missing"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1492
+msgid "All invoices are in sync."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1509 admin/options/plugin-woocommerce-options.php:1951
+msgid "Again"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1525 admin/options/plugin-woocommerce-options.php:1962
+msgid "marked as missing"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1529 admin/options/plugin-woocommerce-options.php:1624 admin/options/plugin-woocommerce-options.php:1651 admin/options/plugin-woocommerce-options.php:1882
+msgid "✗ Error"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1537
+msgid "AJAX request failed."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1544 admin/options/plugin-woocommerce-options.php:1866
+msgid "Clear sent markers"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1545
+msgid "Removes the Smart Accounts sent markers from all orders — useful if you deleted the invoices in Smart Accounts and want to send them again."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1546
+msgid "You are deleting all sent markers. Continue?"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1547 admin/options/plugin-woocommerce-options.php:1868
+msgid "Clear all sent markers"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1554
+msgid "Send one specific order by order ID."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1556 admin/options/plugin-woocommerce-options.php:1857
+msgid "Order ID"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1558 admin/options/plugin-woocommerce-options.php:1859
+msgid "Preview (JSON)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1571
+msgid "Enter the order ID"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1574
+msgid "⏳ Sending..."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1596
+msgid "Last 50 Smart Accounts send attempts (newest first)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1600
+msgid "No send attempts yet."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1624 admin/options/plugin-woocommerce-options.php:1651 admin/options/plugin-woocommerce-options.php:1882
+msgid "✓ OK"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1635
+msgid "‹ Previous"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1637
+msgid "Next ›"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1662
+msgid "Delete the entire history?"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1662 admin/options/plugin-woocommerce-options.php:3402 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:612 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2087
+msgid "History cleared."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1699
+msgid "Enable Erply and save"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:17
+msgid "Smart WP"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1700
+msgid "Enable Erply and save."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1711
+msgid "Erply – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1712
+msgid "License, send status and payment term. The Erply API URL, username and password are entered in the app:"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1712
+msgid "My licenses → Configure → Erply"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1714
+msgid "Enable Erply"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1718
+msgid "Added to the Erply invoice notes after the order number."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1723
+msgid "Logs in to Erply via the proxy server and shows the result."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1731
+msgid "Erply – Payments"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1732
+msgid "For a paid order's invoice, a payment is also registered in Erply right away — with the Erply payment method chosen per payment method."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1734
+msgid "Load Erply payment methods"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1735
+msgid " payment methods loaded"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1736
+msgid "Erply payment method"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1745
+msgid "“Mark as paid” payment method"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1746
+msgid "— choose payment method —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1747
+msgid "The “Mark as paid in Erply” button in the order box uses this when the payment method is not linked above."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1754
+msgid "Erply – Shipping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1755
+msgid "Erply product code (service) for a shipping method. Empty = shipping goes on the invoice as a text line “Transport”."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1757
+msgid "Erply product code"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1769
+msgid "The product must exist in Erply with this code; otherwise the line goes as a text line. Products are linked the same way: WooCommerce SKU = Erply product code."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1786
+msgid "Erply – Countries"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1787
+msgid "A fixed Erply VAT rate for a country's orders (e.g. OSS sales or reverse charge). For unmapped countries the VAT rate is chosen automatically by the line percentage."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1789
+msgid "Load Erply VAT rates"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1789
+msgid "rates"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1790
+msgid "Erply VAT rate"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1808
+msgid "Erply – Projects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1809
+msgid "The invoice is linked to an Erply project — the default project or by the order products' category (same as a Merit department)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1811
+msgid "Load Erply projects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1811
+msgid "projects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1812
+msgid "— no project —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1814
+msgid "Project"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1820
+msgid "The project of the first product with a linked category is used; a subcategory inherits the parent category's project."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1827
+msgid "Erply – Warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1828
+msgid "The warehouse the invoice goods are issued from, and stock sync from Erply (product SKU = Erply product code)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1830
+msgid "Load Erply warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1830
+msgid "warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1831
+msgid "— Erply default warehouse —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1832
+msgid "Stock sync from Erply"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1833
+msgid "Once an hour the stock of stock-managed (“Manage stock”) products is updated from the selected warehouse's free quantity (no warehouse selected: all warehouses combined). Negative → 0."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1841
+msgid "Erply – Tools"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1843
+msgid "Erply is disabled — the tools work once you enable Erply in General and save."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1847
+msgid "Compares WooCommerce orders with the actual Erply invoices. You can send the missing ones from here."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1855
+msgid "Send one order by order ID or preview the invoice data first."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1867
+msgid "Removes the Erply sent markers from all orders — useful if you deleted the invoices in Erply and want to send them again."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1875
+msgid "Last 50 Erply send attempts (newest first)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1877
+msgid "No history."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1898 admin/options/plugin-woocommerce-options.php:2024 admin/options/plugin-woocommerce-options.php:2083
+msgid "Checking..."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1901 admin/options/plugin-woocommerce-options.php:1919 admin/options/plugin-woocommerce-options.php:1945 admin/options/plugin-woocommerce-options.php:1972
+msgid "Server error."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1908 admin/options/plugin-woocommerce-options.php:3260
+msgid "Loading failed"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1909 admin/options/plugin-woocommerce-options.php:3261
+msgid " entries loaded. Reloading the page…"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1911 admin/options/plugin-woocommerce-options.php:3263
+msgid "Server error while loading."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1917 admin/options/plugin-woocommerce-options.php:3272 admin/options/plugin-woocommerce-options.php:3285
+msgid "Stock sync failed"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1918
+msgid "in Erply "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1918
+msgid " products, checked "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1918 admin/options/plugin-woocommerce-options.php:3105 admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+msgid ", updated "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1930
+msgid "invoices missing in Erply"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1931
+msgid "All invoices are in Erply."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1932
+msgid "Could not connect to Erply — status shown based on the plugin's markers."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1933
+msgid "Erply invoice"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1935
+msgid "✓ In Erply"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1936
+msgid "deleted"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1959
+msgid "You are removing this order's Erply sent markers (the invoice stays in Erply). Continue?"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1978
+msgid "You are deleting all Erply sent markers. Continue?"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1983
+msgid "Delete the entire Erply send history?"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:1996 admin/options/plugin-woocommerce-options.php:2036
+msgid "Business Register module"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2005
+msgid "Enable "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2005
+msgid " and save"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2010
+msgid " is disabled — this module's buttons (loading, checking, sending) work once you enable it in "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2010
+msgid "General and save."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2027
+msgid "The module is disabled — enable it and save."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2045
+msgid "Business Register module – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2047
+msgid "When the customer ticks “I am a company” at checkout and enters a registry code, the company name is filled in automatically from the Estonian Business Register (works in both block and classic checkout)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2051
+msgid "Enable Business Register module"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2059 admin/options/plugin-woocommerce-options.php:2158 admin/options/plugin-woocommerce-options.php:2329 admin/options/plugin-woocommerce-options.php:2474
+msgid "Copy from the app's license page"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2060
+msgid "Business Register module license key from the Smart WP app."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2069 admin/options/plugin-woocommerce-options.php:2162 admin/options/plugin-woocommerce-options.php:2333 admin/options/plugin-woocommerce-options.php:2478
+msgid "64-character HEX"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2070
+msgid "64-character HEX — copy it from the app's license page."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2075
+msgid "🔌 Test connection"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2091
+msgid "✓ Connection works — found: "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2099 admin/options/plugin-woocommerce-options.php:2291 admin/options/plugin-woocommerce-options.php:3005 admin/shipping/class-swi-shipment-admin.php:165
+msgid "✗ Server error"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2106
+msgid "Checkout field labels"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2109
+msgid "Registry code field label"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2113
+msgid "VAT number field label"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2120
+msgid "How it works:"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2120
+msgid "the customer ticks “I am a company” at checkout → the fields Company name, Registry code and VAT number appear. When the registry code has 7–8 digits, the business name is fetched from the Estonian Business Register and “Company name” is filled in. The free Business Register query doesn't return the VAT number or address — the customer enters those."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2142
+msgid "Smartpost – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2143
+msgid "Itella Smartpost parcel lockers in the WooCommerce checkout."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2148 admin/options/plugin-woocommerce-options.php:2318 admin/shipping/class-swi-carriers.php:33 admin/shipping/class-swi-carriers.php:46
+msgid "Estonia"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2148
+msgid "Finland"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2148 admin/shipping/class-swi-carriers.php:33 admin/shipping/class-swi-carriers.php:59 admin/shipping/class-swi-carriers.php:73
+msgid "Latvia"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2148 admin/shipping/class-swi-carriers.php:33 admin/shipping/class-swi-carriers.php:59 admin/shipping/class-swi-carriers.php:73
+msgid "Lithuania"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2148
+msgid "Sweden"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2154
+msgid "Enable Smartpost parcel lockers"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2165 admin/options/plugin-woocommerce-options.php:2336 admin/options/plugin-woocommerce-options.php:2481 admin/options/plugin-woocommerce-options.php:2698
+msgid "Name shown at checkout"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2166 admin/shipping/smartpost/class-smartpost-shipping.php:14 admin/shipping/smartpost/class-smartpost-shipping.php:17 admin/shipping/smartpost/class-smartpost-shipping.php:17
+msgid "Smartpost parcel locker"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2172 admin/options/plugin-woocommerce-options.php:2343
+msgid "Checks the connection to Smartpost via the proxy server (using the API keys entered in the app)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2173
+msgid "Enable Smartpost and save"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2179 admin/options/plugin-woocommerce-options.php:2350 admin/options/plugin-woocommerce-options.php:2488 admin/options/plugin-woocommerce-options.php:2705
+msgid "Sender details"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2180 admin/options/plugin-woocommerce-options.php:2351
+msgid "The Smartpost parcel label shows the details from your Smartpost contract as the sender — these fields are not sent to Smartpost. They are kept in case Smartpost allows overriding the sender."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2183 admin/options/plugin-woocommerce-options.php:2354 admin/options/plugin-woocommerce-options.php:2491 admin/options/plugin-woocommerce-options.php:2708
+msgid "Sender name"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2184 admin/options/plugin-woocommerce-options.php:2192 admin/options/plugin-woocommerce-options.php:2355 admin/options/plugin-woocommerce-options.php:2363
+msgid "If left empty: "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2187 admin/options/plugin-woocommerce-options.php:2358 admin/options/plugin-woocommerce-options.php:2495 admin/options/plugin-woocommerce-options.php:2712
+msgid "Sender phone"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2188 admin/options/plugin-woocommerce-options.php:2359
+msgid "WooCommerce has no store phone — enter it here."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2191 admin/options/plugin-woocommerce-options.php:2362 admin/options/plugin-woocommerce-options.php:2499 admin/options/plugin-woocommerce-options.php:2716
+msgid "Sender email"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2199 admin/options/plugin-woocommerce-options.php:2370 admin/options/plugin-woocommerce-options.php:2506 admin/options/plugin-woocommerce-options.php:2723
+msgid "Parcel label settings"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2200 admin/options/plugin-woocommerce-options.php:2371 admin/options/plugin-woocommerce-options.php:2507 admin/options/plugin-woocommerce-options.php:2724
+msgid "Parcel data is sent automatically"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2201 admin/options/plugin-woocommerce-options.php:2372 admin/options/plugin-woocommerce-options.php:2508 admin/options/plugin-woocommerce-options.php:2725
+msgid "Add the tracking code to the completed order email"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2202 admin/options/plugin-woocommerce-options.php:2373 admin/options/plugin-woocommerce-options.php:2509 admin/options/plugin-woocommerce-options.php:2726
+msgid "Send a copy of the parcel label by email"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2203
+msgid "Show the classic parcel locker selector on mobile"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2206 admin/options/plugin-woocommerce-options.php:2376 admin/options/plugin-woocommerce-options.php:2512 admin/options/plugin-woocommerce-options.php:2729
+msgid "Parcel label size"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2209 admin/options/plugin-woocommerce-options.php:2379 admin/options/plugin-woocommerce-options.php:2515
+msgid "A5 (default)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2216 admin/options/plugin-woocommerce-options.php:2386 admin/options/plugin-woocommerce-options.php:2522 admin/options/plugin-woocommerce-options.php:2739
+msgid "Status after printing"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2219 admin/options/plugin-woocommerce-options.php:2389 admin/options/plugin-woocommerce-options.php:2525 admin/options/plugin-woocommerce-options.php:2742
+msgid "— Don't change —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2227 admin/options/plugin-woocommerce-options.php:2397 admin/options/plugin-woocommerce-options.php:2533 admin/options/plugin-woocommerce-options.php:2750
+msgid "Copy email address"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2228 admin/options/plugin-woocommerce-options.php:2398 admin/options/plugin-woocommerce-options.php:2534 admin/options/plugin-woocommerce-options.php:2751
+msgid "email@example.com"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2235 admin/options/plugin-woocommerce-options.php:2405
+msgid "Allowed countries and prices"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2236 admin/options/plugin-woocommerce-options.php:2406
+msgid "Mark a country as active and enter the prices (€, excl. VAT). Free from: the cart total from which shipping is free."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2244 admin/options/plugin-woocommerce-options.php:2414 admin/options/plugin-woocommerce-options.php:2553 admin/options/plugin-woocommerce-options.php:2770
+msgid "Free from"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2272 admin/options/plugin-woocommerce-options.php:2442 admin/options/plugin-woocommerce-options.php:2631 admin/options/plugin-woocommerce-options.php:2846
+msgid "XS ≤ 2 kg &nbsp;|&nbsp; S ≤ 5 kg &nbsp;|&nbsp; M ≤ 10 kg &nbsp;|&nbsp; L ≤ 20 kg &nbsp;|&nbsp; XL ≤ 35 kg"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2277
+msgid "Smartpost – Tools"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2278
+msgid "The parcel locker list is loaded from the Itella server and cached for 12 hours."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2280
+msgid "Clear parcel locker cache"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2281
+msgid "🔄 Clear cache"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2286
+msgid "Clearing..."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2304
+msgid "Smartpost Courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2312
+msgid "Smartpost Courier – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2313
+msgid "Itella Smartpost courier service (delivery to address) in the WooCommerce checkout."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2325
+msgid "Enable Smartpost courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2337 admin/shipping/smartpost/class-smartpost-courier-admin.php:175 admin/shipping/smartpost/class-smartpost-courier-shipping.php:12 admin/shipping/smartpost/class-smartpost-courier-shipping.php:15
+msgid "Smartpost courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2344
+msgid "Enable Smartpost courier and save"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2451 admin/options/plugin-woocommerce-options.php:2482 admin/shipping/itella/class-itella-eu-courier-shipping.php:11 admin/shipping/itella/class-itella-eu-courier-shipping.php:14
+msgid "Itella courier EU"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2459
+msgid "Itella courier EU – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2460
+msgid "Itella courier service to European countries. Delivery to address."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2470
+msgid "Enable Itella courier EU"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2496
+msgid "Shown on the parcel label as the sender phone. WooCommerce has no store phone — enter it here."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2540 admin/options/plugin-woocommerce-options.php:2757 admin/shipping/class-swi-carriers.php:166 admin/shipping/class-swi-carriers.php:194
+msgid "Prices"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2541 admin/options/plugin-woocommerce-options.php:2758
+msgid "Enter the prices (€, excl. VAT). A specific country row takes priority over \"All other countries\". Free from: cart total."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2568 admin/options/plugin-woocommerce-options.php:2784
+msgid "All other countries"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2613 admin/options/plugin-woocommerce-options.php:2653 admin/options/plugin-woocommerce-options.php:2829 admin/options/plugin-woocommerce-options.php:2868
+msgid "Remove"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2624 admin/options/plugin-woocommerce-options.php:2839
+msgid "— Choose country —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2629 admin/options/plugin-woocommerce-options.php:2844
+msgid "+ Add country"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2640 admin/options/plugin-woocommerce-options.php:2855
+msgid " is already added."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2668 admin/options/plugin-woocommerce-options.php:2699 admin/shipping/omniva/class-omniva-admin.php:163 admin/shipping/omniva/class-omniva-shipping.php:11
+msgid "Omniva courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2676
+msgid "Omniva courier – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2677
+msgid "Omniva courier service. Delivery to address."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2687
+msgid "Enable Omniva courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2942
+msgid "All invoices are in sync with Merit Aktiva ✓"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2947 admin/options/plugin-woocommerce-options.php:3466
+msgid "invoices"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2947
+msgid "missing from Merit"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2948 admin/options/plugin-woocommerce-options.php:3467
+msgid "Send all missing ("
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+msgid "Invoice no."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+msgid "Date"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2958 admin/options/plugin-woocommerce-options.php:2997 admin/options/plugin-woocommerce-options.php:3003 admin/options/plugin-woocommerce-options.php:3475
+msgid "Send again"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2965
+msgid "This invoice already exists in Merit. To send it again, first delete the invoice in Merit Aktiva."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2966
+msgid "The invoice line total does not match the amount on the invoice. Check the product prices in WooCommerce."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2967
+msgid "The period selected in the request is too long — Merit allows max 3 months at a time."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2968
+msgid "The product SKU is too long (max 20 characters). Shorten the SKU in the WooCommerce product settings."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2977
+msgid "Merit Aktiva returned an error: "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2977
+msgid "unknown error"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2986 admin/options/plugin-woocommerce-options.php:3485 admin/options/plugin-woocommerce-options.php:3546 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:272
+msgid "Sending..."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2993 admin/options/plugin-woocommerce-options.php:3488
+msgid "✓ Sent"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3015
+msgid " sent to Merit Aktiva."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3015
+msgid " sending failed — the reason is in the table."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3030 admin/options/plugin-woocommerce-options.php:3520
+msgid "Done: sent "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3030 admin/options/plugin-woocommerce-options.php:3033 admin/options/plugin-woocommerce-options.php:3520 admin/options/plugin-woocommerce-options.php:3523
+msgid ", failed "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3032 admin/options/plugin-woocommerce-options.php:3522
+msgid "Retry failed ("
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3033
+msgid "Sent "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3054 admin/options/plugin-woocommerce-options.php:4171 admin/shipping/class-swi-carriers.php:153
+msgid "Enabled"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3054 admin/options/plugin-woocommerce-options.php:4171 admin/shipping/class-swi-carriers.php:153
+msgid "Disabled"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3089
+msgid "Request failed"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3096
+msgid "Server error"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3101
+msgid " payment methods loaded."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3105
+msgid "Stock: checked "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3121 admin/options/plugin-woocommerce-options.php:3129 admin/options/plugin-woocommerce-options.php:3236
+msgid "Failed to load warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3124 admin/options/plugin-woocommerce-options.php:3237
+msgid " warehouses loaded."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3149
+msgid "Failed to load VAT codes"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3154
+msgid "No VAT codes found."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3160
+msgid "Tax table not found."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3175
+msgid " VAT"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3180 admin/options/plugin-woocommerce-options.php:4286
+msgid "— choose Merit tax —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3198 admin/options/plugin-woocommerce-options.php:4209 admin/options/plugin-woocommerce-options.php:4217 admin/options/plugin-woocommerce-options.php:4258
+msgid "No"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3198 admin/options/plugin-woocommerce-options.php:4209 admin/options/plugin-woocommerce-options.php:4217 admin/options/plugin-woocommerce-options.php:4258
+msgid "Yes"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3202
+msgid " tax rates added to the table. Mark one as default and save the settings."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3206
+msgid "Server error while loading VAT codes."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3219
+msgid "Failed to load accounts"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3220
+msgid " accounts loaded."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3224
+msgid "Server error while loading accounts."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3239
+msgid "Server error while loading warehouses."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3248
+msgid "Failed to load VAT types"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3249
+msgid " VAT types loaded."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3251
+msgid "Server error while loading VAT types."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+msgid "In stock "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+msgid " items, checked "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3275 admin/options/plugin-woocommerce-options.php:3288
+msgid "Server error during stock sync."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3298 admin/options/plugin-woocommerce-options.php:3544 admin/options/plugin-woocommerce-options.php:3573
+msgid "Enter the order ID."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3309
+msgid "Preview failed."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3317
+msgid "Server error while loading the preview."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3333
+msgid "Export failed."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3344
+msgid "Settings exported."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3347
+msgid "Server error during export."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3359
+msgid "Choose a JSON file first."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3374 admin/options/plugin-woocommerce-options.php:4128
+msgid "Settings imported."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3375
+msgid "Settings imported. Reloading the page..."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3379
+msgid "Import failed."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3384
+msgid "Server error during import."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3395
+msgid "Delete the entire send history?"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3406 admin/options/plugin-woocommerce-options.php:3432
+msgid "Deletion failed."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3410
+msgid "Server error while deleting."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3421
+msgid "Delete the Simplebooks send history?"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3428
+msgid "Simplebooks history cleared."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3461
+msgid "All invoices are in sync with Simplebooks ✓"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3466
+msgid "missing from Simplebooks"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3493 admin/options/plugin-woocommerce-options.php:3557 admin/accounting/merit/class-merit-aktiva-create-invoices.php:496 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2193
+msgid "Unknown error"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3506
+msgid "Invoice sent to Simplebooks."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3506
+msgid "Sending failed — the reason is in the table."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3523
+msgid "Simplebooks: sent "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3533
+msgid "⚠ Server connection lost."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3554 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1303 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2124
+msgid "Sent."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3555
+msgid "Invoice sent."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3562 admin/options/plugin-woocommerce-options.php:3593
+msgid "Server connection lost."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:3586 admin/accounting/merit/class-merit-aktiva-create-invoices.php:586
+msgid "Error: "
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:361
+msgid "Plugin language"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:363
+msgid "Automatic (WordPress language)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:370
+msgid "Server not responding"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:370
+msgid "Server connected"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:373
+msgid "Save"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:383 admin/options/plugin-woocommerce-options.php:387 admin/options/plugin-woocommerce-options.php:391 admin/options/plugin-woocommerce-options.php:395
+msgid "active"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:383 admin/options/plugin-woocommerce-options.php:387 admin/options/plugin-woocommerce-options.php:391 admin/options/plugin-woocommerce-options.php:395
+msgid "off"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:398
+msgid "🏢 Business Register module"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:405
+msgid "📦 Smartpost"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:409
+msgid "🚚 Smartpost Courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4116
+msgid "JSON is missing."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4120
+msgid "Invalid JSON format."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:414 admin/shipping/itella/class-itella-eu-courier-admin.php:173
+msgid "🌍 Itella courier EU"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:419 admin/shipping/omniva/class-omniva-admin.php:177
+msgid "🟠 Omniva courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4195
+msgid "— by line rate —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4200 admin/options/plugin-woocommerce-options.php:4251
+msgid "Merit tax"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4200
+msgid "Name"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4200 admin/options/plugin-woocommerce-options.php:4251
+msgid "Default?"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4212
+msgid "— add new —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Bank transfer"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Cheque"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Cash"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Montonio – bank"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4226
+msgid "Card payment"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4229
+msgid "Payment method"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4229
+msgid "Merit payment method"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4236
+msgid " — not found in Merit"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4240
+msgid "Payment methods not loaded yet — click \"Load Merit payment methods\"."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4250
+#, php-format
+msgid "Link a WooCommerce VAT rate (%) to a Merit tax. The default is used when the product's rate is missing from the mapping. The tax list comes from Merit (\"Load Merit tax rates\")."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4251
+#, php-format
+msgid "Rate (%)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4268
+msgid "e.g. 24"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4301
+msgid "(not found in Merit — click \"Load Merit tax rates\")"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4309
+msgid "Montonio – Smartpost parcel locker"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4310
+msgid "Montonio – Omniva parcel locker"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4311
+msgid "Montonio – Omniva courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4312
+msgid "Montonio – DPD parcel locker"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4313
+msgid "Montonio – DPD courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4314
+msgid "Montonio – Venipak courier"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4316
+msgid "Omniva parcel"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4319
+msgid "DPD parcel"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4320
+msgid "Local pickup"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4322
+msgid "Merit item code"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4324
+msgid "e.g. TRANSPORT_01"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:4352
+msgid "Settings page not found (WooCommerce missing?)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:439 admin/options/plugin-woocommerce-options.php:918 admin/options/plugin-woocommerce-options.php:1278 admin/options/plugin-woocommerce-options.php:1680
+msgid "General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:440 admin/options/plugin-woocommerce-options.php:919 admin/options/plugin-woocommerce-options.php:1279 admin/options/plugin-woocommerce-options.php:1681
+msgid "Countries"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:441 admin/options/plugin-woocommerce-options.php:920 admin/options/plugin-woocommerce-options.php:1280 admin/options/plugin-woocommerce-options.php:1682
+msgid "Payments"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:442
+msgid "Taxes"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:443 admin/options/plugin-woocommerce-options.php:921 admin/options/plugin-woocommerce-options.php:1281 admin/options/plugin-woocommerce-options.php:1683
+msgid "Shipping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:444
+msgid "Departments"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:445 admin/options/plugin-woocommerce-options.php:923 admin/options/plugin-woocommerce-options.php:1283 admin/options/plugin-woocommerce-options.php:1685
+msgid "Warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:446 admin/options/plugin-woocommerce-options.php:814 admin/options/plugin-woocommerce-options.php:924 admin/options/plugin-woocommerce-options.php:1284
+msgid "Tools"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:460 admin/options/plugin-woocommerce-options.php:940 admin/options/plugin-woocommerce-options.php:1297
+msgid "Settings saved."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:463 admin/options/plugin-woocommerce-options.php:943 admin/options/plugin-woocommerce-options.php:1300
+msgid "The proxy server is not available."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:470
+msgid "👋 Welcome to Smart WP Integrations!"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:471
+msgid "Complete 3 steps to get started:"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:473
+msgid "Copy"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:473
+msgid "and"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:473
+msgid "Crypto key"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:473
+msgid "from the Laravel app"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:474
+msgid "Configure"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:474
+msgid "Merit API keys"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:474
+msgid "in the Laravel app: Licenses → Configure → Merit Aktiva"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:475
+msgid "Click"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:475
+msgid "Save settings"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:485
+msgid "● Server:"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:486
+msgid "Last send:"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:488
+msgid "Merit Aktiva – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:489
+msgid "Configure the Merit Aktiva API keys (API ID + API Key) in the Laravel app under"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:489
+msgid "Licenses → Configure → Merit Aktiva"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:491
+msgid "Enable Merit Aktiva"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:495 admin/options/plugin-woocommerce-options.php:951 admin/options/plugin-woocommerce-options.php:1719
+msgid "Email notification on failure"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:496 admin/options/plugin-woocommerce-options.php:950
+msgid "Invoice PDF in the completed order email"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:501 admin/options/plugin-woocommerce-options.php:964 admin/options/plugin-woocommerce-options.php:1309 admin/options/plugin-woocommerce-options.php:1722
+msgid "Connection test"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:502
+msgid "Checks the connection to Merit Aktiva via the proxy server (using the API keys entered in the app)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:503 admin/options/plugin-woocommerce-options.php:966 admin/options/plugin-woocommerce-options.php:1311 admin/options/plugin-woocommerce-options.php:1724
+msgid "Test connection"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:506
+msgid "Sync"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:507
+msgid "Compare WooCommerce orders with Merit Aktiva invoices. You can resend missing invoices from here."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:509 admin/options/plugin-woocommerce-options.php:1200 admin/options/plugin-woocommerce-options.php:1202 admin/options/plugin-woocommerce-options.php:1436
+msgid "Check sync"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:510 admin/options/plugin-woocommerce-options.php:533 admin/options/plugin-woocommerce-options.php:544 admin/options/plugin-woocommerce-options.php:769
+msgid "Loading..."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:514 admin/options/plugin-woocommerce-options.php:1217
+msgid "Invoice preview"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:515
+msgid "Check what data goes to Merit before actually sending."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:517
+msgid "Order ID (e.g. 34)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:518 admin/options/plugin-woocommerce-options.php:1220 admin/options/plugin-woocommerce-options.php:3307 admin/options/plugin-woocommerce-options.php:3316
+msgid "Show JSON"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:523
+msgid "Merit Aktiva – Country VAT settings"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:524
+msgid "Link a country to a Merit Aktiva VAT code. The default country is used when the buyer's country cannot be determined."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:528
+msgid "Merit Aktiva – Payment method mapping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:529
+msgid "Link a WooCommerce payment method to a Merit payment method — the invoice of a paid order is created in Merit as already paid. Leave empty if the payment should not be registered (e.g. a bank link that Merit reads from the bank itself)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:532
+msgid "Load Merit payment methods"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:539
+msgid "Merit Aktiva – Tax mapping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:540
+msgid "Link WooCommerce tax rates to Merit Aktiva tax IDs."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:543
+msgid "Load Merit tax rates"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:558
+msgid "Mark one tax as default (Default? = Yes) — it is used when an invoice line's VAT rate is not found in the mapping. If needed, first click \"Load Merit tax rates\"."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:567
+#, php-format
+msgid "Tax for lines without VAT (0%)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:567
+#, php-format
+msgid "When a line has no VAT (e.g. export outside the EU) and the 0% rate is not in the mapping."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:568
+msgid "EU company with VAT number"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:568
+msgid "VAT-free order from a company with a VAT number in another EU country (reverse charge) — all lines with this tax."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:578
+msgid "— not used —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:58
+msgid "— choose department —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:590
+msgid "Merit Aktiva – Shipping method mapping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:591
+msgid "Link shipping services to Merit Aktiva item codes."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:601
+msgid "Shipping VAT rate"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:604
+msgid "— same as products —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:609
+msgid "Tax type on shipping lines. The invoice VAT summary is split by tax type."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:618
+msgid "Merit Aktiva – Departments"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:619
+msgid "Link WooCommerce product categories to Merit Aktiva departments."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:62 admin/options/plugin-woocommerce-options.php:77 admin/options/plugin-woocommerce-options.php:91 admin/options/plugin-woocommerce-options.php:105
+msgid "License key"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:62
+msgid "Merit Aktiva license key — copy it from the app's license page"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:63 admin/options/plugin-woocommerce-options.php:78 admin/options/plugin-woocommerce-options.php:92 admin/options/plugin-woocommerce-options.php:106
+msgid "Crypto key (HEX)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:63 admin/options/plugin-woocommerce-options.php:78 admin/options/plugin-woocommerce-options.php:92 admin/options/plugin-woocommerce-options.php:106
+msgid "64-character HEX — copy it from the app's license page"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:631
+msgid "No departments have been created in Merit Aktiva. You can create departments in the Merit Aktiva web app:"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:631
+msgid "Settings → Departments"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:631
+msgid ". Enter the department code manually below."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:635
+msgid "The Merit API did not respond:"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:640
+msgid "Default department"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:644
+msgid "— use default (empty) —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:652 admin/options/plugin-woocommerce-options.php:714 admin/options/plugin-woocommerce-options.php:733
+msgid "e.g. MYYK"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:655
+msgid "Enter the department code exactly as it is in Merit Aktiva (case-sensitive)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:66 admin/options/plugin-woocommerce-options.php:81 admin/options/plugin-woocommerce-options.php:95
+msgid "Invoice prefix"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:665
+msgid "Payment bank account"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:668
+msgid "— choose bank account —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:67 admin/options/plugin-woocommerce-options.php:83 admin/options/plugin-woocommerce-options.php:97 admin/options/plugin-woocommerce-options.php:109
+msgid "Payment term (days)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:676
+msgid "The account where the \"Mark as paid in Merit\" payment is registered."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:68 admin/options/plugin-woocommerce-options.php:82 admin/options/plugin-woocommerce-options.php:96 admin/options/plugin-woocommerce-options.php:110
+msgid "Send orders with status"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:686
+msgid "Category → Department mapping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:687
+msgid "If the product's category is found in this table, the matching department is used (overrides the default department)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:69
+msgid "Invoice line type"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:69 admin/options/plugin-woocommerce-options.php:4322
+msgid "Service"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:69
+msgid "Goods"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:690 admin/options/plugin-woocommerce-options.php:796 admin/options/plugin-woocommerce-options.php:1118 admin/options/plugin-woocommerce-options.php:1167
+msgid "Category"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:691
+msgid "Department"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:699 admin/options/plugin-woocommerce-options.php:730
+msgid "— category —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:708 admin/options/plugin-woocommerce-options.php:732
+msgid "— use default —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:717 admin/options/plugin-woocommerce-options.php:3199 admin/options/plugin-woocommerce-options.php:4259
+msgid "Delete"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:723
+msgid "+ Add row"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:764
+msgid "Merit Aktiva – Warehouses"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:765
+msgid "Choose the warehouse goods are deducted from on the Merit invoice. The warehouse is sent only when the invoice line type is LaoKaup (stock item)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:768
+msgid "Load warehouses from Merit"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:77
+msgid "Simplebooks license key — copy it from the app's license page"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:773
+msgid "Default warehouse"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:775
+msgid "— don't send warehouse —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:776
+msgid "Used when neither the product nor its category has its own warehouse."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:776
+msgid "Warehouses not loaded yet — click \"Load warehouses from Merit\"."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:782
+msgid "Stock sync from Merit"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:783
+msgid "Every hour the stock of stock-managed products is updated from Merit's stock (product SKU = Merit item code, warehouse as on invoice lines)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:785 admin/options/plugin-woocommerce-options.php:1188 admin/options/plugin-woocommerce-options.php:1426 admin/options/plugin-woocommerce-options.php:1834
+msgid "Sync stock now"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:793
+msgid "Category → Warehouse mapping"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:794
+msgid "The product's own warehouse (Product data → Inventory) takes priority, then the category (including parent category), then the default warehouse."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:796 admin/options/plugin-woocommerce-options.php:1147 admin/options/plugin-woocommerce-options.php:1155 admin/options/plugin-woocommerce-options.php:1167
+msgid "Warehouse"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:801 admin/options/plugin-woocommerce-options.php:1172
+msgid "— default warehouse —"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:815
+msgid "Settings export/import and send history."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:819
+msgid "Settings export"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:820
+msgid "Download all settings as a JSON file."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:821
+msgid "Export settings"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:826
+msgid "Settings import"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:827
+msgid "Upload a previously exported JSON file."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:829
+msgid "Import settings"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:83
+msgid "How many days the customer has to pay the invoice"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:834 admin/options/plugin-woocommerce-options.php:1226 admin/options/plugin-woocommerce-options.php:1595 admin/options/plugin-woocommerce-options.php:1874
+msgid "Send history"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:835
+msgid "Last 50 send attempts."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:838 admin/options/plugin-woocommerce-options.php:1229
+msgid "Nothing has been sent yet."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:841 admin/options/plugin-woocommerce-options.php:1232 admin/options/plugin-woocommerce-options.php:1663 admin/options/plugin-woocommerce-options.php:1886
+msgid "Clear history"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:842 admin/options/plugin-woocommerce-options.php:1233
+msgid "entries"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:846 admin/options/plugin-woocommerce-options.php:1237 admin/options/plugin-woocommerce-options.php:1605 admin/options/plugin-woocommerce-options.php:1879
+msgid "Time"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:847 admin/options/plugin-woocommerce-options.php:1237 admin/options/plugin-woocommerce-options.php:1879 admin/options/plugin-woocommerce-options.php:1933
+msgid "Order"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:848 admin/options/plugin-woocommerce-options.php:1237 admin/options/plugin-woocommerce-options.php:1469 admin/options/plugin-woocommerce-options.php:1607
+msgid "Status"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:849 admin/options/plugin-woocommerce-options.php:1237 admin/options/plugin-woocommerce-options.php:1608 admin/options/plugin-woocommerce-options.php:1879
+msgid "Message"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:91
+msgid "Smart Accounts license key — copy it from the app's license page"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:922 admin/options/plugin-woocommerce-options.php:1684
+msgid "Projects"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:945
+msgid "Simplebooks – General"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:946
+msgid "Configure the Simplebooks API key in the Laravel app under"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:946
+msgid "Licenses → Configure → Simplebooks"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:946
+msgid ". The plugin sends orders automatically via the proxy server."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:948
+msgid "Enable Simplebooks"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:955 admin/options/plugin-woocommerce-options.php:1716
+msgid "Additional text on invoice"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:957 admin/options/plugin-woocommerce-options.php:1717
+msgid "e.g. Thank you for your purchase!"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:958
+msgid "Shown at the bottom of the invoice. Empty = no additional text."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:965
+msgid "Checks the connection to SimplBooks via the proxy server (using the API keys entered in the app)."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:969
+#, php-format
+msgid "Simplebooks needs no tax mapping: each line's VAT rate comes from WooCommerce and the VAT type (e.g. “24% Sale of goods”, “0% EU sale”) is chosen automatically from the SimplBooks account's VAT types."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:97 admin/options/plugin-woocommerce-options.php:109
+msgid "days from the invoice date"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:984
+msgid "Account"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:984
+msgid "(reload accounts)"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:990
+msgid "Simplebooks – Payments"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:991
+msgid "For a paid order's invoice, a receipt is registered in SimplBooks right away (the invoice is marked as paid) — to the bank account or cash desk chosen per payment method."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:994
+msgid "Load SimplBooks bank accounts"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:995 admin/shipping/class-swi-pickup-shipping.php:193
+msgid "Loading…"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:996
+msgid " accounts loaded"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:996
+msgid "Accounts not loaded"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:999 admin/options/plugin-woocommerce-options.php:1363 admin/options/plugin-woocommerce-options.php:1736
+msgid "WooCommerce payment method"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:999
+msgid "SimplBooks account"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:141
+#, php-format
+msgid "Enable %s and save"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:16
+msgid "XS (up to 2 kg)"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:169 admin/shipping/class-swi-carriers.php:209
+msgid "Shipments"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:17
+msgid "S (up to 5 kg)"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:175
+#, php-format
+msgid "At checkout the customer chooses a %s."
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:175
+msgid "The courier delivers the parcel to the customer's address."
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:175
+msgid "The courier account details are entered in the app:"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:175
+msgid "My licenses → Configure →"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:177
+#, php-format
+msgid "Enable %s"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:18
+msgid "M (up to 10 kg)"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:180
+msgid "Name at checkout"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:185
+msgid "Checks the courier account details (entered in the app) via the proxy server."
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:188
+#, php-format
+msgid "Enable %s and save."
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:19
+msgid "L (up to 20 kg)"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:190
+msgid "Add the shipping method to a WooCommerce shipping zone:"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:190
+msgid "WooCommerce → Settings → Shipping → zone → Add shipping method →"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:195
+msgid "Price by parcel size (cart weight). Empty price = the shipping method is not offered for that size. “Free from” = free from this cart total."
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:197
+msgid "Free from €"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:20
+msgid "XL (over 20 kg)"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:204
+#, php-format
+msgid "Prices are excl. VAT — at checkout WooCommerce adds VAT according to the shipping tax class (e.g. 2.99 → 3.71 € with 24% VAT)."
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:210
+msgid "Creating the shipment in the courier system, parcel label and tracking. The order page has the buttons “Create shipment” and “Print parcel label”."
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:216
+msgid "Status after parcel label"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:219
+msgid "The sender address is taken from the WooCommerce store address"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:219
+msgid "Settings → General"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:220
+msgid "Create the shipment automatically when the order moves to “Processing” or “Completed”"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:221
+msgid "Add the tracking code and link to the customer email"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:27
+msgid "Omniva parcel locker"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:34 admin/shipping/class-swi-carriers.php:60 admin/shipping/class-swi-carriers.php:87
+msgid "parcel locker"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:40
+msgid "Omniva post office"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:47
+msgid "post office"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:53
+msgid "Venipak parcel locker"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:66
+msgid "Venipak courier"
+msgstr ""
+
+#: admin/shipping/class-swi-carriers.php:80
+msgid "DPD parcel locker"
+msgstr ""
+
+#: admin/shipping/class-swi-pickup-shipping.php:121
+#, php-format
+msgid "Could not load the %s list."
+msgstr ""
+
+#: admin/shipping/class-swi-pickup-shipping.php:122
+#, php-format
+msgid "Search %s…"
+msgstr ""
+
+#: admin/shipping/class-swi-pickup-shipping.php:124 admin/shipping/class-swi-pickup-shipping.php:191
+#, php-format
+msgid "— Choose %s —"
+msgstr ""
+
+#: admin/shipping/class-swi-pickup-shipping.php:132 admin/shipping/class-swi-pickup-shipping.php:152
+#, php-format
+msgid "Please choose a %s (%s)."
+msgstr ""
+
+#: admin/shipping/class-swi-pickup-shipping.php:189
+#, php-format
+msgid "Choose %s"
+msgstr ""
+
+#: admin/shipping/class-swi-pickup-shipping.php:190
+#, php-format
+msgid "Search %s (city, name)…"
+msgstr ""
+
+#: admin/shipping/class-swi-pickup-shipping.php:21
+#, php-format
+msgid "%s — the customer chooses a %s at checkout. Prices: Smart WP Integration → %s."
+msgstr ""
+
+#: admin/shipping/class-swi-pickup-shipping.php:22
+#, php-format
+msgid "%s — delivery to address. Prices: Smart WP Integration → %s."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:113 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:404 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:543 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:577
+msgid "Order not found."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:129
+msgid "No shipment has been created."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:131
+msgid "Could not get the parcel label."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:133
+msgid ": parcel label printed."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:151
+msgid "— not selected —"
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:153 admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:160 admin/shipping/omniva/class-omniva-admin.php:164
+msgid "Tracking code:"
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:154
+msgid "Print parcel label"
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:157
+msgid "Create shipment"
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:161
+msgid "Creating shipment…"
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:177
+msgid "\nYour parcel is on its way ("
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:178
+msgid "). Tracking code: "
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:159 admin/shipping/omniva/class-omniva-admin.php:163 admin/shipping/smartpost/class-smartpost-courier-admin.php:175
+msgid "Your parcel is on its way —"
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:161 admin/shipping/omniva/class-omniva-admin.php:165 admin/shipping/smartpost/class-smartpost-courier-admin.php:177
+msgid "Track parcel"
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:26
+msgid ": license key is missing in settings."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:43
+msgid "The order has no pickup-point shipping method."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:44
+msgid " is disabled."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:49
+#, php-format
+msgid "The order has no selected %s."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:87
+msgid "The carrier did not return a barcode."
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:90
+msgid ": shipment creation failed — "
+msgstr ""
+
+#: admin/shipping/class-swi-shipment-admin.php:98
+msgid ": shipment created, tracking code "
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:126 admin/shipping/omniva/class-omniva-admin.php:130 admin/shipping/smartpost/class-smartpost-courier-admin.php:136 admin/shipping/smartpost/class-smartpost-admin.php:131
+msgid "Parcel label for order #"
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:127 admin/shipping/omniva/class-omniva-admin.php:131 admin/shipping/smartpost/class-smartpost-courier-admin.php:137 admin/shipping/smartpost/class-smartpost-admin.php:132
+msgid "Attached is the parcel label for order #"
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:127 admin/shipping/omniva/class-omniva-admin.php:131 admin/shipping/smartpost/class-smartpost-courier-admin.php:137 admin/shipping/smartpost/class-smartpost-admin.php:132
+msgid ". Tracking code: "
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:142
+msgid "Itella courier EU — automatic sending failed: "
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:155 admin/shipping/omniva/class-omniva-admin.php:159 admin/shipping/smartpost/class-smartpost-courier-admin.php:171 admin/shipping/smartpost/class-smartpost-admin.php:160
+msgid "\nYour parcel is on its way. Tracking code: "
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:156 admin/shipping/omniva/class-omniva-admin.php:160 admin/shipping/smartpost/class-smartpost-courier-admin.php:172 admin/shipping/smartpost/class-smartpost-admin.php:161
+msgid "\nTrack parcel: "
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:175 admin/shipping/omniva/class-omniva-admin.php:179 admin/shipping/smartpost/class-smartpost-courier-admin.php:201 admin/shipping/smartpost/class-smartpost-admin.php:185
+msgid "Barcode:"
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:178 admin/shipping/omniva/class-omniva-admin.php:182 admin/shipping/smartpost/class-smartpost-courier-admin.php:204 admin/shipping/smartpost/class-smartpost-admin.php:188
+msgid "📄 Print parcel label"
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:185 admin/shipping/omniva/class-omniva-admin.php:189 admin/shipping/smartpost/class-smartpost-courier-admin.php:211 admin/shipping/smartpost/class-smartpost-admin.php:195
+msgid "📤 Send to server"
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:191
+msgid "Send parcel data to the Itella EU server?"
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:201 admin/shipping/omniva/class-omniva-admin.php:205 admin/shipping/smartpost/class-smartpost-courier-admin.php:227 admin/shipping/smartpost/class-smartpost-admin.php:211
+msgid "✓ Sent. Barcode: "
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:254 admin/shipping/omniva/class-omniva-admin.php:258 admin/shipping/smartpost/class-smartpost-courier-admin.php:286 admin/shipping/smartpost/class-smartpost-admin.php:264
+msgid "Barcode or license key is missing."
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:277 admin/shipping/omniva/class-omniva-admin.php:281 admin/shipping/smartpost/class-smartpost-courier-admin.php:309 admin/shipping/smartpost/class-smartpost-admin.php:287
+msgid "Failed to load the parcel label (HTTP "
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:34 admin/shipping/omniva/class-omniva-admin.php:34 admin/shipping/smartpost/class-smartpost-courier-admin.php:41 admin/shipping/smartpost/class-smartpost-admin.php:40
+msgid "Parcel data has already been sent."
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:39
+msgid "Itella courier EU license key is missing in settings."
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:85
+msgid "Itella EU API error (HTTP "
+msgstr ""
+
+#: admin/shipping/itella/class-itella-eu-courier-shipping.php:12
+msgid "Itella courier service to European countries. Configure in Smart WP Integration settings."
+msgstr ""
+
+#: admin/shipping/omniva/class-omniva-admin.php:146
+msgid "Omniva courier — automatic sending failed: "
+msgstr ""
+
+#: admin/shipping/omniva/class-omniva-admin.php:195
+msgid "Send parcel data to the Omniva server?"
+msgstr ""
+
+#: admin/shipping/omniva/class-omniva-admin.php:39
+msgid "Omniva courier license key is missing in settings."
+msgstr ""
+
+#: admin/shipping/omniva/class-omniva-admin.php:89
+msgid "Omniva API error (HTTP "
+msgstr ""
+
+#: admin/shipping/omniva/class-omniva-shipping.php:12
+msgid "Omniva courier service. Configure in Smart WP Integration settings."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:147
+msgid "Smartpost parcel locker — automatic sending failed: "
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:180
+msgid "📦 Smartpost parcel locker"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:308
+msgid "Parcel locker cache cleared."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:45
+msgid "No parcel locker selected."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-admin.php:50
+msgid "Smartpost license key is missing in settings."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:155
+msgid "Smartpost courier — automatic sending failed: "
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:194
+msgid "🚚 Smartpost courier"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:197
+msgid "Delivery time:"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:217 admin/shipping/smartpost/class-smartpost-admin.php:201
+msgid "Send parcel data to the Smartpost server?"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:46
+msgid "Smartpost courier license key is missing in settings."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:94 admin/shipping/smartpost/class-smartpost-admin.php:90
+msgid "Smartpost API error (HTTP "
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:112
+msgid "Please choose a delivery time slot."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:13
+msgid "Itella Smartpost courier service. Configure in Smart WP Integration settings."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:71
+msgid "Any time"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:72
+msgid "09:00 – 17:00"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:73
+msgid "17:00 – 21:00"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:89 admin/shipping/smartpost/class-smartpost-courier-shipping.php:171
+msgid "Preferred delivery time"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-courier-shipping.php:92
+msgid "— Choose a time slot —"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:112 admin/shipping/smartpost/class-smartpost-shipping.php:339 admin/shipping/smartpost/class-smartpost-shipping.php:376
+msgid "— Choose a parcel locker —"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:126 admin/shipping/smartpost/class-smartpost-shipping.php:127 admin/shipping/smartpost/class-smartpost-shipping.php:366
+msgid "Choose a parcel locker"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:131 admin/shipping/smartpost/class-smartpost-shipping.php:342
+msgid "Search parcel lockers…"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:15
+msgid "Itella Smartpost parcel lockers. Configure in Smart WP Integration settings."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:169 admin/shipping/smartpost/class-smartpost-shipping.php:209
+msgid "Please choose a Smartpost parcel locker."
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:99 admin/shipping/smartpost/class-smartpost-shipping.php:225
+msgid "Other"
+msgstr ""
+
+#: public/partials/smart-wp-integrations-server-error.php:104
+msgid "Contact Support"
+msgstr ""
+
+#: public/partials/smart-wp-integrations-server-error.php:46
+msgid "Unable to Connect to Server"
+msgstr ""
+
+#: public/partials/smart-wp-integrations-server-error.php:51
+msgid "We are currently experiencing a connection issue with our integration service. Our team has been notified and is working to restore access as quickly as possible."
+msgstr ""
+
+#: public/partials/smart-wp-integrations-server-error.php:58
+msgid "This is a temporary disruption. Please try again shortly. We apologise for any inconvenience caused."
+msgstr ""
+
+#: public/partials/smart-wp-integrations-server-error.php:77
+msgid "Try Again"
+msgstr ""
+
+#: public/partials/smart-wp-integrations-server-error.php:84
+msgid "Go to Dashboard"
+msgstr ""
+
+#: public/partials/smart-wp-integrations-server-error.php:94
+#, php-format
+msgid "Error recorded at %s"
+msgstr ""
+
+#: smart-wp-integrations.php:115 admin/options/plugin-woocommerce-options.php:4096 admin/options/plugin-woocommerce-options.php:4112 admin/shipping/class-swi-shipment-admin.php:111
+msgid "Insufficient permissions."
+msgstr ""
+
+#: smart-wp-integrations.php:117
+msgid "License key is missing — enter it and save."
+msgstr ""
+
+#: smart-wp-integrations.php:122 admin/shipping/class-swi-shipment-admin.php:31 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:995 admin/accounting/smartaccounts/class-smartaccounts-create-invoices.php:776
+msgid "Cannot connect to the proxy server: "
+msgstr ""
+
+#: smart-wp-integrations.php:124 admin/shipping/class-swi-shipment-admin.php:36 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1000 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:1530
+msgid "The proxy server is not responding (HTTP "
+msgstr ""
+
+#: smart-wp-integrations.php:125 admin/accounting/erply/class-erply-create-invoices.php:307
+msgid "Connection works."
+msgstr ""
+
+#: smart-wp-integrations.php:126 admin/options/plugin-woocommerce-options.php:2028
+msgid "Connection test failed."
+msgstr ""
+
+#: smart-wp-integrations.php:329 smart-wp-integrations.php:434 smart-wp-integrations.php:502 smart-wp-integrations.php:554
+msgid "Automatic retry failed 3 times — see the order notes."
+msgstr ""
+
+#: smart-wp-integrations.php:366
+msgid "Merit Aktiva: invoice sent by automatic retry (attempt "
+msgstr ""
+
+#: smart-wp-integrations.php:368
+msgid "Automatic retry succeeded (attempt "
+msgstr ""
+
+#: smart-wp-integrations.php:382
+msgid "Merit Aktiva: the invoice already exists in Merit — marked as sent."
+msgstr ""
+
+#: smart-wp-integrations.php:389
+msgid "Merit Aktiva: automatic retry failed (attempt "
+msgstr ""
+
+#: smart-wp-integrations.php:391
+msgid "Automatic retry failed, attempt "
+msgstr ""
+
+#: smart-wp-integrations.php:83
+msgid "Every 10 minutes (Smart WP Integrations)"
+msgstr ""
+
+#: smart-wp-integrations.php:87 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:105 admin/accounting/merit/class-merit-aktiva-create-invoices.php:442
+msgid "Every 10 minutes"
+msgstr ""
+
+#: smart-wp-integrations.php:18
+msgid "Smart WP Integrations connects your WooCommerce store with Estonian accounting software (Merit Aktiva, Simplebooks, Smart Accounts, Erply) and couriers (Smartpost, Omniva, Venipak, DPD). Invoices, payments, stock and shipments are synced automatically via the Smart WP server."
+msgstr ""

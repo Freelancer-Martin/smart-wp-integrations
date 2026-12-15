@@ -15,7 +15,7 @@
  * @wordpress-plugin
  * Plugin Name:       Smart WP Intergrations
  * Plugin URI:        https://wp-liides.freelancermartin.ee
- * Description:       Smart WP Intergrations on loodud selleks, et muuta sinu veebipood sujuvaks, kiireks ja automaatseks. See WordPressi pistikprogramm ühendab WooCommerce'i juhtivate tarneteenuste ja makselahendustega, võimaldades sul hallata kogu tellimustsüklit ühest kohast. Paigaldus on lihtne ja ei vaja tehnilisi oskusi – kõik vajalik töötab mõne minutiga. Kui klient teeb tellimuse, loob Muufi automaatselt vastava saadetise valitud teenusepakkuja süsteemis ning salvestab jälgimiskoodi tellimuse juurde. Samal ajal sünkroniseerib plugin makseinfo ja vajadusel ka arved raamatupidamistarkvaraga, muutes kogu protsessi kiiremaks ja usaldusväärsemaks.
+ * Description:       Smart WP Integrations connects your WooCommerce store with Estonian accounting software (Merit Aktiva, Simplebooks, Smart Accounts, Erply) and couriers (Smartpost, Omniva, Venipak, DPD). Invoices, payments, stock and shipments are synced automatically via the Smart WP server.
  * Version:           1.0.0
  * Author:            Freelancer Martin
  * Author URI:        https://freelancermartin.com/
@@ -80,11 +80,11 @@ add_filter( 'cron_schedules', function ( array $schedules ): array {
 	if ( ! isset( $schedules['swi_every_10min'] ) ) {
 		$schedules['swi_every_10min'] = [
 			'interval' => 600,
-			'display'  => 'Iga 10 minuti järel (Smart WP Integrations)',
+			'display'  => __( 'Every 10 minutes (Smart WP Integrations)', 'smart-wp-integrations' ),
 		];
 	}
 	if ( ! isset( $schedules['swi_10min'] ) ) {
-		$schedules['swi_10min'] = [ 'interval' => 600, 'display' => 'Iga 10 minuti järel' ];
+		$schedules['swi_10min'] = [ 'interval' => 600, 'display' => __( 'Every 10 minutes', 'smart-wp-integrations' ) ];
 	}
 	return $schedules;
 } );
@@ -112,18 +112,18 @@ function swi_order_paid_date( WC_Order $order ): ?WC_DateTime {
  */
 function swi_ajax_connection_test( string $path, string $license_option ): void {
 	check_ajax_referer( 'my_nonce', 'security' );
-	if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+	if ( ! current_user_can( 'manage_woocommerce' ) ) wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
 	$key = trim( (string) get_option( $license_option, '' ) );
-	if ( $key === '' ) wp_send_json_error( [ 'error' => 'Litsentsi võti puudub — sisesta see ja salvesta.' ] );
+	if ( $key === '' ) wp_send_json_error( [ 'error' => __( 'License key is missing — enter it and save.', 'smart-wp-integrations' ) ] );
 	$resp = wp_remote_get( rtrim( LocalApiClient::get_base_url_public(), '/' ) . '/api/' . ltrim( $path, '/' ), [
 		'headers' => [ 'X-License-Token' => $key, 'Accept' => 'application/json' ],
 		'timeout' => 20,
 	] );
-	if ( is_wp_error( $resp ) ) wp_send_json_error( [ 'error' => 'Vaheserveriga ei saa ühendust: ' . $resp->get_error_message() ] );
+	if ( is_wp_error( $resp ) ) wp_send_json_error( [ 'error' => __( 'Cannot connect to the proxy server: ', 'smart-wp-integrations' ) . $resp->get_error_message() ] );
 	$data = json_decode( wp_remote_retrieve_body( $resp ), true );
-	if ( ! is_array( $data ) ) wp_send_json_error( [ 'error' => 'Vaheserver ei vasta (HTTP ' . wp_remote_retrieve_response_code( $resp ) . ').' ] );
-	if ( ! empty( $data['ok'] ) ) wp_send_json_success( [ 'message' => (string) ( $data['message'] ?? 'Ühendus toimib.' ) ] );
-	wp_send_json_error( [ 'error' => (string) ( $data['error'] ?? $data['message'] ?? 'Ühenduse test ebaõnnestus.' ) ] );
+	if ( ! is_array( $data ) ) wp_send_json_error( [ 'error' => __( 'The proxy server is not responding (HTTP ', 'smart-wp-integrations' ) . wp_remote_retrieve_response_code( $resp ) . ').' ] );
+	if ( ! empty( $data['ok'] ) ) wp_send_json_success( [ 'message' => (string) ( $data['message'] ?? __( 'Connection works.', 'smart-wp-integrations' ) ) ] );
+	wp_send_json_error( [ 'error' => (string) ( $data['error'] ?? $data['message'] ?? __( 'Connection test failed.', 'smart-wp-integrations' ) ) ] );
 }
 
 function swi_background_jobs(): array {
@@ -326,7 +326,7 @@ function swi_do_retry_failed_orders(): void {
 			$order->delete_meta_data( '_swi_merit_retry_count' );
 			// Loobume — jäta põhjus tellimusele, et admin-teade seda näitaks
 			if ( ! $order->get_meta( '_swi_merit_send_error' ) ) {
-				$order->update_meta_data( '_swi_merit_send_error', 'Automaatne uuesti saatmine ebaõnnestus 3 korda — vaata tellimuse märkusi.' );
+				$order->update_meta_data( '_swi_merit_send_error', __( 'Automatic retry failed 3 times — see the order notes.', 'smart-wp-integrations' ) );
 			}
 			$order->save();
 			continue;
@@ -363,9 +363,9 @@ function swi_do_retry_failed_orders(): void {
 			$order->delete_meta_data( '_swi_merit_retry' );
 			$order->delete_meta_data( '_swi_merit_retry_count' );
 			$order->save();
-			$order->add_order_note( 'Merit Aktiva: arve edastatud automaatse uuesti saatmisega (katse ' . ( $count + 1 ) . ').' );
+			$order->add_order_note( __( 'Merit Aktiva: invoice sent by automatic retry (attempt ', 'smart-wp-integrations' ) . ( $count + 1 ) . ').' );
 			if ( function_exists( 'swi_log_send_history' ) ) {
-				swi_log_send_history( $order_id, 'ok', 'Automaatne uuesti saatmine õnnestus (katse ' . ( $count + 1 ) . ')' );
+				swi_log_send_history( $order_id, 'ok', __( 'Automatic retry succeeded (attempt ', 'smart-wp-integrations' ) . ( $count + 1 ) . ')' );
 			}
 		} else {
 			$msg = function_exists( 'swi_humanize_merit_error' ) ? swi_humanize_merit_error( $res ) : ( $res['message'] ?? wp_json_encode( $res ) );
@@ -374,21 +374,21 @@ function swi_do_retry_failed_orders(): void {
 			// Erijuhtum: Merit ütleb "Korduv arve number" — tähendab arve on seal juba olemas.
 			// Sel juhul pole uuesti saatmine mõttekas, märgime orderit saadetuna.
 			$merit_body = $res['response']['result']['merit_message'] ?? $res['response']['result']['body'] ?? '';
-			if ( str_contains( $merit_body, 'Korduv arve number' ) || str_contains( $msg, 'Korduv arve number' ) || str_contains( $msg, 'juba olemas' ) ) {
+			if ( str_contains( $merit_body, 'Korduv arve number' ) || str_contains( $msg, 'Korduv arve number' ) || str_contains( $msg, 'juba olemas' ) || str_contains( $msg, 'already exists in Merit' ) ) {
 				$order->update_meta_data( '_swi_sent_merit', current_time( 'mysql' ) );
 				$order->delete_meta_data( '_swi_merit_retry' );
 				$order->delete_meta_data( '_swi_merit_retry_count' );
 				$order->save();
-				$order->add_order_note( 'Merit Aktiva: arve on Meriti juba olemas — märgitud saadetuna.' );
+				$order->add_order_note( __( 'Merit Aktiva: the invoice already exists in Merit — marked as sent.', 'smart-wp-integrations' ) );
 				continue;
 			}
 
 			// Ebaõnnestunud katse — suurenda loendajat ja proovi järgmisel cron-käivitusel uuesti
 			$order->update_meta_data( '_swi_merit_retry_count', $count + 1 );
 			$order->save();
-			$order->add_order_note( 'Merit Aktiva: automaatne uuesti saatmine ebaõnnestus (katse ' . ( $count + 1 ) . ') — ' . $msg );
+			$order->add_order_note( __( 'Merit Aktiva: automatic retry failed (attempt ', 'smart-wp-integrations' ) . ( $count + 1 ) . ') — ' . $msg );
 			if ( function_exists( 'swi_log_send_history' ) ) {
-				swi_log_send_history( $order_id, 'error', 'Automaatne uuesti saatmine ebaõnnestus katse ' . ( $count + 1 ) . ': ' . $msg );
+				swi_log_send_history( $order_id, 'error', __( 'Automatic retry failed, attempt ', 'smart-wp-integrations' ) . ( $count + 1 ) . ': ' . $msg );
 			}
 		}
 	}
@@ -431,7 +431,7 @@ function swi_do_simplebooks_retry(): void {
 			$order->delete_meta_data( '_swi_simplebooks_retry_count' );
 			// Loobume — märge jääb, et saatmata tellimuste kontroll ei alustaks ringi otsast
 			if ( ! $order->get_meta( '_swi_simplebooks_send_error' ) ) {
-				$order->update_meta_data( '_swi_simplebooks_send_error', 'Automaatne uuesti saatmine ebaõnnestus 3 korda — vaata tellimuse märkusi.' );
+				$order->update_meta_data( '_swi_simplebooks_send_error', __( 'Automatic retry failed 3 times — see the order notes.', 'smart-wp-integrations' ) );
 			}
 			$order->save();
 			continue;
@@ -499,7 +499,7 @@ function swi_do_smartaccounts_retry(): void {
 			$order->delete_meta_data( '_swi_smartaccounts_retry' );
 			$order->delete_meta_data( '_swi_smartaccounts_retry_count' );
 			if ( ! $order->get_meta( '_swi_smartaccounts_send_error' ) ) {
-				$order->update_meta_data( '_swi_smartaccounts_send_error', 'Automaatne uuesti saatmine ebaõnnestus 3 korda — vaata tellimuse märkusi.' );
+				$order->update_meta_data( '_swi_smartaccounts_send_error', __( 'Automatic retry failed 3 times — see the order notes.', 'smart-wp-integrations' ) );
 			}
 			$order->save();
 			continue;
@@ -551,7 +551,7 @@ function swi_do_erply_retry(): void {
 			$order->delete_meta_data( '_swi_erply_retry' );
 			$order->delete_meta_data( '_swi_erply_retry_count' );
 			if ( $count >= 3 && ! $order->get_meta( '_swi_sent_erply' ) && ! $order->get_meta( '_swi_erply_send_error' ) ) {
-				$order->update_meta_data( '_swi_erply_send_error', 'Automaatne uuesti saatmine ebaõnnestus 3 korda — vaata tellimuse märkusi.' );
+				$order->update_meta_data( '_swi_erply_send_error', __( 'Automatic retry failed 3 times — see the order notes.', 'smart-wp-integrations' ) );
 			}
 			$order->save();
 			continue;

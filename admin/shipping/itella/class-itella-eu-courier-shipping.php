@@ -8,10 +8,10 @@ class SWI_Itella_EU_Courier_Shipping extends WC_Shipping_Method {
     public function __construct( $instance_id = 0 ) {
         $this->id                 = 'swi_itella_eu_courier';
         $this->instance_id        = absint( $instance_id );
-        $this->method_title       = __( 'Itella kuller EU', 'smart-wp-integrations' );
-        $this->method_description = __( 'Itella kullerteenus Euroopa riikidesse. Seadista Smart WP Integration seadetes.', 'smart-wp-integrations' );
+        $this->method_title       = __( 'Itella courier EU', 'smart-wp-integrations' );
+        $this->method_description = __( 'Itella courier service to European countries. Configure in Smart WP Integration settings.', 'smart-wp-integrations' );
         $this->supports           = [ 'shipping-zones' ];
-        $this->title              = get_option( 'swi_iec_title', 'Itella kuller EU' ) ?: 'Itella kuller EU';
+        $this->title              = get_option( 'swi_iec_title', __( 'Itella courier EU', 'smart-wp-integrations' ) ) ?: __( 'Itella courier EU', 'smart-wp-integrations' );
         // Kassa konkse pole: Smartposti API arvestab ajavahemikku (timewindow) ainult Eesti saadetistel,
         // seetõttu EU kulleril aja valikut kassas pole.
     }
@@ -48,7 +48,7 @@ class SWI_Itella_EU_Courier_Shipping extends WC_Shipping_Method {
 
         $this->add_rate( [
             'id'    => $this->get_rate_id(),
-            'label' => get_option( 'swi_iec_title', 'Itella kuller EU' ) ?: 'Itella kuller EU',
+            'label' => get_option( 'swi_iec_title', __( 'Itella courier EU', 'smart-wp-integrations' ) ) ?: __( 'Itella courier EU', 'smart-wp-integrations' ),
             'cost'  => $cost,
         ] );
     }

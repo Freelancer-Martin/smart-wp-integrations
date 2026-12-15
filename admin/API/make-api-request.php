@@ -186,7 +186,7 @@ class LocalApiClient {
         [ $license_key, $crypto_key ] = self::keys_for_system( $system );
 
         if ( empty( $crypto_key ) || empty( $license_key ) ) {
-            $msg = 'Litsentsi võti või krüptovõti puudub seadistustes.';
+            $msg = __( 'License key or crypto key is missing in settings.', 'smart-wp-integrations' );
             self::log( 'plugin->laravel', $system, $order_id, 'ERROR', $msg );
             return [ 'status' => 'error', 'message' => $msg ];
         }
@@ -194,21 +194,21 @@ class LocalApiClient {
         // Kryptovõti peab olema täpselt 64 HEX märki = 32 baiti AES-256 jaoks
         $key = hex2bin( $crypto_key );
         if ( $key === false || strlen( $key ) !== 32 ) {
-            $msg = 'Vigane krüptovõti (peab olema 64-märgiline HEX).';
+            $msg = __( 'Invalid crypto key (must be a 64-character HEX).', 'smart-wp-integrations' );
             self::log( 'plugin->laravel', $system, $order_id, 'ERROR', $msg );
             return [ 'status' => 'error', 'message' => $msg ];
         }
 
         $json = wp_json_encode( $orderPayload, JSON_UNESCAPED_UNICODE );
         if ( ! $json ) {
-            $msg = 'Payload JSON encode ebaõnnestus.';
+            $msg = __( 'Payload JSON encoding failed.', 'smart-wp-integrations' );
             self::log( 'plugin->laravel', $system, $order_id, 'ERROR', $msg );
             return [ 'status' => 'error', 'message' => $msg ];
         }
 
         // Kontrolli et PHP/OpenSSL supports AES-256-GCM — vanemates PHP versioonides puudub
         if ( ! in_array( 'aes-256-gcm', openssl_get_cipher_methods( true ), true ) ) {
-            $msg = 'aes-256-gcm ei ole selle PHP/OpenSSL versiooniga toetatud.';
+            $msg = __( 'aes-256-gcm is not supported by this PHP/OpenSSL version.', 'smart-wp-integrations' );
             self::log( 'plugin->laravel', $system, $order_id, 'ERROR', $msg );
             return [ 'status' => 'error', 'message' => $msg ];
         }
@@ -221,7 +221,7 @@ class LocalApiClient {
         $cipher    = openssl_encrypt( $json, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag, $aad_bytes, 16 );
 
         if ( $cipher === false || $tag === '' ) {
-            $msg = 'Krüpteerimine ebaõnnestus.';
+            $msg = __( 'Encryption failed.', 'smart-wp-integrations' );
             self::log( 'plugin->laravel', $system, $order_id, 'ERROR', $msg );
             return [ 'status' => 'error', 'message' => $msg ];
         }
@@ -261,12 +261,12 @@ class LocalApiClient {
         // Vigase JSON-i kontroll: Laravel peaks alati JSON tagastama, aga PHP/veebiserver võib tagastada HTML veateateid
         if ( json_last_error() !== JSON_ERROR_NONE ) {
             self::log( 'plugin->laravel', $system, $order_id, 'ERROR', "HTTP {$code} vigane JSON: " . substr( $body, 0, 200 ) );
-            return [ 'status' => 'error', 'message' => 'Serverilt tuli vigane JSON.', 'http_code' => $code, 'raw' => $body ];
+            return [ 'status' => 'error', 'message' => __( 'The server returned invalid JSON.', 'smart-wp-integrations' ), 'http_code' => $code, 'raw' => $body ];
         }
 
         // HTTP 202 = async järjekorda lisatud (Laravel queue worker töötleb hiljem)
         if ( $code === 202 && ! empty( $result['success'] ) ) {
-            $msg = $result['message'] ?? 'Järjekorda lisatud';
+            $msg = $result['message'] ?? __( 'Added to queue', 'smart-wp-integrations' );
             self::log( 'plugin->laravel', $system, $order_id, 'QUEUED', "HTTP {$code}: {$msg}" );
             return [ 'status' => 'queued', 'message' => $msg, 'http_code' => $code, 'response' => $result ];
         }
@@ -274,7 +274,7 @@ class LocalApiClient {
         // Ülejäänud vastused: edu kui result['success'] on truthy, muidu viga
         $is_success = ! empty( $result['success'] );
         $status_str = $is_success ? 'OK' : 'ERROR';
-        $detail     = $result['message'] ?? ( $is_success ? 'Edastatud' : wp_json_encode( $result ) );
+        $detail     = $result['message'] ?? ( $is_success ? __( 'Sent', 'smart-wp-integrations' ) : wp_json_encode( $result ) );
         self::log( 'plugin->laravel', $system, $order_id, "HTTP{$code} {$status_str}", $detail );
 
         return [

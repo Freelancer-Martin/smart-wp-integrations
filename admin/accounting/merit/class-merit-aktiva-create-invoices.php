@@ -190,7 +190,7 @@ class My_Simple_Ajax_Plugin {
         if ( $order->get_meta( '_swi_merit_build_error' ) !== $message ) {
             $order->update_meta_data( '_swi_merit_build_error', $message );
             $order->save();
-            $order->add_order_note( 'Merit Aktiva: arvet ei saadetud — ' . $message );
+            $order->add_order_note( __( 'Merit Aktiva: invoice not sent — ', 'smart-wp-integrations' ) . $message );
             swi_log_send_history( $order->get_id(), 'error', $message );
         }
         return null;
@@ -202,11 +202,11 @@ class My_Simple_Ajax_Plugin {
      */
     private static function transient_error_summary( string $message ): ?string {
         if ( preg_match( '/HTTP (5\d\d)/', $message, $m ) ) {
-            return 'Vaheserver ei vasta (HTTP ' . $m[1] . ')';
+            return __( 'The proxy server is not responding (HTTP ', 'smart-wp-integrations' ) . $m[1] . ')';
         }
         foreach ( [ 'cURL error', 'timed out', 'Connection refused', 'Could not resolve', 'Failed to connect', 'ERR_NGROK' ] as $needle ) {
             if ( stripos( $message, $needle ) !== false ) {
-                return 'Vaheserveriga ei saa ühendust';
+                return __( 'Cannot connect to the proxy server', 'smart-wp-integrations' );
             }
         }
         return null;
@@ -420,13 +420,13 @@ class My_Simple_Ajax_Plugin {
         ] );
         $id = (string) ( $res['customer_id'] ?? '' );
         if ( $id === '' ) {
-            throw new \RuntimeException( 'Merit ei tagastanud kliendi ID-d.' );
+            throw new \RuntimeException( __( 'Merit did not return a customer ID.', 'smart-wp-integrations' ) );
         }
 
         $order->update_meta_data( '_swi_merit_customer_id', $id );
         $order->save();
         if ( ! empty( $res['created'] ) ) {
-            $order->add_order_note( 'Merit Aktiva: loodi uus kliendikaart (' . $customer['Name'] . ').' );
+            $order->add_order_note( __( 'Merit Aktiva: new customer card created (', 'smart-wp-integrations' ) . $customer['Name'] . ').' );
         }
         return $id;
     }
@@ -439,7 +439,7 @@ class My_Simple_Ajax_Plugin {
      */
     public function add_cron_interval( array $schedules ): array {
         if ( ! isset( $schedules['swi_10min'] ) ) {
-            $schedules['swi_10min'] = [ 'interval' => 600, 'display' => 'Iga 10 minuti järel' ];
+            $schedules['swi_10min'] = [ 'interval' => 600, 'display' => __( 'Every 10 minutes', 'smart-wp-integrations' ) ];
         }
         return $schedules;
     }
@@ -485,7 +485,7 @@ class My_Simple_Ajax_Plugin {
                 $order->delete_meta_data( '_swi_merit_retry' );
                 $order->delete_meta_data( '_swi_merit_retry_count' );
                 $order->save();
-                $order->add_order_note( 'Merit Aktiva: arve edastatud cron-iga (' . $res['status'] . ').' );
+                $order->add_order_note( __( 'Merit Aktiva: invoice sent by cron (', 'smart-wp-integrations' ) . $res['status'] . ').' );
                 swi_log_send_history( $order->get_id(), 'ok', 'Cron: ' . ( $res['message'] ?? $res['status'] ) );
             } else {
                 $count = (int) $order->get_meta( '_swi_merit_retry_count' ) + 1;
@@ -493,7 +493,7 @@ class My_Simple_Ajax_Plugin {
                 $order->update_meta_data( '_swi_merit_retry_count', $count );
                 $order->save();
                 swi_merit_set_send_error( $order, swi_humanize_merit_error( $res ) );
-                swi_log_send_history( $order->get_id(), 'error', 'Cron ebaõnnestus (katse ' . $count . '): ' . ( $res['message'] ?? 'Tundmatu viga' ) );
+                swi_log_send_history( $order->get_id(), 'error', __( 'Cron failed (attempt ', 'smart-wp-integrations' ) . $count . '): ' . ( $res['message'] ?? __( 'Unknown error', 'smart-wp-integrations' ) ) );
             }
 
             usleep( 300000 );
@@ -531,7 +531,7 @@ class My_Simple_Ajax_Plugin {
         };
 
         if ( get_option( 'smart_wp_integtaion_enable' ) !== 'yes' ) {
-            $skip( 'Merit Aktiva pole lubatud' );
+            $skip( __( 'Merit Aktiva is not enabled', 'smart-wp-integrations' ) );
             return;
         }
 
@@ -543,19 +543,19 @@ class My_Simple_Ajax_Plugin {
 
         $order = wc_get_order( $order_id );
         if ( ! $order ) {
-            $skip( 'tellimust ei leitud' );
+            $skip( __( 'order not found', 'smart-wp-integrations' ) );
             return;
         }
 
         // HPOS-ühilduv meta-lugemine: get_meta() töötab nii vana postmeta kui uue wc_orders_meta tabeliga
         if ( $order->get_meta( '_swi_sent_merit' ) ) {
-            $skip( 'juba saadetud' );
+            $skip( __( 'already sent', 'smart-wp-integrations' ) );
             return;
         }
 
         $payload = $this->build_payload_for_order( $order );
         if ( ! $payload ) {
-            $skip( 'payload puudub — ' . ( $this->last_error ?: 'tundmatu põhjus' ) );
+            $skip( __( 'payload missing — ', 'smart-wp-integrations' ) . ( $this->last_error ?: __( 'unknown reason', 'smart-wp-integrations' ) ) );
             return;
         }
 
@@ -566,11 +566,11 @@ class My_Simple_Ajax_Plugin {
             $order->delete_meta_data( '_swi_merit_retry' );
             $order->delete_meta_data( '_swi_merit_retry_count' );
             $order->save();
-            $order->add_order_note( 'Merit Aktiva: arve edastatud (' . $res['status'] . ').' );
+            $order->add_order_note( __( 'Merit Aktiva: invoice sent (', 'smart-wp-integrations' ) . $res['status'] . ').' );
             swi_log_send_history( $order_id, 'ok', $res['message'] ?? $res['status'] );
         } else {
             $msg = swi_humanize_merit_error( $res );
-            $order->add_order_note( 'Merit Aktiva: edastamine ebaõnnestus — ' . $msg );
+            $order->add_order_note( __( 'Merit Aktiva: sending failed — ', 'smart-wp-integrations' ) . $msg );
             swi_merit_set_send_error( $order, $msg );
             error_log( 'SWI Merit auto-send failed order ' . $order_id . ': ' . wp_json_encode( $res ) );
             // Märgi retry — cron üritab uuesti iga 10 min, max 3 korda
@@ -582,8 +582,10 @@ class My_Simple_Ajax_Plugin {
                 $admin_email = get_option( 'admin_email' );
                 wp_mail(
                     $admin_email,
-                    'Merit Aktiva: arve saatmine ebaõnnestus #' . $order_id,
-                    'Tellimus #' . $order_id . ' edastamine Merit Aktivasse ebaõnnestus.' . "\n\n" . 'Viga: ' . $msg . "\n\nKontrolli: " . admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' )
+                    __( 'Merit Aktiva: invoice sending failed #', 'smart-wp-integrations' ) . $order_id,
+                    __( 'Order #', 'smart-wp-integrations' ) . $order_id . __( ' sending to Merit Aktiva failed.', 'smart-wp-integrations' ) . "\n\n" . __( 'Error: ', 'smart-wp-integrations' ) . $msg . __( '
+
+Check: ', 'smart-wp-integrations' ) . admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' )
                 );
             }
             swi_log_send_history( $order_id, 'error', $msg );
@@ -780,7 +782,7 @@ class My_Simple_Ajax_Plugin {
 
         // Merit nõuab kliendi nime — tühja nimega arve kukuks Meritis segase veaga läbi
         if ( $customer['Name'] === '' ) {
-            return $this->fail_build( $order, 'Kliendi nimi puudub — lisa tellimusele arve saaja ees- ja perekonnanimi või ettevõtte nimi.' );
+            return $this->fail_build( $order, __( 'Customer name is missing — add the billing first and last name or company name to the order.', 'smart-wp-integrations' ) );
         }
 
         if ( $is_company ) {
@@ -801,9 +803,9 @@ class My_Simple_Ajax_Plugin {
                         $order->update_meta_data( '_swi_merit_retry', '1' );
                         $order->save();
                     }
-                    return $this->fail_build( $order, $transient . ' — proovitakse automaatselt uuesti.' );
+                    return $this->fail_build( $order, $transient . __( ' — will be retried automatically.', 'smart-wp-integrations' ) );
                 }
-                return $this->fail_build( $order, 'Kliendi leidmine/loomine Meritis ebaõnnestus — ' . $e->getMessage() );
+                return $this->fail_build( $order, __( 'Finding/creating the customer in Merit failed — ', 'smart-wp-integrations' ) . $e->getMessage() );
             }
             if ( $customer_id ) {
                 $customer = [ 'Id' => $customer_id ] + $customer;
@@ -819,7 +821,7 @@ class My_Simple_Ajax_Plugin {
         $rounding_amount = round( $total_amount - self::rows_net_total( $rows ), 2 );
         if ( abs( $rounding_amount ) > self::MAX_ROUNDING ) {
             return $this->fail_build( $order, sprintf(
-                'Arveridade summa (%s) ei võrdu tellimuse summaga ilma KM-ita (%s), vahe %s. Mõni tellimuse osa (toode, tasu, transport või allahindlus) ei jõudnud arveridadele.',
+                __( 'The invoice line total (%s) does not equal the order total excl. VAT (%s), difference %s. Part of the order (product, fee, shipping or discount) did not make it onto the invoice lines.', 'smart-wp-integrations' ),
                 number_format( $total_amount - $rounding_amount, 2, ',', '' ),
                 number_format( $total_amount, 2, ',', '' ),
                 number_format( $rounding_amount, 2, ',', '' )
@@ -832,7 +834,7 @@ class My_Simple_Ajax_Plugin {
         $merit_tax = $this->expected_merit_tax( $rows );
         if ( $merit_tax !== null && abs( $merit_tax['total'] - $order_total_tax ) > self::MAX_ROUNDING ) {
             return $this->fail_build( $order, sprintf(
-                'Tellimusel on KM %s €, aga Meriti maks (%s) annaks arvele KM %s € — arve summa ei klapiks tellimusega. Kontrolli WooCommerce\'i maksuseadeid ja plugina Maksude kaardistust (või "Maks KM-ita ridadele").',
+                __( 'The order has VAT %s €, but the Merit tax (%s) would give VAT %s € on the invoice — the invoice total would not match the order. Check the WooCommerce tax settings and the plugin\'s Tax mapping (or "Tax for lines without VAT").', 'smart-wp-integrations' ),
                 number_format( $order_total_tax, 2, ',', '' ),
                 implode( ', ', $merit_tax['names'] ),
                 number_format( $merit_tax['total'], 2, ',', '' )
@@ -993,12 +995,12 @@ class My_Simple_Ajax_Plugin {
      */
     public function create_invoice(): array {
         if ( ! class_exists( 'WooCommerce' ) ) {
-            return [ 'error' => 'WooCommerce ei ole aktiivne!' ];
+            return [ 'error' => __( 'WooCommerce is not active!', 'smart-wp-integrations' ) ];
         }
 
         $order_ids = $this->Smart_WP_Filter_Woocommerce_Merit_aktiva_Invoices();
         if ( empty( $order_ids ) ) {
-            return [ 'error' => 'Ühtegi uut orderit ei leitud.' ];
+            return [ 'error' => __( 'No new orders found.', 'smart-wp-integrations' ) ];
         }
 
         $invoiceArray = [];
@@ -1276,19 +1278,19 @@ class My_Simple_Ajax_Plugin {
      */
     public function handle_order_send(): void {
         if ( ! check_ajax_referer( 'swi_merit_order_send', 'nonce', false ) ) {
-            wp_send_json_error( [ 'message' => 'Vigane nonce.' ] );
+            wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'smart-wp-integrations' ) ] );
         }
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'message' => 'Pole luba.' ] );
+            wp_send_json_error( [ 'message' => __( 'Not allowed.', 'smart-wp-integrations' ) ] );
         }
         $order_id = (int) ( $_POST['order_id'] ?? 0 );
         $order    = $order_id ? wc_get_order( $order_id ) : null;
         if ( ! $order ) {
-            wp_send_json_error( [ 'message' => 'Orderit ei leitud.' ] );
+            wp_send_json_error( [ 'message' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
         $payload = $this->build_payload_for_order( $order );
         if ( ! $payload ) {
-            wp_send_json_error( [ 'message' => $this->last_error ?: 'Payload loomine ebaõnnestus.' ] );
+            wp_send_json_error( [ 'message' => $this->last_error ?: __( 'Failed to build the payload.', 'smart-wp-integrations' ) ] );
         }
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'merit' );
         if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
@@ -1296,14 +1298,14 @@ class My_Simple_Ajax_Plugin {
             $order->delete_meta_data( '_swi_merit_retry' );
             $order->delete_meta_data( '_swi_merit_send_error' );
             $order->save();
-            $order->add_order_note( 'Merit Aktiva: arve ' . $payload['InvoiceNo'] . ' edastatud käsitsi (tellimuse kastist).' );
-            swi_log_send_history( $order->get_id(), 'ok', 'Käsitsi saatmine: ' . ( $res['message'] ?? $res['status'] ) );
-            wp_send_json_success( [ 'message' => 'Saadetud.' ] );
+            $order->add_order_note( __( 'Merit Aktiva: invoice ', 'smart-wp-integrations' ) . $payload['InvoiceNo'] . __( ' sent manually (from the order box).', 'smart-wp-integrations' ) );
+            swi_log_send_history( $order->get_id(), 'ok', __( 'Manual send: ', 'smart-wp-integrations' ) . ( $res['message'] ?? $res['status'] ) );
+            wp_send_json_success( [ 'message' => __( 'Sent.', 'smart-wp-integrations' ) ] );
         } else {
             $msg = swi_humanize_merit_error( $res );
-            $order->add_order_note( 'Merit Aktiva: käsitsi saatmine ebaõnnestus — ' . $msg );
+            $order->add_order_note( __( 'Merit Aktiva: manual send failed — ', 'smart-wp-integrations' ) . $msg );
             swi_merit_set_send_error( $order, $msg );
-            swi_log_send_history( $order->get_id(), 'error', 'Käsitsi saatmine: ' . $msg );
+            swi_log_send_history( $order->get_id(), 'error', __( 'Manual send: ', 'smart-wp-integrations' ) . $msg );
             wp_send_json_error( [ 'message' => $msg ] );
         }
     }
@@ -1317,27 +1319,27 @@ class My_Simple_Ajax_Plugin {
      */
     public function handle_send_payment(): void {
         if ( ! check_ajax_referer( 'swi_merit_send_payment', 'nonce', false ) ) {
-            wp_send_json_error( [ 'message' => 'Vigane nonce.' ] );
+            wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'smart-wp-integrations' ) ] );
         }
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'message' => 'Pole luba.' ] );
+            wp_send_json_error( [ 'message' => __( 'Not allowed.', 'smart-wp-integrations' ) ] );
         }
         $order_id = (int) ( $_POST['order_id'] ?? 0 );
         $order    = $order_id ? wc_get_order( $order_id ) : null;
         if ( ! $order ) {
-            wp_send_json_error( [ 'message' => 'Orderit ei leitud.' ] );
+            wp_send_json_error( [ 'message' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
         if ( ! $order->get_meta( '_swi_sent_merit' ) ) {
-            wp_send_json_error( [ 'message' => 'Arve pole veel Meritisse saadetud.' ] );
+            wp_send_json_error( [ 'message' => __( 'The invoice has not been sent to Merit yet.', 'smart-wp-integrations' ) ] );
         }
         $paid_in_invoice = $this->payment_object_for_order( $order );
         if ( $paid_in_invoice ) {
-            wp_send_json_error( [ 'message' => 'Arve saadeti Meritisse juba tasutuna (makseviis "' . $paid_in_invoice['PaymentMethod'] . '") — eraldi makset pole vaja.' ] );
+            wp_send_json_error( [ 'message' => __( 'The invoice was sent to Merit already paid (payment method "', 'smart-wp-integrations' ) . $paid_in_invoice['PaymentMethod'] . __( '") — no separate payment needed.', 'smart-wp-integrations' ) ] );
         }
 
         $bank_id = (string) get_option( 'swi_merit_payment_bank_id', '' );
         if ( $bank_id === '' ) {
-            wp_send_json_error( [ 'message' => 'Vali Meriti seadetes (Osakonnad → Makse pangakonto) pangakonto, kuhu makse registreeritakse.' ] );
+            wp_send_json_error( [ 'message' => __( 'In the Merit settings (Departments → Payment bank account), choose the bank account where the payment is registered.', 'smart-wp-integrations' ) ] );
         }
 
         $invoice_no = $this->invoice_no_for( $order );
@@ -1356,10 +1358,10 @@ class My_Simple_Ajax_Plugin {
         }
 
         $order->update_meta_data( '_swi_merit_payment_sent', current_time( 'mysql' ) );
-        $order->add_order_note( 'Merit Aktiva: makse märgitud arvele ' . $invoice_no . '.' );
+        $order->add_order_note( __( 'Merit Aktiva: payment registered on invoice ', 'smart-wp-integrations' ) . $invoice_no . '.' );
         $order->save();
 
-        wp_send_json_success( [ 'message' => 'Makse märgitud.' ] );
+        wp_send_json_success( [ 'message' => __( 'Payment registered.', 'smart-wp-integrations' ) ] );
     }
 
     /**
@@ -1368,18 +1370,18 @@ class My_Simple_Ajax_Plugin {
      */
     public function handle_create_credit_invoice(): void {
         if ( ! check_ajax_referer( 'swi_merit_create_credit', 'nonce', false ) ) {
-            wp_send_json_error( [ 'message' => 'Vigane nonce.' ] );
+            wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'smart-wp-integrations' ) ] );
         }
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'message' => 'Pole luba.' ] );
+            wp_send_json_error( [ 'message' => __( 'Not allowed.', 'smart-wp-integrations' ) ] );
         }
         $order_id = (int) ( $_POST['order_id'] ?? 0 );
         $order    = $order_id ? wc_get_order( $order_id ) : null;
         if ( ! $order ) {
-            wp_send_json_error( [ 'message' => 'Orderit ei leitud.' ] );
+            wp_send_json_error( [ 'message' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
         if ( ! $order->get_meta( '_swi_sent_merit' ) ) {
-            wp_send_json_error( [ 'message' => 'Algne arve pole veel Meritisse saadetud.' ] );
+            wp_send_json_error( [ 'message' => __( 'The original invoice has not been sent to Merit yet.', 'smart-wp-integrations' ) ] );
         }
 
         $refund = null;
@@ -1390,24 +1392,24 @@ class My_Simple_Ajax_Plugin {
             }
         }
         if ( ! $refund ) {
-            wp_send_json_error( [ 'message' => 'Ühtegi krediteerimata refundi ei leitud.' ] );
+            wp_send_json_error( [ 'message' => __( 'No uncredited refunds found.', 'smart-wp-integrations' ) ] );
         }
 
         $payload = $this->build_credit_payload_for_refund( $order, $refund );
         if ( ! $payload ) {
-            wp_send_json_error( [ 'message' => $this->last_error ?: 'Kreediitarve payloadi loomine ebaõnnestus.' ] );
+            wp_send_json_error( [ 'message' => $this->last_error ?: __( 'Failed to build the credit invoice payload.', 'smart-wp-integrations' ) ] );
         }
 
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'merit' );
         if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
             $refund->update_meta_data( '_swi_merit_credit_sent', current_time( 'mysql' ) );
             $refund->save();
-            $order->add_order_note( 'Merit Aktiva: kreediitarve ' . $payload['InvoiceNo'] . ' loodud.' );
-            wp_send_json_success( [ 'message' => 'Kreediitarve loodud (' . $payload['InvoiceNo'] . ').' ] );
+            $order->add_order_note( __( 'Merit Aktiva: credit invoice ', 'smart-wp-integrations' ) . $payload['InvoiceNo'] . __( ' created.', 'smart-wp-integrations' ) );
+            wp_send_json_success( [ 'message' => __( 'Credit invoice created (', 'smart-wp-integrations' ) . $payload['InvoiceNo'] . ').' ] );
         } else {
             // Meriti enda põhjus (nt "Laokaubal … peab olema määratud omahind"), mitte üldine teade
             $msg = swi_humanize_merit_error( $res );
-            $order->add_order_note( 'Merit Aktiva: kreediitarve ' . $payload['InvoiceNo'] . ' loomine ebaõnnestus — ' . $msg );
+            $order->add_order_note( __( 'Merit Aktiva: credit invoice ', 'smart-wp-integrations' ) . $payload['InvoiceNo'] . __( ' creation failed — ', 'smart-wp-integrations' ) . $msg );
             wp_send_json_error( [ 'message' => $msg ] );
         }
     }
@@ -1418,15 +1420,15 @@ class My_Simple_Ajax_Plugin {
      */
     public function handle_invoice_status(): void {
         if ( ! check_ajax_referer( 'swi_merit_invoice_status', 'nonce', false ) ) {
-            wp_send_json_error( [ 'message' => 'Vigane nonce.' ] );
+            wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'smart-wp-integrations' ) ] );
         }
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'message' => 'Pole luba.' ] );
+            wp_send_json_error( [ 'message' => __( 'Not allowed.', 'smart-wp-integrations' ) ] );
         }
         $order_id = (int) ( $_POST['order_id'] ?? 0 );
         $order    = $order_id ? wc_get_order( $order_id ) : null;
         if ( ! $order ) {
-            wp_send_json_error( [ 'message' => 'Orderit ei leitud.' ] );
+            wp_send_json_error( [ 'message' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
 
         $invoice_no = $this->invoice_no_for( $order );
@@ -1440,7 +1442,7 @@ class My_Simple_Ajax_Plugin {
 
         $header = $data['invoice']['Header'] ?? $data['summary'] ?? null;
         if ( ! $header ) {
-            wp_send_json_error( [ 'message' => 'Arvet ei leitud Meritist.' ] );
+            wp_send_json_error( [ 'message' => __( 'Invoice not found in Merit.', 'smart-wp-integrations' ) ] );
         }
 
         wp_send_json_success( [
@@ -1459,15 +1461,15 @@ class My_Simple_Ajax_Plugin {
      */
     public function handle_delete_merit_invoice(): void {
         if ( ! check_ajax_referer( 'swi_merit_delete_invoice', 'nonce', false ) ) {
-            wp_send_json_error( [ 'message' => 'Vigane nonce.' ] );
+            wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'smart-wp-integrations' ) ] );
         }
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'message' => 'Pole luba.' ] );
+            wp_send_json_error( [ 'message' => __( 'Not allowed.', 'smart-wp-integrations' ) ] );
         }
         $order_id = (int) ( $_POST['order_id'] ?? 0 );
         $order    = $order_id ? wc_get_order( $order_id ) : null;
         if ( ! $order ) {
-            wp_send_json_error( [ 'message' => 'Orderit ei leitud.' ] );
+            wp_send_json_error( [ 'message' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
 
         $invoice_no = $this->invoice_no_for( $order );
@@ -1483,24 +1485,24 @@ class My_Simple_Ajax_Plugin {
         $order->delete_meta_data( '_swi_merit_payment_sent' );
         // Teadlikult kustutatud arvet automaatne kontroll tagasi ei saada — ainult käsitsi
         $order->update_meta_data( '_swi_merit_deleted', current_time( 'mysql' ) );
-        $order->add_order_note( 'Merit Aktiva: arve ' . $invoice_no . ' kustutatud Meritist. Automaatselt uuesti ei saadeta — vajadusel saada käsitsi.' );
+        $order->add_order_note( __( 'Merit Aktiva: invoice ', 'smart-wp-integrations' ) . $invoice_no . __( ' deleted from Merit. It will not be resent automatically — send manually if needed.', 'smart-wp-integrations' ) );
         $order->save();
 
-        wp_send_json_success( [ 'message' => 'Arve kustutatud Meritist.' ] );
+        wp_send_json_success( [ 'message' => __( 'Invoice deleted from Merit.', 'smart-wp-integrations' ) ] );
     }
 
     public function handle_ajax(): void {
         if ( ! class_exists( 'WooCommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'WooCommerce ei ole aktiivne!' ] );
+            wp_send_json_error( [ 'error' => __( 'WooCommerce is not active!', 'smart-wp-integrations' ) ] );
         }
         if ( get_option( 'smart_wp_integtaion_enable' ) !== 'yes' ) {
-            wp_send_json_error( [ 'error' => 'Merit Aktiva integratsioon on keelatud.' ] );
+            wp_send_json_error( [ 'error' => __( 'The Merit Aktiva integration is disabled.', 'smart-wp-integrations' ) ] );
         }
 
         $order_ids = $this->Smart_WP_Filter_Woocommerce_Merit_aktiva_Invoices();
 
         if ( empty( $order_ids ) ) {
-            wp_send_json_error( [ 'error' => 'Ühtegi saatmata orderit ei leitud.' ] );
+            wp_send_json_error( [ 'error' => __( 'No unsent orders found.', 'smart-wp-integrations' ) ] );
         }
 
         $results = [];
@@ -1516,12 +1518,12 @@ class My_Simple_Ajax_Plugin {
             if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
                 $order->update_meta_data( '_swi_sent_merit', current_time( 'mysql' ) );
                 $order->save();
-                $order->add_order_note( 'Merit Aktiva: arve edastatud käsitsi (' . $res['status'] . ').' );
+                $order->add_order_note( __( 'Merit Aktiva: invoice sent manually (', 'smart-wp-integrations' ) . $res['status'] . ').' );
                 swi_log_send_history( $order_id, 'ok', $res['message'] ?? $res['status'] );
                 $results[] = $res;
             } else {
                 $msg = swi_humanize_merit_error( $res );
-                $order->add_order_note( 'Merit Aktiva: käsitsi edastamine ebaõnnestus — ' . $msg );
+                $order->add_order_note( __( 'Merit Aktiva: manual send failed — ', 'smart-wp-integrations' ) . $msg );
                 $order->update_meta_data( '_swi_merit_retry', '1' );
                 $order->update_meta_data( '_swi_merit_retry_count', 0 );
                 $order->save();
@@ -1531,7 +1533,7 @@ class My_Simple_Ajax_Plugin {
         }
 
         if ( ! empty( $errors ) ) {
-            wp_send_json_error( [ 'message' => 'Mõned orderid ei õnnestunud saata', 'errors' => $errors, 'success' => $results ] );
+            wp_send_json_error( [ 'message' => __( 'Some orders could not be sent', 'smart-wp-integrations' ), 'errors' => $errors, 'success' => $results ] );
         }
 
         wp_send_json_success( $results );
@@ -1547,14 +1549,14 @@ class My_Simple_Ajax_Plugin {
         check_ajax_referer( 'my_nonce', 'security' );
 
         if ( ! class_exists( 'WooCommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'WooCommerce ei ole aktiivne!' ] );
+            wp_send_json_error( [ 'error' => __( 'WooCommerce is not active!', 'smart-wp-integrations' ) ] );
         }
 
         $client  = new MeritServersDataClient();
         try {
             $results = $client->get_all_invoices();
         } catch ( \Exception $e ) {
-            wp_send_json_error( [ 'error' => 'Merit API viga: ' . $e->getMessage() ] );
+            wp_send_json_error( [ 'error' => __( 'Merit API error: ', 'smart-wp-integrations' ) . $e->getMessage() ] );
             return;
         }
 
@@ -1566,7 +1568,7 @@ class My_Simple_Ajax_Plugin {
             }
         }
 
-        wp_send_json_success( 'Emailid on saadetud' );
+        wp_send_json_success( __( 'Emails have been sent', 'smart-wp-integrations' ) );
     }
 
     /**
@@ -1582,7 +1584,7 @@ class My_Simple_Ajax_Plugin {
     public function handle_sync_check(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
 
         // Küsi kõik Merit arved viimasest 12 kuust
@@ -1595,7 +1597,7 @@ class My_Simple_Ajax_Plugin {
                 if ( $no ) $merit_nos[] = $no;
             }
         } catch ( RuntimeException $e ) {
-            wp_send_json_error( [ 'error' => 'Merit API viga: ' . $e->getMessage() ] );
+            wp_send_json_error( [ 'error' => __( 'Merit API error: ', 'smart-wp-integrations' ) . $e->getMessage() ] );
         }
 
         // Võrreldavad tellimused: seadistatud staatuses tellimused + kõik juba Meritisse saadetud
@@ -1654,7 +1656,7 @@ class My_Simple_Ajax_Plugin {
     public function handle_load_vatcodes(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $client = new MeritServersDataClient();
         try {
@@ -1680,7 +1682,7 @@ class My_Simple_Ajax_Plugin {
     public function handle_load_locations(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         try {
             $locations = ( new MeritServersDataClient() )->get_locations();
@@ -1688,7 +1690,7 @@ class My_Simple_Ajax_Plugin {
             wp_send_json_error( [ 'error' => $e->getMessage() ] );
         }
         if ( empty( $locations ) ) {
-            wp_send_json_error( [ 'error' => 'Meritis ei leitud ühtegi aktiivset ladu.' ] );
+            wp_send_json_error( [ 'error' => __( 'No active warehouses found in Merit.', 'smart-wp-integrations' ) ] );
         }
         wp_send_json_success( [ 'locations' => $locations ] );
     }
@@ -1696,7 +1698,7 @@ class My_Simple_Ajax_Plugin {
     /** Toote ladu Meritis (Toote andmed → Laoseis). Tühi = kategooria või vaikeladu. */
     public function render_product_location_field(): void {
         global $product_object;
-        $options = [ '' => '— kategooria või vaikeladu —' ];
+        $options = [ '' => __( '— category or default warehouse —', 'smart-wp-integrations' ) ];
         foreach ( (array) get_option( 'swi_merit_locations_cache', [] ) as $loc ) {
             $options[ $loc['Code'] ] = $loc['Code'] . ( $loc['Name'] !== '' ? ' — ' . $loc['Name'] : '' );
         }
@@ -1707,11 +1709,11 @@ class My_Simple_Ajax_Plugin {
         echo '<div class="options_group">';
         woocommerce_wp_select( [
             'id'          => '_swi_merit_location_code',
-            'label'       => 'Merit Aktiva ladu',
+            'label'       => __( 'Merit Aktiva warehouse', 'smart-wp-integrations' ),
             'options'     => $options,
             'value'       => $value,
             'desc_tip'    => true,
-            'description' => 'Ladu, kust see toode Meriti arvel maha läheb. Kasutatakse ainult laokauba puhul.',
+            'description' => __( 'Warehouse this product is deducted from on the Merit invoice. Used only for stock items.', 'smart-wp-integrations' ),
         ] );
         echo '</div>';
     }
@@ -1732,7 +1734,7 @@ class My_Simple_Ajax_Plugin {
     public function handle_load_payment_types(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         try {
             $types = ( new MeritServersDataClient() )->get_payment_types();
@@ -1740,7 +1742,7 @@ class My_Simple_Ajax_Plugin {
             wp_send_json_error( [ 'error' => $e->getMessage() ] );
         }
         if ( empty( $types ) ) {
-            wp_send_json_error( [ 'error' => 'Meritis ei leitud ühtegi müügi makseviisi.' ] );
+            wp_send_json_error( [ 'error' => __( 'No sales payment methods found in Merit.', 'smart-wp-integrations' ) ] );
         }
         wp_send_json_success( [ 'payment_types' => $types ] );
     }
@@ -1771,7 +1773,7 @@ class My_Simple_Ajax_Plugin {
         try {
             $pdf = ( new MeritServersDataClient() )->get_invoice_pdf( $this->invoice_no_for( $order ) );
         } catch ( \Exception $e ) {
-            $order->add_order_note( 'Merit Aktiva: arve PDF-i ei õnnestunud e-kirjale lisada — ' . $e->getMessage() );
+            $order->add_order_note( __( 'Merit Aktiva: could not attach the invoice PDF to the email — ', 'smart-wp-integrations' ) . $e->getMessage() );
             return $attachments;
         }
         $content = base64_decode( (string) ( $pdf['file_content'] ?? '' ), true );
@@ -1800,7 +1802,7 @@ class My_Simple_Ajax_Plugin {
 
     public function add_bulk_action( $actions ) {
         if ( get_option( 'smart_wp_integtaion_enable' ) === 'yes' ) {
-            $actions['swi_merit_send'] = 'Saada Merit Aktivasse';
+            $actions['swi_merit_send'] = __( 'Send to Merit Aktiva', 'smart-wp-integrations' );
         }
         return $actions;
     }
@@ -1828,14 +1830,14 @@ class My_Simple_Ajax_Plugin {
                 $order->delete_meta_data( '_swi_merit_retry' );
                 $order->delete_meta_data( '_swi_merit_retry_count' );
                 $order->save();
-                $order->add_order_note( 'Merit Aktiva: arve edastatud massilise saatmisega (' . $res['status'] . ').' );
-                swi_log_send_history( $order_id, 'ok', 'Massiline saatmine: ' . ( $res['message'] ?? $res['status'] ) );
+                $order->add_order_note( __( 'Merit Aktiva: invoice sent by bulk send (', 'smart-wp-integrations' ) . $res['status'] . ').' );
+                swi_log_send_history( $order_id, 'ok', __( 'Bulk send: ', 'smart-wp-integrations' ) . ( $res['message'] ?? $res['status'] ) );
                 $ok++;
             } else {
                 $msg = swi_humanize_merit_error( $res );
-                $order->add_order_note( 'Merit Aktiva: edastamine ebaõnnestus — ' . $msg );
+                $order->add_order_note( __( 'Merit Aktiva: sending failed — ', 'smart-wp-integrations' ) . $msg );
                 swi_merit_set_send_error( $order, $msg );
-                swi_log_send_history( $order_id, 'error', 'Massiline saatmine: ' . $msg );
+                swi_log_send_history( $order_id, 'error', __( 'Bulk send: ', 'smart-wp-integrations' ) . $msg );
                 $fail++;
             }
             usleep( 300000 ); // Meriti päringulimiit
@@ -1879,12 +1881,12 @@ class My_Simple_Ajax_Plugin {
             if ( mb_strlen( $why ) > 110 ) $why = mb_substr( $why, 0, 107 ) . '…';
             $items[] = '<li><a href="' . esc_url( $order->get_edit_order_url() ) . '">#' . (int) $id . '</a> — ' . esc_html( $why ) . '</li>';
         }
-        $more = count( $ids ) > 5 ? '<li>… ja veel ' . ( count( $ids ) - 5 ) . '</li>' : '';
+        $more = count( $ids ) > 5 ? '<li>' . esc_html__( '… and more', 'smart-wp-integrations' ) . ' ' . ( count( $ids ) - 5 ) . '</li>' : '';
         $url  = admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' );
 
         echo '<div class="notice notice-error"><p><strong>Merit Aktiva:</strong> '
-            . count( $ids ) . ' tellimust ei saanud saata. Paranda põhjus ja saada uuesti (tellimuse Meriti kastist, massilise toiminguga või '
-            . '<a href="' . esc_url( $url ) . '">Merit Aktiva → Üldseaded → Sünkroniseerimine</a>).</p>'
+            . count( $ids ) . __( ' orders could not be sent. Fix the cause and send again (from the order\'s Merit box, with the bulk action or ', 'smart-wp-integrations' )
+            . '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Merit Aktiva → General → Sync', 'smart-wp-integrations' ) . '</a>).</p>'
             . '<ul style="margin:0 0 8px 18px;list-style:disc;">' . implode( '', $items ) . $more . '</ul></div>';
     }
 
@@ -1953,16 +1955,16 @@ class My_Simple_Ajax_Plugin {
                 $links[] = '<a href="' . esc_url( $order->get_edit_order_url() ) . '">#' . (int) $id . '</a>';
             }
         }
-        $more    = count( $ids ) > 10 ? ' … ja veel ' . ( count( $ids ) - 10 ) : '';
+        $more    = count( $ids ) > 10 ? __( ' … and more ', 'smart-wp-integrations' ) . ( count( $ids ) - 10 ) : '';
         $sync    = admin_url( 'admin.php?page=wc-settings&tab=smart_wp_integration' );
         $dismiss = wp_nonce_url( add_query_arg( 'swi_merit_paused_dismiss', '1' ), 'swi_merit_paused_dismiss' );
 
         echo '<div class="notice notice-warning"><p><strong>Merit Aktiva:</strong> '
-            . count( $ids ) . ' tellimust tehti ajal, kui Merit Aktiva oli välja lülitatud, ja neid automaatselt ei saadeta: '
+            . count( $ids ) . __( ' orders were placed while Merit Aktiva was disabled and will not be sent automatically: ', 'smart-wp-integrations' )
             . implode( ', ', $links ) . $more . '.</p><p>'
-            . 'Kui arveid pole Meritisse käsitsi sisestatud, saada need tellimuse Meriti kastist, massilise toiminguga või '
-            . '<a href="' . esc_url( $sync ) . '">Merit Aktiva → Üldseaded → Kontrolli sünkroniseerimist</a>. '
-            . '<a href="' . esc_url( $dismiss ) . '">Peida teade</a></p></div>';
+            . __( 'If the invoices have not been entered into Merit manually, send them from the order\'s Merit box, with the bulk action or ', 'smart-wp-integrations' )
+            . '<a href="' . esc_url( $sync ) . '">' . esc_html__( 'Merit Aktiva → General → Check sync', 'smart-wp-integrations' ) . '</a>. '
+            . '<a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Hide notice', 'smart-wp-integrations' ) . '</a></p></div>';
     }
 
     public function dismiss_paused_notice(): void {
@@ -1983,9 +1985,9 @@ class My_Simple_Ajax_Plugin {
         [ $ok, $fail, $skip ] = array_pad( $parts, 3, 0 );
         $class = $fail ? 'notice-warning' : 'notice-success';
         printf(
-            '<div class="notice %s is-dismissible"><p>Merit Aktiva: saadetud %d, ebaõnnestus %d, juba saadetud %d.%s</p></div>',
+            '<div class="notice %s is-dismissible"><p>' . esc_html__( 'Merit Aktiva: sent %d, failed %d, already sent %d.%s', 'smart-wp-integrations' ) . '</p></div>',
             esc_attr( $class ), $ok, $fail, $skip,
-            $fail ? ' Põhjused leiad tellimuse märkustest.' : ''
+            $fail ? __( ' You\'ll find the reasons in the order notes.', 'smart-wp-integrations' ) : ''
         );
     }
 
@@ -1993,7 +1995,7 @@ class My_Simple_Ajax_Plugin {
     public function handle_sync_stock(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $res = $this->sync_stock_from_merit();
         if ( ! empty( $res['error'] ) ) {
@@ -2025,7 +2027,7 @@ class My_Simple_Ajax_Plugin {
                 try {
                     $reports[ $loc ] = $client->get_stock( $loc );
                 } catch ( \Exception $e ) {
-                    update_option( 'swi_merit_stock_last_sync', current_time( 'mysql' ) . ' — viga: ' . $e->getMessage(), false );
+                    update_option( 'swi_merit_stock_last_sync', current_time( 'mysql' ) . __( ' — error: ', 'smart-wp-integrations' ) . $e->getMessage(), false );
                     return [ 'updated' => $updated, 'checked' => $checked, 'error' => $e->getMessage() ];
                 }
             }
@@ -2042,28 +2044,28 @@ class My_Simple_Ajax_Plugin {
             }
         }
 
-        update_option( 'swi_merit_stock_last_sync', current_time( 'mysql' ) . " — kontrollitud {$checked}, uuendatud {$updated}", false );
+        update_option( 'swi_merit_stock_last_sync', current_time( 'mysql' ) . ' — ' . sprintf( __( 'checked %1$d, updated %2$d', 'smart-wp-integrations' ), $checked, $updated ), false );
         return [ 'updated' => $updated, 'checked' => $checked, 'error' => null ];
     }
 
     public function handle_preview_invoice(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         $order_id = absint( $_POST['order_id'] ?? 0 );
         if ( ! $order_id ) {
-            wp_send_json_error( [ 'error' => 'Order ID puudub.' ] );
+            wp_send_json_error( [ 'error' => __( 'Order ID is missing.', 'smart-wp-integrations' ) ] );
         }
         $order = wc_get_order( $order_id );
         if ( ! $order ) {
-            wp_send_json_error( [ 'error' => 'Orderit ei leitud.' ] );
+            wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
         // Eelvaade ei tohi Meritis midagi luua (kliendikaart, tootekaart)
         $this->dry_run = true;
         $payload = $this->build_payload_for_order( $order );
         if ( ! $payload ) {
-            wp_send_json_error( [ 'error' => $this->last_error ?: 'Payload ehitus ebaõnnestus.' ] );
+            wp_send_json_error( [ 'error' => $this->last_error ?: __( 'Failed to build the payload.', 'smart-wp-integrations' ) ] );
         }
         wp_send_json_success( [ 'payload' => $payload ] );
     }
@@ -2079,10 +2081,10 @@ class My_Simple_Ajax_Plugin {
     public function handle_clear_history(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         delete_option( 'swi_send_history' );
-        wp_send_json_success( [ 'message' => 'Ajalugu kustutatud.' ] );
+        wp_send_json_success( [ 'message' => __( 'History cleared.', 'smart-wp-integrations' ) ] );
     }
 
     /**
@@ -2095,33 +2097,33 @@ class My_Simple_Ajax_Plugin {
     public function handle_sync_resend(): void {
         check_ajax_referer( 'my_nonce', 'security' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
         if ( get_option( 'smart_wp_integtaion_enable' ) !== 'yes' ) {
-            wp_send_json_error( [ 'error' => 'Merit Aktiva integratsioon on keelatud.' ] );
+            wp_send_json_error( [ 'error' => __( 'The Merit Aktiva integration is disabled.', 'smart-wp-integrations' ) ] );
         }
 
         $order_id = absint( $_POST['order_id'] ?? 0 );
-        if ( ! $order_id ) wp_send_json_error( [ 'error' => 'Order ID puudub.' ] );
+        if ( ! $order_id ) wp_send_json_error( [ 'error' => __( 'Order ID is missing.', 'smart-wp-integrations' ) ] );
 
         $order = wc_get_order( $order_id );
-        if ( ! $order ) wp_send_json_error( [ 'error' => 'Orderit ei leitud.' ] );
+        if ( ! $order ) wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
 
         // Kustuta vana sent-lipp et lubada uuesti saatmine, isegi kui order on varem edukalt saadetud
         $order->delete_meta_data( '_swi_sent_merit' );
         $order->save();
 
         $payload = $this->build_payload_for_order( $order );
-        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_error ?: 'Payload ehitus ebaõnnestus.' ] );
+        if ( ! $payload ) wp_send_json_error( [ 'error' => $this->last_error ?: __( 'Failed to build the payload.', 'smart-wp-integrations' ) ] );
 
         $res = LocalApiClient::sendEncryptedOrder( $payload, 'merit' );
         if ( in_array( $res['status'] ?? '', [ 'ok', 'queued' ], true ) ) {
             $order->update_meta_data( '_swi_sent_merit', current_time( 'mysql' ) );
             $order->save();
-            $order->add_order_note( 'Merit Aktiva: arve uuesti edastatud (sync).' );
-            wp_send_json_success( [ 'message' => 'Edastatud.' ] );
+            $order->add_order_note( __( 'Merit Aktiva: invoice resent (sync).', 'smart-wp-integrations' ) );
+            wp_send_json_success( [ 'message' => __( 'Sent.', 'smart-wp-integrations' ) ] );
         } else {
-            $order->add_order_note( 'Merit Aktiva: uuesti edastamine ebaõnnestus — ' . wp_json_encode( $res ) );
+            $order->add_order_note( __( 'Merit Aktiva: resend failed — ', 'smart-wp-integrations' ) . wp_json_encode( $res ) );
             wp_send_json_error( $res );
         }
     }
@@ -2150,16 +2152,16 @@ function swi_humanize_merit_error( array $res ): string {
     $raw = $merit_msg ?: ( $res['message'] ?? '' );
 
     $map = [
-        'Korduv arve number'                => 'Arve on Meriti juba olemas (korduvnumber).',
-        'Ridade summa ei võrdu arve summaga' => 'Arve ridade summa ei klapi arvesummaga — kontrolli toodete hindasid.',
-        'Periood liiga pikk'                 => 'Valitud ajaperiood on liiga pikk (Merit lubab max 3 kuud).',
-        'kaubakoodi liiga pikk'              => 'Toote SKU kood on liiga pikk (max 20 tähemärki).',
-        'Handler returned failure'           => 'Merit keeldus arvet vastu võtmast.',
-        'HTTP 422'                           => 'Merit keeldus arvet vastu võtmast (andmeviga).',
-        'HTTP 400'                           => 'Merit tagastas vigase päringu (400).',
-        'HTTP 500'                           => 'Merit server viga — proovi hiljem uuesti.',
-        'timed out'                          => 'Ühendus Merit serveriga aegus — proovi uuesti.',
-        'cURL error'                         => 'Võrguühenduse viga Merit serveriga.',
+        'Korduv arve number'                => __( 'The invoice already exists in Merit (duplicate number).', 'smart-wp-integrations' ),
+        'Ridade summa ei võrdu arve summaga' => __( 'The invoice line total does not match the invoice total — check the product prices.', 'smart-wp-integrations' ),
+        'Periood liiga pikk'                 => __( 'The selected period is too long (Merit allows max 3 months).', 'smart-wp-integrations' ),
+        'kaubakoodi liiga pikk'              => __( 'The product SKU is too long (max 20 characters).', 'smart-wp-integrations' ),
+        'Handler returned failure'           => __( 'Merit refused to accept the invoice.', 'smart-wp-integrations' ),
+        'HTTP 422'                           => __( 'Merit refused to accept the invoice (data error).', 'smart-wp-integrations' ),
+        'HTTP 400'                           => __( 'Merit returned bad request (400).', 'smart-wp-integrations' ),
+        'HTTP 500'                           => __( 'Merit server error — try again later.', 'smart-wp-integrations' ),
+        'timed out'                          => __( 'Connection to the Merit server timed out — try again.', 'smart-wp-integrations' ),
+        'cURL error'                         => __( 'Network error connecting to the Merit server.', 'smart-wp-integrations' ),
     ];
 
     foreach ( $map as $key => $friendly ) {
@@ -2168,7 +2170,7 @@ function swi_humanize_merit_error( array $res ): string {
         }
     }
 
-    return $raw ?: 'Tundmatu viga Merit API-lt.';
+    return $raw ?: __( 'Unknown error from the Merit API.', 'smart-wp-integrations' );
 }
 
 /**
@@ -2188,7 +2190,7 @@ function swi_humanize_merit_error( array $res ): string {
  * arve on saadetud — teade näitab ainult saatmata tellimusi.
  */
 function swi_merit_set_send_error( \WC_Order $order, string $message ): void {
-    $order->update_meta_data( '_swi_merit_send_error', $message !== '' ? $message : 'Tundmatu viga' );
+    $order->update_meta_data( '_swi_merit_send_error', $message !== '' ? $message : __( 'Unknown error', 'smart-wp-integrations' ) );
     $order->save();
 }
 

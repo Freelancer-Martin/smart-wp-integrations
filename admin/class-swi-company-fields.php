@@ -64,11 +64,11 @@ class SWI_Company_Fields {
     }
 
     private static function reg_label(): string {
-        return (string) ( get_option( 'swi_rik_reg_label', 'Registrikood' ) ?: 'Registrikood' );
+        return (string) ( get_option( 'swi_rik_reg_label', __( 'Registry code', 'smart-wp-integrations' ) ) ?: __( 'Registry code', 'smart-wp-integrations' ) );
     }
 
     private static function vat_label(): string {
-        return (string) ( get_option( 'swi_rik_vat_label', 'KMKR number' ) ?: 'KMKR number' );
+        return (string) ( get_option( 'swi_rik_vat_label', __( 'VAT number', 'smart-wp-integrations' ) ) ?: __( 'VAT number', 'smart-wp-integrations' ) );
     }
 
     /** Reegel: väli nähtav ainult linnukesega „Olen ettevõte“ (kontaktivälja väärtus dokumendis). */
@@ -116,13 +116,13 @@ class SWI_Company_Fields {
             woocommerce_register_additional_checkout_field( [
                 'id'       => self::NS . 'is_company',
                 'type'     => 'checkbox',
-                'label'    => 'Olen ettevõte',
+                'label'    => __( 'I am a company', 'smart-wp-integrations' ),
                 'location' => 'contact',
             ] );
             // 2.–4. ainult linnukesega (kohustuslikkus kontrollitakse checkout_order_update'is)
             woocommerce_register_additional_checkout_field( [
                 'id'                => self::NS . 'company_name',
-                'label'             => 'Ettevõtte nimi',
+                'label'             => __( 'Company name', 'smart-wp-integrations' ),
                 'type'              => 'text',
                 'location'          => 'address',
                 'required'          => false,
@@ -207,11 +207,11 @@ class SWI_Company_Fields {
         $vat  = strtoupper( trim( (string) $order->get_meta( '_wc_billing/' . self::NS . 'vat_no' ) ) );
 
         $missing = [];
-        if ( $name === '' ) $missing[] = 'Ettevõtte nimi';
+        if ( $name === '' ) $missing[] = __( 'Company name', 'smart-wp-integrations' );
         if ( $reg === '' )  $missing[] = self::reg_label();
-        $error = $missing ? 'Ettevõttena tellimiseks täida: ' . implode( ', ', $missing ) . '.' : '';
+        $error = $missing ? __( 'To order as a company, fill in: ', 'smart-wp-integrations' ) . implode( ', ', $missing ) . '.' : '';
         if ( ! $error && $order->get_billing_country() === 'EE' && ! self::valid_ee_reg_no( $reg ) ) {
-            $error = self::reg_label() . ' ei ole kehtiv Eesti äriregistri kood.';
+            $error = self::reg_label() . __( ' is not a valid Estonian business registry code.', 'smart-wp-integrations' );
         }
         // Kassa vahesalvestus (PUT, nt linnukese panemisel): viga alles tellimuse esitamisel (POST)
         if ( $error && $request instanceof \WP_REST_Request && strtoupper( $request->get_method() ) !== 'POST' ) return;
@@ -251,7 +251,7 @@ class SWI_Company_Fields {
     public function classic_fields( array $fields ): array {
         if ( ! isset( $fields['billing']['billing_is_company'] ) ) {
             $fields['billing']['billing_is_company'] = [
-                'label' => 'Olen ettevõte', 'type' => 'checkbox', 'required' => false, 'class' => [ 'form-row-wide' ], 'priority' => 25,
+                'label' => __( 'I am a company', 'smart-wp-integrations' ), 'type' => 'checkbox', 'required' => false, 'class' => [ 'form-row-wide' ], 'priority' => 25,
             ];
         }
         if ( isset( $fields['billing']['billing_company'] ) ) {
@@ -259,7 +259,7 @@ class SWI_Company_Fields {
         }
         if ( ! isset( $fields['billing']['billing_reg_no'] ) ) {
             $fields['billing']['billing_reg_no'] = [
-                'label' => self::reg_label(), 'type' => 'text', 'required' => false, 'class' => [ 'form-row-first' ], 'priority' => 27, 'placeholder' => 'Näit. 12345678',
+                'label' => self::reg_label(), 'type' => 'text', 'required' => false, 'class' => [ 'form-row-first' ], 'priority' => 27, 'placeholder' => __( 'E.g. 12345678', 'smart-wp-integrations' ),
             ];
         }
         if ( ! isset( $fields['billing']['billing_vat_no'] ) ) {
@@ -287,12 +287,12 @@ class SWI_Company_Fields {
         $name = trim( sanitize_text_field( wp_unslash( $_POST['billing_company'] ?? '' ) ) );
         $reg  = trim( sanitize_text_field( wp_unslash( $_POST['billing_reg_no'] ?? '' ) ) );
         $missing = [];
-        if ( $name === '' ) $missing[] = 'Ettevõtte nimi';
+        if ( $name === '' ) $missing[] = __( 'Company name', 'smart-wp-integrations' );
         if ( $reg === '' )  $missing[] = self::reg_label();
         if ( $missing ) {
-            $errors->add( 'swi_company', 'Ettevõttena tellimiseks täida: ' . implode( ', ', $missing ) . '.' );
+            $errors->add( 'swi_company', __( 'To order as a company, fill in: ', 'smart-wp-integrations' ) . implode( ', ', $missing ) . '.' );
         } elseif ( ( $_POST['billing_country'] ?? '' ) === 'EE' && ! self::valid_ee_reg_no( $reg ) ) {
-            $errors->add( 'swi_company', self::reg_label() . ' ei ole kehtiv Eesti äriregistri kood.' );
+            $errors->add( 'swi_company', self::reg_label() . __( ' is not a valid Estonian business registry code.', 'smart-wp-integrations' ) );
         }
     }
 

@@ -31,12 +31,12 @@ class SWI_Omniva_Admin {
         $order_id = $order->get_id();
 
         if ( $order->get_meta( SWI_Omniva_Shipping::BARCODE_META ) ) {
-            return new WP_Error( 'already_sent', 'Pakiandmed on juba saadetud.' );
+            return new WP_Error( 'already_sent', __( 'Parcel data has already been sent.', 'smart-wp-integrations' ) );
         }
 
         $license_key = get_option( 'swi_omniva_license_key', '' );
         if ( ! $license_key ) {
-            return new WP_Error( 'no_license', 'Omniva kulleri litsentsi võti puudub seadistustes.' );
+            return new WP_Error( 'no_license', __( 'Omniva courier license key is missing in settings.', 'smart-wp-integrations' ) );
         }
 
         $firstname = $order->get_billing_first_name();
@@ -86,7 +86,7 @@ class SWI_Omniva_Admin {
         $body = json_decode( wp_remote_retrieve_body( $resp ), true );
 
         if ( $code !== 200 || empty( $body['barcode'] ) ) {
-            $msg = $body['error'] ?? ( 'Omniva API viga (HTTP ' . $code . ')' );
+            $msg = $body['error'] ?? ( __( 'Omniva API error (HTTP ', 'smart-wp-integrations' ) . $code . ')' );
             return new WP_Error( 'api_error', $msg );
         }
 
@@ -127,8 +127,8 @@ class SWI_Omniva_Admin {
 
         wp_mail(
             $to,
-            'Pakisilt tellimusele #' . $order_id,
-            'Lisatud on pakisilt tellimusele #' . $order_id . '. Jälgimiskood: ' . $barcode,
+            __( 'Parcel label for order #', 'smart-wp-integrations' ) . $order_id,
+            __( 'Attached is the parcel label for order #', 'smart-wp-integrations' ) . $order_id . __( '. Tracking code: ', 'smart-wp-integrations' ) . $barcode,
             [],
             [ $dest ]
         );
@@ -143,7 +143,7 @@ class SWI_Omniva_Admin {
 
         $result = $this->do_send( $order );
         if ( is_wp_error( $result ) ) {
-            $order->add_order_note( 'Omniva kuller — automaatne saatmine ebaõnnestus: ' . $result->get_error_message() );
+            $order->add_order_note( __( 'Omniva courier — automatic sending failed: ', 'smart-wp-integrations' ) . $result->get_error_message() );
         }
     }
 
@@ -156,11 +156,13 @@ class SWI_Omniva_Admin {
         $url = 'https://www.omniva.ee/private/track_and_trace/?barcode=' . rawurlencode( $barcode );
 
         if ( $plain_text ) {
-            echo "\nSinu pakk on teel. Jälgimiskood: " . $barcode . "\nJälgi pakki: " . $url . "\n";
+            echo __( '
+Your parcel is on its way. Tracking code: ', 'smart-wp-integrations' ) . $barcode . __( '
+Track parcel: ', 'smart-wp-integrations' ) . $url . "\n";
         } else {
-            echo '<p style="margin:16px 0;">Sinu pakk on teel — <strong>Omniva kuller</strong>.<br>'
-                . 'Jälgimiskood: <strong>' . esc_html( $barcode ) . '</strong> &mdash; '
-                . '<a href="' . esc_url( $url ) . '">Jälgi pakki</a></p>';
+            echo '<p style="margin:16px 0;">' . esc_html__( 'Your parcel is on its way —', 'smart-wp-integrations' ) . ' <strong>' . esc_html__( 'Omniva courier', 'smart-wp-integrations' ) . '</strong>.<br>'
+                . esc_html__( 'Tracking code:', 'smart-wp-integrations' ) . ' <strong>' . esc_html( $barcode ) . '</strong> &mdash; '
+                . '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Track parcel', 'smart-wp-integrations' ) . '</a></p>';
         }
     }
 
@@ -172,44 +174,44 @@ class SWI_Omniva_Admin {
         $order_id = $order->get_id();
         ?>
         <div style="margin-top:12px;padding:12px;background:#fdf8f0;border:1px solid #fed7aa;border-radius:6px;">
-            <strong style="font-size:12px;color:#c2410c;">🟠 Omniva kuller</strong><br>
+            <strong style="font-size:12px;color:#c2410c;"><?php esc_html_e( '🟠 Omniva courier', 'smart-wp-integrations' ); ?></strong><br>
             <?php if ( $barcode ) : ?>
-            <span style="font-size:12px;color:#6b7280;">Vöötkood: <?php echo esc_html( $barcode ); ?></span>
+            <span style="font-size:12px;color:#6b7280;"><?php esc_html_e( 'Barcode:', 'smart-wp-integrations' ); ?> <?php echo esc_html( $barcode ); ?></span>
             <div style="margin-top:8px;">
                 <a href="<?php echo esc_url( admin_url( 'admin-ajax.php?action=swi_omniva_label&order_id=' . $order_id . '&nonce=' . $nonce ) ); ?>"
-                   target="_blank" class="button button-small">📄 Prindi pakisilt</a>
+                   target="_blank" class="button button-small"><?php esc_html_e( '📄 Print parcel label', 'smart-wp-integrations' ); ?></a>
             </div>
             <?php else : ?>
             <div style="margin-top:8px;">
                 <button type="button" class="button button-small"
                         id="swi-omniva-send-btn-<?php echo esc_attr( $order_id ); ?>"
                         onclick="swiOmnivaSend(<?php echo (int) $order_id; ?>, '<?php echo esc_js( $nonce ); ?>')">
-                    📤 Saada serverisse
+                    <?php esc_html_e( '📤 Send to server', 'smart-wp-integrations' ); ?>
                 </button>
                 <span id="swi-omniva-send-result-<?php echo esc_attr( $order_id ); ?>" style="margin-left:8px;font-size:13px;"></span>
             </div>
             <script>
             function swiOmnivaSend(orderId, nonce) {
-                if ( ! confirm('Saata pakiandmed Omniva serverisse?') ) return;
+                if ( ! confirm(<?php echo wp_json_encode( __( 'Send parcel data to the Omniva server?', 'smart-wp-integrations' ) ); ?>) ) return;
                 var btn = document.getElementById('swi-omniva-send-btn-' + orderId);
                 var res = document.getElementById('swi-omniva-send-result-' + orderId);
                 btn.disabled = true;
-                res.textContent = 'Saadan...';
+                res.textContent = <?php echo wp_json_encode( __( 'Sending...', 'smart-wp-integrations' ) ); ?>;
                 res.style.color = '#6b7280';
                 jQuery.post(ajaxurl, {action: 'swi_omniva_send', order_id: orderId, nonce: nonce}, function(r) {
                     btn.disabled = false;
                     if (r.success) {
                         res.style.color = '#16a34a';
-                        res.textContent = '✓ Saadetud. Vöötkood: ' + (r.data.barcode || '');
+                        res.textContent = <?php echo wp_json_encode( __( '✓ Sent. Barcode: ', 'smart-wp-integrations' ) ); ?> + (r.data.barcode || '');
                         setTimeout(function(){ location.reload(); }, 1500);
                     } else {
                         res.style.color = '#dc2626';
-                        res.textContent = '✗ ' + (r.data && r.data.error ? r.data.error : 'Viga');
+                        res.textContent = '✗ ' + (r.data && r.data.error ? r.data.error : <?php echo wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ); ?>);
                     }
                 }).fail(function() {
                     btn.disabled = false;
                     res.style.color = '#dc2626';
-                    res.textContent = '✗ Serveri viga';
+                    res.textContent = <?php echo wp_json_encode( __( '✗ Server error', 'smart-wp-integrations' ) ); ?>;
                 });
             }
             </script>
@@ -221,13 +223,13 @@ class SWI_Omniva_Admin {
     public function ajax_send(): void {
         check_ajax_referer( 'swi_omniva_nonce', 'nonce' );
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( [ 'error' => 'Puuduvad õigused.' ] );
+            wp_send_json_error( [ 'error' => __( 'Insufficient permissions.', 'smart-wp-integrations' ) ] );
         }
 
         $order_id = absint( $_POST['order_id'] ?? 0 );
         $order    = wc_get_order( $order_id );
         if ( ! $order ) {
-            wp_send_json_error( [ 'error' => 'Tellimus ei leitud.' ] );
+            wp_send_json_error( [ 'error' => __( 'Order not found.', 'smart-wp-integrations' ) ] );
         }
 
         $result = $this->do_send( $order );
@@ -241,19 +243,19 @@ class SWI_Omniva_Admin {
 
     public function ajax_label(): void {
         if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['nonce'] ?? '' ) ), 'swi_omniva_nonce' ) ) {
-            wp_die( 'Vigane nonce.' );
+            wp_die( __( 'Invalid nonce.', 'smart-wp-integrations' ) );
         }
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_die( 'Puuduvad õigused.' );
+            wp_die( __( 'Insufficient permissions.', 'smart-wp-integrations' ) );
         }
 
         $order_id = absint( $_GET['order_id'] ?? 0 );
         $order    = wc_get_order( $order_id );
-        if ( ! $order ) wp_die( 'Tellimus ei leitud.' );
+        if ( ! $order ) wp_die( __( 'Order not found.', 'smart-wp-integrations' ) );
 
         $barcode     = $order->get_meta( SWI_Omniva_Shipping::BARCODE_META );
         $license_key = get_option( 'swi_omniva_license_key', '' );
-        if ( ! $barcode || ! $license_key ) wp_die( 'Vöötkood või litsentsi võti puudub.' );
+        if ( ! $barcode || ! $license_key ) wp_die( __( 'Barcode or license key is missing.', 'smart-wp-integrations' ) );
 
         $size     = get_option( 'swi_omniva_label_size', 'A4' );
         $base_url = rtrim( get_option( 'smart_wp_integration_server_url', '' ), '/' ) ?: 'http://172.168.10.105';
@@ -276,7 +278,7 @@ class SWI_Omniva_Admin {
         $code = wp_remote_retrieve_response_code( $resp );
 
         if ( $code !== 200 || empty( $pdf ) ) {
-            wp_die( 'Pakisildi laadimine ebaõnnestus (HTTP ' . $code . ').' );
+            wp_die( __( 'Failed to load the parcel label (HTTP ', 'smart-wp-integrations' ) . $code . ').' );
         }
 
         $new_status = get_option( 'swi_omniva_status_after_label', '' );

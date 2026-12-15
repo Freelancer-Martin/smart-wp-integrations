@@ -11,10 +11,10 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
     public function __construct( $instance_id = 0 ) {
         $this->id                 = 'swi_smartpost';
         $this->instance_id        = absint( $instance_id );
-        $this->method_title       = __( 'Smartpost pakiautomaat', 'smart-wp-integrations' );
-        $this->method_description = __( 'Itella Smartpost pakiautomaadid. Seadista Smart WP Integration seadetes.', 'smart-wp-integrations' );
+        $this->method_title       = __( 'Smartpost parcel locker', 'smart-wp-integrations' );
+        $this->method_description = __( 'Itella Smartpost parcel lockers. Configure in Smart WP Integration settings.', 'smart-wp-integrations' );
         $this->supports           = [ 'shipping-zones' ];
-        $this->title              = get_option( 'swi_smartpost_title', 'Smartpost pakiautomaat' ) ?: 'Smartpost pakiautomaat';
+        $this->title              = get_option( 'swi_smartpost_title', __( 'Smartpost parcel locker', 'smart-wp-integrations' ) ) ?: __( 'Smartpost parcel locker', 'smart-wp-integrations' );
 
     }
 
@@ -71,7 +71,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
 
         $this->add_rate( [
             'id'    => $this->get_rate_id(),
-            'label' => get_option( 'swi_smartpost_title', 'Smartpost pakiautomaat' ) ?: 'Smartpost pakiautomaat',
+            'label' => get_option( 'swi_smartpost_title', __( 'Smartpost parcel locker', 'smart-wp-integrations' ) ) ?: __( 'Smartpost parcel locker', 'smart-wp-integrations' ),
             'cost'  => $cost,
         ] );
     }
@@ -96,7 +96,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
         // Grupeeri linna järgi popup jaoks
         $groups = [];
         foreach ( $locations as $loc ) {
-            $city = $loc['city'] ?: 'Muu';
+            $city = $loc['city'] ?: __( 'Other', 'smart-wp-integrations' );
             $groups[ $city ][] = $loc;
         }
         ksort( $groups );
@@ -109,7 +109,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
                             id="swi_smartpost_pup_code"
                             class="swi-sp-select<?php echo $classic_only ? ' swi-sp-always' : ''; ?>"
                             style="max-width:420px;width:100%;">
-                        <option value="">— Vali pakiautomaat —</option>
+                        <option value=""><?php esc_html_e( '— Choose a parcel locker —', 'smart-wp-integrations' ); ?></option>
                         <?php foreach ( $locations as $loc ) :
                             $pup  = esc_attr( $loc['pupCode'] ?? '' );
                             $name = esc_html( $loc['_display'] ?? $pup );
@@ -123,12 +123,12 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
                     <div class="swi-sp-mobile">
                         <button type="button" class="swi-sp-open-btn">
                             <?php echo $selected
-                                ? esc_html( current( array_filter( $locations, fn($l) => $l['pupCode'] === $selected ) )['_display'] ?? 'Vali pakiautomaat' )
-                                : 'Vali pakiautomaat'; ?>
+                                ? esc_html( current( array_filter( $locations, fn($l) => $l['pupCode'] === $selected ) )['_display'] ?? __( 'Choose a parcel locker', 'smart-wp-integrations' ) )
+                                : __( 'Choose a parcel locker', 'smart-wp-integrations' ); ?>
                         </button>
                         <div class="swi-sp-popup" style="display:none;">
                             <div class="swi-sp-popup-header">
-                                <input type="text" class="swi-sp-search" placeholder="Otsi pakiautomaati…">
+                                <input type="text" class="swi-sp-search" placeholder="<?php esc_attr_e( 'Search parcel lockers…', 'smart-wp-integrations' ); ?>">
                                 <button type="button" class="swi-sp-close">&times;</button>
                             </div>
                             <div class="swi-sp-popup-body">
@@ -166,7 +166,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
 
         $pup = sanitize_text_field( wp_unslash( $_POST['swi_smartpost_pup_code'] ?? '' ) );
         if ( ! $pup ) {
-            wc_add_notice( __( 'Palun vali Smartpost pakiautomaat.', 'smart-wp-integrations' ), 'error' );
+            wc_add_notice( __( 'Please choose a Smartpost parcel locker.', 'smart-wp-integrations' ), 'error' );
         } else {
             if ( WC()->session ) WC()->session->set( 'swi_smartpost_pup_code', $pup );
         }
@@ -206,7 +206,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
         // Esitamine (POST) ilma pakiautomaadita → viga kassas; vahesalvestus (PUT) laseb läbi
         if ( $pup === '' && strtoupper( $request->get_method() ) === 'POST'
             && class_exists( '\Automattic\WooCommerce\StoreApi\Exceptions\RouteException' ) ) {
-            throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'swi_smartpost_missing', __( 'Palun vali Smartpost pakiautomaat.', 'smart-wp-integrations' ), 400 );
+            throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'swi_smartpost_missing', __( 'Please choose a Smartpost parcel locker.', 'smart-wp-integrations' ), 400 );
         }
         if ( $pup ) {
             $order->update_meta_data( '_swi_smartpost_pup_code',      $pup );
@@ -222,7 +222,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
         // Grupeeri linna järgi block checkout popup jaoks
         $groups = [];
         foreach ( $locations as $loc ) {
-            $city = $loc['city'] ?: 'Muu';
+            $city = $loc['city'] ?: __( 'Other', 'smart-wp-integrations' );
             $groups[ $city ][] = $loc;
         }
         ksort( $groups );
@@ -336,10 +336,10 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
 
             function buildPopupHTML() {
                 var html = '<div class="swi-sp-mobile">'
-                    + '<button type="button" class="swi-sp-open-btn">— Vali pakiautomaat —</button>'
+                    + '<button type="button" class="swi-sp-open-btn">' + <?php echo wp_json_encode( __( '— Choose a parcel locker —', 'smart-wp-integrations' ) ); ?> + '</button>'
                     + '<div class="swi-sp-popup" style="display:none;">'
                     + '<div class="swi-sp-popup-header">'
-                    + '<input type="text" class="swi-sp-search" placeholder="Otsi pakiautomaati…">'
+                    + '<input type="text" class="swi-sp-search" placeholder="' + <?php echo wp_json_encode( esc_attr__( 'Search parcel lockers…', 'smart-wp-integrations' ) ); ?> + '">'
                     + '<button type="button" class="swi-sp-close">&times;</button>'
                     + '</div><div class="swi-sp-popup-body">';
                 Object.keys(SWI_GROUPS).sort().forEach(function(city){
@@ -363,7 +363,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
                     wrap.style.cssText = 'margin:10px 0 4px;padding:10px;background:#f9f9f9;border:1px solid #e5e7eb;border-radius:4px;';
 
                     var lbl = document.createElement('label');
-                    lbl.textContent = 'Vali pakiautomaat';
+                    lbl.textContent = <?php echo wp_json_encode( __( 'Choose a parcel locker', 'smart-wp-integrations' ) ); ?>;
                     lbl.style.cssText = 'display:block;font-weight:600;margin-bottom:6px;font-size:13px;';
                     wrap.appendChild(lbl);
 
@@ -373,7 +373,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
                     sel.className = 'swi-sp-select' + (SWI_CLASSIC ? ' swi-sp-always' : '');
                     sel.style.cssText = 'width:100%;max-width:420px;padding:6px 8px;border:1px solid #ccc;border-radius:3px;font-size:13px;';
                     var defOpt = document.createElement('option');
-                    defOpt.value = ''; defOpt.textContent = '— Vali pakiautomaat —';
+                    defOpt.value = ''; defOpt.textContent = <?php echo wp_json_encode( __( '— Choose a parcel locker —', 'smart-wp-integrations' ) ); ?>;
                     sel.appendChild(defOpt);
                     SWI_LOCATIONS.forEach(function(loc){
                         var opt = document.createElement('option');

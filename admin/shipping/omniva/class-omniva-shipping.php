@@ -8,10 +8,10 @@ class SWI_Omniva_Shipping extends WC_Shipping_Method {
     public function __construct( $instance_id = 0 ) {
         $this->id                 = 'swi_omniva';
         $this->instance_id        = absint( $instance_id );
-        $this->method_title       = __( 'Omniva kuller', 'smart-wp-integrations' );
-        $this->method_description = __( 'Omniva kullerteenus. Seadista Smart WP Integration seadetes.', 'smart-wp-integrations' );
+        $this->method_title       = __( 'Omniva courier', 'smart-wp-integrations' );
+        $this->method_description = __( 'Omniva courier service. Configure in Smart WP Integration settings.', 'smart-wp-integrations' );
         $this->supports           = [ 'shipping-zones' ];
-        $this->title              = get_option( 'swi_omniva_title', 'Omniva kuller' ) ?: 'Omniva kuller';
+        $this->title              = get_option( 'swi_omniva_title', __( 'Omniva courier', 'smart-wp-integrations' ) ) ?: __( 'Omniva courier', 'smart-wp-integrations' );
         $this->init();
     }
 
@@ -48,7 +48,7 @@ class SWI_Omniva_Shipping extends WC_Shipping_Method {
 
         $this->add_rate( [
             'id'    => $this->get_rate_id(),
-            'label' => get_option( 'swi_omniva_title', 'Omniva kuller' ) ?: 'Omniva kuller',
+            'label' => get_option( 'swi_omniva_title', __( 'Omniva courier', 'smart-wp-integrations' ) ) ?: __( 'Omniva courier', 'smart-wp-integrations' ),
             'cost'  => $cost,
         ] );
     }

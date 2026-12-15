@@ -15,7 +15,7 @@ jQuery(function ($) {
                 reg_code: regCode,
             }, function (r) {
                 if (!r.success) {
-                    $errMsg.text(r.data && r.data.error ? r.data.error : 'Ettevõtet ei leitud.');
+                    $errMsg.text(r.data && r.data.error ? r.data.error : swiRik.i18n.notFound);
                     return;
                 }
                 var d = r.data;
@@ -26,7 +26,7 @@ jQuery(function ($) {
                     $('#billing_address_1').val(d.address).trigger('change');
                 }
             }).fail(function () {
-                $errMsg.text('Äriregistri päring ebaõnnestus. Proovi uuesti.');
+                $errMsg.text(swiRik.i18n.failed);
             });
         }, 700);
     }
@@ -39,7 +39,7 @@ jQuery(function ($) {
     if (swiRik.regRequired === '1') {
         $(document.body).on('checkout_error', function () {
             if ($('#billing_company').val() && !$regField.val()) {
-                $errMsg.text('Ärikliendina tellides on registrikood kohustuslik.');
+                $errMsg.text(swiRik.i18n.regRequired);
                 $regField.css('border-color', '#dc2626');
             }
         });
