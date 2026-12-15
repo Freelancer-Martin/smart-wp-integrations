@@ -60,6 +60,7 @@ class SWI_Smartpost_Admin {
         $payload = [
             'order_id' => $order_id,
             'pup_code' => $pup_code,
+            'pup_name' => (string) $order->get_meta( '_swi_smartpost_location_name' ),
             'country'  => strtoupper( $order->get_shipping_country() ?: $order->get_billing_country() ?: 'EE' ),
             'content'  => swi_shipping_content( $order ),
             'sender'   => swi_shipping_sender( 'swi_smartpost' ),
@@ -156,7 +157,7 @@ class SWI_Smartpost_Admin {
         $barcode = $order->get_meta( self::BARCODE_META );
         if ( ! $barcode || ! $this->order_uses_smartpost( $order ) ) return;
 
-        $url = 'https://itella.ee/en/private-customer/parcel-tracking/?trackingCode=' . rawurlencode( $barcode );
+        $url = swi_smartpost_tracking_url( (string) $barcode );
 
         if ( $plain_text ) {
             echo __( '

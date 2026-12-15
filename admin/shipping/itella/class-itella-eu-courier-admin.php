@@ -150,7 +150,7 @@ class SWI_Itella_EU_Courier_Admin {
         $barcode = $order->get_meta( SWI_Itella_EU_Courier_Shipping::BARCODE_META );
         if ( ! $barcode || ! $this->order_uses_iec( $order ) ) return;
 
-        $url = 'https://itella.ee/en/private-customer/parcel-tracking/?trackingCode=' . rawurlencode( $barcode );
+        $url = swi_smartpost_tracking_url( (string) $barcode );
 
         if ( $plain_text ) {
             echo __( '

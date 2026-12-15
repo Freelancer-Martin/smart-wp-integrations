@@ -269,6 +269,14 @@ if ( ! function_exists( 'swi_woo_sender_defaults' ) ) {
     }
 }
 
+if ( ! function_exists( 'swi_smartpost_tracking_url' ) ) {
+    /** Smartposti jälgimislink kliendi keeles (eesti / inglise). */
+    function swi_smartpost_tracking_url( string $barcode ): string {
+        $et = str_starts_with( (string) determine_locale(), 'et' );
+        return ( $et ? 'https://www.smartposti.ee/saadetise-jalgimine/' : 'https://www.smartposti.ee/en/tracking/' ) . rawurlencode( $barcode );
+    }
+}
+
 if ( ! function_exists( 'swi_shipping_content' ) ) {
     /** Paki sisu pakisildile (Smartpost „content“): tooted koos kogusega, max 100 märki. */
     function swi_shipping_content( WC_Order $order ): string {
