@@ -1482,7 +1482,8 @@ class SWI_Simplebooks_Create_Invoices {
             $refund->update_meta_data( '_swi_simplebooks_credit_sent', current_time( 'mysql' ) );
             $refund->update_meta_data( '_swi_simplebooks_credit_no', $payload['number'] );
             $refund->save();
-            $existed = str_contains( (string) ( $res['response']['result']['message'] ?? '' ), 'juba olemas' );
+            $existed_msg = (string) ( $res['response']['result']['message'] ?? '' );
+            $existed     = str_contains( $existed_msg, 'juba olemas' ) || str_contains( $existed_msg, 'already exists' );
             $order->add_order_note( __( 'Simplebooks: credit invoice ', 'smart-wp-integrations' ) . $payload['number'] . ( $existed ? __( ' already existed in SimplBooks.', 'smart-wp-integrations' ) : __( ' created.', 'smart-wp-integrations' ) ) );
             swi_sb_log_send_history( $order->get_id(), 'ok', __( 'Credit invoice ', 'smart-wp-integrations' ) . $payload['number'] );
             wp_send_json_success( [ 'message' => __( 'Credit invoice ', 'smart-wp-integrations' ) . $payload['number'] . ( $existed ? __( ' already existed.', 'smart-wp-integrations' ) : __( ' created.', 'smart-wp-integrations' ) ) ] );

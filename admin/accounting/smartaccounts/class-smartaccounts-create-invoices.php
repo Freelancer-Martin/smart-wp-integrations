@@ -1091,7 +1091,8 @@ class SWI_SmartAccounts_Create_Invoices {
             $order->delete_meta_data( $k );
         }
         $order->save();
-        $existed = str_contains( (string) ( $result['message'] ?? '' ), 'juba olemas' );
+        $existed_msg = (string) ( $result['message'] ?? '' );
+        $existed     = str_contains( $existed_msg, 'juba olemas' ) || str_contains( $existed_msg, 'already exists' );
         $order->add_order_note( __( 'Smart Accounts: invoice ', 'smart-wp-integrations' ) . ( $payload['number'] ?? '' ) . __( ' sent (', 'smart-wp-integrations' ) . $how . ')' . ( $existed ? __( ' — already existed in Smart Accounts', 'smart-wp-integrations' ) : '' ) . '.' );
         swi_sa_log_send_history( $order->get_id(), 'ok', $how . ': ' . ( $payload['number'] ?? '' ) );
         if ( ! empty( $result['payment'] ) ) {
