@@ -1086,7 +1086,7 @@ msgstr ""
 msgid "Mark as paid in SimplBooks"
 msgstr ""
 
-#: admin/class-swi-order-metabox.php:256 admin/options/plugin-woocommerce-options.php:3036 admin/options/plugin-woocommerce-options.php:3526
+#: admin/class-swi-order-metabox.php:256 admin/options/plugin-woocommerce-options.php:3038 admin/options/plugin-woocommerce-options.php:3528
 msgid "Sending "
 msgstr ""
 
@@ -1102,7 +1102,7 @@ msgstr ""
 msgid "✗ HTTP "
 msgstr ""
 
-#: admin/class-swi-order-metabox.php:280 admin/options/plugin-woocommerce-options.php:3498
+#: admin/class-swi-order-metabox.php:280 admin/options/plugin-woocommerce-options.php:3500
 msgid "Connection error"
 msgstr ""
 
@@ -1138,7 +1138,7 @@ msgstr ""
 msgid "– No payment registered in Merit"
 msgstr ""
 
-#: admin/class-swi-order-metabox.php:327 admin/options/plugin-woocommerce-options.php:3015 admin/options/plugin-woocommerce-options.php:3015 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:558
+#: admin/class-swi-order-metabox.php:327 admin/options/plugin-woocommerce-options.php:3017 admin/options/plugin-woocommerce-options.php:3017 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:558
 msgid "Invoice "
 msgstr ""
 
@@ -1182,7 +1182,7 @@ msgstr ""
 msgid "Integrations"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1004 admin/options/plugin-woocommerce-options.php:4234
+#: admin/options/plugin-woocommerce-options.php:1004 admin/options/plugin-woocommerce-options.php:4236
 msgid "— don't mark as paid —"
 msgstr ""
 
@@ -1242,7 +1242,7 @@ msgstr ""
 msgid "VAT type"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1071 admin/options/plugin-woocommerce-options.php:4203
+#: admin/options/plugin-woocommerce-options.php:1071 admin/options/plugin-woocommerce-options.php:4205
 msgid "— country —"
 msgstr ""
 
@@ -1583,7 +1583,7 @@ msgstr ""
 msgid "SA invoice no."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1469 admin/options/plugin-woocommerce-options.php:1933 admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+#: admin/options/plugin-woocommerce-options.php:1469 admin/options/plugin-woocommerce-options.php:1933 admin/options/plugin-woocommerce-options.php:2953 admin/options/plugin-woocommerce-options.php:3471
 msgid "Amount"
 msgstr ""
 
@@ -1691,7 +1691,7 @@ msgstr ""
 msgid "Delete the entire history?"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1662 admin/options/plugin-woocommerce-options.php:3402 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:612 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2087
+#: admin/options/plugin-woocommerce-options.php:1662 admin/options/plugin-woocommerce-options.php:3404 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:612 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2087
 msgid "History cleared."
 msgstr ""
 
@@ -1891,19 +1891,19 @@ msgstr ""
 msgid "Server error."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1908 admin/options/plugin-woocommerce-options.php:3260
+#: admin/options/plugin-woocommerce-options.php:1908 admin/options/plugin-woocommerce-options.php:3262
 msgid "Loading failed"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1909 admin/options/plugin-woocommerce-options.php:3261
+#: admin/options/plugin-woocommerce-options.php:1909 admin/options/plugin-woocommerce-options.php:3263
 msgid " entries loaded. Reloading the page…"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1911 admin/options/plugin-woocommerce-options.php:3263
+#: admin/options/plugin-woocommerce-options.php:1911 admin/options/plugin-woocommerce-options.php:3265
 msgid "Server error while loading."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1917 admin/options/plugin-woocommerce-options.php:3272 admin/options/plugin-woocommerce-options.php:3285
+#: admin/options/plugin-woocommerce-options.php:1917 admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
 msgid "Stock sync failed"
 msgstr ""
 
@@ -1915,7 +1915,7 @@ msgstr ""
 msgid " products, checked "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:1918 admin/options/plugin-woocommerce-options.php:3105 admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+#: admin/options/plugin-woocommerce-options.php:1918 admin/options/plugin-woocommerce-options.php:3107 admin/options/plugin-woocommerce-options.php:3276 admin/options/plugin-woocommerce-options.php:3289
 msgid ", updated "
 msgstr ""
 
@@ -1991,7 +1991,7 @@ msgstr ""
 msgid "Enable Business Register module"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2059 admin/options/plugin-woocommerce-options.php:2158 admin/options/plugin-woocommerce-options.php:2329 admin/options/plugin-woocommerce-options.php:2474
+#: admin/options/plugin-woocommerce-options.php:2059 admin/options/plugin-woocommerce-options.php:2158 admin/options/plugin-woocommerce-options.php:2329 admin/options/plugin-woocommerce-options.php:2476
 msgid "Copy from the app's license page"
 msgstr ""
 
@@ -1999,7 +1999,7 @@ msgstr ""
 msgid "Business Register module license key from the Smart WP app."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2069 admin/options/plugin-woocommerce-options.php:2162 admin/options/plugin-woocommerce-options.php:2333 admin/options/plugin-woocommerce-options.php:2478
+#: admin/options/plugin-woocommerce-options.php:2069 admin/options/plugin-woocommerce-options.php:2162 admin/options/plugin-woocommerce-options.php:2333 admin/options/plugin-woocommerce-options.php:2480
 msgid "64-character HEX"
 msgstr ""
 
@@ -2015,7 +2015,7 @@ msgstr ""
 msgid "✓ Connection works — found: "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2099 admin/options/plugin-woocommerce-options.php:2291 admin/options/plugin-woocommerce-options.php:3005 admin/shipping/class-swi-shipment-admin.php:165
+#: admin/options/plugin-woocommerce-options.php:2099 admin/options/plugin-woocommerce-options.php:2291 admin/options/plugin-woocommerce-options.php:3007 admin/shipping/class-swi-shipment-admin.php:165
 msgid "✗ Server error"
 msgstr ""
 
@@ -2063,19 +2063,15 @@ msgstr ""
 msgid "Lithuania"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2148
-msgid "Sweden"
-msgstr ""
-
 #: admin/options/plugin-woocommerce-options.php:2154
 msgid "Enable Smartpost parcel lockers"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2165 admin/options/plugin-woocommerce-options.php:2336 admin/options/plugin-woocommerce-options.php:2481 admin/options/plugin-woocommerce-options.php:2698
+#: admin/options/plugin-woocommerce-options.php:2165 admin/options/plugin-woocommerce-options.php:2336 admin/options/plugin-woocommerce-options.php:2483 admin/options/plugin-woocommerce-options.php:2700
 msgid "Name shown at checkout"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2166 admin/shipping/smartpost/class-smartpost-shipping.php:14 admin/shipping/smartpost/class-smartpost-shipping.php:17 admin/shipping/smartpost/class-smartpost-shipping.php:17
+#: admin/options/plugin-woocommerce-options.php:2166 admin/shipping/smartpost/class-smartpost-shipping.php:15 admin/shipping/smartpost/class-smartpost-shipping.php:18 admin/shipping/smartpost/class-smartpost-shipping.php:18
 msgid "Smartpost parcel locker"
 msgstr ""
 
@@ -2087,7 +2083,7 @@ msgstr ""
 msgid "Enable Smartpost and save"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2179 admin/options/plugin-woocommerce-options.php:2350 admin/options/plugin-woocommerce-options.php:2488 admin/options/plugin-woocommerce-options.php:2705
+#: admin/options/plugin-woocommerce-options.php:2179 admin/options/plugin-woocommerce-options.php:2350 admin/options/plugin-woocommerce-options.php:2490 admin/options/plugin-woocommerce-options.php:2707
 msgid "Sender details"
 msgstr ""
 
@@ -2095,7 +2091,7 @@ msgstr ""
 msgid "The Smartpost parcel label shows the details from your Smartpost contract as the sender — these fields are not sent to Smartpost. They are kept in case Smartpost allows overriding the sender."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2183 admin/options/plugin-woocommerce-options.php:2354 admin/options/plugin-woocommerce-options.php:2491 admin/options/plugin-woocommerce-options.php:2708
+#: admin/options/plugin-woocommerce-options.php:2183 admin/options/plugin-woocommerce-options.php:2354 admin/options/plugin-woocommerce-options.php:2493 admin/options/plugin-woocommerce-options.php:2710
 msgid "Sender name"
 msgstr ""
 
@@ -2103,7 +2099,7 @@ msgstr ""
 msgid "If left empty: "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2187 admin/options/plugin-woocommerce-options.php:2358 admin/options/plugin-woocommerce-options.php:2495 admin/options/plugin-woocommerce-options.php:2712
+#: admin/options/plugin-woocommerce-options.php:2187 admin/options/plugin-woocommerce-options.php:2358 admin/options/plugin-woocommerce-options.php:2497 admin/options/plugin-woocommerce-options.php:2714
 msgid "Sender phone"
 msgstr ""
 
@@ -2111,23 +2107,23 @@ msgstr ""
 msgid "WooCommerce has no store phone — enter it here."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2191 admin/options/plugin-woocommerce-options.php:2362 admin/options/plugin-woocommerce-options.php:2499 admin/options/plugin-woocommerce-options.php:2716
+#: admin/options/plugin-woocommerce-options.php:2191 admin/options/plugin-woocommerce-options.php:2362 admin/options/plugin-woocommerce-options.php:2501 admin/options/plugin-woocommerce-options.php:2718
 msgid "Sender email"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2199 admin/options/plugin-woocommerce-options.php:2370 admin/options/plugin-woocommerce-options.php:2506 admin/options/plugin-woocommerce-options.php:2723
+#: admin/options/plugin-woocommerce-options.php:2199 admin/options/plugin-woocommerce-options.php:2370 admin/options/plugin-woocommerce-options.php:2508 admin/options/plugin-woocommerce-options.php:2725
 msgid "Parcel label settings"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2200 admin/options/plugin-woocommerce-options.php:2371 admin/options/plugin-woocommerce-options.php:2507 admin/options/plugin-woocommerce-options.php:2724
+#: admin/options/plugin-woocommerce-options.php:2200 admin/options/plugin-woocommerce-options.php:2371 admin/options/plugin-woocommerce-options.php:2509 admin/options/plugin-woocommerce-options.php:2726
 msgid "Parcel data is sent automatically"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2201 admin/options/plugin-woocommerce-options.php:2372 admin/options/plugin-woocommerce-options.php:2508 admin/options/plugin-woocommerce-options.php:2725
+#: admin/options/plugin-woocommerce-options.php:2201 admin/options/plugin-woocommerce-options.php:2372 admin/options/plugin-woocommerce-options.php:2510 admin/options/plugin-woocommerce-options.php:2727
 msgid "Add the tracking code to the completed order email"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2202 admin/options/plugin-woocommerce-options.php:2373 admin/options/plugin-woocommerce-options.php:2509 admin/options/plugin-woocommerce-options.php:2726
+#: admin/options/plugin-woocommerce-options.php:2202 admin/options/plugin-woocommerce-options.php:2373 admin/options/plugin-woocommerce-options.php:2511 admin/options/plugin-woocommerce-options.php:2728
 msgid "Send a copy of the parcel label by email"
 msgstr ""
 
@@ -2135,27 +2131,35 @@ msgstr ""
 msgid "Show the classic parcel locker selector on mobile"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2206 admin/options/plugin-woocommerce-options.php:2376 admin/options/plugin-woocommerce-options.php:2512 admin/options/plugin-woocommerce-options.php:2729
+#: admin/options/plugin-woocommerce-options.php:2206 admin/options/plugin-woocommerce-options.php:2376 admin/options/plugin-woocommerce-options.php:2514 admin/options/plugin-woocommerce-options.php:2731
 msgid "Parcel label size"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2209 admin/options/plugin-woocommerce-options.php:2379 admin/options/plugin-woocommerce-options.php:2515
+#: admin/options/plugin-woocommerce-options.php:2209 admin/options/plugin-woocommerce-options.php:2379 admin/options/plugin-woocommerce-options.php:2517
 msgid "A5 (default)"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2216 admin/options/plugin-woocommerce-options.php:2386 admin/options/plugin-woocommerce-options.php:2522 admin/options/plugin-woocommerce-options.php:2739
+#: admin/options/plugin-woocommerce-options.php:2209 admin/options/plugin-woocommerce-options.php:2379 admin/options/plugin-woocommerce-options.php:2517
+msgid "A4 – 4 labels per sheet"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2209 admin/options/plugin-woocommerce-options.php:2379 admin/options/plugin-woocommerce-options.php:2517
+msgid "A4 – 8 labels per sheet"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2216 admin/options/plugin-woocommerce-options.php:2386 admin/options/plugin-woocommerce-options.php:2524 admin/options/plugin-woocommerce-options.php:2741
 msgid "Status after printing"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2219 admin/options/plugin-woocommerce-options.php:2389 admin/options/plugin-woocommerce-options.php:2525 admin/options/plugin-woocommerce-options.php:2742
+#: admin/options/plugin-woocommerce-options.php:2219 admin/options/plugin-woocommerce-options.php:2389 admin/options/plugin-woocommerce-options.php:2527 admin/options/plugin-woocommerce-options.php:2744
 msgid "— Don't change —"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2227 admin/options/plugin-woocommerce-options.php:2397 admin/options/plugin-woocommerce-options.php:2533 admin/options/plugin-woocommerce-options.php:2750
+#: admin/options/plugin-woocommerce-options.php:2227 admin/options/plugin-woocommerce-options.php:2397 admin/options/plugin-woocommerce-options.php:2535 admin/options/plugin-woocommerce-options.php:2752
 msgid "Copy email address"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2228 admin/options/plugin-woocommerce-options.php:2398 admin/options/plugin-woocommerce-options.php:2534 admin/options/plugin-woocommerce-options.php:2751
+#: admin/options/plugin-woocommerce-options.php:2228 admin/options/plugin-woocommerce-options.php:2398 admin/options/plugin-woocommerce-options.php:2536 admin/options/plugin-woocommerce-options.php:2753
 msgid "email@example.com"
 msgstr ""
 
@@ -2167,11 +2171,11 @@ msgstr ""
 msgid "Mark a country as active and enter the prices (€, excl. VAT). Free from: the cart total from which shipping is free."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2244 admin/options/plugin-woocommerce-options.php:2414 admin/options/plugin-woocommerce-options.php:2553 admin/options/plugin-woocommerce-options.php:2770
+#: admin/options/plugin-woocommerce-options.php:2244 admin/options/plugin-woocommerce-options.php:2414 admin/options/plugin-woocommerce-options.php:2555 admin/options/plugin-woocommerce-options.php:2772
 msgid "Free from"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2272 admin/options/plugin-woocommerce-options.php:2442 admin/options/plugin-woocommerce-options.php:2631 admin/options/plugin-woocommerce-options.php:2846
+#: admin/options/plugin-woocommerce-options.php:2272 admin/options/plugin-woocommerce-options.php:2442 admin/options/plugin-woocommerce-options.php:2633 admin/options/plugin-woocommerce-options.php:2848
 msgid "XS ≤ 2 kg &nbsp;|&nbsp; S ≤ 5 kg &nbsp;|&nbsp; M ≤ 10 kg &nbsp;|&nbsp; L ≤ 20 kg &nbsp;|&nbsp; XL ≤ 35 kg"
 msgstr ""
 
@@ -2211,7 +2215,7 @@ msgstr ""
 msgid "Enable Smartpost courier"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2337 admin/shipping/smartpost/class-smartpost-courier-admin.php:175 admin/shipping/smartpost/class-smartpost-courier-shipping.php:12 admin/shipping/smartpost/class-smartpost-courier-shipping.php:15
+#: admin/options/plugin-woocommerce-options.php:2337 admin/shipping/smartpost/class-smartpost-courier-admin.php:176 admin/shipping/smartpost/class-smartpost-courier-shipping.php:12 admin/shipping/smartpost/class-smartpost-courier-shipping.php:15
 msgid "Smartpost courier"
 msgstr ""
 
@@ -2219,7 +2223,7 @@ msgstr ""
 msgid "Enable Smartpost courier and save"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2451 admin/options/plugin-woocommerce-options.php:2482 admin/shipping/itella/class-itella-eu-courier-shipping.php:11 admin/shipping/itella/class-itella-eu-courier-shipping.php:14
+#: admin/options/plugin-woocommerce-options.php:2451 admin/options/plugin-woocommerce-options.php:2484 admin/shipping/itella/class-itella-eu-courier-shipping.php:12 admin/shipping/itella/class-itella-eu-courier-shipping.php:15
 msgid "Itella courier EU"
 msgstr ""
 
@@ -2228,358 +2232,366 @@ msgid "Itella courier EU – General"
 msgstr ""
 
 #: admin/options/plugin-woocommerce-options.php:2460
-msgid "Itella courier service to European countries. Delivery to address."
+msgid "Itella courier service to Finland, Latvia and Lithuania. Delivery to address."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2470
+#: admin/options/plugin-woocommerce-options.php:2472
 msgid "Enable Itella courier EU"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2496
+#: admin/options/plugin-woocommerce-options.php:2498
 msgid "Shown on the parcel label as the sender phone. WooCommerce has no store phone — enter it here."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2540 admin/options/plugin-woocommerce-options.php:2757 admin/shipping/class-swi-carriers.php:166 admin/shipping/class-swi-carriers.php:194
+#: admin/options/plugin-woocommerce-options.php:2542 admin/options/plugin-woocommerce-options.php:2759 admin/shipping/class-swi-carriers.php:166 admin/shipping/class-swi-carriers.php:194
 msgid "Prices"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2541 admin/options/plugin-woocommerce-options.php:2758
-msgid "Enter the prices (€, excl. VAT). A specific country row takes priority over \"All other countries\". Free from: cart total."
+#: admin/options/plugin-woocommerce-options.php:2543
+msgid "Enter the prices (€, excl. VAT). Smartpost delivers abroad only to Finland, Latvia and Lithuania. A specific country row takes priority over the default row. Free from: cart total."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2568 admin/options/plugin-woocommerce-options.php:2784
-msgid "All other countries"
+#: admin/options/plugin-woocommerce-options.php:2570
+msgid "Finland, Latvia, Lithuania (default)"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2613 admin/options/plugin-woocommerce-options.php:2653 admin/options/plugin-woocommerce-options.php:2829 admin/options/plugin-woocommerce-options.php:2868
+#: admin/options/plugin-woocommerce-options.php:2615 admin/options/plugin-woocommerce-options.php:2655 admin/options/plugin-woocommerce-options.php:2831 admin/options/plugin-woocommerce-options.php:2870
 msgid "Remove"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2624 admin/options/plugin-woocommerce-options.php:2839
+#: admin/options/plugin-woocommerce-options.php:2626 admin/options/plugin-woocommerce-options.php:2841
 msgid "— Choose country —"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2629 admin/options/plugin-woocommerce-options.php:2844
+#: admin/options/plugin-woocommerce-options.php:2631 admin/options/plugin-woocommerce-options.php:2846
 msgid "+ Add country"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2640 admin/options/plugin-woocommerce-options.php:2855
+#: admin/options/plugin-woocommerce-options.php:2642 admin/options/plugin-woocommerce-options.php:2857
 msgid " is already added."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2668 admin/options/plugin-woocommerce-options.php:2699 admin/shipping/omniva/class-omniva-admin.php:163 admin/shipping/omniva/class-omniva-shipping.php:11
+#: admin/options/plugin-woocommerce-options.php:2670 admin/options/plugin-woocommerce-options.php:2701 admin/shipping/omniva/class-omniva-admin.php:163 admin/shipping/omniva/class-omniva-shipping.php:11
 msgid "Omniva courier"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2676
+#: admin/options/plugin-woocommerce-options.php:2678
 msgid "Omniva courier – General"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2677
+#: admin/options/plugin-woocommerce-options.php:2679
 msgid "Omniva courier service. Delivery to address."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2687
+#: admin/options/plugin-woocommerce-options.php:2689
 msgid "Enable Omniva courier"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2942
+#: admin/options/plugin-woocommerce-options.php:2760
+msgid "Enter the prices (€, excl. VAT). A specific country row takes priority over \"All other countries\". Free from: cart total."
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2786
+msgid "All other countries"
+msgstr ""
+
+#: admin/options/plugin-woocommerce-options.php:2944
 msgid "All invoices are in sync with Merit Aktiva ✓"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2947 admin/options/plugin-woocommerce-options.php:3466
+#: admin/options/plugin-woocommerce-options.php:2949 admin/options/plugin-woocommerce-options.php:3468
 msgid "invoices"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2947
+#: admin/options/plugin-woocommerce-options.php:2949
 msgid "missing from Merit"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2948 admin/options/plugin-woocommerce-options.php:3467
+#: admin/options/plugin-woocommerce-options.php:2950 admin/options/plugin-woocommerce-options.php:3469
 msgid "Send all missing ("
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+#: admin/options/plugin-woocommerce-options.php:2953 admin/options/plugin-woocommerce-options.php:3471
 msgid "Invoice no."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2951 admin/options/plugin-woocommerce-options.php:3469
+#: admin/options/plugin-woocommerce-options.php:2953 admin/options/plugin-woocommerce-options.php:3471
 msgid "Date"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2958 admin/options/plugin-woocommerce-options.php:2997 admin/options/plugin-woocommerce-options.php:3003 admin/options/plugin-woocommerce-options.php:3475
+#: admin/options/plugin-woocommerce-options.php:2960 admin/options/plugin-woocommerce-options.php:2999 admin/options/plugin-woocommerce-options.php:3005 admin/options/plugin-woocommerce-options.php:3477
 msgid "Send again"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2965
+#: admin/options/plugin-woocommerce-options.php:2967
 msgid "This invoice already exists in Merit. To send it again, first delete the invoice in Merit Aktiva."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2966
+#: admin/options/plugin-woocommerce-options.php:2968
 msgid "The invoice line total does not match the amount on the invoice. Check the product prices in WooCommerce."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2967
+#: admin/options/plugin-woocommerce-options.php:2969
 msgid "The period selected in the request is too long — Merit allows max 3 months at a time."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2968
+#: admin/options/plugin-woocommerce-options.php:2970
 msgid "The product SKU is too long (max 20 characters). Shorten the SKU in the WooCommerce product settings."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2977
+#: admin/options/plugin-woocommerce-options.php:2979
 msgid "Merit Aktiva returned an error: "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2977
+#: admin/options/plugin-woocommerce-options.php:2979
 msgid "unknown error"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2986 admin/options/plugin-woocommerce-options.php:3485 admin/options/plugin-woocommerce-options.php:3546 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:272
+#: admin/options/plugin-woocommerce-options.php:2988 admin/options/plugin-woocommerce-options.php:3487 admin/options/plugin-woocommerce-options.php:3548 admin/accounting/simplebooks/class-simplebooks-create-invoices.php:272
 msgid "Sending..."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:2993 admin/options/plugin-woocommerce-options.php:3488
+#: admin/options/plugin-woocommerce-options.php:2995 admin/options/plugin-woocommerce-options.php:3490
 msgid "✓ Sent"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3015
+#: admin/options/plugin-woocommerce-options.php:3017
 msgid " sent to Merit Aktiva."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3015
+#: admin/options/plugin-woocommerce-options.php:3017
 msgid " sending failed — the reason is in the table."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3030 admin/options/plugin-woocommerce-options.php:3520
+#: admin/options/plugin-woocommerce-options.php:3032 admin/options/plugin-woocommerce-options.php:3522
 msgid "Done: sent "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3030 admin/options/plugin-woocommerce-options.php:3033 admin/options/plugin-woocommerce-options.php:3520 admin/options/plugin-woocommerce-options.php:3523
+#: admin/options/plugin-woocommerce-options.php:3032 admin/options/plugin-woocommerce-options.php:3035 admin/options/plugin-woocommerce-options.php:3522 admin/options/plugin-woocommerce-options.php:3525
 msgid ", failed "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3032 admin/options/plugin-woocommerce-options.php:3522
+#: admin/options/plugin-woocommerce-options.php:3034 admin/options/plugin-woocommerce-options.php:3524
 msgid "Retry failed ("
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3033
+#: admin/options/plugin-woocommerce-options.php:3035
 msgid "Sent "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3054 admin/options/plugin-woocommerce-options.php:4171 admin/shipping/class-swi-carriers.php:153
+#: admin/options/plugin-woocommerce-options.php:3056 admin/options/plugin-woocommerce-options.php:4173 admin/shipping/class-swi-carriers.php:153
 msgid "Enabled"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3054 admin/options/plugin-woocommerce-options.php:4171 admin/shipping/class-swi-carriers.php:153
+#: admin/options/plugin-woocommerce-options.php:3056 admin/options/plugin-woocommerce-options.php:4173 admin/shipping/class-swi-carriers.php:153
 msgid "Disabled"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3089
+#: admin/options/plugin-woocommerce-options.php:3091
 msgid "Request failed"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3096
+#: admin/options/plugin-woocommerce-options.php:3098
 msgid "Server error"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3101
+#: admin/options/plugin-woocommerce-options.php:3103
 msgid " payment methods loaded."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3105
+#: admin/options/plugin-woocommerce-options.php:3107
 msgid "Stock: checked "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3121 admin/options/plugin-woocommerce-options.php:3129 admin/options/plugin-woocommerce-options.php:3236
+#: admin/options/plugin-woocommerce-options.php:3123 admin/options/plugin-woocommerce-options.php:3131 admin/options/plugin-woocommerce-options.php:3238
 msgid "Failed to load warehouses"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3124 admin/options/plugin-woocommerce-options.php:3237
+#: admin/options/plugin-woocommerce-options.php:3126 admin/options/plugin-woocommerce-options.php:3239
 msgid " warehouses loaded."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3149
+#: admin/options/plugin-woocommerce-options.php:3151
 msgid "Failed to load VAT codes"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3154
+#: admin/options/plugin-woocommerce-options.php:3156
 msgid "No VAT codes found."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3160
+#: admin/options/plugin-woocommerce-options.php:3162
 msgid "Tax table not found."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3175
+#: admin/options/plugin-woocommerce-options.php:3177
 msgid " VAT"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3180 admin/options/plugin-woocommerce-options.php:4286
+#: admin/options/plugin-woocommerce-options.php:3182 admin/options/plugin-woocommerce-options.php:4288
 msgid "— choose Merit tax —"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3198 admin/options/plugin-woocommerce-options.php:4209 admin/options/plugin-woocommerce-options.php:4217 admin/options/plugin-woocommerce-options.php:4258
+#: admin/options/plugin-woocommerce-options.php:3200 admin/options/plugin-woocommerce-options.php:4211 admin/options/plugin-woocommerce-options.php:4219 admin/options/plugin-woocommerce-options.php:4260
 msgid "No"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3198 admin/options/plugin-woocommerce-options.php:4209 admin/options/plugin-woocommerce-options.php:4217 admin/options/plugin-woocommerce-options.php:4258
+#: admin/options/plugin-woocommerce-options.php:3200 admin/options/plugin-woocommerce-options.php:4211 admin/options/plugin-woocommerce-options.php:4219 admin/options/plugin-woocommerce-options.php:4260
 msgid "Yes"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3202
+#: admin/options/plugin-woocommerce-options.php:3204
 msgid " tax rates added to the table. Mark one as default and save the settings."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3206
+#: admin/options/plugin-woocommerce-options.php:3208
 msgid "Server error while loading VAT codes."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3219
+#: admin/options/plugin-woocommerce-options.php:3221
 msgid "Failed to load accounts"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3220
+#: admin/options/plugin-woocommerce-options.php:3222
 msgid " accounts loaded."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3224
+#: admin/options/plugin-woocommerce-options.php:3226
 msgid "Server error while loading accounts."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3239
+#: admin/options/plugin-woocommerce-options.php:3241
 msgid "Server error while loading warehouses."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3248
+#: admin/options/plugin-woocommerce-options.php:3250
 msgid "Failed to load VAT types"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3249
+#: admin/options/plugin-woocommerce-options.php:3251
 msgid " VAT types loaded."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3251
+#: admin/options/plugin-woocommerce-options.php:3253
 msgid "Server error while loading VAT types."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+#: admin/options/plugin-woocommerce-options.php:3276 admin/options/plugin-woocommerce-options.php:3289
 msgid "In stock "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3274 admin/options/plugin-woocommerce-options.php:3287
+#: admin/options/plugin-woocommerce-options.php:3276 admin/options/plugin-woocommerce-options.php:3289
 msgid " items, checked "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3275 admin/options/plugin-woocommerce-options.php:3288
+#: admin/options/plugin-woocommerce-options.php:3277 admin/options/plugin-woocommerce-options.php:3290
 msgid "Server error during stock sync."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3298 admin/options/plugin-woocommerce-options.php:3544 admin/options/plugin-woocommerce-options.php:3573
+#: admin/options/plugin-woocommerce-options.php:3300 admin/options/plugin-woocommerce-options.php:3546 admin/options/plugin-woocommerce-options.php:3575
 msgid "Enter the order ID."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3309
+#: admin/options/plugin-woocommerce-options.php:3311
 msgid "Preview failed."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3317
+#: admin/options/plugin-woocommerce-options.php:3319
 msgid "Server error while loading the preview."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3333
+#: admin/options/plugin-woocommerce-options.php:3335
 msgid "Export failed."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3344
+#: admin/options/plugin-woocommerce-options.php:3346
 msgid "Settings exported."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3347
+#: admin/options/plugin-woocommerce-options.php:3349
 msgid "Server error during export."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3359
+#: admin/options/plugin-woocommerce-options.php:3361
 msgid "Choose a JSON file first."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3374 admin/options/plugin-woocommerce-options.php:4128
+#: admin/options/plugin-woocommerce-options.php:3376 admin/options/plugin-woocommerce-options.php:4130
 msgid "Settings imported."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3375
+#: admin/options/plugin-woocommerce-options.php:3377
 msgid "Settings imported. Reloading the page..."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3379
+#: admin/options/plugin-woocommerce-options.php:3381
 msgid "Import failed."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3384
+#: admin/options/plugin-woocommerce-options.php:3386
 msgid "Server error during import."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3395
+#: admin/options/plugin-woocommerce-options.php:3397
 msgid "Delete the entire send history?"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3406 admin/options/plugin-woocommerce-options.php:3432
+#: admin/options/plugin-woocommerce-options.php:3408 admin/options/plugin-woocommerce-options.php:3434
 msgid "Deletion failed."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3410
+#: admin/options/plugin-woocommerce-options.php:3412
 msgid "Server error while deleting."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3421
+#: admin/options/plugin-woocommerce-options.php:3423
 msgid "Delete the Simplebooks send history?"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3428
+#: admin/options/plugin-woocommerce-options.php:3430
 msgid "Simplebooks history cleared."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3461
+#: admin/options/plugin-woocommerce-options.php:3463
 msgid "All invoices are in sync with Simplebooks ✓"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3466
+#: admin/options/plugin-woocommerce-options.php:3468
 msgid "missing from Simplebooks"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3493 admin/options/plugin-woocommerce-options.php:3557 admin/accounting/merit/class-merit-aktiva-create-invoices.php:496 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2193
+#: admin/options/plugin-woocommerce-options.php:3495 admin/options/plugin-woocommerce-options.php:3559 admin/accounting/merit/class-merit-aktiva-create-invoices.php:496 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2193
 msgid "Unknown error"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3506
+#: admin/options/plugin-woocommerce-options.php:3508
 msgid "Invoice sent to Simplebooks."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3506
+#: admin/options/plugin-woocommerce-options.php:3508
 msgid "Sending failed — the reason is in the table."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3523
+#: admin/options/plugin-woocommerce-options.php:3525
 msgid "Simplebooks: sent "
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3533
+#: admin/options/plugin-woocommerce-options.php:3535
 msgid "⚠ Server connection lost."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3554 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1303 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2124
+#: admin/options/plugin-woocommerce-options.php:3556 admin/accounting/merit/class-merit-aktiva-create-invoices.php:1303 admin/accounting/merit/class-merit-aktiva-create-invoices.php:2124
 msgid "Sent."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3555
+#: admin/options/plugin-woocommerce-options.php:3557
 msgid "Invoice sent."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3562 admin/options/plugin-woocommerce-options.php:3593
+#: admin/options/plugin-woocommerce-options.php:3564 admin/options/plugin-woocommerce-options.php:3595
 msgid "Server connection lost."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:3586 admin/accounting/merit/class-merit-aktiva-create-invoices.php:586
+#: admin/options/plugin-woocommerce-options.php:3588 admin/accounting/merit/class-merit-aktiva-create-invoices.php:586
 msgid "Error: "
 msgstr ""
 
@@ -2623,15 +2635,15 @@ msgstr ""
 msgid "🚚 Smartpost Courier"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4116
+#: admin/options/plugin-woocommerce-options.php:4118
 msgid "JSON is missing."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4120
+#: admin/options/plugin-woocommerce-options.php:4122
 msgid "Invalid JSON format."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:414 admin/shipping/itella/class-itella-eu-courier-admin.php:173
+#: admin/options/plugin-woocommerce-options.php:414 admin/shipping/itella/class-itella-eu-courier-admin.php:174
 msgid "🌍 Itella courier EU"
 msgstr ""
 
@@ -2639,125 +2651,125 @@ msgstr ""
 msgid "🟠 Omniva courier"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4195
+#: admin/options/plugin-woocommerce-options.php:4197
 msgid "— by line rate —"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4200 admin/options/plugin-woocommerce-options.php:4251
+#: admin/options/plugin-woocommerce-options.php:4202 admin/options/plugin-woocommerce-options.php:4253
 msgid "Merit tax"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4200
+#: admin/options/plugin-woocommerce-options.php:4202
 msgid "Name"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4200 admin/options/plugin-woocommerce-options.php:4251
+#: admin/options/plugin-woocommerce-options.php:4202 admin/options/plugin-woocommerce-options.php:4253
 msgid "Default?"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4212
+#: admin/options/plugin-woocommerce-options.php:4214
 msgid "— add new —"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4226
+#: admin/options/plugin-woocommerce-options.php:4228
 msgid "Bank transfer"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4226
+#: admin/options/plugin-woocommerce-options.php:4228
 msgid "Cheque"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4226
+#: admin/options/plugin-woocommerce-options.php:4228
 msgid "Cash"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4226
+#: admin/options/plugin-woocommerce-options.php:4228
 msgid "Montonio – bank"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4226
+#: admin/options/plugin-woocommerce-options.php:4228
 msgid "Card payment"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4229
+#: admin/options/plugin-woocommerce-options.php:4231
 msgid "Payment method"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4229
+#: admin/options/plugin-woocommerce-options.php:4231
 msgid "Merit payment method"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4236
+#: admin/options/plugin-woocommerce-options.php:4238
 msgid " — not found in Merit"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4240
+#: admin/options/plugin-woocommerce-options.php:4242
 msgid "Payment methods not loaded yet — click \"Load Merit payment methods\"."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4250
+#: admin/options/plugin-woocommerce-options.php:4252
 #, php-format
 msgid "Link a WooCommerce VAT rate (%) to a Merit tax. The default is used when the product's rate is missing from the mapping. The tax list comes from Merit (\"Load Merit tax rates\")."
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4251
+#: admin/options/plugin-woocommerce-options.php:4253
 #, php-format
 msgid "Rate (%)"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4268
+#: admin/options/plugin-woocommerce-options.php:4270
 msgid "e.g. 24"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4301
+#: admin/options/plugin-woocommerce-options.php:4303
 msgid "(not found in Merit — click \"Load Merit tax rates\")"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4309
+#: admin/options/plugin-woocommerce-options.php:4311
 msgid "Montonio – Smartpost parcel locker"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4310
+#: admin/options/plugin-woocommerce-options.php:4312
 msgid "Montonio – Omniva parcel locker"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4311
+#: admin/options/plugin-woocommerce-options.php:4313
 msgid "Montonio – Omniva courier"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4312
+#: admin/options/plugin-woocommerce-options.php:4314
 msgid "Montonio – DPD parcel locker"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4313
+#: admin/options/plugin-woocommerce-options.php:4315
 msgid "Montonio – DPD courier"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4314
+#: admin/options/plugin-woocommerce-options.php:4316
 msgid "Montonio – Venipak courier"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4316
+#: admin/options/plugin-woocommerce-options.php:4318
 msgid "Omniva parcel"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4319
+#: admin/options/plugin-woocommerce-options.php:4321
 msgid "DPD parcel"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4320
+#: admin/options/plugin-woocommerce-options.php:4322
 msgid "Local pickup"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4322
+#: admin/options/plugin-woocommerce-options.php:4324
 msgid "Merit item code"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4324
+#: admin/options/plugin-woocommerce-options.php:4326
 msgid "e.g. TRANSPORT_01"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:4352
+#: admin/options/plugin-woocommerce-options.php:4354
 msgid "Settings page not found (WooCommerce missing?)."
 msgstr ""
 
@@ -2917,7 +2929,7 @@ msgstr ""
 msgid "Order ID (e.g. 34)"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:518 admin/options/plugin-woocommerce-options.php:1220 admin/options/plugin-woocommerce-options.php:3307 admin/options/plugin-woocommerce-options.php:3316
+#: admin/options/plugin-woocommerce-options.php:518 admin/options/plugin-woocommerce-options.php:1220 admin/options/plugin-woocommerce-options.php:3309 admin/options/plugin-woocommerce-options.php:3318
 msgid "Show JSON"
 msgstr ""
 
@@ -3095,7 +3107,7 @@ msgstr ""
 msgid "Invoice line type"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:69 admin/options/plugin-woocommerce-options.php:4322
+#: admin/options/plugin-woocommerce-options.php:69 admin/options/plugin-woocommerce-options.php:4324
 msgid "Service"
 msgstr ""
 
@@ -3119,7 +3131,7 @@ msgstr ""
 msgid "— use default —"
 msgstr ""
 
-#: admin/options/plugin-woocommerce-options.php:717 admin/options/plugin-woocommerce-options.php:3199 admin/options/plugin-woocommerce-options.php:4259
+#: admin/options/plugin-woocommerce-options.php:717 admin/options/plugin-woocommerce-options.php:3201 admin/options/plugin-woocommerce-options.php:4261
 msgid "Delete"
 msgstr ""
 
@@ -3545,7 +3557,7 @@ msgstr ""
 msgid "— not selected —"
 msgstr ""
 
-#: admin/shipping/class-swi-shipment-admin.php:153 admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:160 admin/shipping/omniva/class-omniva-admin.php:164
+#: admin/shipping/class-swi-shipment-admin.php:153 admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:161 admin/shipping/omniva/class-omniva-admin.php:164
 msgid "Tracking code:"
 msgstr ""
 
@@ -3569,11 +3581,11 @@ msgstr ""
 msgid "). Tracking code: "
 msgstr ""
 
-#: admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:159 admin/shipping/omniva/class-omniva-admin.php:163 admin/shipping/smartpost/class-smartpost-courier-admin.php:175
+#: admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:160 admin/shipping/omniva/class-omniva-admin.php:163 admin/shipping/smartpost/class-smartpost-courier-admin.php:176
 msgid "Your parcel is on its way —"
 msgstr ""
 
-#: admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:161 admin/shipping/omniva/class-omniva-admin.php:165 admin/shipping/smartpost/class-smartpost-courier-admin.php:177
+#: admin/shipping/class-swi-shipment-admin.php:179 admin/shipping/itella/class-itella-eu-courier-admin.php:162 admin/shipping/omniva/class-omniva-admin.php:165 admin/shipping/smartpost/class-smartpost-courier-admin.php:178
 msgid "Track parcel"
 msgstr ""
 
@@ -3606,55 +3618,55 @@ msgstr ""
 msgid ": shipment created, tracking code "
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:126 admin/shipping/omniva/class-omniva-admin.php:130 admin/shipping/smartpost/class-smartpost-courier-admin.php:136 admin/shipping/smartpost/class-smartpost-admin.php:131
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:127 admin/shipping/omniva/class-omniva-admin.php:130 admin/shipping/smartpost/class-smartpost-courier-admin.php:137 admin/shipping/smartpost/class-smartpost-admin.php:133
 msgid "Parcel label for order #"
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:127 admin/shipping/omniva/class-omniva-admin.php:131 admin/shipping/smartpost/class-smartpost-courier-admin.php:137 admin/shipping/smartpost/class-smartpost-admin.php:132
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:128 admin/shipping/omniva/class-omniva-admin.php:131 admin/shipping/smartpost/class-smartpost-courier-admin.php:138 admin/shipping/smartpost/class-smartpost-admin.php:134
 msgid "Attached is the parcel label for order #"
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:127 admin/shipping/omniva/class-omniva-admin.php:131 admin/shipping/smartpost/class-smartpost-courier-admin.php:137 admin/shipping/smartpost/class-smartpost-admin.php:132
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:128 admin/shipping/omniva/class-omniva-admin.php:131 admin/shipping/smartpost/class-smartpost-courier-admin.php:138 admin/shipping/smartpost/class-smartpost-admin.php:134
 msgid ". Tracking code: "
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:142
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:143
 msgid "Itella courier EU — automatic sending failed: "
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:155 admin/shipping/omniva/class-omniva-admin.php:159 admin/shipping/smartpost/class-smartpost-courier-admin.php:171 admin/shipping/smartpost/class-smartpost-admin.php:160
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:156 admin/shipping/omniva/class-omniva-admin.php:159 admin/shipping/smartpost/class-smartpost-courier-admin.php:172 admin/shipping/smartpost/class-smartpost-admin.php:162
 msgid "\nYour parcel is on its way. Tracking code: "
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:156 admin/shipping/omniva/class-omniva-admin.php:160 admin/shipping/smartpost/class-smartpost-courier-admin.php:172 admin/shipping/smartpost/class-smartpost-admin.php:161
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:157 admin/shipping/omniva/class-omniva-admin.php:160 admin/shipping/smartpost/class-smartpost-courier-admin.php:173 admin/shipping/smartpost/class-smartpost-admin.php:163
 msgid "\nTrack parcel: "
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:175 admin/shipping/omniva/class-omniva-admin.php:179 admin/shipping/smartpost/class-smartpost-courier-admin.php:201 admin/shipping/smartpost/class-smartpost-admin.php:185
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:176 admin/shipping/omniva/class-omniva-admin.php:179 admin/shipping/smartpost/class-smartpost-courier-admin.php:202 admin/shipping/smartpost/class-smartpost-admin.php:187
 msgid "Barcode:"
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:178 admin/shipping/omniva/class-omniva-admin.php:182 admin/shipping/smartpost/class-smartpost-courier-admin.php:204 admin/shipping/smartpost/class-smartpost-admin.php:188
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:179 admin/shipping/omniva/class-omniva-admin.php:182 admin/shipping/smartpost/class-smartpost-courier-admin.php:205 admin/shipping/smartpost/class-smartpost-admin.php:190
 msgid "📄 Print parcel label"
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:185 admin/shipping/omniva/class-omniva-admin.php:189 admin/shipping/smartpost/class-smartpost-courier-admin.php:211 admin/shipping/smartpost/class-smartpost-admin.php:195
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:186 admin/shipping/omniva/class-omniva-admin.php:189 admin/shipping/smartpost/class-smartpost-courier-admin.php:212 admin/shipping/smartpost/class-smartpost-admin.php:197
 msgid "📤 Send to server"
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:191
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:192
 msgid "Send parcel data to the Itella EU server?"
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:201 admin/shipping/omniva/class-omniva-admin.php:205 admin/shipping/smartpost/class-smartpost-courier-admin.php:227 admin/shipping/smartpost/class-smartpost-admin.php:211
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:202 admin/shipping/omniva/class-omniva-admin.php:205 admin/shipping/smartpost/class-smartpost-courier-admin.php:228 admin/shipping/smartpost/class-smartpost-admin.php:213
 msgid "✓ Sent. Barcode: "
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:254 admin/shipping/omniva/class-omniva-admin.php:258 admin/shipping/smartpost/class-smartpost-courier-admin.php:286 admin/shipping/smartpost/class-smartpost-admin.php:264
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:255 admin/shipping/omniva/class-omniva-admin.php:258 admin/shipping/smartpost/class-smartpost-courier-admin.php:287 admin/shipping/smartpost/class-smartpost-admin.php:266
 msgid "Barcode or license key is missing."
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:277 admin/shipping/omniva/class-omniva-admin.php:281 admin/shipping/smartpost/class-smartpost-courier-admin.php:309 admin/shipping/smartpost/class-smartpost-admin.php:287
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:278 admin/shipping/omniva/class-omniva-admin.php:281 admin/shipping/smartpost/class-smartpost-courier-admin.php:310 admin/shipping/smartpost/class-smartpost-admin.php:289
 msgid "Failed to load the parcel label (HTTP "
 msgstr ""
 
@@ -3666,12 +3678,12 @@ msgstr ""
 msgid "Itella courier EU license key is missing in settings."
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-admin.php:85
+#: admin/shipping/itella/class-itella-eu-courier-admin.php:86
 msgid "Itella EU API error (HTTP "
 msgstr ""
 
-#: admin/shipping/itella/class-itella-eu-courier-shipping.php:12
-msgid "Itella courier service to European countries. Configure in Smart WP Integration settings."
+#: admin/shipping/itella/class-itella-eu-courier-shipping.php:13
+msgid "Itella courier service to Finland, Latvia and Lithuania. Configure in Smart WP Integration settings."
 msgstr ""
 
 #: admin/shipping/omniva/class-omniva-admin.php:146
@@ -3694,15 +3706,15 @@ msgstr ""
 msgid "Omniva courier service. Configure in Smart WP Integration settings."
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-admin.php:147
+#: admin/shipping/smartpost/class-smartpost-admin.php:149
 msgid "Smartpost parcel locker — automatic sending failed: "
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-admin.php:180
+#: admin/shipping/smartpost/class-smartpost-admin.php:182
 msgid "📦 Smartpost parcel locker"
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-admin.php:308
+#: admin/shipping/smartpost/class-smartpost-admin.php:310
 msgid "Parcel locker cache cleared."
 msgstr ""
 
@@ -3714,19 +3726,19 @@ msgstr ""
 msgid "Smartpost license key is missing in settings."
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-courier-admin.php:155
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:156
 msgid "Smartpost courier — automatic sending failed: "
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-courier-admin.php:194
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:195
 msgid "🚚 Smartpost courier"
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-courier-admin.php:197
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:198
 msgid "Delivery time:"
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-courier-admin.php:217 admin/shipping/smartpost/class-smartpost-admin.php:201
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:218 admin/shipping/smartpost/class-smartpost-admin.php:203
 msgid "Send parcel data to the Smartpost server?"
 msgstr ""
 
@@ -3734,7 +3746,7 @@ msgstr ""
 msgid "Smartpost courier license key is missing in settings."
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-courier-admin.php:94 admin/shipping/smartpost/class-smartpost-admin.php:90
+#: admin/shipping/smartpost/class-smartpost-courier-admin.php:95 admin/shipping/smartpost/class-smartpost-admin.php:92
 msgid "Smartpost API error (HTTP "
 msgstr ""
 
@@ -3766,28 +3778,28 @@ msgstr ""
 msgid "— Choose a time slot —"
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-shipping.php:112 admin/shipping/smartpost/class-smartpost-shipping.php:339 admin/shipping/smartpost/class-smartpost-shipping.php:376
+#: admin/shipping/smartpost/class-smartpost-shipping.php:100 admin/shipping/smartpost/class-smartpost-shipping.php:286 admin/shipping/smartpost/class-smartpost-shipping.php:494
+msgid "Other"
+msgstr ""
+
+#: admin/shipping/smartpost/class-smartpost-shipping.php:113 admin/shipping/smartpost/class-smartpost-shipping.php:362 admin/shipping/smartpost/class-smartpost-shipping.php:400
 msgid "— Choose a parcel locker —"
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-shipping.php:126 admin/shipping/smartpost/class-smartpost-shipping.php:127 admin/shipping/smartpost/class-smartpost-shipping.php:366
+#: admin/shipping/smartpost/class-smartpost-shipping.php:127 admin/shipping/smartpost/class-smartpost-shipping.php:128 admin/shipping/smartpost/class-smartpost-shipping.php:390
 msgid "Choose a parcel locker"
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-shipping.php:131 admin/shipping/smartpost/class-smartpost-shipping.php:342
+#: admin/shipping/smartpost/class-smartpost-shipping.php:132 admin/shipping/smartpost/class-smartpost-shipping.php:365
 msgid "Search parcel lockers…"
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-shipping.php:15
+#: admin/shipping/smartpost/class-smartpost-shipping.php:16
 msgid "Itella Smartpost parcel lockers. Configure in Smart WP Integration settings."
 msgstr ""
 
-#: admin/shipping/smartpost/class-smartpost-shipping.php:169 admin/shipping/smartpost/class-smartpost-shipping.php:209
+#: admin/shipping/smartpost/class-smartpost-shipping.php:170 admin/shipping/smartpost/class-smartpost-shipping.php:210
 msgid "Please choose a Smartpost parcel locker."
-msgstr ""
-
-#: admin/shipping/smartpost/class-smartpost-shipping.php:99 admin/shipping/smartpost/class-smartpost-shipping.php:225
-msgid "Other"
 msgstr ""
 
 #: public/partials/smart-wp-integrations-server-error.php:104
@@ -3819,7 +3831,7 @@ msgstr ""
 msgid "Error recorded at %s"
 msgstr ""
 
-#: smart-wp-integrations.php:115 admin/options/plugin-woocommerce-options.php:4096 admin/options/plugin-woocommerce-options.php:4112 admin/shipping/class-swi-shipment-admin.php:111
+#: smart-wp-integrations.php:115 admin/options/plugin-woocommerce-options.php:4098 admin/options/plugin-woocommerce-options.php:4114 admin/shipping/class-swi-shipment-admin.php:111
 msgid "Insufficient permissions."
 msgstr ""
 

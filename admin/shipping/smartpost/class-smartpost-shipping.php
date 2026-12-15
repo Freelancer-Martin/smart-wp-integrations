@@ -7,6 +7,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
     const CACHE_KEY     = 'swi_smartpost_locations_';
     const CACHE_TTL     = 43200; // 12h
     const ALLOWED_TYPES = [ 'SMARTPOST', 'LOCKER' ];
+    const API_COUNTRIES = [ 'EE', 'FI', 'LV', 'LT' ];   // Smartposti API: saadetised ainult EE → EE/FI/LV/LT
 
     public function __construct( $instance_id = 0 ) {
         $this->id                 = 'swi_smartpost';
@@ -39,7 +40,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
     public function calculate_shipping( $package = [] ): void {
         if ( get_option( 'swi_smartpost_enable' ) !== 'yes' ) return;
 
-        $countries    = (array) get_option( 'swi_smartpost_countries', [ 'EE' ] );
+        $countries    = self::enabled_countries();
         $dest_country = strtoupper( $package['destination']['country'] ?? 'EE' );
         if ( $dest_country && ! in_array( $dest_country, $countries, true ) ) return;
 
@@ -81,7 +82,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
     public function render_parcel_select( WC_Shipping_Rate $rate, int $index ): void {
         if ( $rate->get_method_id() !== $this->id ) return;
 
-        $countries = (array) get_option( 'swi_smartpost_countries', [ 'EE' ] );
+        $countries = self::enabled_countries();
         $country   = WC()->customer ? WC()->customer->get_shipping_country() : 'EE';
         if ( ! in_array( $country, $countries, true ) ) {
             $country = $countries[0] ?? 'EE';
@@ -218,16 +219,17 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
         if ( ! function_exists( 'is_checkout' ) || ! is_checkout() ) return;
 
         $classic_only = get_option( 'swi_smartpost_mobile_classic' ) === 'yes';
-        $locations    = $this->get_locations( 'EE' );
-        // Grupeeri linna järgi block checkout popup jaoks
-        $groups = [];
-        foreach ( $locations as $loc ) {
-            $city = $loc['city'] ?: __( 'Other', 'smart-wp-integrations' );
-            $groups[ $city ][] = $loc;
+        // Plokk-kassa: pakiautomaadid iga lubatud riigi kohta (JS valib kliendi tarneriigi järgi)
+        $by_country = [];
+        foreach ( self::enabled_countries() as $cc ) {
+            $locs = $this->get_locations( $cc );
+            if ( $locs ) $by_country[ $cc ] = $locs;
         }
-        ksort( $groups );
+        $locations   = $by_country['EE'] ?? ( $by_country ? reset( $by_country ) : [] );
+        $groups      = self::group_by_city( $locations );
         $loc_json    = wp_json_encode( $locations );
         $groups_json = wp_json_encode( $groups );
+        $by_cc_json  = wp_json_encode( $by_country );
         ?>
         <style>
         /* Smartpost popup */
@@ -280,6 +282,27 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
             var SWI_LOCATIONS = <?php echo $loc_json; ?>;
             var SWI_GROUPS    = <?php echo $groups_json; ?>;
             var SWI_CLASSIC   = <?php echo $classic_only ? 'true' : 'false'; ?>;
+            var SWI_BY_CC     = <?php echo $by_cc_json; ?>;
+            var SWI_OTHER     = <?php echo wp_json_encode( __( 'Other', 'smart-wp-integrations' ) ); ?>;
+            // Plokk-kassa: kliendi tarneriik WooCommerce'i plokk-poest
+            function swiBlockCountry() {
+                try {
+                    var d = wp.data.select('wc/store/cart').getCustomerData();
+                    return ((d.shippingAddress && d.shippingAddress.country) || (d.billingAddress && d.billingAddress.country) || '').toUpperCase();
+                } catch (e) { return ''; }
+            }
+            var swiCurCc = null;
+            function swiUseCountry(cc) {
+                var keys = Object.keys(SWI_BY_CC);
+                if (!keys.length) return cc;
+                if (!SWI_BY_CC[cc]) cc = SWI_BY_CC.EE ? 'EE' : keys[0];
+                if (cc === swiCurCc) return cc;
+                swiCurCc = cc;
+                SWI_LOCATIONS = SWI_BY_CC[cc];
+                SWI_GROUPS = {};
+                SWI_LOCATIONS.forEach(function(loc){ var c = loc.city || SWI_OTHER; (SWI_GROUPS[c] = SWI_GROUPS[c] || []).push(loc); });
+                return cc;
+            }
             var AJAX_URL      = '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>';
 
             function swiSavePup(code, name) {
@@ -360,6 +383,7 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
                 function buildBlockWrap() {
                     var wrap = document.createElement('div');
                     wrap.id = 'swi-sp-block-wrap';
+                    wrap.setAttribute('data-cc', swiUseCountry(swiBlockCountry()));
                     wrap.style.cssText = 'margin:10px 0 4px;padding:10px;background:#f9f9f9;border:1px solid #e5e7eb;border-radius:4px;';
 
                     var lbl = document.createElement('label');
@@ -402,6 +426,12 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
                     var inp  = document.querySelector('input[type="radio"][value*="swi_smartpost"]');
                     if (!inp) return;
                     var wrap = document.getElementById('swi-sp-block-wrap');
+                    // Tarneriik muutus → ehita valik uue riigi pakiautomaatidega
+                    var cc = swiUseCountry(swiBlockCountry());
+                    if (wrap && wrap.getAttribute('data-cc') !== cc) {
+                        wrap.remove(); wrap = null; injected = false;
+                        swiSavePup('', '');
+                    }
                     if (!injected) {
                         var li = inp.closest('li') || inp.closest('.wc-block-components-radio-control__option') || inp.parentElement;
                         li.appendChild(buildBlockWrap());
@@ -451,6 +481,22 @@ class SWI_Smartpost_Shipping extends WC_Shipping_Method {
     }
 
     /* ─── Itella API ─── */
+
+    /** Smartposti pakiautomaadi riigid seadetest (API toetab ainult EE, FI, LV, LT). */
+    public static function enabled_countries(): array {
+        $cc = array_map( 'strtoupper', (array) get_option( 'swi_smartpost_countries', [ 'EE' ] ) );
+        return array_values( array_intersect( $cc, self::API_COUNTRIES ) ) ?: [ 'EE' ];
+    }
+
+    private static function group_by_city( array $locations ): array {
+        $groups = [];
+        foreach ( $locations as $loc ) {
+            $city = $loc['city'] ?: __( 'Other', 'smart-wp-integrations' );
+            $groups[ $city ][] = $loc;
+        }
+        ksort( $groups );
+        return $groups;
+    }
 
     public function get_locations( string $country ): array {
         $cache_key = self::CACHE_KEY . strtolower( $country );

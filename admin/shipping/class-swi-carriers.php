@@ -269,6 +269,18 @@ if ( ! function_exists( 'swi_woo_sender_defaults' ) ) {
     }
 }
 
+if ( ! function_exists( 'swi_shipping_content' ) ) {
+    /** Paki sisu pakisildile (Smartpost „content“): tooted koos kogusega, max 100 märki. */
+    function swi_shipping_content( WC_Order $order ): string {
+        $parts = [];
+        foreach ( $order->get_items() as $item ) {
+            $parts[] = $item->get_name() . ( $item->get_quantity() > 1 ? ' ×' . $item->get_quantity() : '' );
+        }
+        $text = implode( ', ', $parts );
+        return mb_strlen( $text ) > 100 ? mb_substr( $text, 0, 99 ) . '…' : $text;
+    }
+}
+
 if ( ! function_exists( 'swi_shipping_sender' ) ) {
     /** Saatja andmed saadetisele: plugina seade, tühja korral WooCommerce'i väärtus (nimi, e-post). */
     function swi_shipping_sender( string $prefix ): array {

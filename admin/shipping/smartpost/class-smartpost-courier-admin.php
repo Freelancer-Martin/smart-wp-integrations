@@ -57,6 +57,7 @@ class SWI_Smartpost_Courier_Admin {
         $payload = [
             'order_id'    => $order_id,
             'pickup_time' => (int) $time,
+            'content'     => swi_shipping_content( $order ),
             'sender'      => swi_shipping_sender( 'swi_spc' ),
             'recipient'   => [
                 'name'  => trim( $firstname . ' ' . $lastname ),

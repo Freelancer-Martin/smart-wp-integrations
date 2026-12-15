@@ -2145,7 +2145,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <?php
                             $sp_countries = (array) get_option('swi_smartpost_countries', ['EE']);
                             $sp_prices    = json_decode( get_option('swi_smartpost_prices', '{}'), true ) ?: [];
-                            $sp_cc_list   = ['EE' => __( 'Estonia', 'smart-wp-integrations' ), 'FI' => __( 'Finland', 'smart-wp-integrations' ), 'LV' => __( 'Latvia', 'smart-wp-integrations' ), 'LT' => __( 'Lithuania', 'smart-wp-integrations' ), 'SE' => __( 'Sweden', 'smart-wp-integrations' )];
+                            $sp_cc_list   = ['EE' => __( 'Estonia', 'smart-wp-integrations' ), 'FI' => __( 'Finland', 'smart-wp-integrations' ), 'LV' => __( 'Latvia', 'smart-wp-integrations' ), 'LT' => __( 'Lithuania', 'smart-wp-integrations' )];   // Smartposti API: ainult EE, FI, LV, LT
                             $sp_sizes     = ['xs' => 'XS', 's' => 'S', 'm' => 'M', 'l' => 'L', 'xl' => 'XL'];
                             $wc_statuses  = wc_get_order_statuses();
                             ?>
@@ -2206,7 +2206,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                         <th style="width:230px;"><label for="swi_smartpost_label_size"><?php esc_html_e( 'Parcel label size', 'smart-wp-integrations' ); ?></label></th>
                                         <td>
                                             <select id="swi_smartpost_label_size" name="swi_smartpost_label_size">
-                                                <?php foreach (['A5' => __( 'A5 (default)', 'smart-wp-integrations' ), 'A6' => 'A6', 'A7' => 'A7'] as $v => $l) : ?>
+                                                <?php foreach (['A5' => __( 'A5 (default)', 'smart-wp-integrations' ), 'A6' => 'A6', 'A7' => 'A7', 'A4/4' => __( 'A4 – 4 labels per sheet', 'smart-wp-integrations' ), 'A4/8' => __( 'A4 – 8 labels per sheet', 'smart-wp-integrations' )] as $v => $l) : ?>
                                                 <option value="<?php echo $v; ?>" <?php selected( get_option('swi_smartpost_label_size', 'A5'), $v ); ?>><?php echo $l; ?></option>
                                                 <?php endforeach; ?>
                                             </select>
@@ -2376,7 +2376,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                         <th style="width:230px;"><label for="swi_spc_label_size"><?php esc_html_e( 'Parcel label size', 'smart-wp-integrations' ); ?></label></th>
                                         <td>
                                             <select id="swi_spc_label_size" name="swi_spc_label_size">
-                                                <?php foreach (['A5' => __( 'A5 (default)', 'smart-wp-integrations' ), 'A6' => 'A6', 'A7' => 'A7'] as $v => $l) : ?>
+                                                <?php foreach (['A5' => __( 'A5 (default)', 'smart-wp-integrations' ), 'A6' => 'A6', 'A7' => 'A7', 'A4/4' => __( 'A4 – 4 labels per sheet', 'smart-wp-integrations' ), 'A4/8' => __( 'A4 – 8 labels per sheet', 'smart-wp-integrations' )] as $v => $l) : ?>
                                                 <option value="<?php echo esc_attr($v); ?>" <?php selected( get_option('swi_spc_label_size', 'A5'), $v ); ?>><?php echo esc_html($l); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
@@ -2457,13 +2457,15 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
 
                         <div class="swi-panel active" id="swi-panel-iec-general">
                             <div class="swi-section-title"><?php esc_html_e( 'Itella courier EU – General', 'smart-wp-integrations' ); ?></div>
-                            <div class="swi-section-desc"><?php esc_html_e( 'Itella courier service to European countries. Delivery to address.', 'smart-wp-integrations' ); ?></div>
+                            <div class="swi-section-desc"><?php esc_html_e( 'Itella courier service to Finland, Latvia and Lithuania. Delivery to address.', 'smart-wp-integrations' ); ?></div>
                             <?php
                             $iec_on      = get_option('swi_iec_enable') === 'yes';
                             $iec_prices  = json_decode( get_option('swi_iec_prices', '{}'), true ) ?: [];
                             $iec_sizes   = ['xs' => 'XS', 's' => 'S', 'm' => 'M', 'l' => 'L', 'xl' => 'XL'];
                             $wc_statuses = wc_get_order_statuses();
                             $all_countries = WC()->countries ? WC()->countries->get_countries() : [];
+                            // Smartposti API: välismaale ainult Soome, Läti ja Leedu
+                            $all_countries = array_intersect_key( $all_countries, array_flip( [ 'FI', 'LV', 'LT' ] ) );
                             ?>
 
                             <div class="swi-card" style="margin-bottom:20px;">
@@ -2512,7 +2514,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                         <th style="width:230px;"><label for="swi_iec_label_size"><?php esc_html_e( 'Parcel label size', 'smart-wp-integrations' ); ?></label></th>
                                         <td>
                                             <select id="swi_iec_label_size" name="swi_iec_label_size">
-                                                <?php foreach (['A5' => __( 'A5 (default)', 'smart-wp-integrations' ), 'A6' => 'A6', 'A7' => 'A7'] as $v => $l) : ?>
+                                                <?php foreach (['A5' => __( 'A5 (default)', 'smart-wp-integrations' ), 'A6' => 'A6', 'A7' => 'A7', 'A4/4' => __( 'A4 – 4 labels per sheet', 'smart-wp-integrations' ), 'A4/8' => __( 'A4 – 8 labels per sheet', 'smart-wp-integrations' )] as $v => $l) : ?>
                                                 <option value="<?php echo esc_attr($v); ?>" <?php selected( get_option('swi_iec_label_size', 'A5'), $v ); ?>><?php echo esc_html($l); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
@@ -2538,7 +2540,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
 
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <p style="margin:0 0 4px;font-weight:600;font-size:13px;"><?php esc_html_e( 'Prices', 'smart-wp-integrations' ); ?></p>
-                                <p style="margin:0 0 14px;font-size:12.5px;color:#6b7280;"><?php esc_html_e( 'Enter the prices (€, excl. VAT). A specific country row takes priority over "All other countries". Free from: cart total.', 'smart-wp-integrations' ); ?></p>
+                                <p style="margin:0 0 14px;font-size:12.5px;color:#6b7280;"><?php esc_html_e( 'Enter the prices (€, excl. VAT). Smartpost delivers abroad only to Finland, Latvia and Lithuania. A specific country row takes priority over the default row. Free from: cart total.', 'smart-wp-integrations' ); ?></p>
                                 <?php
                                 $iec_th = 'padding:8px 10px;text-align:center;border:1px solid #e5e7eb;';
                                 $iec_td = 'padding:6px 8px;border:1px solid #e5e7eb;text-align:center;';
@@ -2565,7 +2567,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                         <td style="padding:8px 10px;border:1px solid #e5e7eb;">
                                             <label style="font-weight:600;">
                                                 <input type="checkbox" name="swi_iec_price[DEFAULT][enabled]" value="yes" <?php checked($def_on); ?>>
-                                                <?php esc_html_e( 'All other countries', 'smart-wp-integrations' ); ?>
+                                                <?php esc_html_e( 'Finland, Latvia, Lithuania (default)', 'smart-wp-integrations' ); ?>
                                             </label>
                                         </td>
                                         <?php foreach ($iec_sizes as $sk => $sl) : ?>
@@ -2584,7 +2586,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                     </tr>
 
                                     <?php foreach ($iec_prices as $cc => $row) :
-                                        if ($cc === 'DEFAULT') continue;
+                                        if ($cc === 'DEFAULT' || ! isset( $all_countries[ strtoupper( $cc ) ] )) continue;
                                         $cc      = strtoupper($cc);
                                         $ccname  = $all_countries[$cc] ?? $cc;
                                         $row_on  = ($row['enabled'] ?? 'yes') === 'yes';
@@ -3664,7 +3666,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
             // Smartpost hinnad (per country per size)
             $sp_price_raw = $_POST['swi_sp_price'] ?? [];
             $sp_prices    = [];
-            $sp_cc_list   = ['EE', 'FI', 'LV', 'LT', 'SE'];
+            $sp_cc_list   = ['EE', 'FI', 'LV', 'LT'];
             $sp_sizes     = ['xs', 's', 'm', 'l', 'xl', 'free'];
             foreach ( $sp_cc_list as $cc ) {
                 foreach ( $sp_sizes as $sz ) {

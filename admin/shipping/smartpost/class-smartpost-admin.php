@@ -60,6 +60,8 @@ class SWI_Smartpost_Admin {
         $payload = [
             'order_id' => $order_id,
             'pup_code' => $pup_code,
+            'country'  => strtoupper( $order->get_shipping_country() ?: $order->get_billing_country() ?: 'EE' ),
+            'content'  => swi_shipping_content( $order ),
             'sender'   => swi_shipping_sender( 'swi_smartpost' ),
             'recipient' => [
                 'name'  => trim( $firstname . ' ' . $lastname ),

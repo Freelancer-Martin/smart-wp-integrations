@@ -4,12 +4,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class SWI_Itella_EU_Courier_Shipping extends WC_Shipping_Method {
 
     const BARCODE_META     = '_swi_iec_barcode';
+    const COUNTRIES        = [ 'FI', 'LV', 'LT' ];   // Smartposti API: saadetised ainult EE → EE/FI/LV/LT
 
     public function __construct( $instance_id = 0 ) {
         $this->id                 = 'swi_itella_eu_courier';
         $this->instance_id        = absint( $instance_id );
         $this->method_title       = __( 'Itella courier EU', 'smart-wp-integrations' );
-        $this->method_description = __( 'Itella courier service to European countries. Configure in Smart WP Integration settings.', 'smart-wp-integrations' );
+        $this->method_description = __( 'Itella courier service to Finland, Latvia and Lithuania. Configure in Smart WP Integration settings.', 'smart-wp-integrations' );
         $this->supports           = [ 'shipping-zones' ];
         $this->title              = get_option( 'swi_iec_title', __( 'Itella courier EU', 'smart-wp-integrations' ) ) ?: __( 'Itella courier EU', 'smart-wp-integrations' );
         // Kassa konkse pole: Smartposti API arvestab ajavahemikku (timewindow) ainult Eesti saadetistel,
@@ -20,6 +21,7 @@ class SWI_Itella_EU_Courier_Shipping extends WC_Shipping_Method {
         if ( get_option( 'swi_iec_enable' ) !== 'yes' ) return;
 
         $dest    = strtoupper( $package['destination']['country'] ?? '' );
+        if ( ! in_array( $dest, self::COUNTRIES, true ) ) return;
         $prices  = json_decode( get_option( 'swi_iec_prices', '{}' ), true ) ?: [];
 
         // Leia hinnarea: konkreetne riik → DEFAULT → ei näita

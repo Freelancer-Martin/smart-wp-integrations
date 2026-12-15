@@ -48,6 +48,7 @@ class SWI_Itella_EU_Courier_Admin {
 
         $payload = [
             'order_id'    => $order_id,
+            'content'     => swi_shipping_content( $order ),
             'sender'      => swi_shipping_sender( 'swi_iec' ),
             'recipient'   => [
                 'name'  => trim( $firstname . ' ' . $lastname ),
