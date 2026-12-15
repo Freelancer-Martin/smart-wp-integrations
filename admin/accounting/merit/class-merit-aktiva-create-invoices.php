@@ -1781,7 +1781,7 @@ Check: ', 'smart-wp-integrations' ) . admin_url( 'admin.php?page=wc-settings&tab
             return $attachments;
         }
 
-        $name = sanitize_file_name( (string) ( $pdf['file_name'] ?? '' ) ) ?: ( 'arve-' . $order->get_id() . '.pdf' );
+        $name = sanitize_file_name( (string) ( $pdf['file_name'] ?? '' ) ) ?: ( sanitize_file_name( __( 'invoice', 'smart-wp-integrations' ) ) . '-' . $order->get_id() . '.pdf' );
         if ( substr( strtolower( $name ), -4 ) !== '.pdf' ) {
             $name .= '.pdf';
         }

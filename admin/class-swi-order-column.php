@@ -104,7 +104,7 @@ class SWI_Order_Column {
                 $rows[] = '<div class="swi-dd-row" data-key="' . esc_attr( $key ) . '">'
                     . '<span style="color:#9ca3af;">–</span> '
                     . '<span class="swi-dd-label">' . $label . '</span>'
-                    . '<button class="swi-dd-send" data-id="' . $id . '" data-ajax="' . esc_attr( $svc['ajax'] ) . '" data-nonce="' . $nonce . '" data-field="' . esc_attr( $svc['field'] ) . '" data-key="' . esc_attr( $key ) . '">Saada</button>'
+                    . '<button class="swi-dd-send" data-id="' . $id . '" data-ajax="' . esc_attr( $svc['ajax'] ) . '" data-nonce="' . $nonce . '" data-field="' . esc_attr( $svc['field'] ) . '" data-key="' . esc_attr( $key ) . '">' . esc_html__( 'Send', 'smart-wp-integrations' ) . '</button>'
                     . '</div>';
             }
         }

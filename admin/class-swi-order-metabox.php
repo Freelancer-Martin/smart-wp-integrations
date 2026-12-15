@@ -298,7 +298,7 @@ class SWI_Order_Metabox {
                         var bin = atob(r.data.pdf_base64), arr = new Uint8Array(bin.length);
                         for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
                         var url = URL.createObjectURL(new Blob([arr], {type:'application/pdf'}));
-                        var a = document.createElement('a'); a.href = url; a.download = r.data.filename || 'arve.pdf';
+                        var a = document.createElement('a'); a.href = url; a.download = r.data.filename || <?php echo wp_json_encode( sanitize_file_name( __( 'invoice', 'smart-wp-integrations' ) ) . '.pdf' ); ?>;
                         document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
                         msg.css('color','#16a34a').text(<?php echo wp_json_encode( __( '✓ PDF downloaded', 'smart-wp-integrations' ) ); ?>);
                         return;

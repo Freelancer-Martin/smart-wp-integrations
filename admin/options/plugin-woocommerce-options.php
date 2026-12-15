@@ -785,7 +785,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                     <button type="button" id="swi-sync-stock-btn" class="button button-secondary"><?php esc_html_e( 'Sync stock now', 'smart-wp-integrations' ); ?></button>
                                     <span id="swi-stock-spinner" style="display:none;margin-left:8px;font-size:12px;color:#666;"><?php esc_html_e( 'Loading...', 'smart-wp-integrations' ); ?></span>
                                     <?php $last_stock = get_option('swi_merit_stock_last_sync', ''); if ($last_stock) : ?>
-                                    <span style="margin-left:8px;font-size:12px;color:#6b7280;">Viimati: <?php echo esc_html($last_stock); ?></span>
+                                    <span style="margin-left:8px;font-size:12px;color:#6b7280;"><?php esc_html_e( 'Last sync:', 'smart-wp-integrations' ); ?> <?php echo esc_html($last_stock); ?></span>
                                     <?php endif; ?>
                                 </p>
                             </div>
@@ -1187,7 +1187,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <p style="margin:0;">
                                     <button type="button" id="swi-sb-sync-stock" class="button button-secondary"><?php esc_html_e( 'Sync stock now', 'smart-wp-integrations' ); ?></button>
                                     <span id="swi-sb-stock-spinner" style="display:none;margin-left:8px;font-size:12px;color:#666;"><?php esc_html_e( 'Loading...', 'smart-wp-integrations' ); ?></span>
-                                    <?php if ( $sb_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;">Viimati: <?php echo esc_html( $sb_last ); ?></span><?php endif; ?>
+                                    <?php if ( $sb_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;"><?php esc_html_e( 'Last sync:', 'smart-wp-integrations' ); ?> <?php echo esc_html( $sb_last ); ?></span><?php endif; ?>
                                 </p>
                             </div>
                         </div>
@@ -1424,7 +1424,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <?php $this->render_toggle( 'swi_sa_stock_sync', __( 'Stock sync from Smart Accounts', 'smart-wp-integrations' ), get_option( 'swi_sa_stock_sync' ) === 'yes' ); ?>
                                 <p style="margin:0 0 12px;font-size:12px;color:#6b7280;"><?php esc_html_e( 'Once an hour the stock of stock-managed (“Manage stock”) products is updated. Negative stock → 0.', 'smart-wp-integrations' ); ?></p>
                                 <p style="margin:0;"><button type="button" id="swi-sa-sync-stock" class="button button-secondary"><?php esc_html_e( 'Sync stock now', 'smart-wp-integrations' ); ?></button>
-                                <?php $sa_last = get_option( 'swi_sa_stock_last_sync' ); if ( $sa_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;">Viimati: <?php echo esc_html( $sa_last ); ?></span><?php endif; ?></p>
+                                <?php $sa_last = get_option( 'swi_sa_stock_last_sync' ); if ( $sa_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;"><?php esc_html_e( 'Last sync:', 'smart-wp-integrations' ); ?> <?php echo esc_html( $sa_last ); ?></span><?php endif; ?></p>
                             </div>
                         </div>
 
@@ -1543,7 +1543,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <h3 style="margin:0 0 8px;font-size:14px;"><?php esc_html_e( 'Clear sent markers', 'smart-wp-integrations' ); ?></h3>
                                 <p style="margin:0 0 12px;color:#6b7280;font-size:13px;"><?php esc_html_e( 'Removes the Smart Accounts sent markers from all orders — useful if you deleted the invoices in Smart Accounts and want to send them again.', 'smart-wp-integrations' ); ?></p>
-                                <button type="button" class="button" id="swi-sa-reset-btn" onclick="if(!confirm(<?php echo esc_attr( wp_json_encode( __( 'You are deleting all sent markers. Continue?', 'smart-wp-integrations' ) ) ); ?>)) return; this.disabled=true; jQuery.post(ajaxurl, {action:'swi_sa_reset_sent', security:document.getElementById('swi_sa_nonce').value}, function(r){ document.getElementById('swi-sa-reset-btn').disabled=false; document.getElementById('swi-sa-reset-result').innerHTML = r.success ? '<span style=color:#16a34a>✓ '+r.data.message+'</span>' : '<span style=color:#dc2626>✗ Viga</span>'; });">
+                                <button type="button" class="button" id="swi-sa-reset-btn" onclick="if(!confirm(<?php echo esc_attr( wp_json_encode( __( 'You are deleting all sent markers. Continue?', 'smart-wp-integrations' ) ) ); ?>)) return; this.disabled=true; jQuery.post(ajaxurl, {action:'swi_sa_reset_sent', security:document.getElementById('swi_sa_nonce').value}, function(r){ document.getElementById('swi-sa-reset-btn').disabled=false; document.getElementById('swi-sa-reset-result').innerHTML = r.success ? '<span style=color:#16a34a>✓ '+r.data.message+'</span>' : '<span style=color:#dc2626>✗ ' + <?php echo esc_attr( wp_json_encode( __( 'Error', 'smart-wp-integrations' ) ) ); ?> + '</span>'; });">
                                     <?php esc_html_e( 'Clear all sent markers', 'smart-wp-integrations' ); ?>
                                 </button>
                                 <span id="swi-sa-reset-result" style="margin-left:10px;font-size:13px;"></span>
@@ -1832,7 +1832,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                                 <?php $this->render_toggle( 'swi_erply_stock_sync', __( 'Stock sync from Erply', 'smart-wp-integrations' ), get_option( 'swi_erply_stock_sync' ) === 'yes' ); ?>
                                 <p style="margin:0 0 12px;font-size:12px;color:#6b7280;"><?php esc_html_e( 'Once an hour the stock of stock-managed (“Manage stock”) products is updated from the selected warehouse\'s free quantity (no warehouse selected: all warehouses combined). Negative → 0.', 'smart-wp-integrations' ); ?></p>
                                 <p style="margin:0;"><button type="button" id="swi-erply-sync-stock" class="button button-secondary"<?php echo $er_off; ?>><?php esc_html_e( 'Sync stock now', 'smart-wp-integrations' ); ?></button>
-                                <?php $er_last = get_option( 'swi_erply_stock_last_sync' ); if ( $er_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;">Viimati: <?php echo esc_html( $er_last ); ?></span><?php endif; ?></p>
+                                <?php $er_last = get_option( 'swi_erply_stock_last_sync' ); if ( $er_last ) : ?><span style="margin-left:8px;font-size:12px;color:#6b7280;"><?php esc_html_e( 'Last sync:', 'smart-wp-integrations' ); ?> <?php echo esc_html( $er_last ); ?></span><?php endif; ?></p>
                             </div>
                         </div>
 

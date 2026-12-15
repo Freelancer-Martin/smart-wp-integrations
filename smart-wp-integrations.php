@@ -230,7 +230,7 @@ add_action( 'swi_job_backup', function ( $hook ) {
 	if ( time() - $last < 1.5 * $jobs[ $hook ][0] ) {
 		return; // WP-Cron töötab, varu pole vaja
 	}
-	error_log( "SWI: WP-Cron ei käivitanud tööd {$hook} õigel ajal — käivitan Action Scheduleriga." );
+	error_log( "SWI: WP-Cron did not run job {$hook} on time — running it via Action Scheduler." );
 	do_action( $hook );
 } );
 

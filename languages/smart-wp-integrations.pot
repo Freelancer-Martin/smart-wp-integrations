@@ -3890,3 +3890,9 @@ msgstr ""
 #: smart-wp-integrations.php:18
 msgid "Smart WP Integrations connects your WooCommerce store with Estonian accounting software (Merit Aktiva, Simplebooks, Smart Accounts, Erply) and couriers (Smartpost, Omniva, Venipak, DPD). Invoices, payments, stock and shipments are synced automatically via the Smart WP server."
 msgstr ""
+
+msgid "Last sync:"
+msgstr ""
+
+msgid "invoice"
+msgstr ""

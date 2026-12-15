@@ -1195,7 +1195,7 @@ class SWI_Simplebooks_Create_Invoices {
         if ( ! $content ) {
             return [ 'error' => __( 'SimplBooks did not return a PDF.', 'smart-wp-integrations' ) ];
         }
-        return [ 'content' => $content, 'filename' => sanitize_file_name( (string) ( $r['data']['filename'] ?? '' ) ) ?: 'arve-' . $number . '.pdf' ];
+        return [ 'content' => $content, 'filename' => sanitize_file_name( (string) ( $r['data']['filename'] ?? '' ) ) ?: sanitize_file_name( __( 'invoice', 'smart-wp-integrations' ) ) . '-' . $number . '.pdf' ];
     }
 
     /** AJAX: "Laadi arve PDF" tellimuse kastis. */

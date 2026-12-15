@@ -236,7 +236,7 @@ class SWI_SmartAccounts_Create_Invoices {
                             var blob = new Blob([arr], {type:'application/pdf'});
                             var url = URL.createObjectURL(blob);
                             var a = document.createElement('a');
-                            a.href = url; a.download = r.data.filename || 'arve.pdf';
+                            a.href = url; a.download = r.data.filename || <?php echo wp_json_encode( sanitize_file_name( __( 'invoice', 'smart-wp-integrations' ) ) . '.pdf' ); ?>;
                             document.body.appendChild(a); a.click();
                             document.body.removeChild(a); URL.revokeObjectURL(url);
                             res.innerHTML = '<span style="color:#16a34a">' + <?php echo wp_json_encode( __( '✓ PDF downloaded', 'smart-wp-integrations' ) ); ?> + '</span>';
@@ -388,7 +388,7 @@ class SWI_SmartAccounts_Create_Invoices {
         $body = wp_remote_retrieve_body( $resp );
         wp_send_json_success( [
             'pdf_base64' => base64_encode( $body ),
-            'filename'   => 'arve-' . sanitize_file_name( $inv_no ) . '.pdf',
+            'filename'   => sanitize_file_name( __( 'invoice', 'smart-wp-integrations' ) ) . '-' . sanitize_file_name( $inv_no ) . '.pdf',
         ] );
     }
 

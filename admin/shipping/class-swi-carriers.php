@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  */
 class SWI_Carriers {
 
-    public const SIZES = [ 'xs' => 'XS (kuni 2 kg)', 's' => 'S (kuni 5 kg)', 'm' => 'M (kuni 10 kg)', 'l' => 'L (kuni 20 kg)', 'xl' => 'XL (üle 20 kg)' ];
+    public const SIZES = [ 'xs' => 'XS (up to 2 kg)', 's' => 'S (up to 5 kg)', 'm' => 'M (up to 10 kg)', 'l' => 'L (up to 20 kg)', 'xl' => 'XL (over 20 kg)' ];
 
     /** Suuruste sildid kasutaja keeles (SIZES võtmed on samad). */
     public static function size_labels(): array {

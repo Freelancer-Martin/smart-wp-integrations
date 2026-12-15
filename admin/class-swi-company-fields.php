@@ -152,7 +152,7 @@ class SWI_Company_Fields {
                 'sanitize_callback' => fn( $v ) => strtoupper( (string) preg_replace( '/\s+/', '', trim( (string) $v ) ) ),
             ] );
         } catch ( \Throwable $e ) {
-            error_log( 'SWI ettevõtte väljade registreerimine ebaõnnestus: ' . $e->getMessage() );
+            error_log( 'SWI: registering company fields failed: ' . $e->getMessage() );
         }
     }
 
