@@ -98,6 +98,7 @@ class SWI_Smartpost_Courier_Admin {
 
         $barcode = sanitize_text_field( $body['barcode'] );
         $order->update_meta_data( SWI_Smartpost_Courier_Shipping::BARCODE_META, $barcode );
+        $order->add_order_note( __( 'Smartpost courier', 'smart-wp-integrations' ) . __( ': shipment created, tracking code ', 'smart-wp-integrations' ) . $barcode . '.' );
         $order->save();
 
         // Saada pakisildi koopia e-mailile kui seadistatud

@@ -89,6 +89,7 @@ class SWI_Itella_EU_Courier_Admin {
 
         $barcode = sanitize_text_field( $body['barcode'] );
         $order->update_meta_data( SWI_Itella_EU_Courier_Shipping::BARCODE_META, $barcode );
+        $order->add_order_note( __( 'Itella courier EU', 'smart-wp-integrations' ) . __( ': shipment created, tracking code ', 'smart-wp-integrations' ) . $barcode . '.' );
         $order->save();
 
         if ( get_option( 'swi_iec_send_label_copy' ) === 'yes' ) {

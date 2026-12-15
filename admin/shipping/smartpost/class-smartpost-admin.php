@@ -96,6 +96,7 @@ class SWI_Smartpost_Admin {
 
         $barcode = sanitize_text_field( $body['barcode'] );
         $order->update_meta_data( self::BARCODE_META, $barcode );
+        $order->add_order_note( __( 'Smartpost parcel locker', 'smart-wp-integrations' ) . __( ': shipment created, tracking code ', 'smart-wp-integrations' ) . $barcode . '.' );
         $order->save();
 
         if ( get_option( 'swi_smartpost_send_label_copy' ) === 'yes' ) {

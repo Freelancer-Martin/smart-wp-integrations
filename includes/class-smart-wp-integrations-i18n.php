@@ -48,6 +48,18 @@ class Smart_Wp_Integrations_i18n {
 	public function load_plugin_textdomain() {
 		self::reload();
 		add_action( 'change_locale', [ __CLASS__, 'reload' ], 20 );
+		add_filter( 'http_request_args', [ __CLASS__, 'add_locale_header' ], 10, 2 );
+	}
+
+	/**
+	 * Päringutele Smart WP Integrations serverisse (tunneb ära X-License-Token päise järgi) lisatakse
+	 * plugina keel päisesse X-Locale — server vastab veateadetega samas keeles.
+	 */
+	public static function add_locale_header( $args, $url ) {
+		if ( ! empty( $args['headers'] ) && is_array( $args['headers'] ) && isset( $args['headers']['X-License-Token'] ) && ! isset( $args['headers']['X-Locale'] ) ) {
+			$args['headers']['X-Locale'] = str_starts_with( self::locale(), 'et' ) ? 'et' : 'en';
+		}
+		return $args;
 	}
 
 	public static function reload(): void {
