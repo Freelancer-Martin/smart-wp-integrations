@@ -2198,7 +2198,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <p style="margin:0 0 4px;font-weight:600;font-size:13px;"><?php esc_html_e( 'Parcel label settings', 'smart-wp-integrations' ); ?></p>
                                 <?php $this->render_toggle('swi_smartpost_auto_send',      __( 'Parcel data is sent automatically', 'smart-wp-integrations' ),               get_option('swi_smartpost_auto_send')      === 'yes'); ?>
-                                <?php $this->render_toggle('swi_smartpost_add_tracking',   __( 'Add the tracking code to the completed order email', 'smart-wp-integrations' ),    get_option('swi_smartpost_add_tracking')   === 'yes'); ?>
+                                <?php $this->render_toggle('swi_smartpost_add_tracking',   __( 'Add the tracking code to customer order emails', 'smart-wp-integrations' ),    get_option('swi_smartpost_add_tracking')   === 'yes'); ?>
+                                <?php $this->render_toggle('swi_smartpost_notify_customer', __( 'Notify the customer by email when the shipment is created (tracking code + link)', 'smart-wp-integrations' ), get_option('swi_smartpost_notify_customer') === 'yes'); ?>
+                                <?php $this->render_toggle('swi_smartpost_complete_on_delivery', __( 'Mark the order as completed when the parcel has been delivered', 'smart-wp-integrations' ), get_option('swi_smartpost_complete_on_delivery') === 'yes'); ?>
                                 <?php $this->render_toggle('swi_smartpost_send_label_copy',__( 'Send a copy of the parcel label by email', 'smart-wp-integrations' ),                  get_option('swi_smartpost_send_label_copy') === 'yes'); ?>
                                 <?php $this->render_toggle('swi_smartpost_mobile_classic', __( 'Show the classic parcel locker selector on mobile', 'smart-wp-integrations' ), get_option('swi_smartpost_mobile_classic')  === 'yes'); ?>
                                 <table class="form-table" style="margin-top:8px;">
@@ -2369,7 +2371,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <p style="margin:0 0 4px;font-weight:600;font-size:13px;"><?php esc_html_e( 'Parcel label settings', 'smart-wp-integrations' ); ?></p>
                                 <?php $this->render_toggle('swi_spc_auto_send',       __( 'Parcel data is sent automatically', 'smart-wp-integrations' ),            get_option('swi_spc_auto_send')       === 'yes'); ?>
-                                <?php $this->render_toggle('swi_spc_add_tracking',    __( 'Add the tracking code to the completed order email', 'smart-wp-integrations' ), get_option('swi_spc_add_tracking')    === 'yes'); ?>
+                                <?php $this->render_toggle('swi_spc_add_tracking',    __( 'Add the tracking code to customer order emails', 'smart-wp-integrations' ), get_option('swi_spc_add_tracking')    === 'yes'); ?>
+                                <?php $this->render_toggle('swi_spc_notify_customer', __( 'Notify the customer by email when the shipment is created (tracking code + link)', 'smart-wp-integrations' ), get_option('swi_spc_notify_customer') === 'yes'); ?>
+                                <?php $this->render_toggle('swi_spc_complete_on_delivery', __( 'Mark the order as completed when the parcel has been delivered', 'smart-wp-integrations' ), get_option('swi_spc_complete_on_delivery') === 'yes'); ?>
                                 <?php $this->render_toggle('swi_spc_send_label_copy', __( 'Send a copy of the parcel label by email', 'smart-wp-integrations' ),               get_option('swi_spc_send_label_copy')  === 'yes'); ?>
                                 <table class="form-table" style="margin-top:8px;">
                                     <tr>
@@ -2507,7 +2511,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <p style="margin:0 0 4px;font-weight:600;font-size:13px;"><?php esc_html_e( 'Parcel label settings', 'smart-wp-integrations' ); ?></p>
                                 <?php $this->render_toggle('swi_iec_auto_send',       __( 'Parcel data is sent automatically', 'smart-wp-integrations' ),            get_option('swi_iec_auto_send')       === 'yes'); ?>
-                                <?php $this->render_toggle('swi_iec_add_tracking',    __( 'Add the tracking code to the completed order email', 'smart-wp-integrations' ), get_option('swi_iec_add_tracking')    === 'yes'); ?>
+                                <?php $this->render_toggle('swi_iec_add_tracking',    __( 'Add the tracking code to customer order emails', 'smart-wp-integrations' ), get_option('swi_iec_add_tracking')    === 'yes'); ?>
+                                <?php $this->render_toggle('swi_iec_notify_customer', __( 'Notify the customer by email when the shipment is created (tracking code + link)', 'smart-wp-integrations' ), get_option('swi_iec_notify_customer') === 'yes'); ?>
+                                <?php $this->render_toggle('swi_iec_complete_on_delivery', __( 'Mark the order as completed when the parcel has been delivered', 'smart-wp-integrations' ), get_option('swi_iec_complete_on_delivery') === 'yes'); ?>
                                 <?php $this->render_toggle('swi_iec_send_label_copy', __( 'Send a copy of the parcel label by email', 'smart-wp-integrations' ),               get_option('swi_iec_send_label_copy') === 'yes'); ?>
                                 <table class="form-table" style="margin-top:8px;">
                                     <tr>
@@ -3648,7 +3654,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
             }
 
             // Smartpost toggles
-            foreach ( [ 'swi_smartpost_auto_send', 'swi_smartpost_add_tracking', 'swi_smartpost_send_label_copy', 'swi_smartpost_mobile_classic' ] as $tog ) {
+            foreach ( [ 'swi_smartpost_auto_send', 'swi_smartpost_add_tracking', 'swi_smartpost_notify_customer', 'swi_smartpost_complete_on_delivery', 'swi_smartpost_send_label_copy', 'swi_smartpost_mobile_classic' ] as $tog ) {
                 update_option( $tog, isset( $_POST[ $tog ] ) && $_POST[ $tog ] === 'yes' ? 'yes' : 'no' );
             }
 
@@ -3692,7 +3698,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
             }
 
             // Smartpost Kuller — toggles
-            foreach ( [ 'swi_spc_auto_send', 'swi_spc_add_tracking', 'swi_spc_send_label_copy' ] as $tog ) {
+            foreach ( [ 'swi_spc_auto_send', 'swi_spc_add_tracking', 'swi_spc_notify_customer', 'swi_spc_complete_on_delivery', 'swi_spc_send_label_copy' ] as $tog ) {
                 update_option( $tog, isset( $_POST[ $tog ] ) && $_POST[ $tog ] === 'yes' ? 'yes' : 'no' );
             }
 
@@ -3779,7 +3785,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
             }
 
             // Itella kuller EU — toggles
-            foreach ( [ 'swi_iec_auto_send', 'swi_iec_add_tracking', 'swi_iec_send_label_copy' ] as $tog ) {
+            foreach ( [ 'swi_iec_auto_send', 'swi_iec_add_tracking', 'swi_iec_notify_customer', 'swi_iec_complete_on_delivery', 'swi_iec_send_label_copy' ] as $tog ) {
                 update_option( $tog, isset( $_POST[ $tog ] ) && $_POST[ $tog ] === 'yes' ? 'yes' : 'no' );
             }
 
@@ -4076,6 +4082,8 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                 'swi_smartpost_auto_send',
                 'swi_smartpost_status_after_label',
                 'swi_smartpost_add_tracking',
+                'swi_smartpost_notify_customer',
+                'swi_smartpost_complete_on_delivery',
                 'swi_smartpost_send_label_copy',
                 'swi_smartpost_label_email',
                 'swi_smartpost_mobile_classic',

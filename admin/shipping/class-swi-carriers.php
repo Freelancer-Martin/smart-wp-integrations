@@ -272,7 +272,9 @@ if ( ! function_exists( 'swi_woo_sender_defaults' ) ) {
 if ( ! function_exists( 'swi_smartpost_tracking_url' ) ) {
     /** Smartposti jälgimislink kliendi keeles (eesti / inglise). */
     function swi_smartpost_tracking_url( string $barcode ): string {
-        $et = str_starts_with( (string) determine_locale(), 'et' );
+        // Plugina keel (seade swi_plugin_language või WordPressi keel) — sama mis teadete tekstil
+        $locale = class_exists( 'Smart_Wp_Integrations_i18n' ) ? Smart_Wp_Integrations_i18n::locale() : determine_locale();
+        $et     = str_starts_with( (string) $locale, 'et' );
         return ( $et ? 'https://www.smartposti.ee/saadetise-jalgimine/' : 'https://www.smartposti.ee/en/tracking/' ) . rawurlencode( $barcode );
     }
 }

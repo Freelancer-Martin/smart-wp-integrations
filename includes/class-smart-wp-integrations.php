@@ -223,6 +223,8 @@ class Smart_Wp_Integrations {
 			SWI_Smartpost_Shipping::register_hooks();
 			SWI_Smartpost_Courier_Shipping::register_hooks();
 		}, 5 );
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-tracking.php';
+		SWI_Smartpost_Tracking::init();
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-admin.php';
 		new SWI_Smartpost_Admin();
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/smartpost/class-smartpost-courier-admin.php';

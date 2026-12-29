@@ -146,6 +146,10 @@ function swi_background_jobs(): array {
 	if ( get_option( 'swi_simplebooks_enable' ) === 'yes' && get_option( 'swi_sb_stock_sync' ) === 'yes' ) {
 		$jobs['swi_sb_stock_cron'] = [ 3600, 'hourly' ];
 	}
+	// Smartposti saadetiste olekud (pakiautomaat, kuller EE, kuller EU) — kord tunnis
+	if ( get_option( 'swi_smartpost_enable' ) === 'yes' || get_option( 'swi_spc_enable' ) === 'yes' || get_option( 'swi_iec_enable' ) === 'yes' ) {
+		$jobs['swi_smartpost_tracking_sync'] = [ 3600, 'hourly' ];
+	}
 	foreach ( [ 'swi_simplebooks_enable' => 'swi_sb_cron_send', 'swi_erply_enable' => 'swi_erply_cron_send' ] as $opt => $hook ) {
 		if ( get_option( $opt ) === 'yes' ) {
 			$jobs[ $hook ] = [ 600, 'swi_10min' ];
@@ -156,7 +160,7 @@ function swi_background_jobs(): array {
 
 /** Kõik taustatööde hookid (ka keelatud moodulite omad) — ajastuse koristamiseks. */
 function swi_all_background_hooks(): array {
-	return [ 'swi_retry_failed_orders', 'swi_merit_cron_send', 'swi_merit_stock_cron', 'swi_sb_cron_send', 'swi_sb_stock_cron', 'swi_sa_cron_send', 'swi_sa_stock_cron', 'swi_erply_cron_send', 'swi_erply_stock_cron', 'swi_stdb_cron_send' ];
+	return [ 'swi_retry_failed_orders', 'swi_merit_cron_send', 'swi_merit_stock_cron', 'swi_sb_cron_send', 'swi_sb_stock_cron', 'swi_sa_cron_send', 'swi_sa_stock_cron', 'swi_erply_cron_send', 'swi_erply_stock_cron', 'swi_stdb_cron_send', 'swi_smartpost_tracking_sync' ];
 }
 
 /**

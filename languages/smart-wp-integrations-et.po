@@ -3898,3 +3898,113 @@ msgstr "Viimati:"
 
 msgid "invoice"
 msgstr "arve"
+
+msgid "Handed over to Smartpost"
+msgstr "Üle antud Smartpostile"
+
+msgid "At the sorting centre"
+msgstr "Sorteerimiskeskuses"
+
+msgid "On the way"
+msgstr "Teel"
+
+msgid "Waiting in the parcel locker"
+msgstr "Ootab pakiautomaadis"
+
+msgid "At the destination"
+msgstr "Sihtkohas"
+
+msgid "Picked up"
+msgstr "Kätte saadud"
+
+msgid "Delivered"
+msgstr "Kätte toimetatud"
+
+msgid "Being returned to the sender"
+msgstr "Tagastamisel saatjale"
+
+msgid "Returned to the sender"
+msgstr "Tagastatud saatjale"
+
+msgid "Shipment created"
+msgstr "Saadetis loodud"
+
+msgid "Dropped off in the parcel locker"
+msgstr "Pakiautomaati pandud"
+
+msgid "Collected from the parcel locker"
+msgstr "Pakiautomaadist välja võetud"
+
+msgid "Registered at the sorting centre"
+msgstr "Sorteerimiskeskuses registreeritud"
+
+msgid "Sorted, on the way to the destination"
+msgstr "Sorteeritud, teel sihtkohta"
+
+msgid "Arrived in the destination parcel locker"
+msgstr "Jõudis sihtautomaati"
+
+msgid "Arrived at the destination"
+msgstr "Jõudis sihtkohta"
+
+msgid "Picked up by the recipient"
+msgstr "Saaja võttis paki välja"
+
+msgid "Delivered to the recipient"
+msgstr "Saajale kätte toimetatud"
+
+msgid "Return: dropped off"
+msgstr "Tagastus: üle antud"
+
+msgid "Return: delivered to the sender"
+msgstr "Tagastus: saatjale kätte toimetatud"
+
+msgid "Return: at the sorting centre"
+msgstr "Tagastus: sorteerimiskeskuses"
+
+msgid "Return: sorted, on the way to the sender"
+msgstr "Tagastus: sorteeritud, teel saatjale"
+
+msgid "Parcel locker"
+msgstr "Pakiautomaat"
+
+msgid "Shipment tracking"
+msgstr "Saadetise jälgimine"
+
+msgid "Status:"
+msgstr "Olek:"
+
+#, php-format
+msgid "Your parcel is on its way (%1$s). Tracking code: %2$s. Track your parcel: %3$s"
+msgstr "Teie pakk on teel (%1$s). Jälgimiskood: %2$s. Jälgi pakki: %3$s"
+
+msgid "The parcel was delivered — order completed automatically."
+msgstr "Pakk on kätte toimetatud — tellimus märgiti automaatselt täidetuks."
+
+msgid "Shipment status"
+msgstr "Saadetise olek"
+
+#, php-format
+msgid "Checked %s"
+msgstr "Kontrollitud %s"
+
+msgid "Not checked yet"
+msgstr "Pole veel kontrollitud"
+
+msgid "Refresh status"
+msgstr "Uuenda olekut"
+
+msgid "The module is disabled."
+msgstr "Moodul on välja lülitatud."
+
+msgid "Shipment"
+msgstr "Saadetis"
+
+msgid "Add the tracking code to customer order emails"
+msgstr "Lisa jälgimiskood kliendi tellimuse e-kirjadesse"
+
+msgid "Notify the customer by email when the shipment is created (tracking code + link)"
+msgstr "Teavita klienti e-postiga saadetise loomisel (jälgimiskood + link)"
+
+msgid "Mark the order as completed when the parcel has been delivered"
+msgstr "Märgi tellimus täidetuks, kui pakk on kätte toimetatud"

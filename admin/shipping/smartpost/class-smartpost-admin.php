@@ -98,6 +98,7 @@ class SWI_Smartpost_Admin {
         $order->update_meta_data( self::BARCODE_META, $barcode );
         $order->add_order_note( __( 'Smartpost parcel locker', 'smart-wp-integrations' ) . __( ': shipment created, tracking code ', 'smart-wp-integrations' ) . $barcode . '.' );
         $order->save();
+        SWI_Smartpost_Tracking::shipment_created( $order, 'smartpost', (string) $barcode );
 
         if ( get_option( 'swi_smartpost_send_label_copy' ) === 'yes' ) {
             $copy_email = get_option( 'swi_smartpost_label_email', '' );
@@ -153,7 +154,8 @@ class SWI_Smartpost_Admin {
     }
 
     public function add_tracking_to_email( WC_Order $order, bool $sent_to_admin, bool $plain_text, object $email ): void {
-        if ( $email->id !== 'customer_completed_order' ) return;
+        // Kõik kliendi tellimuse kirjad pärast saadetise loomist (mitte ainult „Täidetud“)
+        if ( ! SWI_Smartpost_Tracking::email_wants_tracking( $email, $sent_to_admin ) ) return;
 
         $barcode = $order->get_meta( self::BARCODE_META );
         if ( ! $barcode || ! $this->order_uses_smartpost( $order ) ) return;

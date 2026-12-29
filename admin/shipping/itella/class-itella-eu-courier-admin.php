@@ -91,6 +91,7 @@ class SWI_Itella_EU_Courier_Admin {
         $order->update_meta_data( SWI_Itella_EU_Courier_Shipping::BARCODE_META, $barcode );
         $order->add_order_note( __( 'Itella courier EU', 'smart-wp-integrations' ) . __( ': shipment created, tracking code ', 'smart-wp-integrations' ) . $barcode . '.' );
         $order->save();
+        SWI_Smartpost_Tracking::shipment_created( $order, 'iec', (string) $barcode );
 
         if ( get_option( 'swi_iec_send_label_copy' ) === 'yes' ) {
             $copy_email = get_option( 'swi_iec_label_email', '' );
@@ -146,7 +147,8 @@ class SWI_Itella_EU_Courier_Admin {
     }
 
     public function add_tracking_to_email( WC_Order $order, bool $sent_to_admin, bool $plain_text, object $email ): void {
-        if ( $email->id !== 'customer_completed_order' ) return;
+        // Kõik kliendi tellimuse kirjad pärast saadetise loomist (mitte ainult „Täidetud“)
+        if ( ! SWI_Smartpost_Tracking::email_wants_tracking( $email, $sent_to_admin ) ) return;
 
         $barcode = $order->get_meta( SWI_Itella_EU_Courier_Shipping::BARCODE_META );
         if ( ! $barcode || ! $this->order_uses_iec( $order ) ) return;
