@@ -3976,7 +3976,7 @@ msgstr "Olek:"
 
 #, php-format
 msgid "Your parcel is on its way (%1$s). Tracking code: %2$s. Track your parcel: %3$s"
-msgstr "Teie pakk on teel (%1$s). Jälgimiskood: %2$s. Jälgi pakki: %3$s"
+msgstr "Sinu pakk on teel (%1$s). Jälgimiskood: %2$s. Jälgi pakki: %3$s"
 
 msgid "The parcel was delivered — order completed automatically."
 msgstr "Pakk on kätte toimetatud — tellimus märgiti automaatselt täidetuks."
@@ -4008,3 +4008,9 @@ msgstr "Teavita klienti e-postiga saadetise loomisel (jälgimiskood + link)"
 
 msgid "Mark the order as completed when the parcel has been delivered"
 msgstr "Märgi tellimus täidetuks, kui pakk on kätte toimetatud"
+
+msgid "Handed over to Omniva"
+msgstr "Üle antud Omnivale"
+
+msgid "Waiting at the post office"
+msgstr "Ootab postkontoris"

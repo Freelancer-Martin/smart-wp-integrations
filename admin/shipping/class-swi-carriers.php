@@ -219,6 +219,8 @@ class SWI_Carriers {
                         <p style="margin:0 0 8px;font-size:12px;color:#6b7280;"><?php esc_html_e( 'The sender address is taken from the WooCommerce store address', 'smart-wp-integrations' ); ?> (<em><?php esc_html_e( 'Settings → General', 'smart-wp-integrations' ); ?></em>).</p>
                         <?php $toggle( $p . '_auto_send', __( 'Create the shipment automatically when the order moves to “Processing” or “Completed”', 'smart-wp-integrations' ), self::opt( $c, 'auto_send' ) === 'yes' ); ?>
                         <?php $toggle( $p . '_add_tracking', __( 'Add the tracking code and link to the customer email', 'smart-wp-integrations' ), self::opt( $c, 'add_tracking', 'yes' ) === 'yes' ); ?>
+                        <?php $toggle( $p . '_notify_customer', __( 'Notify the customer by email when the shipment is created (tracking code + link)', 'smart-wp-integrations' ), self::opt( $c, 'notify_customer' ) === 'yes' ); ?>
+                        <?php if ( $c['api'] === 'omniva' ) $toggle( $p . '_complete_on_delivery', __( 'Mark the order as completed when the parcel has been delivered', 'smart-wp-integrations' ), self::opt( $c, 'complete_on_delivery' ) === 'yes' ); ?>
                     </div>
                 </div>
             </div>
@@ -234,7 +236,7 @@ class SWI_Carriers {
             if ( isset( $_POST[ $p . '_' . $f ] ) ) update_option( $p . '_' . $f, sanitize_text_field( wp_unslash( $_POST[ $p . '_' . $f ] ) ) );
         }
         if ( isset( $_POST[ $p . '_sender_email' ] ) ) update_option( $p . '_sender_email', sanitize_email( wp_unslash( $_POST[ $p . '_sender_email' ] ) ) );
-        foreach ( [ 'enable', 'auto_send', 'add_tracking' ] as $t ) {
+        foreach ( [ 'enable', 'auto_send', 'add_tracking', 'notify_customer', 'complete_on_delivery' ] as $t ) {
             update_option( $p . '_' . $t, ( ( $_POST[ $p . '_' . $t ] ?? '' ) === 'yes' ) ? 'yes' : 'no' );
         }
         if ( isset( $_POST[ $p . '_price' ] ) && is_array( $_POST[ $p . '_price' ] ) ) {
@@ -254,7 +256,7 @@ class SWI_Carriers {
     /** Ekspordi/impordi võtmed. */
     public static function option_keys(): array {
         $keys = [];
-        foreach ( self::all() as $c ) foreach ( [ 'enable', 'license_key', 'title', 'prices', 'sender_name', 'sender_phone', 'sender_email', 'status_after_label', 'auto_send', 'add_tracking' ] as $f ) $keys[] = $c['prefix'] . '_' . $f;
+        foreach ( self::all() as $c ) foreach ( [ 'enable', 'license_key', 'title', 'prices', 'sender_name', 'sender_phone', 'sender_email', 'status_after_label', 'auto_send', 'add_tracking', 'notify_customer', 'complete_on_delivery' ] as $f ) $keys[] = $c['prefix'] . '_' . $f;
         return $keys;
     }
 }
@@ -276,6 +278,13 @@ if ( ! function_exists( 'swi_smartpost_tracking_url' ) ) {
         $locale = class_exists( 'Smart_Wp_Integrations_i18n' ) ? Smart_Wp_Integrations_i18n::locale() : determine_locale();
         $et     = str_starts_with( (string) $locale, 'et' );
         return ( $et ? 'https://www.smartposti.ee/saadetise-jalgimine/' : 'https://www.smartposti.ee/en/tracking/' ) . rawurlencode( $barcode );
+    }
+}
+
+if ( ! function_exists( 'swi_omniva_tracking_url' ) ) {
+    /** Omniva jälgimislink (üks koht — kui Omniva muudab lingi kuju, muuda siin). */
+    function swi_omniva_tracking_url( string $barcode ): string {
+        return 'https://www.omniva.ee/private/track_and_trace/?barcode=' . rawurlencode( $barcode );
     }
 }
 

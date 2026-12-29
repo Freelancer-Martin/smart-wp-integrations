@@ -4006,3 +4006,9 @@ msgstr ""
 
 msgid "Mark the order as completed when the parcel has been delivered"
 msgstr ""
+
+msgid "Handed over to Omniva"
+msgstr ""
+
+msgid "Waiting at the post office"
+msgstr ""

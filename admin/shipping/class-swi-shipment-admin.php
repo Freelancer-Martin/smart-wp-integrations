@@ -96,6 +96,14 @@ class SWI_Shipment_Admin {
         $order->delete_meta_data( '_swi_ship_error' );
         $order->save();
         $order->add_order_note( $c['label'] . __( ': shipment created, tracking code ', 'smart-wp-integrations' ) . $barcode . '.' );
+        if ( SWI_Carriers::opt( $c, 'notify_customer' ) === 'yes' ) {
+            $order->add_order_note( sprintf(
+                /* translators: 1: carrier, 2: tracking code, 3: tracking URL */
+                __( 'Your parcel is on its way (%1$s). Tracking code: %2$s. Track your parcel: %3$s', 'smart-wp-integrations' ),
+                $c['label'], $barcode, $c['tracking'] . rawurlencode( $barcode )
+            ), 1, false ); // kliendi märkus → WooCommerce saadab e-kirja
+        }
+        do_action( 'swi_shipment_created', $order, $c['key'], $barcode );
         return $barcode;
     }
 
@@ -172,6 +180,8 @@ class SWI_Shipment_Admin {
 
     public static function email_tracking( $order, $sent_to_admin, $plain_text, $email ): void {
         if ( ! ( $order instanceof WC_Order ) || ! ( $c = SWI_Carriers::for_order( $order ) ) || SWI_Carriers::opt( $c, 'add_tracking', 'yes' ) !== 'yes' ) return;
+        // Ainult kliendi tellimuse kirjad (mitte poe kirjad ega „Märkus tellimusele“, kus kood on juba sees)
+        if ( class_exists( 'SWI_Smartpost_Tracking' ) && ! SWI_Smartpost_Tracking::email_wants_tracking( $email, (bool) $sent_to_admin ) ) return;
         if ( ! ( $barcode = (string) $order->get_meta( '_swi_ship_barcode' ) ) ) return;
         $url = $c['tracking'] . rawurlencode( $barcode );
         if ( $plain_text ) { echo __( '

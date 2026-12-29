@@ -325,7 +325,11 @@ class SWI_Smartpost_Tracking {
         if ( $column !== 'swi_sp_tracking' ) return;
         $order = $order instanceof WC_Order ? $order : wc_get_order( $order );
         $s     = self::for_order( $order );
-        if ( ! $s ) { echo '<span style="color:#9ca3af;">—</span>'; return; }
+        if ( ! $s ) {
+            $html = $order ? (string) apply_filters( 'swi_shipment_column_html', '', $order ) : '';
+            echo $html !== '' ? $html : '<span style="color:#9ca3af;">—</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- filtri HTML on juba escape'itud
+            return;
+        }
         $status = (string) $order->get_meta( self::STATUS_META ) ?: 'created';
         echo '<span style="font-size:12px;font-weight:600;color:' . esc_attr( self::status_color( $status ) ) . ';" title="' . esc_attr( $s['label'] . ' · ' . $s['barcode'] ) . '">'
             . esc_html( self::status_label( $status, $s['locker'] ) ) . '</span>';

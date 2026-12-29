@@ -2730,7 +2730,9 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
                             <div class="swi-card" style="margin-bottom:20px;">
                                 <p style="margin:0 0 4px;font-weight:600;font-size:13px;"><?php esc_html_e( 'Parcel label settings', 'smart-wp-integrations' ); ?></p>
                                 <?php $this->render_toggle('swi_omniva_auto_send',       __( 'Parcel data is sent automatically', 'smart-wp-integrations' ),            get_option('swi_omniva_auto_send')       === 'yes'); ?>
-                                <?php $this->render_toggle('swi_omniva_add_tracking',    __( 'Add the tracking code to the completed order email', 'smart-wp-integrations' ), get_option('swi_omniva_add_tracking')    === 'yes'); ?>
+                                <?php $this->render_toggle('swi_omniva_add_tracking',    __( 'Add the tracking code to customer order emails', 'smart-wp-integrations' ), get_option('swi_omniva_add_tracking')    === 'yes'); ?>
+                                <?php $this->render_toggle('swi_omniva_notify_customer', __( 'Notify the customer by email when the shipment is created (tracking code + link)', 'smart-wp-integrations' ), get_option('swi_omniva_notify_customer') === 'yes'); ?>
+                                <?php $this->render_toggle('swi_omniva_complete_on_delivery', __( 'Mark the order as completed when the parcel has been delivered', 'smart-wp-integrations' ), get_option('swi_omniva_complete_on_delivery') === 'yes'); ?>
                                 <?php $this->render_toggle('swi_omniva_send_label_copy', __( 'Send a copy of the parcel label by email', 'smart-wp-integrations' ),               get_option('swi_omniva_send_label_copy') === 'yes'); ?>
                                 <table class="form-table" style="margin-top:8px;">
                                     <tr>
@@ -3741,7 +3743,7 @@ add_filter( 'woocommerce_get_settings_pages', function( $settings ) {
             }
 
             // Omniva kuller — toggles
-            foreach ( [ 'swi_omniva_auto_send', 'swi_omniva_add_tracking', 'swi_omniva_send_label_copy' ] as $tog ) {
+            foreach ( [ 'swi_omniva_auto_send', 'swi_omniva_add_tracking', 'swi_omniva_notify_customer', 'swi_omniva_complete_on_delivery', 'swi_omniva_send_label_copy' ] as $tog ) {
                 update_option( $tog, isset( $_POST[ $tog ] ) && $_POST[ $tog ] === 'yes' ? 'yes' : 'no' );
             }
 

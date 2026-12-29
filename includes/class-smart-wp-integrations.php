@@ -231,6 +231,8 @@ class Smart_Wp_Integrations {
 		new SWI_Smartpost_Courier_Admin();
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/itella/class-itella-eu-courier-admin.php';
 		new SWI_Itella_EU_Courier_Admin();
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/omniva/class-omniva-tracking.php';
+		SWI_Omniva_Tracking::init();
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/shipping/omniva/class-omniva-admin.php';
 		new SWI_Omniva_Admin();
 
